@@ -1,0 +1,192 @@
+# Execution plans (ExecPlans)
+
+An ExecPlan is a living, repository-local execution specification. Store checkpoint
+plans in `docs/plans/checkpoint-<identifier>.md`. A fresh session must be able to
+understand the goal, locate the code, perform the authorized next milestone, and
+verify its result without previous chat history. Explain non-obvious terms, name
+real paths/interfaces, and provide executable commands and observable outcomes.
+
+Use plans for the substantial changes listed in [AGENTS.md](../AGENTS.md). A small
+fix can update the existing plan or use a shorter scoped plan; do not manufacture
+an extensive process for a trivial edit. Plans guide work already authorized by
+the user and do not authorize excluded implementation, destructive operations,
+approval, staging, or commits.
+
+## Ownership and sources of truth
+
+- `docs/implementation-plan.md`: overall roadmap and implementation conventions.
+- Architecture, contracts, data/state/interface documents: architectural invariants.
+- ExecPlans: checkpoint execution detail, remaining work, and evidence.
+- `docs/current.md`: concise latest handoff, linked to the active ExecPlan.
+- ADRs: accepted architectural decisions. New records use `docs/adr/`; preserve
+  the existing `docs/decisions/ADR-001-modular-monolith.md` and its numbering.
+- Git: committed history and staged/working-tree contents.
+
+Reference authoritative definitions; do not copy whole documents. When code,
+Git, output, or status documents disagree, record the discrepancy, evidence, and
+resolution needed. A historical checkpoint report is implementation evidence,
+not an approval record or proof that a command still passes.
+
+## Status vocabulary
+
+| Status | Meaning |
+| --- | --- |
+| PENDING | Authorized milestone not started, or next work awaiting authorization |
+| IN_PROGRESS | Work underway, with partial progress explicitly recorded |
+| IMPLEMENTED | Scoped implementation exists; verification/review may still be open |
+| VERIFIED | Applicable acceptance checks executed successfully for the identified contents |
+| BLOCKED | A specified dependency, conflict, or finding prevents the next required step |
+| APPROVED | A human explicitly approved the identified scope/content; cite that evidence |
+
+Track implementation, verification, review, and commit separately when they differ.
+An overall checkpoint remains IMPLEMENTED or IN_PROGRESS if remediation is open,
+even when an earlier implementation passed tests. Use BLOCKED for the affected
+milestone and identify work that can proceed. Never assign APPROVED from an
+agent review or test run. Commit pending is a Git/approval fact, not a seventh
+execution status. A material change after verification requires relevant reruns;
+a material change after approval requires review of that changed scope.
+
+## Required plan contents
+
+Every substantial checkpoint plan must cover the following. Combine related
+headings when that improves readability; retain all information.
+
+1. **Objective and motivation:** intended behavior and why it matters.
+2. **Baseline and initial state:** exact commit, branch when relevant, staged and
+   unstaged changes, protected work, and observed discrepancies.
+3. **Sources and constraints:** relevant design paths/sections and accepted ADRs.
+4. **Scope:** specific behavior/files authorized by the task.
+5. **Exclusions:** deferred features and operations that are not authorized.
+6. **Modules/interfaces:** actual owners, public APIs/contracts, input/output context.
+7. **Milestones:** prose describing changes, proof of completion, and operational
+   checklists separating done, partial, and remaining work.
+8. **Acceptance / Definition of Done:** behavior, invariants, review gates, and
+   what constitutes checkpoint completion.
+9. **Test strategy:** affected unit, contract, architecture, and PostgreSQL tests;
+   distinguish historical passing coverage from tests still needed.
+10. **Migration/recovery:** chain, model parity, preservation evidence, safe
+    forward upgrades and disposable rollback testing, or explain not applicable.
+11. **Risks/open questions:** assumptions, infrastructure gaps, and decision owners.
+12. **Decisions and rationale:** accepted choices linked to ADRs; proposed choices
+    clearly labeled; no invented approval/meeting history.
+13. **Progress log:** evidence-based milestones/interruptions and next action.
+14. **Verification results:** command, contents/revision, PASS/FAIL/SKIPPED, relevant
+    output, environment limitations, and reruns still required.
+15. **Review/approval status:** real findings, severity, remediation, human approval
+    evidence or explicitly pending approval; commit authorization separately.
+16. **Final handoff / next action:** achieved outcome, remaining work, and the exact
+    authorized resumption point.
+
+Maintain **Progress**, **Surprises & Discoveries**, **Decision Log**, and
+**Outcomes & Retrospective** sections throughout the plan. Use checkboxes for
+operational milestones/progress, and prose for reasoning. Dates/times must be
+observed; mark retrospective entries as such if the original date is unknown.
+Do not reconstruct a fictional original plan or claim new tests were executed
+because an earlier report mentions them.
+
+## Execution and handoff
+
+Inspect Git/current context, then read the active plan and relevant source. Work
+through milestones within the user's scope. Update the plan when discoveries
+change the approach or a milestone produces new evidence. At each handoff, record
+what remains, where to resume, and any required authorization. Significant
+architectural conflicts require an explicit decision; do not hide them with a
+new entity, state, infrastructure component, or broadened scope.
+
+Use the four skills linked from AGENTS.md for implementation, verification,
+migration safety, and architecture review as relevant. Implementation completion
+hands off to verification/review; human approval and commit remain separate.
+
+## Standard verification runner
+
+From the repository root:
+
+```powershell
+& .\scripts\verify.ps1
+```
+
+Windows PowerShell 5.1 is supported; `pwsh`/PowerShell 7 is not required.
+From another directory, use `& 'E:\source\repos\ai-lifecycle-framework\scripts\verify.ps1'`.
+It resolves the repository
+root from its own location and restores the caller's location. It uses the
+existing `.venv` through uv with `--no-sync` to avoid installing dependencies.
+Its standard checks are Ruff lint, Ruff format check, mypy (`src migrations tests`),
+full pytest (`-q --tb=short`), Alembic check, and both uncached/cached Git whitespace
+checks. It reads Alembic heads/current and reports whether their revision sets
+agree. It never upgrades/stamps/resets a schema, autoformats, or changes Git state.
+
+The script checks local tools and `.venv`, executes independent checks after a
+failure, prints useful command output and a PASS/FAIL/SKIPPED table, and exits with
+the first nonzero command exit code (1 for revision mismatch, 2 for target safety
+rejection, 127 for missing tool/environment). Native stderr may contain harmless
+diagnostics; native exit codes determine success. Overall PASS requires every
+required step to pass. It restores the calling directory even on failure.
+
+### Explicit database target permission
+
+Fixtures use the application Settings/DATABASE_URL and can commit/delete fixture
+records. There is no separate test-database marker or allowlist in the existing
+configuration, and successful connectivity/localhost alone does not prove safety.
+The runner therefore refuses **all database connections/checks/tests by default**.
+After confirming a target is a dedicated development/test database, pass its exact
+identity (host:port/database, with IPv6 host bracketed), for example:
+
+```powershell
+& .\scripts\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle'
+```
+
+This example names the Compose development target from `.env.example`; it is not
+blanket permission to test any server using that identity. The operator must
+explicitly designate the target as development/test. The configuration-only check
+uses the same Settings/.env/environment precedence as pytest, requires an explicitly
+configured APP_ENV of development/test, matches the supplied identity exactly,
+accepts only loopback hosts and `postgresql+pg8000`, and rejects URL query overrides
+or ambiguous database names. It prints no credentials/connection URL. Unsupported
+remote targets fail closed even if explicitly supplied. No new application setting,
+dependency, fixture, or schema abstraction is introduced.
+
+Identity and operator permission are a conservative boundary, not proof of data
+ownership or that loopback cannot forward elsewhere. Do not pass the permission
+for production/shared data. If safety is uncertain, omit it and use only partial
+verification. Environment/configuration must remain stable during the run; a new
+process rereads the configuration for each existing Alembic/pytest command.
+
+Target rejection skips Alembic current, pytest, metadata comparison and revision
+agreement; it records FAIL/exit 2 and opens no database connection. If a permitted
+target is unavailable, the current-revision read is FAIL and dependent checks are
+SKIPPED. Full pytest and metadata comparison require target safety, heads/current
+reads, and migration agreement all PASS. Revision mismatch records agreement
+FAIL/exit 1 and skips both schema-dependent checks; failed or unparseable revision
+reads also prevent those checks. Nothing provisions a database. Full tests require the existing migrated
+development/test target and create/rollback/clean up their own records. The runner
+does not reset, stamp, migrate, or downgrade it to make verification pass.
+
+For a database-independent partial run when full verification is blocked:
+
+```powershell
+uv run --no-sync pytest tests/unit tests/contract tests/architecture -q --tb=short
+```
+
+Label this partial evidence; it is not the full suite or post-remediation approval.
+If sandbox network/temp/cache permissions block a command, report that and use an
+authorized execution context. An ignored workspace-local uv cache may be selected
+through `UV_CACHE_DIR`; do not change project dependencies or credentials.
+
+Repository Markdown is UTF-8. Windows PowerShell 5.1's default text decoding can
+misread UTF-8 without a BOM; use `Get-Content -Encoding UTF8` when reading/exporting
+these documents. Inspect the source bytes before repairing apparent mojibake.
+Do not change correct punctuation/encoding based only on an aggregated export.
+The verification script itself uses ASCII source so it needs no UTF-8 BOM for 5.1.
+If execution policy blocks local scripts, use an organizationally permitted policy;
+do not change persistent user/machine policy merely to run verification. The local
+runtime checks here used a child process with `-ExecutionPolicy RemoteSigned`,
+which changed no persistent policy settings. Supported normal invocation remains
+`& .\scripts\verify.ps1` when local-script execution is permitted.
+
+## Official convention references
+
+This local standard adapts OpenAI's [AGENTS.md guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
+[skill guidance](https://learn.chatgpt.com/docs/build-skills), and the archived
+[ExecPlan recipe](https://developers.openai.com/cookbook/articles/codex_exec_plans).
+The recipe is inspiration, not an overriding repository policy: this repository
+uses explicit scope/review/approval gates and does not adopt automatic commits.

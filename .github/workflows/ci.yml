@@ -1,0 +1,127 @@
+# Phase 1A draft: authoring only. Delivery and dispatch need separate approval.
+# A PASS is scoped S1 typing evidence, not storage qualification or acceptance.
+name: S1 typing (draft)
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  s1-typing:
+    name: Linux S1 typing only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      UV_PYTHON_DOWNLOADS: never
+    steps:
+      - name: Check out the dispatched revision
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python 3.12.10
+        id: python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+          check-latest: false
+
+      - name: Guard S1 source and existing typing configuration
+        run: |
+          python -B - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          import subprocess
+          import tomllib
+
+          revision = os.environ["GITHUB_SHA"]
+          checked_out = subprocess.check_output(
+              ["git", "rev-parse", "HEAD"], text=True
+          ).strip()
+          source = Path("src/ai_lifecycle/infrastructure/artifact_store.py")
+          expected = "a9b270cce8407bc3dac4676720e79d80c6f5760333213c5b6cdbf5b3378bb573"
+          observed = hashlib.sha256(source.read_bytes()).hexdigest() if source.is_file() else "ABSENT"
+          print(f"GitHub revision: {revision}", flush=True)
+          print(f"Checked-out revision: {checked_out}", flush=True)
+          print(f"S1 raw SHA-256: {observed}", flush=True)
+          if checked_out != revision or observed != expected:
+              raise SystemExit("S1 identity guard failed; no typing evidence")
+          expected_configuration_digests = {
+              "pyproject.toml": "449761dbd867ed4a51f01885b61ea46c9d7c35fdfca9e60f787c3c1847e60cfa",
+              "uv.lock": "a4285024013e3a8baabcf32a1fc61eff528eba2686aad12a12719e98692d4c68",
+          }
+          for name, expected_digest in expected_configuration_digests.items():
+              path = Path(name)
+              observed_digest = (
+                  hashlib.sha256(path.read_bytes()).hexdigest()
+                  if path.is_file()
+                  else "ABSENT"
+              )
+              print(f"{name} expected SHA-256: {expected_digest}", flush=True)
+              print(f"{name} observed SHA-256: {observed_digest}", flush=True)
+              if observed_digest != expected_digest:
+                  raise SystemExit(
+                      f"{name} configuration identity mismatch; no S1 typing evidence"
+                  )
+          config = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["tool"]["mypy"]
+          if config.get("strict") is not True or config.get("python_version") != "3.12":
+              raise SystemExit("Expected existing strict Python 3.12 mypy configuration")
+          if config.get("plugins"):
+              raise SystemExit("Unexpected mypy plugins; review required")
+          PY
+
+      - name: Set up pinned uv without shared caching
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.12.0"
+          enable-cache: "false"
+          restore-cache: "false"
+          save-cache: "false"
+          cache-python: "false"
+          download-from-astral-mirror: "false"
+
+      - name: Synchronize the existing lock without installing the project
+        env:
+          S1_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: uv sync --locked --dev --no-install-project --python "$S1_PYTHON"
+
+      - name: Verify actual tool versions
+        run: |
+          uv run --no-sync python -B - <<'PY'
+          from importlib.metadata import version
+          import platform
+          import subprocess
+
+          python_version = platform.python_version()
+          mypy_version = version("mypy")
+          uv_version = subprocess.check_output(["uv", "--version"], text=True).strip()
+          print(f"Python: {python_version}", flush=True)
+          print(f"mypy: {mypy_version}", flush=True)
+          print(f"uv: {uv_version}", flush=True)
+          if (python_version, mypy_version) != ("3.12.10", "2.4.0"):
+              raise SystemExit("Tool identity mismatch; review required")
+          if uv_version.split()[:2] != ["uv", "0.12.0"]:
+              raise SystemExit("Tool identity mismatch; review required")
+          PY
+
+      - name: Run only the approved S1 typing check
+        run: |
+          set -euo pipefail
+          S1_CACHE="$(mktemp -d "${RUNNER_TEMP}/ai-lifecycle-s1-mypy.XXXXXX")"
+          printf 'Run-local mypy cache: %s\n' "$S1_CACHE"
+          if uv run --no-sync python -B -m mypy --show-traceback --follow-imports=skip --cache-dir "$S1_CACHE" src/ai_lifecycle/infrastructure/artifact_store.py; then
+            printf 'mypy exit code: 0\n'
+          else
+            S1_EXIT=$?
+            printf 'mypy exit code: %s\n' "$S1_EXIT"
+            exit "$S1_EXIT"
+          fi

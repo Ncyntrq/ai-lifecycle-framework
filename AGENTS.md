@@ -1,0 +1,93 @@
+# Repository instructions
+
+## Repository orientation
+
+`ai-lifecycle-framework` is a Python 3.12 modular monolith using FastAPI,
+SQLAlchemy 2, PostgreSQL, Alembic, Pydantic v2, uv, pytest, Ruff, and mypy.
+[Implementation plan](docs/implementation-plan.md) owns the roadmap. Read the
+relevant [architecture](docs/architecture.md), [module interfaces](docs/module-interface-design.md),
+[Domain Contract](docs/domain-contract.md), [Workflow state model](docs/workflow-state-model.md),
+and [lifecycle data model](docs/lifecycle-data-model.md) for design authority.
+
+Core is under `src/ai_lifecycle/`; plugins are under `src/ai_lifecycle_plugins/`.
+Workflow owns Workflow/ValidationResult and lifecycle transitions; Dataset owns
+datasets/versions; Plugin Management owns registration/resolution; Evaluation
+owns QualityGatePolicy. Other modules contain deferred lifecycle work. Use public
+services and typed contracts across modules, never another module's persistence.
+
+## Session startup
+
+For a substantive task:
+
+1. Inspect `git status --short`, both cached and uncached diff stats, and recent log.
+2. Read [docs/current.md](docs/current.md); identify the active checkpoint and ExecPlan.
+3. Read that ExecPlan and the architecture/contract documents relevant to the task.
+4. Inspect the actual code and tests before proposing edits.
+5. Identify staged/uncommitted user work and files that must remain untouched.
+
+For trivial tasks, read only the relevant instructions/context. Git and executed
+checks take precedence over stale status prose; report discrepancies explicitly.
+
+## Planning policy
+
+Follow [.agent/PLANS.md](.agent/PLANS.md). Use an ExecPlan in `docs/plans/` for new
+lifecycle checkpoints, schema/migration changes, state-transition changes,
+cross-module refactoring, significant public-interface changes, and multi-step
+architectural work. Small targeted fixes may use a shorter plan or update the
+existing ExecPlan. An implementation is not automatically a completed checkpoint.
+
+## Architecture invariants
+
+Preserve Core/Plugin separation, explicit ownership, exact version pinning,
+state-machine guards, evidence prerequisites, provenance, and historical evidence.
+Keep negative business outcomes distinct from technical failures. Commit related
+evidence and transitions atomically. Never hold an ordinary database transaction
+or row lock across long-running plugin capability invocation. Keep domain rules
+and concrete domain branching out of Core. Use the authoritative documents above
+and accepted ADRs rather than inventing alternative architecture.
+
+## Verification policy
+
+Use the verification skill when code is ready for testing/review/delivery and run
+[scripts/verify.ps1](scripts/verify.ps1) with `& .\scripts\verify.ps1` in Windows
+PowerShell 5.1; PowerShell 7 is not required. Database checks additionally require
+explicit permission for the exact development/test target as described in
+`.agent/PLANS.md`; connectivity alone is not permission to run tests. Run affected
+tests while implementing; execute checks rather than merely listing them. Report
+PASS/FAIL/SKIPPED with actual output and limitations. Never infer success from a
+prior run, and never equate green tests with architecture approval. If PostgreSQL
+is unavailable, report the blocked checks; do not reset or migrate it to make the
+verification script pass. Invocation and exit-code details are in `.agent/PLANS.md`.
+
+## Approval and Git policy
+
+Do not commit or push without explicit human approval; do not self-approve work.
+Do not silently decide significant architectural changes: record the conflict and
+seek a decision when required. Preserve unrelated work and the index; do not
+reset, stash, discard, or unstage user changes. Stage only specifically authorized
+paths, never unrelated files or blanket `git add .`/`git add -A`. Do not switch
+branches or create worktrees without user authorization. Destructive database
+operations require explicit approval for the exact target and scope. Skill
+activation grants no additional authority.
+
+## State handoff policy
+
+At milestones or interruptions, update the active ExecPlan and `docs/current.md`
+with implemented work, executed verification, blockers, accepted decisions, and
+the next action. Preserve the distinction between implementation, verification,
+human approval, and commit. Keep evidence concise and resumable without chat
+history. Avoid recording credentials or unrestricted tracebacks in status files.
+
+## Skill selection
+
+Load only the skills relevant to the task:
+
+- Implementing/continuing a checkpoint or substantial feature: use
+  [checkpoint-implementation](.agents/skills/checkpoint-implementation/SKILL.md).
+- Testing/review/delivery readiness: use
+  [checkpoint-verification](.agents/skills/checkpoint-verification/SKILL.md).
+- Schema, Alembic, constraints, or lifecycle data preservation changes: also use
+  [database-migration-safety](.agents/skills/database-migration-safety/SKILL.md).
+- Architecture-sensitive review of modules, states, contracts, transactions,
+  concurrency, or authorization: use
+  [architecture-review](.agents/skills/architecture-review/SKILL.md).

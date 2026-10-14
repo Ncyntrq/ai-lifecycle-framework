@@ -1,0 +1,833 @@
+# Checkpoint 4.2B atomic taskboard
+
+Recorded 2026-10-10 (session date, Asia/Bangkok). Canonical atomic task status under
+the [4.2B ExecPlan](checkpoint-4.2b.md); use the [execution workflow](execution-workflow.md)
+for transitions/resumption and [project roadmap](project-roadmap.md) for whole-system
+coverage. Setup accepted by the maintainer on 2026-10-10 (Decision A below).
+Task IDs are scoped to checkpoint 4.2B and
+must never be renumbered or reused; append new IDs with a reason if scope changes.
+
+## Current selection and milestone rollup
+
+- Current selection (2026-10-12): **M3-003 S1 BLOCKED**; Phase 1A Linux S1 typing workflow draft authored for human review only, not executed. No canonical task executing or advanced. Q2-001/Q2-002/Q2-003 DONE; Gate A APPROVED — CONDITIONAL.
+- Last completed task: **M3-001 DONE**, actual human-accepted planning/decomposition and approved M3-003 mapping only. M1/M2 APPROVED; M2-001–M2-008 DONE; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
+- Next action: STOP for review of the [Phase 1A draft and static QA](checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12). Human approval must identify the GitHub repository, delivery manifest/revision and any Git-write scope before delivery, then separately authorize a manual CI run for the matching S1 digest. Gates B/C NOT SATISFIED; no automatic S2 or S1 acceptance.
+- Historical M2-007 disposable DB: ai_lifecycle_m2_migration_test (OID 25389 / owner 10) was qualified and conditionally dropped; absence verified then. No target creation/reuse or DB connection occurred in this acceptance task.
+- Earlier M2-008 verification grant covered only existing ai_lifecycle_m2_test. This acceptance grants no new DB access; ai_lifecycle and the deleted migration target remain protected.
+- Historical S1 verification (not rerun in Phase 1A): 190 pytest cases PASS / 0 in 0.93s; Ruff lint/format PASS / 0. Mandatory single mypy retry BLOCKED / exit 1 INTERNAL ERROR, no typing diagnostics. [Remediation and integrity evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12); historical failed run preserved below.
+
+| Milestone / gate | Derived status; atomic task states below are authoritative |
+| --- | --- |
+| M1 Pure Contracts | APPROVED by Decision B for eight unchanged reviewed fingerprints; independent of Q2 |
+| M2 Dataset Persistence | Formally APPROVED on 2026-10-11 for exact M2-008 verified contents; all M2-001–M2-008 DONE; no whole-checkpoint approval |
+| Q2 Platform Decision | Gate A APPROVED — CONDITIONAL; Q2-001/002/003 DONE. Actual support/conformance unverified: Gates B/C NOT SATISFIED; Windows publication DEFERRED; deployment UNDECIDED |
+| M3 ArtifactStore | BLOCKED / NOT APPROVED; M3-001 planning DONE, M3-003 S1 partial/verification BLOCKED. M3-002 TODO, S2–S8 unauthorized/PENDING; B/C NOT SATISFIED |
+| M4 Workflow Coordination | PENDING; necessary M2 and M3 capabilities required; malformed historical-config reporting remains open |
+| M5 Verification/Handoff | PENDING; requires implemented pipeline, authorized DB/migration verification and human acceptance |
+
+## Authorization ledger and shared task constraints
+
+### CI direction acceptance and Phase 1A authoring grant — received 2026-10-12
+
+Source: direct maintainer attachment
+4a8fa90b-bebf-446b-93bb-a5853b3a7619/Pasted text.txt, received/recorded
+2026-10-12 (Asia/Bangkok). One combined canonical human decision:
+
+> The maintainer ACCEPTS the long-term cross-platform CI architecture WITH CONDITIONS: Windows remains primary local development; Linux supplies typing/portable regression evidence; later Windows CI checks portable Windows behavior. Real storage durability and Linux/ext4 qualification stay separate from hosted CI. Windows/NTFS publication remains DEFERRED; deployment OS/filesystem UNDECIDED; accepted Q2 P0–P16/C1–C4 unchanged. The maintainer AUTHORIZES Phase 1A ONLY: author exactly one reviewable .github/workflows/ci.yml draft, one manual-only Linux S1 typing job, and narrowly update this taskboard, the active ExecPlan and docs/current.md. This grants no CI execution, dependency installation/sync, Git delivery or milestone advancement.
+
+Required draft: ubuntu-24.04, Python 3.12.10, mypy 2.4.0 from unchanged uv.lock,
+existing strict configuration, immutable upstream-verified action SHA pins and
+specific uv version. workflow_dispatch only; contents: read; bounded timeout;
+no shared dependency cache, external secrets, database, storage or other jobs.
+Fail before mypy on absent/mismatched S1 raw SHA-256
+`a9b270cce8407bc3dac4676720e79d80c6f5760333213c5b6cdbf5b3378bb573`;
+log revision/digest; use a unique writable runner-temp cache and preserve scoped
+--follow-imports=skip / --show-traceback and nonzero failure.
+
+Read-only inventory/upstream identity checks, static YAML/security review and
+documentation/Git QA authorized. No local pytest/Ruff/mypy/full runner, installs,
+DB/root/native/publication/qualification/provisioning/security operations,
+remote/repository setup, staging/commit/push or other Git writes. Source, tests,
+configuration, existing decisions/evidence and execution-workflow.md protected;
+roadmap only for actual derived-status inconsistency (none requires an edit).
+No new canonical M3 task; M3-003 BLOCKED, M3-002 TODO, M1/M2 APPROVED,
+Gate A conditional, B/C NOT SATISFIED and S2–S8 unauthorized unchanged.
+STOP after [draft/static QA handoff](checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12)
+for human review and separate delivery/execution decisions.
+
+### M3-003 bounded test-only remediation grant — received 2026-10-12
+
+Source: direct maintainer attachment
+c468620c-48f6-4dc2-8998-07a9c973936a/Pasted text.txt, received/recorded
+2026-10-12 (Asia/Bangkok). One test-only remediation/offline verification pass:
+only tests/unit/test_artifact_store_references.py is editable Python; application
+artifact_store.py and architecture tests READ/EXECUTE ONLY. Narrow evidence updates
+permitted only in this taskboard, checkpoint-4.2b.md and docs/current.md; workflow,
+roadmap and all unrelated files protected. Install the strict import hook last,
+retain all guard/assertion semantics, and use installed Ruff only on that test.
+One existing Python-module mypy retry permitted after read-only path/metadata
+inspection; no further attempt or workaround if it fails. No S2–S8, acceptance,
+DB/root/native/environment/dependency/security or Git-write authority.
+The unresolved mandatory typing check keeps M3-003 BLOCKED while this explicitly
+authorized bounded remediation runs; no eligibility or readiness is inferred.
+[Executed remediation evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12)
+records this exhausted pass; further action requires a human decision.
+
+### M3-001 plan acceptance and S1-only implementation grant — received 2026-10-12
+
+Source: direct maintainer attachment
+7bb16c98-91da-4554-a590-9e74fd584339/Pasted text.txt, received/recorded
+2026-10-12 (Asia/Bangkok). Canonical bounded human decision:
+
+> 2026-10-12: Maintainer formally accepts the reviewed M3-001 ArtifactStore Implementation Plan, including its S1–S8 decomposition, subject to preserving the Q2 Gate A P0–P16/C1–C4 architecture, existing M1/M2 contracts, Windows-safe development boundaries, Gate B/C obligations, and separate authorization for each implementation slice. The maintainer additionally authorizes S1-only implementation and offline tests in the two explicitly named source/test files, together with the approved canonical M3-003 task mapping. No other M3 implementation, target qualification, database, artifact-root, environment or Git-write authority is granted.
+
+Accepted plan: [M3-001 A–N and planning QA](checkpoint-4.2b.md#m3-001--artifactstore-implementation-plan-planning-only),
+SHA-256 `4f19ec3a0a934abb2ff83b9e04501c31919342b98d9871efa1cfd63a08b0f6bf`, UTF-8 normalized LF from its level-two
+heading through terminating blank lines immediately before Q2-003 Gate A acceptance
+handoff. Verified unchanged against the preceding planning delivery; frozen as
+historical accepted planning contents. The grant explicitly narrows the proposal's
+three code/test paths to exactly two editable files:
+src/ai_lifecycle/infrastructure/artifact_store.py and
+tests/unit/test_artifact_store_references.py. Existing
+tests/architecture/test_import_boundaries.py is READ/EXECUTE ONLY; any additional
+S1 assertions belong in the new unit test. This explicit scope overrides that
+proposal without rewriting the accepted plan.
+
+M3-001 prerequisites Q2-003/M1-004 DONE. Planning coverage/QA and actual human
+acceptance satisfy its decomposition gate; record BLOCKED -> TODO -> IN_PROGRESS
+for reconciliation/documentation -> DONE only after documentation checks.
+Append exactly one canonical M3-003 dependent on M3-001; existing dependencies
+and IDs unchanged. M3-003 TODO -> IN_PROGRESS only after that confirmation,
+then READY_FOR_REVIEW after scoped checks/self-review, never DONE by this grant.
+
+Authorized checks: new S1 units, unchanged import-boundary architecture tests after
+fixture/import inspection, Ruff on the two new files, mypy on the implementation,
+documentation/Git/fingerprint QA. No full runner/suite, DB/native/storage tests,
+root access, environment/dependency/configuration operations or Git writes.
+No S2–S8/M4/M5 authority. M3-002 stays TODO; M3 overall unapproved and actual
+publication BLOCKED by remaining B/C obligations. Gate A conditional, B/C NOT
+SATISFIED, deployment UNDECIDED and M1/M2 APPROVED unchanged. STOP for independent
+S1 technical/human review and acceptance or bounded remediation; no automatic S2.
+
+### M3-001 planning-only grant — received 2026-10-12
+
+Source: direct maintainer attachment
+5e4acadc-4704-4d35-af60-50c090929233/Pasted text.txt, received and recorded
+2026-10-12 (Asia/Bangkok). This replaces the interrupted, unexecuted planning
+request; no implementation grant is inferred from either attachment.
+
+> 2026-10-12: Maintainer authorizes M3-001 ArtifactStore implementation planning only, based on the formally accepted Q2 Gate A protocol. No source changes, target qualification, implementation, tests, environment operations, Git writes or automatic milestone advancement are authorized.
+
+Only relevant existing ExecPlan/taskboard/current planning and handoff sections
+may change; roadmap only for inconsistent derived state, workflow only for a
+concrete inconsistency. Accepted P0–P16/C1–C4 identities and all prior grants,
+implementation/evidence/ADRs remain frozen. No application/test/fixture/migration/
+native adapter/prototype/configuration creation or edit; no root reads, probes,
+DB/environment/install/container/security operations, new directories/ADRs/plans
+or Git writes.
+
+[Planning deliverable](checkpoint-4.2b.md#m3-001--artifactstore-implementation-plan-planning-only)
+is ready for human review only after documentation QA. S1–S8 are proposed substeps,
+not new canonical tasks or execution authority. M3-001 **BLOCKED**, M3-002 TODO,
+M3 milestone BLOCKED; no implementation state transition. Q2-001/002/003 DONE,
+Gate A APPROVED — CONDITIONAL, B/C NOT SATISFIED, M1/M2 APPROVED and checkpoint
+4.2B IN_PROGRESS / NOT YET APPROVED unchanged. Windows retained; deployment
+OS/filesystem UNDECIDED. Existing M3-002 requires approved appended atomic task
+mapping before code; this grant neither creates those IDs nor bypasses that gate.
+STOP after planning/documentation QA for separate explicit first-slice authority.
+
+### Formal Q2-003 Gate A acceptance — recorded 2026-10-12
+
+Source: direct human maintainer attachment
+0ec86e12-e60e-49d7-a9e2-8c028a8fc456/Pasted text.txt. Decision date explicitly
+specified by the maintainer: **2026-10-11**. Received and recorded in this session
+on **2026-10-12** (Asia/Bangkok); no earlier receipt is inferred.
+
+> On 2026-10-11, the human maintainer formally accepts Q2-003 Gate A — Conditional Publication Protocol Architecture, covering the reviewed native Linux/local ext4 candidate P0–P16 protocol and Q2-002 C1–C4 evidence-hardening appendix. Acceptance is strictly conditional on the documented D1 support envelope, directory/ancestor durability premises, storage assumptions, security threat model, failure boundaries, and future qualification/conformance gates.
+
+**Gate A: ACCEPTED / APPROVED — CONDITIONAL**, for these exact reviewed sections
+of [the ExecPlan](checkpoint-4.2b.md). Section fingerprints are SHA-256 of UTF-8
+text normalized to LF, including the heading and terminating blank lines, ending
+immediately before the next named level-two heading:
+
+| Accepted section and end boundary | SHA-256 |
+| --- | --- |
+| [P0–P16 report](checkpoint-4.2b.md#q2-002-detailed-linuxext4-candidate-protocol--2026-10-11), ending before Q2-002 Evidence Hardening — C1–C4 | `e26f1218ca7e6da74bb564748c33b6c68db6f8b948e07ec1c0277f6dc1665ed7` |
+| [C1–C4 appendix](checkpoint-4.2b.md#q2-002-evidence-hardening--c1c4), ending before Q2-001 comparative publication research — 2026-10-11 | `2cf9f6b9b095d77c88f6a4744af5a3c53d9d89e21c0d4a5ab3089b118093c49f` |
+
+Acceptance retains D1–D4, A/B and Q1: Core-owned sealing and actual-byte SHA-256;
+atomic no-overwrite publication; ordered file/directory/necessary ancestor
+barriers; conditional Reach(P) → Reach(C) reasoning and durable root/restart
+prerequisites; atomic visibility distinct from crash durability; fail-closed
+acknowledgment, collision/ambiguous-error/orphan handling and transaction
+boundaries; cooperative namespace security; and C1–C4 obligations. Existing
+DOCUMENTED / INFERRED / PROPOSED / UNKNOWN / CONTRADICTED classifications stand.
+
+**Gate B — Actual Target Qualification: NOT SATISFIED.** Actual OS/kernel/ext4
+configuration, mount/root identity and ancestor reachability, storage stack,
+flush/error propagation and operational trust remain unqualified. A filesystem
+label or successful API call is insufficient. Until valid qualification, a future
+backend must fail closed rather than acknowledge real D1-compliant publication.
+
+**Gate C — Implementation Conformance: NOT SATISFIED.** Native syscall/ABI bindings,
+errors/interruption/cancellation, real-byte SHA-256, no-overwrite/synchronization
+ordering, namespace/concurrency, acknowledgment suppression and integration/
+independent review evidence remain future obligations. Neither gate is PASS,
+DONE, VERIFIED or APPROVED by this decision.
+
+No actual Linux/ext4 instance, production OS/filesystem, root/storage target,
+hardware flush honesty, Windows/NTFS backend, WSL2/Docker Desktop/VM equivalence,
+native bindings, real-byte publication or end-to-end runtime D1 capability is
+certified. Windows development retained; deployment OS/filesystem **UNDECIDED**.
+
+Task criteria reconciliation: Q2-003's protocol/version/target/support
+**assumptions** identify the fingerprinted P0–P16/C1–C4 design revision and its
+conditional native Linux/local ext4 support envelope; its existing evidence
+already assigns concrete version/target qualification to B and code conformance
+to C. No actual deployment version is claimed. Gate A criteria are satisfied
+without changing acceptance criteria or dependencies. Q2-002 READY_FOR_REVIEW →
+DONE after this human review; Q2-003 TODO → IN_PROGRESS for authorized identity/
+acceptance recording on 2026-10-12 → DONE after documentation QA. No retrospective
+implementation or agent self-approval is claimed.
+
+M1/M2 remain APPROVED; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED. Q2 conditional
+design acceptance is resolved only; actual support/conformance remains unverified.
+M3 remains BLOCKED pending a separate explicit human implementation/task-scope
+grant, applicable existing prerequisites and adherence to B/C fail-closed
+boundaries. No M3 planning, implementation, qualification, probe, test, DB or Git
+write is authorized here. STOP after [documentation QA](checkpoint-4.2b.md#q2-003-gate-a-acceptance-handoff--recorded-2026-10-12).
+
+### Q2-002 C1–C4 evidence-hardening grant — received 2026-10-11
+
+Source: direct maintainer attachment
+8177dd5a-0d0e-483a-8d0e-cecd07ee131a/Pasted text.txt, received 2026-10-11
+(Asia/Bangkok). Canonical bounded authorization:
+
+> 2026-10-11: Maintainer authorizes one architecture-only Q2-002 evidence-hardening pass for C1–C4, with no platform selection, runtime probes, application changes or Q2-003/M3 implementation authority.
+
+Q2-002 READY_FOR_REVIEW -> IN_PROGRESS for this authorized revision/audit only,
+then READY_FOR_REVIEW after C1–C4 delivery and documentation QA. This is not DONE
+or design/platform approval; no critical architecture contradiction was found.
+P0–P16 is the baseline; a required critical redesign must be reported and stopped
+for human decision. Only relevant ExecPlan/taskboard/current Q2 portions may change;
+roadmap only if derived Q2 status changes, workflow only for an actual inconsistency.
+No implementation/tests/migrations/runner/config changes, artifact-root operations,
+DB access, provisioning/install/security change, ADR or Git write. Earlier grants,
+M1/M2 approval, D1–D4/A–B/Q1 and Windows verdict C remain intact. No automatic
+next task. Return to review readiness only after completed C1–C4 deliverables and
+documentation QA with no unresolved critical architecture contradiction.
+
+### Q2-002 primary candidate design grant — received 2026-10-11
+
+Source: direct maintainer attachment
+4b384eed-75c6-4cdc-92f7-9ddbe5cfc81b/Pasted text.txt, received 2026-10-11
+(Asia/Bangkok). Canonical bounded decision:
+
+> 2026-10-11: Human approval to use native Linux/local ext4 as the primary Q2-002 design candidate, while retaining Windows development and leaving actual deployment OS/filesystem undecided. Architecture-only; no implementation, probes or production-platform approval.
+
+This satisfies Q2-001's human design-direction acceptance criterion only.
+Recorded gate transition: BLOCKED -> TODO after direction received -> IN_PROGRESS
+for scope/evidence reconciliation -> DONE after direct instruction matched the
+prior report and D1/Q1/exclusions. Q2-002 TODO -> IN_PROGRESS for detailed protocol,
+sources, failure/crash/security/interface analysis and documentation QA, then
+READY_FOR_REVIEW after delivery and QA PASS. This records review readiness only. No
+production platform, complete publication design, Q2-003, M3 or ADR approved.
+Windows/NTFS is deferred, not permanently rejected; WSL2/containers/VMs/shares
+are separate qualification targets. No code/test/migration/runner/config changes,
+artifact-root access, runtime experiment, provision/install/security change, DB
+operation or Git write. Earlier grants/evidence and D1–D4/A–B/Q1 unchanged.
+
+### Q2-001 comparative research grant — received 2026-10-11
+
+Source: direct maintainer attachment
+8f3d3e54-9eab-4182-81e2-4deb99f21761/Pasted text.txt, received 2026-10-11
+(Asia/Bangkok). Exact bounded authorization:
+
+> Maintainer-authorized Q2-001 architecture-only comparative research; no platform choice, implementation, runtime probes, or Q2-002/M3 authority.
+
+Allows primary public-document research, existing interface/evidence inspection,
+comparison and conditional recommendation in the existing ExecPlan, narrow derived
+handoff edits and documentation/Git QA. No platform/design approval, ADR, artifact
+root access, experiment, provisioning, code/test/migration/runner/config change,
+DB access, installation, security change, later task or Git write. D1–D4/A–B/Q1
+and all earlier accepted/technical evidence stay unchanged. Research deliverable
+COMPLETE / awaiting human review: see [Q2-001 report](checkpoint-4.2b.md#q2-001-comparative-publication-research--2026-10-11).
+Q2-001 still BLOCKED on actual human platform/design direction; Q2 BLOCKED and
+M3 BLOCKED. Q2-002/003 TODO, M1/M2 APPROVED, checkpoint IN_PROGRESS. No approval
+or selection is inferred from this grant or the conditional Linux/ext4 preference.
+
+### Formal M2 acceptance — received 2026-10-11
+
+Decision ID: **M2-ACCEPT-2026-10-11**. Source: direct human maintainer attachment
+af04a108-e482-4a05-a078-3ca9da5f3acb/Pasted text.txt, received 2026-10-11
+(Asia/Bangkok). This is the single new formal acceptance decision:
+
+> The maintainer formally accepts M2 Dataset Persistence for the implementation contents technically verified by M2-008, with the accepted architectural boundaries and documented limitations unchanged.
+
+Content identity reconciled before recording: every SHA-256 in the
+[85-file source/migration/test manifest](checkpoint-4.2b.md#m2-008-identified-source-and-test-fingerprints)
+matches current bytes; the successful repeat's current runner hash is
+e0481218e66e43a0e25e03678eb1be184f2f50f942038bb65ecdbb59e20e4b56.
+The old runner hash beside the initial manifest belongs to pre-correction history.
+[Accepted M2-008 verification](checkpoint-4.2b.md#m2-008-authorized-runner-correction-and-repeat--2026-10-10):
+all 11 standard checks PASS / exit 0; 485 passed, 1 expected destructive-migration
+skip (54.59s); Ruff/mypy/Alembic/Git checks PASS, architecture findings NONE,
+final exact test-target identity/revision/parity/zero residue PASS. These are
+recorded 2026-10-10 results, not new database checks or a suite rerun today.
+
+Apply M2-008 READY_FOR_REVIEW -> DONE and M2 VERIFIED -> APPROVED only for these
+identified contents. M1 stays APPROVED; checkpoint 4.2B IN_PROGRESS / NOT YET
+APPROVED. No approval of Q2/M3/M4/M5, new DB access or staging/commit/push.
+D1 real-byte SHA-256/safe publication/crash durability, D2 lifecycle, D3 trusted
+coordinator authorization/exact pins/Workflow-first locks/caller-owned transactions,
+D4 immutable typed evidence and Q1 canonical staging/prepared references unchanged.
+Q2 verdict C remains Windows/NTFS BLOCKED/DEFERRED; deployment OS/filesystem
+UNDECIDED. Synthetic descriptors/database tests prove persistence/schema behavior,
+not actual artifact bytes/durability or future end-to-end coordinator authorization;
+those remain M3/M4 responsibilities. STOP; separate human instruction required.
+
+### M2-008 runner correction and repeat verification — received 2026-10-10
+
+Direct maintainer attachment 43271e22-7977-434c-802a-4c3c3742d735/Pasted text.txt:
+"exactly ONE reviewed verification-runner correction", replacing the existing
+pytest executable invocation with `uv run --no-sync python -m pytest -q --tb=short`.
+Pre-edit runner SHA-256 must equal
+6fc918a7190670155c1dd544b5487b1af03e995cfb715e540b1617e6f4ea1dbb;
+exact original line and all protected source/test/migration fingerprints checked.
+The independent uploaded-runner/ExecPlan review PASSED per maintainer; this is not
+formal M2 acceptance. Verify uv resolves the existing project interpreter, repeat
+fresh read-only identity/revision/parity and unchanged-fixture safety gates,
+then the actual standard runner on existing localhost:55432/ai_lifecycle_m2_test
+only. All previous exclusions remain: no protected DB connection, provisioning,
+migration/destructive operations, dependency/security/permanent-config changes,
+other source changes, Q2/M3–M5 or Git writes. All mandatory checks PASS permits
+M2 VERIFIED/M2-008 READY_FOR_REVIEW, never DONE/APPROVED without subsequent human
+acceptance. Startup master/full 1dda491, unchanged index, 22 existing dirty paths,
+126 file fingerprints; previous 121 protected files unchanged before correction.
+Repeat completed: all 11 standard checks PASS / exit 0, 485 passed/1 expected skip
+in 54.59s, final exact identity/parity/zero residue PASS. M2-008 moved BLOCKED ->
+TODO -> IN_PROGRESS -> READY_FOR_REVIEW; M2 technically VERIFIED, acceptance PENDING.
+
+| Scope | Actual authority / acceptance record |
+| --- | --- |
+| Existing D1–D4/A–B/Q1 and M1 work | Maintainer instructions recorded in ExecPlan Decision Log, 2026-10-08/09; approved directions and bounded pure-contract/remediation work only |
+| Current workflow setup | Maintainer attachment requesting repository-native execution management, followed by explicit continuation after interruption, 2026-10-10; these three new docs, current.md and minimal ExecPlan links/log only |
+| Formal M1 acceptance | Decision B, maintainer attachment dbf6397d-f0fb-4f47-b5b5-e513fb46f338, received 2026-10-10; acceptance applies to all eight matching M1 fingerprints below |
+| Dependency-refinement / setup human review | Decision A accepts the 2026-10-10 setup including its integration; Decision C explicitly adopts the existing M2 trusted-caller boundary |
+| M2 implementation | Decision C: M2-001 through M2-008 authorized sequentially within accepted architecture, offline scope only; stop at the first mandatory missing DB verification/permission |
+| Q2 design/probes, M3, M4, M5 implementation | NOT GRANTED; no platform selection, store, coordinator or Session-free verifier work |
+| Dedicated M2 PostgreSQL preparation/tests | Attachment 9d6302b9-b398-460b-a9b1-45e996235f8c plus direct corrected-preflight resume, 2026-10-10; preparation and M2-003–M2-006 PASS on exact target below; no M2-007 or expanded scope |
+| Disposable M2-007 verification | Attachment eebf139b-29d9-452f-952c-1c613f080c32, received 2026-10-10; one NEW ai_lifecycle_m2_migration_test, phases A–D and conditional cleanup only; both earlier DBs protected; STOP before M2-008 |
+| Development DB access, unlisted DB operations, dependency/security changes, Git writes | NOT GRANTED; ai_lifecycle is protected, including connections; prior development-target permission is historical |
+
+### Full M2-008 verification grant — received 2026-10-10
+
+Source: direct maintainer attachment
+7c56f2ea-d104-4c08-9cf1-57bc6b02c28e/Pasted text.txt.
+Faithful excerpts: "full verification on the existing dedicated PostgreSQL test
+database"; "localhost:55432/ai_lifecycle_m2_test"; "This instruction grants the
+verification scope defined below. It does NOT constitute formal acceptance of M2";
+"Do NOT mark M2-008 DONE or M2 APPROVED before receiving explicit human acceptance."
+
+- Existing exact target only: postgresql+pg8000, localhost published 55432 ->
+  PostgreSQL internal 5432, ai_lifecycle_m2_test, APP_ENV=test,
+  single b62f4e9a730c revision/head; Compose ai-lifecycle-framework/db,
+  postgres:17-alpine. Process-local overrides only, no credentials displayed.
+- Permit read-only identity/schema/current/parity/actual row inventory before
+  writes, full-suite fixture safety audit, then complete standard runner and
+  affected M2 tests, owned UUID fixture insert/update/commit/rollback/concurrency
+  and exact FK-safe owned cleanup, static checks and independent M2 review.
+- STOP before full tests if any fixture/identity/contents/ownership uncertain.
+  Destructive migration test opt-in and created-this-run proof variables absent.
+- Protect ai_lifecycle from all connections, and never recreate/reuse the deleted
+  ai_lifecycle_m2_migration_test. Read-only postgres maintenance solely if needed.
+  No database create/drop/reset/downgrade/stamp/upgrade, permanent config/role/
+  privilege/security/dependency/infrastructure changes, M1/old migration edits,
+  Q2/M3–M5, platform selection or Git writes. Do not redo M2-007.
+- If every technical criterion passes: M2 technically VERIFIED for fingerprints,
+  M2-008 READY_FOR_REVIEW, formal human approval PENDING; otherwise BLOCKED.
+  No self-approval or continuation into another milestone.
+
+### Disposable M2-007 grant — received 2026-10-10
+
+Source: direct maintainer attachment
+eebf139b-29d9-452f-952c-1c613f080c32/Pasted text.txt.
+Faithful excerpts: "creating and using ONE NEW disposable PostgreSQL database
+named ai_lifecycle_m2_migration_test"; "Never connect to, modify, migrate,
+downgrade, reset or delete either protected database"; "Before every destructive
+database command, revalidate the exact target identity"; "STOP after M2-007.
+Do not automatically begin M2-008."
+
+- Exact existing instance: localhost:55432 -> internal 5432, Compose project
+  ai-lifecycle-framework/service db, postgres:17-alpine, postgresql+pg8000,
+  existing configured role without elevation.
+- Read-only maintenance postgres identity/catalog checks first. Only after full
+  successful preflight and target absence, create exactly that new DB once;
+  record OID/ownership, confirm empty, use process-local settings only.
+- Permit phases A–D: reviewed base->b62f4e9a730c; downgrade ONLY b62->e72a9c418b06;
+  commit old-schema sentinels including separate valid/invalid Workflows/results;
+  upgrade/preservation/parity; synthetic new evidence then same bounded roundtrip.
+- Conditional DROP ONLY that newly owned DB after all required checks PASS,
+  evidence durably recorded in ExecPlan, all rows test-owned, closed Sessions,
+  unchanged OID/owner/identity and no unexpected connections; verify absence.
+  Otherwise preserve it and STOP. No force/termination/elevation/substitution.
+- Permits focused opt-in verification source and execution-document updates;
+  forbids protected ai_lifecycle AND ai_lifecycle_m2_test connections, old revision/
+  M1 edits, permanent config, roles/grants/extensions/infrastructure/dependencies/
+  security/Git changes, M2-008 and Q2/M3–M5. Earlier broader test access is not
+  active for this task. This is not human M2 acceptance.
+- Fresh preflight PASS / exit 0: healthy exact Docker instance; normalized server
+  address 172.19.0.2, PostgreSQL 170011, internal 5432, role OID 10 with creation
+  capability; new target absent. Single b62 head/e72 predecessor, seven reviewed
+  revisions, only expected create/drop table/index operations (op.f is naming).
+  Baseline master/1dda49138d46a8722284f09bf9f3560de55fee68, empty index,
+  21 prior dirty paths, 125 file fingerprints. Both protected connections: zero.
+
+### Dedicated PostgreSQL grant — received 2026-10-10
+
+**Resume instruction received 2026-10-10:** direct maintainer message explicitly
+corrects the IP representation comparison, preserves the existing conditional grant
+and authorizes continuation after a fully successful fresh preflight. Corrected
+probe uses host(inet_server_addr()) plus Python ipaddress comparison, checks the
+observed Docker address and internal port 5432 against published port 55432, and
+retains every identity assertion. Fresh complete preflight PASS / exit 0: exact
+Docker/config/maintenance identity, read-only mode, target absence, existing-role
+creation privilege, seven reviewed additive revisions and single b62f4e9a730c head.
+Conditional preparation then passed: newly created empty ai_lifecycle_m2_test now at b62f4e9a730c; Alembic current/check PASS. This adds no permission or architecture.
+M2-003–M2-006 subsequently completed; next gate M2-007 is excluded. The earlier STOP evidence below is historical, not an outstanding resume gate.
+
+Source: direct user attachment
+`9d6302b9-b398-460b-a9b1-45e996235f8c/Pasted text.txt`.
+Faithful bounded excerpts: "If ai_lifecycle_m2_test already exists, STOP."
+"Authorize creating exactly ONE new logical PostgreSQL database";
+"authorize targeted PostgreSQL integration testing for M2-003 through M2-006";
+"If a required check fails or a new architectural issue is discovered, stop";
+"Do not execute M2-007 under this instruction."
+
+- Exact instance: localhost:55432, Compose project ai-lifecycle-framework, service
+  db, postgres:17-alpine, driver postgresql+pg8000. Never connect to ai_lifecycle.
+- Initial permission: read-only catalog inspection on postgres maintenance DB.
+  Only after all identity/safety checks PASS and target absence is confirmed, create
+  ai_lifecycle_m2_test once using the existing configured role without elevation.
+  If it exists, creation fails, or any preflight fails, STOP; no reuse/reset/retry
+  with elevated privileges. No alternative target or infrastructure is authorized.
+- Only the newly created, identity-confirmed empty test DB may receive the reviewed
+  existing forward migration chain to b62f4e9a730c, then current/parity checks.
+  Configuration must be process-local; permanent .env/Compose unchanged.
+- Then, only in that DB, permit selected M2-003–M2-006 tests: unique owned fixture
+  inserts/updates, metadata reads, commit/rollback, multiple Sessions and deletion
+  of explicitly identified owned rows in FK-safe order. Inspect setup/cleanup first.
+- This target/task-bound permission persists across sessions. It adds no full-suite,
+  development DB, M2-007 roundtrip, downgrade/stamp/drop/reset, role/grant/extension,
+  container/volume, dependency/security/Git, Q2/M3–M5 or architectural authority.
+- Initial result (historical, superseded by the successful resume above): maintenance-only query executed read-only; target absent. The
+  one-off IP comparison failed on CIDR text, so STOP occurred before all writes.
+  [Detailed preflight evidence](checkpoint-4.2b.md#postgresql-preflight-stop--2026-10-10).
+  No target created, migrations/tests run or new task completed. Human review/resume
+  is required before a corrected preflight; do not treat this grant as revoked or
+  the failed preflight as a passed preparation gate.
+
+### Maintainer decisions A–C — received 2026-10-10
+
+Source: direct user attachment `dbf6397d-f0fb-4f47-b5b5-e513fb46f338/Pasted text.txt`
+("Act as the implementation agent for ai-lifecycle-framework"). Faithful excerpts:
+
+- A: "Accept the Repository Execution Workflow Setup reviewed on 2026-10-10",
+  including the three execution documents and current/ExecPlan integration.
+- B: "Formally accept Checkpoint 4.2B M1 Pure Contracts after R1/R2 remediation,
+  for the reviewed implementation contents."
+- C: "explicitly authorizes implementing Checkpoint 4.2B M2 Dataset Persistence
+  tasks within their accepted architecture and approved non-database scope."
+  "Database authorization is NOT included."
+
+Before recording B, read-only SHA-256 comparison PASS / exit 0: all eight M1
+source/test files match the setup fingerprint inventory below exactly. No unknown
+contents are accepted; previous technical PASS evidence remains historical.
+A identifies the five setup documents present at session startup; their startup
+SHA-256 values are recorded in the ExecPlan. Subsequent living handoff changes are
+execution evidence, not a claim that the maintainer reviewed new M2 code.
+
+C permits Dataset models, one additive migration, snapshot adapters, repository/
+service work and test authoring only in task order, with offline checks using the
+existing environment. It persists across sessions; no per-task prompt is required.
+It excludes every PostgreSQL connection/test/migration/schema/data operation,
+ArtifactStore/filesystem publication, plugins/verifier/coordinator, M3–M5/Q2,
+new infrastructure/dependencies, platform/security changes and Git writes.
+Exact DB authority must be separately received; do not pass a blocked predecessor.
+
+On actual human approval, append source/date, a faithful bounded excerpt, exact
+scope/paths/task range, exclusions, target/operation permissions and accepted content
+identity. Do not replace this ledger with a proposed approval. M2 authorization can
+cover its bounded atomic tasks sequentially; a separate prompt per task is unnecessary.
+
+All future tasks preserve module ownership, 4.2A behavior, exact pins, None versus {},
+status/cardinality guards, independent requested/applied/output/descriptor maps,
+reserved v1 envelope and immutable snapshots. Dataset commands are trusted internal,
+flush-only and caller-owned; no new standalone user entry point. M3 D1 publication
+must succeed before the future M4 caller requests completion. Descriptor validation
+and synthetic persistence fixtures are never evidence of bytes/hash/durability.
+No automatic retries, recovery, GC, distributed exactly-once or platform selection.
+
+Every task may update this board, the ExecPlan evidence/living sections and current
+pointer within its separately authorized documentation scope. Expected future test
+paths below are proposals, not existing tests or executed commands. Commands below
+are verification specifications unless linked to executed evidence. Initial setup
+ran documentation/Git QA only; the current M2 session has separately authorized
+offline checks recorded in the ExecPlan.
+Use task statuses TODO/IN_PROGRESS/BLOCKED/READY_FOR_REVIEW/DONE as defined in the
+workflow; milestone acceptance and commits are separate. DONE tasks below describe
+technical scope only; their common formal milestone gate M1-004 is now satisfied
+by actual Decision B, without expanding Q2/M3 authority.
+
+M2 integration has an explicit resource precondition: an authorized dedicated test
+target must already be at the new revision before M2-003 and later DB tests. The
+human may prepare it, or separately authorize the agent's exact forward test-target
+setup after M2-002 authors the revision; record that permission/result before the
+first connection/test. No task silently bootstraps a DB. M2-007 is the later full
+parity/preservation/disposable roundtrip qualification, not a circular prerequisite
+to the first test-target upgrade. If setup authority is absent, affected tasks stay
+BLOCKED; offline authoring alone never completes their integration criteria.
+
+## M1 — Pure Contracts
+
+### M1-001 — Pure preparation contracts and R1 consistency
+
+- Objective: preserve typed contracts, immutable evidence, exact pins and correct enablement/config semantics.
+- Dependencies: committed 4.2A and existing accepted D1–D4/A–B/Q1.
+- Allowed scope: already authorized M1 DTO/error/compatibility code and regressions; no new execution authority.
+- Expected files/components: dataset/preprocessing_contracts.py, workflow/preprocessing_contracts.py, workflow/schemas.py, dataset/errors.py, common/immutable_json.py, plugin_management/verification_contracts.py under src/ai_lifecycle; unit/architecture tests.
+- Acceptance: None disables, {} enables; required flag/config/producer pins match; envelope/maps immutable and distinct; old payloads compatible; confirmed R1 corrected.
+- Verification: historical focused preprocessing/Workflow/validation DTO pytest group; inspect ExecPlan R1 regressions and final R2 retained coverage, not merely file presence.
+- Status: **DONE** — retrospective technical import during setup; formal M1 acceptance excluded.
+- Evidence/results: ExecPlan R1 section records pre-fix 14 failed/59 passed, post-fix focused 114 and DB-independent 242 PASS; later R2 retained R1, maintainer reports external technical review PASS. Actual contracts/tests inspected in setup; no rerun.
+- Blockers: none; historical technical scope retained and M1-004 formal gate satisfied by Decision B.
+- Human approval required: original scoped work was authorized; Decision B now supplies formal M1 acceptance through M1-004 for identical contents.
+
+### M1-002 — R2 structural JSON comparison and regressions
+
+- Objective: remove list/tuple and bool/number comparison inconsistencies without altering R1/public meaning.
+- Dependencies: M1-001.
+- Allowed scope: historical narrow R2 helper/test remediation only; no further code changes authorized now.
+- Expected files/components: workflow/preprocessing_contracts.py; tests/unit/test_preprocessing_contracts.py.
+- Acceptance: recursive list/tuple arrays preserve order/scalar types, unsupported/nonfinite JSON rejected, no mutation; normal DTO freezing retained.
+- Verification: historical direct reproductions plus focused tests and DB-independent subset; inspect helper and 17 recorded regression instances.
+- Status: **DONE** — retrospective technical import, not newly executed work.
+- Evidence/results: ExecPlan R2 records intentional RED 10 failed/80 passed; final focused 131 PASS and subset 259 PASS; actual helper/tests inspected and protected.
+- Blockers: none for historical R2 technical scope.
+- Human approval required: no new approval implied; external technical review PASS recorded, formal M1 gate remains M1-004.
+
+### M1-003 — Technical verification/review evidence handoff
+
+- Objective: retain auditable M1 regression/static/review evidence separate from formal acceptance.
+- Dependencies: M1-001, M1-002.
+- Allowed scope: review existing evidence and affected files; current setup does not authorize runtime reruns.
+- Expected files/components: ExecPlan R2 verification table, M1 source/tests, current handoff.
+- Acceptance: identify final R2 working contents, counts/exits/limitations and external technical review; distinguish DB-independent checks from 4.2A full suite.
+- Verification: read recorded commands/results and actual contracts/test/diff contents; verify fingerprint inventory below; no previous PASS adopted without review.
+- Status: **DONE** — retrospective record of existing technical evidence, not formal milestone completion.
+- Evidence/results: recorded 2026-10-09 R2 subset 259 PASS in 3.34s; Ruff lint/format and mypy PASS, 80 files; external technical review PASS supplied by maintainer. Setup reviewed records/files, not rerun checks. Prior 312 full-suite tests belong to 4.2A.
+- Blockers: none for this evidence task; rerun if relevant contents change; Q2 does not invalidate pure-contract evidence.
+- Human approval required: task records supplied external review; it cannot substitute for M1-004 formal acceptance.
+
+### M1-004 — Record formal human M1 acceptance
+
+- Objective: close the human gate for the identified Pure Contracts scope, independently of Q2.
+- Dependencies: M1-001, M1-002, M1-003; explicit human acceptance actually received.
+- Allowed scope: record a real maintainer decision and content identity; no code, DB or implicit M2 grant.
+- Expected files/components: authorization ledger, M1 acceptance evidence in ExecPlan, current pointer.
+- Acceptance: explicit acceptance names M1 Pure Contracts/current contents, distinguishes technical PASS, and states any limitations; no invented reviewer/date.
+- Verification: match direct human instruction to scope/fingerprints; confirm no material code change since reviewed evidence; document-only link/state QA.
+- Status: **DONE**.
+- Evidence/results: 2026-10-10 Decision B formally accepts identified M1 contents; all eight SHA-256 values match exactly (PASS / exit 0). BLOCKED → TODO → IN_PROGRESS → DONE; ledger/ExecPlan record actual source, date, limitations and content identity. No runtime rerun or Q2 acceptance inferred.
+- Blockers: none; actual human gate satisfied for unchanged reviewed M1 contents.
+- Human approval required: **YES**, this is the gate itself; Q2 closure is not required.
+
+## M2 — Dataset Persistence (Decision C plus conditional dedicated PostgreSQL grant)
+
+### M2-001 — Approve bounded M2 scope and execution permissions
+
+- Objective: establish authority for persistence work without importing the Q2 blocker or bypassing D1.
+- Dependencies: M1-004; human review of refined trusted-caller boundary/setup and explicit M2 instruction.
+- Allowed scope: record task range, allowed files, required checks and separate DB permissions; no implementation before scope is granted.
+- Expected files/components: ledger, M2 ExecPlan boundary/checklist and current handoff.
+- Acceptance: identify permitted M2 tasks; exclude store/coordinator/endpoints/platform changes; distinguish revision/test authoring from DB execution; exact target/operations required before any connection.
+- Verification: compare actual instruction with task/ExecPlan scope; list missing DB permissions rather than assume localhost is safe.
+- Status: **DONE**.
+- Evidence/results: 2026-10-10 scope review PASS: direct Decisions A/B/C establish all dependencies; ledger records bounded M2-001–M2-008 offline authority, unchanged D1/D3 trusted boundary and separate DB permissions. BLOCKED → TODO → IN_PROGRESS → DONE. No DB operation or later milestone authorized.
+- Blockers: none for completed scope recording; separate conditional DB grant now exists above, but preparation remains blocked.
+- Human approval required: **YES**; this task may record a single bounded milestone authorization covering subsequent eligible tasks.
+
+### M2-002 — Dataset schema, additive revision and snapshot mapping
+
+- Objective: define the two Dataset-owned entities coherently with existing M1 representations.
+- Dependencies: M2-001.
+- Allowed scope: author models/migration and offline schema tests; no migration execution or filesystem APIs.
+- Expected files/components: dataset/models.py, dataset/__init__.py, dataset/preprocessing_snapshots.py; migrations/versions/b62f4e9a730c_create_preprocessing_tables.py; tests/unit/test_preprocessing_schema.py. No existing M1 contract/test file changed.
+- Acceptance: exact UUID FKs/RESTRICT, unique Workflow/producer, constrained M1 status, UTC/JSONB, no duplicate provenance/result columns; complete v1 projection/serialization; no old revision edits.
+- Verification: review revision/down_revision and compiled metadata/DDL parity offline; proposed focused schema pytest via existing Python; Ruff/mypy for affected contents. DB upgrade proof deferred to M2-007.
+- Status: **DONE** — offline task only; no PostgreSQL verification/approval.
+- Evidence/results: 2026-10-10 TODO → IN_PROGRESS → DONE. Added two Dataset-owned models, revision b62f4e9a730c after e72a9c418b06, public DTO exports and Dataset-local row projections. [Executed evidence and five content hashes](checkpoint-4.2b.md#m2-002-offline-evidence--2026-10-10): 31 new schema/projection cases PASS within 290 offline tests; Ruff lint/format and mypy PASS; actual revision SQL generated in memory matches ORM declarations. Final docs/scope QA PASS / exit 0: 10 allowed paths, 113 protected files, unchanged M1/Q1/Q2/accepted records/index, 67 local links and acyclic 22-task graph. Live DB parity/preservation remains unverified.
+- Blockers: none for completed offline task; PostgreSQL execution/parity/preservation belongs to mandatory later tasks, not inferred from generated SQL.
+- Human approval required: M2-001 scope approval; any new architectural deviation returns to maintainer; no new per-task prompt if covered.
+
+### M2-003 — Exact queries, refreshed locks and immutable adapters
+
+- Objective: query durable preparation evidence by exact IDs/producer with fresh lock reads.
+- Dependencies: M2-002; authorized dedicated test target at the new revision for integration proof (shared resource precondition above).
+- Allowed scope: Dataset repository/query APIs and snapshot adapters; no Workflow persistence imports or public user endpoint.
+- Expected files/components: dataset/repository.py, service.py, __init__.py; proposed tests/integration/test_preprocessing_service.py.
+- Acceptance: exact get/require/find semantics; absence distinct from corrupt evidence; producer/URI Workflow identity checked; recursively detached snapshots; reused Session state refreshed.
+- Verification: targeted query/roundtrip/corruption/refresh integration cases with explicit DB permission; affected architecture tests and static checks. Mark BLOCKED if required DB checks cannot run.
+- Status: **DONE**.
+- Evidence/results: 2026-10-10 exact queries/paired snapshots/fresh locks implemented; 8 targeted PostgreSQL + 290 offline cases and Ruff/mypy PASS. [Identified contents and checks](checkpoint-4.2b.md#m2-003-executed-evidence--2026-10-10).
+- Blockers: none
+- Human approval required: M2-001 scope and exact DB permission; no independent approval invented for query implementation.
+
+### M2-004 — Guarded creation, admission and failure commands
+
+- Objective: persist legal operation transitions without weakening D2 or caller transaction ownership.
+- Dependencies: M2-003.
+- Allowed scope: Dataset command/guard logic and targeted tests; no Workflow orchestration, file/plugin work or automatic retry.
+- Expected files/components: dataset/service.py, repository.py, owning guard if needed; reuse M1 PreprocessingStatus/errors; preprocessing service tests.
+- Acceptance: CREATED creation, CREATED → RUNNING once, CREATED/RUNNING → FAILED with correct timestamps/error/no artifact; terminal/repeat conflicts; command revalidation; flush-only, no commit; caller Workflow-before-operation lock precondition documented.
+- Verification: targeted transition/duplicate/stale Session/caller rollback tests on authorized PostgreSQL, static/boundary checks; no lease/exactly-once claim.
+- Status: **DONE**.
+- Evidence/results: 2026-10-10 guarded flush-only commands implemented; 29 targeted PostgreSQL cases and Ruff/mypy PASS. [Contents/checks](checkpoint-4.2b.md#m2-004-executed-evidence--2026-10-10).
+- Blockers: none
+- Human approval required: within M2-001 granted scope; human decision for any changed state/concurrency semantics.
+
+### M2-005 — Atomic completion and independent metadata preservation
+
+- Objective: persist one artifact plus SUCCEEDED/envelope together under the trusted-caller publication precondition.
+- Dependencies: M2-004.
+- Allowed scope: internal Dataset completion command and tests; no store calls, standalone completion endpoint, fake verification flag/token or altered M1 contract.
+- Expected files/components: dataset/service.py/repository.py/adapters; preprocessing service regression tests.
+- Acceptance: RUNNING only; exact operation/URI Workflow/producer; immutable final output; one artifact; separate requested/applied/output/descriptor metadata; flush-only atomic changes. API documents real D1 publication must have succeeded before future coordinator calls it.
+- Verification: authorized DB atomicity/rollback/duplicate/envelope/corrupt-command tests; syntactic mismatches rejected. Synthetic descriptors explicitly prove DB behavior only; no on-disk/durability claim or synthetic production registration.
+- Status: **DONE**.
+- Evidence/results: 2026-10-10 atomic completion implemented; 37 targeted PostgreSQL cases and Ruff/mypy PASS. [Contents/checks](checkpoint-4.2b.md#m2-005-executed-evidence--2026-10-10).
+- Blockers: none
+- Human approval required: M2-001 scope/boundary approval; architecture deviation stops work.
+
+### M2-006 — Persistence constraints and concurrency regression proof
+
+- Objective: demonstrate service/DB invariants under duplicates, conflicting finalization and rollback.
+- Dependencies: M2-005.
+- Allowed scope: meaningful PostgreSQL service/concurrency regressions and minimal in-scope corrections; no new coordinator or storage simulation marketed as publication.
+- Expected files/components: tests/integration/test_preprocessing_service.py; affected Dataset services only if authorized correction is needed.
+- Acceptance: UNIQUE/FK SQLSTATE behavior, first final evidence preserved, failed/no artifact, no partial completion, refreshed locks and caller commit/rollback; prior records remain unchanged.
+- Verification: existing Python pytest targeted integration file on exact permitted target; pure regression/static/boundary checks; record failures/skips and actual counts.
+- Status: **DONE**.
+- Evidence/results: 2026-10-10 PostgreSQL constraints/concurrency/preservation proof complete: 50 targeted + 290 offline cases, Ruff/mypy and final target revision/parity/owned-cleanup PASS. [Contents and all failures/reruns](checkpoint-4.2b.md#m2-006-executed-evidence--2026-10-10).
+- Blockers: none
+- Human approval required: exact test target and fixture mutation/cleanup scope; critical invariant failure stops for review.
+
+### M2-007 — Migration parity, preservation and disposable roundtrip
+
+- Objective: verify the additive schema without damaging prior lifecycle evidence.
+- Dependencies: M2-002, M2-006; exact targets/operations approved separately.
+- Allowed scope: only expressly approved migration verification; never old revision rewrite, shared-data downgrade/reset/stamp or automatic provisioning.
+- Expected files/components: new revision/models; proposed tests/integration/test_preprocessing_migrations.py; ExecPlan preservation evidence.
+- Acceptance: one new head, metadata parity, empty upgrade and prior e72a9c418b06 sentinel preservation; downgrade only new revision on owned disposable DB then re-upgrade; document loss of new preprocessing tables/evidence.
+- Verification: authorized Alembic heads/current/check and explicit owned disposable upgrade/downgrade/re-upgrade procedure from ExecPlan. Target creation/cleanup and forward development upgrade require separate named operation authority; no generic destructive command is preapproved.
+- Status: **DONE**.
+- Evidence/results: 2026-10-10 BLOCKED -> TODO -> IN_PROGRESS -> DONE under task-specific grant. Full preflight/one-time creation PASS; OID 25389 / owner OID 10. Phases A–D PASS (1 scenario, 12.07s): nine old-schema rows/all fields/counts and schema unchanged, intentional synthetic new evidence loss verified, final b62 parity. 290 offline regressions, Ruff/mypy PASS; ordinary run safely SKIPPED. Conditional non-FORCE DROP PASS after durable evidence, unchanged identity/ownership/owned rows and zero connections; maintenance absence verified. See [detailed evidence](checkpoint-4.2b.md#m2-007-disposable-migration-qualification--2026-10-10). Full runner intentionally gated FAIL 2 / DB steps SKIPPED outside M2-008 scope; no full M2 verification/acceptance claim. Final documentation/Git/safeguard QA PASS: 120 protected files, accepted records and HEAD/index unchanged; exactly five docs plus one new test.
+- Blockers: none within M2-007; historical stop was at M2-008 instruction/verification scope and later formal M2 acceptance. Those gates are now satisfied; no later execution authority follows.
+- Human approval required: exact task/DB operations GRANTED by disposable ledger; cleanup conditions actually passed. No further task-specific approval required for DONE; separate milestone acceptance was PENDING then, now satisfied by M2-ACCEPT-2026-10-11.
+
+### M2-008 — Persistence review, verification and milestone handoff
+
+- Objective: close bounded M2 technical work and seek human acceptance while leaving M3 blocked.
+- Dependencies: M2-006, M2-007.
+- Allowed scope: in-scope verification/review/docs; no M3/M4 start or automatic Git writes.
+- Expected files/components: Dataset diff/tests/new revision; taskboard, ExecPlan/current; future report only if authorized.
+- Acceptance: required M2 checks PASS for identified contents, no unresolved critical ownership/atomicity/bypass finding; synthetic test limitations explicit; human M2 acceptance recorded before task DONE.
+- Verification: architecture-review plus affected tests/static checks and standard verify.ps1 with exact permitted migrated target; skipped required checks prevent VERIFIED. The ordinary-run destructive M2-007 opt-in case must stay skipped, with historical qualification retained. Distinguish M2 acceptance from complete 4.2B.
+- Status: **DONE**.
+- Evidence/results: Historical 2026-10-10 authorized correction/repeat: BLOCKED -> TODO -> IN_PROGRESS -> READY_FOR_REVIEW. Pre-edit runner hash/original line matched; exactly one invocation changed to uv Python-module pytest. Existing .venv Python 3.12.10 confirmed. All source/tests/migrations/fixtures and accepted M1 contents unchanged since the complete prior review. Fresh read-only identity/b62 parity/empty-table checks and same 486-case, zero-connection collection audit PASS; destructive opt-in/proof absent. Actual corrected standard runner ALL 11 checks PASS / exit 0; full pytest 485 passed, 1 expected destructive-case skip, 0 failed in 54.59s. Post-run same OID 25246/owner 10/address/revision/parity, eight tables empty, zero other sessions. Prior independent architecture findings NONE retained for identical implementation; maintainer reports independent runner/ExecPlan review PASSED. [Latest evidence and runner fingerprint](checkpoint-4.2b.md#m2-008-authorized-runner-correction-and-repeat--2026-10-10). At that handoff M2 was VERIFIED and acceptance PENDING. On 2026-10-11 all 85 manifest hashes and successful-repeat runner hash rechecked PASS; [formal acceptance](#formal-m2-acceptance--received-2026-10-11) received for exactly those contents. READY_FOR_REVIEW -> DONE; M2 APPROVED. No tests/DB operations rerun.
+- Blockers: none within accepted M2 scope; STOP at the separate Q2 design/authorization gate. M3 BLOCKED by Q2; M4/M5 pending dependencies and separate authority.
+- Human approval required: SATISFIED for M2 by M2-ACCEPT-2026-10-11 only; Git writes, whole-checkpoint acceptance, Q2 and M3–M5 remain unapproved/unauthorized.
+
+
+## Q2 — Separate platform architecture gate
+
+### Q2-001 — Obtain a scoped supported-platform design decision
+
+- Objective: obtain human direction for a supported publication design while preserving D1/Q1 and Windows deferral.
+- Dependencies: existing Q2 verdict C/evidence; explicit human design direction, independent of M1/M2 acceptance.
+- Allowed scope: comparative research and recording actual bounded human design direction under the Q2-001/Q2-002 grants; no production OS/FS selection, probes, provisioning, settings or D1 downgrade.
+- Expected files/components: Q2 decision/boundary in ExecPlan and ledger.
+- Acceptance: actual human instruction defines design target/assumptions or another explicit resolution, exclusions and whether any research/probe is authorized; retain unchanged prior evidence.
+- Verification: document/source consistency, primary-source classification, instruction-to-scope and docs-only Git/fingerprint/link QA; no application/runtime/DB checks.
+- Status: **DONE**.
+- Evidence/results: [comparative report](checkpoint-4.2b.md#q2-001-comparative-publication-research--2026-10-11) complete; new direct maintainer decision authorizes native Linux/local ext4 as primary detailed-design candidate, retains Windows development and all exclusions. Acceptance satisfied only for direction; original research gate history preserved. No production selection or protocol approval.
+- Blockers: none for scoped Q2-001 direction; Gate A now conditionally accepted, Gates B/C NOT SATISFIED and M3 authority still absent.
+- Human approval required: SATISFIED for design direction by Q2-002 ledger grant only; no ADR or complete protocol approval.
+
+### Q2-002 — Detailed native Linux/ext4 publication protocol design
+
+- Objective: produce a complete protocol/support-boundary proposal for the chosen authorized target.
+- Dependencies: Q2-001.
+- Allowed scope: detailed architecture-only candidate protocol, support assumptions, authoritative evidence, crash/security/errors/interfaces and future acceptance criteria; no implementation, prototype, experiment, provisioning, production-platform choice or D1/Q1 change.
+- Expected files/components: ExecPlan design/evidence; additional files only if separately authorized.
+- Acceptance: exact staging/sealing/hash/no-overwrite/namespace-durability/error ordering and path/security assumptions justified; D1/Q1 unchanged; unsupported conditions fail closed.
+- Verification: authoritative target API/FS documentation and explicit evidence classification; any probe requires new bounded authority and cannot itself prove crash guarantees.
+- Status: **DONE**.
+- Evidence/results: READY_FOR_REVIEW → DONE following actual human review dated 2026-10-11, recorded 2026-10-12 in the [canonical Gate A acceptance](#formal-q2-003-gate-a-acceptance--recorded-2026-10-12). Exact P0–P16/C1–C4 fingerprints retained. Prior design/hardening QA remains historical; current [acceptance QA](checkpoint-4.2b.md#q2-003-gate-a-acceptance-handoff--recorded-2026-10-12) is documentation-only.
+- Blockers: None for scoped conditional architecture deliverable. Gate B actual target qualification and Gate C implementation conformance remain NOT SATISFIED; real publication is not certified.
+- Human approval required: SATISFIED for reviewed conditional design by Q2-003 Gate A acceptance; M3 remains separately unauthorized.
+
+### Q2-003 — Human acceptance of complete publication design
+
+- Objective: resolve the architecture gate for a specifically supported implementation scope.
+- Dependencies: Q2-002.
+- Allowed scope: record actual design/support approval; no implicit M3 code/probes/DB authority.
+- Expected files/components: ExecPlan Q2 acceptance and ledger/current pointer.
+- Acceptance: explicit human approval identifies protocol/version/target/support assumptions satisfying D1/Q1; no evidence gap relabeled proven and no automatic platform switch.
+- Verification: review approved contents and required proof against accepted invariants; resolve critical findings; document QA.
+- Status: **DONE**.
+- Evidence/results: Gate A Conditional Architecture Acceptance only; [canonical Gate A acceptance](#formal-q2-003-gate-a-acceptance--recorded-2026-10-12) identifies exact protocol revision and conditional native Linux/local ext4 support assumptions. TODO → IN_PROGRESS for authorized identity/acceptance recording on 2026-10-12 → DONE after [acceptance QA](checkpoint-4.2b.md#q2-003-gate-a-acceptance-handoff--recorded-2026-10-12). Human decision dated 2026-10-11; concrete target/version qualification remains Gate B, native/code conformance Gate C. Criteria and dependencies unchanged.
+- Blockers: None for Gate A conditional architecture acceptance. Gates B/C NOT SATISFIED; M3 lacks separate explicit implementation/task-scope authority.
+- Human approval required: SATISFIED for Gate A only by actual human decision in canonical ledger; no actual platform certification or M3 authority.
+
+## M3–M5 — Scoped execution and remaining planning placeholders
+
+### M3-001 — Authorize and decompose approved ArtifactStore design
+
+- Objective: convert accepted Q2 design into small verifiable artifact tasks without inventing platform APIs now.
+- Dependencies: Q2-003, M1-004; separate explicit M3 instruction.
+- Allowed scope: TBD / REQUIRES PLANNING, design-to-task mapping only until granted.
+- Expected files/components: ArtifactStore portion of ExecPlan/taskboard; planned infrastructure/artifact_store.py only after approved decomposition.
+- Acceptance: concrete tasks cover actual bytes/SHA-256, Q1 refs, supported safe/durable publication, failure/orphan behavior and no DB transaction over I/O; no weakening D1.
+- Verification: protocol/task coverage and architecture/document QA; no implementation in this placeholder.
+- Status: **DONE**.
+- Evidence/results: Actual 2026-10-12 human acceptance and approved M3-003 mapping recorded once in ledger. BLOCKED -> TODO -> IN_PROGRESS for reconciliation -> DONE after planning/prerequisite/documentation gate PASS / exit 0: frozen accepted plan/protocol/appendix, A–N/eight package/all 17 phase coverage, 23 ten-field tasks and M1-004/Q2-003 DONE confirmed; both Git whitespace checks exit 0. Decomposition only, no ArtifactStore implementation acceptance.
+- Blockers: None for scoped approved planning/decomposition; S1 only authorized under M3-003. All other implementation slices lack authority, Gates B/C NOT SATISFIED and real publication BLOCKED; Windows publication DEFERRED.
+- Human approval required: SATISFIED for reviewed plan/decomposition and M3-003 S1 mapping only, by canonical 2026-10-12 ledger. Other slices and final M3 acceptance remain separately unauthorized.
+
+### M3-002 — ArtifactStore implementation and acceptance placeholder
+
+- Objective: deliver reviewed artifact capabilities after concrete tasks are approved.
+- Dependencies: M3-001.
+- Allowed scope: TBD / REQUIRES PLANNING; replace this broad placeholder with appended atomic IDs before any code, retain this as their rollup acceptance gate.
+- Expected files/components: proposed artifact store, deterministic test plugin and unit/file tests; exact paths/API/protocol deferred to approved design.
+- Acceptance: all appended tasks DONE, real-byte hash/safety/durability/failure evidence and explicit M3 acceptance; no descriptor-only substitute or automatic cleanup/retry.
+- Verification: supported-platform tests/protocol review, actual publication checks and outside-transaction proof; exact commands TBD in approved decomposition, not fake metadata tests.
+- Status: **TODO**.
+- Evidence/results: NOT STARTED; placeholder cannot itself be selected for implementation.
+- Blockers: Q2/design/decomposition/execution authority.
+- Human approval required: **YES**, design/task scope and milestone acceptance; retain M3 BLOCKED until Q2 truly resolved.
+
+### M3-003 — Implement Pure Artifact Reference Validation and Typed Errors (S1)
+
+- Objective: implement the accepted S1 pure Q1 canonical reference/assigned-identity boundary and minimal internal typed errors on Windows-compatible Python 3.12.
+- Dependencies: M3-001.
+- Allowed scope: S1 only; edit exactly src/ai_lifecycle/infrastructure/artifact_store.py and tests/unit/test_artifact_store_references.py plus authorized execution evidence. Existing architecture test READ/EXECUTE ONLY. No S2–S8/native/backend/filesystem/root/DB/config/plugin/DTO/public success API or unrelated edit.
+- Expected files/components: two new approved source/unit files; canonical ledger and linked ExecPlan/current evidence. No migration or existing M1/M2 change.
+- Acceptance: exact Q1 staging/prepared grammar, canonical UUID spelling without version restriction, complete expected-reference and producer/artifact identity equality, narrow typed errors, no forbidden imports/I/O/publication descriptor; mandatory scoped checks PASS and independent technical review. Human final acceptance separate.
+- Verification: offline new unit tests plus protected import-boundary architecture tests, Ruff lint/format check on two new files, strict project mypy for implementation, documentation/Git/85 accepted Python/runner/frozen report integrity. No full verify.ps1, integration fixtures, DB/native/probes.
+- Status: **BLOCKED**.
+- Evidence/results: Original TODO -> IN_PROGRESS -> BLOCKED history preserved in [initial S1 evidence](checkpoint-4.2b.md#m3-003-s1-execution-and-review-handoff--2026-10-12). Bounded 2026-10-12 test-only remediation resolved guard/Ruff: 190 tests PASS / 0 (0.93s), Ruff lint/format PASS / 0. Single mypy retry BLOCKED / exit 1 INTERNAL ERROR (2.4.0); no typing success. [Latest evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12). State remains BLOCKED, no readiness/acceptance.
+- Blockers: Mandatory typing verification unresolved: mypy INTERNAL ERROR, cause unverified. Human decision on permitted diagnosis/environment and separately authorized verification needed; single retry spent. Independent technical/human acceptance pending. No environment/security/package workaround or automatic S2.
+- Human approval required: Implementation/offline testing SATISFIED for two named paths only; final technical/human acceptance PENDING. STOP at READY_FOR_REVIEW; no automatic S2.
+
+### M4-001 — Resolve reporting boundary and approve coordinator task design
+
+- Objective: resolve malformed historical-config outcome handling and map approved capabilities to the existing Tx1/Tx2/Tx3 design.
+- Dependencies: M2-008, M3-002; separate M4 planning/implementation authority.
+- Allowed scope: TBD / REQUIRES PLANNING; no unapproved new outcome type or existing Workflow snapshot change.
+- Expected files/components: M4 ExecPlan contracts/decision and appended task definitions.
+- Acceptance: human-reviewed reporting boundary, necessary verified M2/M3 capabilities, public Session-free verifier plan, auth/evidence/pin/recheck and failure boundaries covered.
+- Verification: architecture/contract/source review; exact implementation check plan established before coding.
+- Status: **TODO**.
+- Evidence/results: NOT STARTED; R1 observation remains open, no coordinator exists.
+- Blockers: dependencies, reporting decision and scoped authority.
+- Human approval required: **YES** for open architecture boundary and M4 execution scope.
+
+### M4-002 — Workflow integration implementation placeholder
+
+- Objective: deliver the bounded optional stage coordinator without a full orchestrator.
+- Dependencies: M4-001.
+- Allowed scope: TBD / REQUIRES PLANNING; append atomic tasks before coding, then retain this ID as integration rollup.
+- Expected files/components: proposed workflow/preprocessing.py, public Plugin Management Session-free verifier, coordinator integration tests; exact APIs/tests approved in decomposition.
+- Acceptance: disabled/true-success/technical-failure paths, owner/role/prerequisite/pins, acknowledged admission, no long transaction, no completion after failed/unsupported publication, no distributed exactly-once/retry claims.
+- Verification: real M2/M3 integration, transaction/admission/concurrency/rollback/ambiguity tests, malformed-config case; commands TBD after design, no synthetic publication success proof.
+- Status: **TODO**.
+- Evidence/results: NOT STARTED; not an executable implementation task yet.
+- Blockers: dependencies and atomic decomposition/authorization.
+- Human approval required: scope under M4-001 and later M4-003 acceptance; architecture deviations stop.
+
+### M4-003 — Coordinator technical review and human acceptance placeholder
+
+- Objective: review integrated stage behavior and hand off a verified pipeline to M5.
+- Dependencies: M4-002.
+- Allowed scope: future authorized checks/review/evidence only; no training/evaluation/API/CLI or automatic Git write.
+- Expected files/components: M4 diff/tests and ExecPlan/taskboard/current evidence.
+- Acceptance: required stage checks pass with no unresolved critical finding and explicit human M4 acceptance; technical review and DB authority separate.
+- Verification: checkpoint-verification/architecture-review, approved targeted integration and static checks; exact command inventory from M4-001 design.
+- Status: **TODO**.
+- Evidence/results: NOT STARTED.
+- Blockers: implementation, verification targets and human acceptance.
+- Human approval required: **YES**, milestone gate; READY_FOR_REVIEW until acceptance.
+
+### M5-001 — Full checkpoint verification and architecture review placeholder
+
+- Objective: verify the completed preprocessing pipeline and preserve existing 4.2A behavior.
+- Dependencies: M2-008, M3-002, M4-003; separate M5 verification authority.
+- Allowed scope: future approved verification, migration evidence review and docs; not feature expansion or unauthorized DB setup.
+- Expected files/components: full affected source/tests/revision, ExecPlan verification matrix and future checkpoint report if authorized.
+- Acceptance: every 4.2B DoD item has executed appropriate proof; full unit/integration/contract/architecture/static checks and authorized migrations pass; no required skip or critical unresolved finding.
+- Verification: standard verify.ps1 with exact authorized migrated DB target, M2 preservation/roundtrip evidence and real M3/M4 tests; identify contents/exits/counts. Current 259/312 historical counts cannot substitute.
+- Status: **TODO**.
+- Evidence/results: NOT STARTED; pipeline does not exist.
+- Blockers: dependencies, exact DB/verification authority and complete required evidence.
+- Human approval required: separate verification scope/targets; checkpoint acceptance belongs to M5-002.
+
+### M5-002 — Human checkpoint acceptance and final handoff placeholder
+
+- Objective: obtain explicit 4.2B acceptance with accurate remaining risks and next checkpoint planning pointer.
+- Dependencies: M5-001.
+- Allowed scope: review/report/handoff only; no invented future checkpoint ID, commit/push or next implementation milestone.
+- Expected files/components: future docs/checkpoint-4.2b.md if authorized, ExecPlan/taskboard/current and derived roadmap.
+- Acceptance: actual human checkpoint decision recorded; remaining limitations/exclusions explicit; statuses agree and no pending work falsely complete; Git authorization remains separate.
+- Verification: evidence-to-DoD review, document/link/Git QA and explicit human decision on identified contents.
+- Status: **TODO**.
+- Evidence/results: NOT STARTED; no checkpoint acceptance implied by setup.
+- Blockers: full verification and human acceptance; READY_FOR_REVIEW until decision.
+- Human approval required: **YES**, checkpoint acceptance; stage/commit/push remain separate even afterward.
+
+## Evidence inventory, counts and setup handoff
+
+There are **22 task IDs**: M1 4, M2 8, Q2 3, M3 2, M4 3, M5 2.
+Initial state: 3 retrospective technical DONE, 4 BLOCKED, 15 TODO; none IN_PROGRESS
+or READY_FOR_REVIEW. Future decomposition appends IDs and updates this count; never
+erase the placeholder's original meaning or mark it DONE without its accepted scope.
+
+Evidence detail: ExecPlan sections External MAJOR R1, MINOR R2, Previous R2
+remediation verification, Current dependency review, Review/approval gates and
+Outcomes. Dates/results remain original; workflow setup provides only documentation
+and Git QA, not new runtime verification. New session must inspect affected files
+and material changes before relying on these scoped historical results.
+
+Current baseline fingerprints of eight protected uncommitted M1 code/test paths
+are recorded below for cross-session identification; they are not new test results.
+
+| Path | SHA-256 observed at setup startup |
+| --- | --- |
+| `src/ai_lifecycle/common/immutable_json.py` | `d464c68356d127c17af1df5844064adde6b20043fd6e7bbadfaae25b0ea7fbfd` |
+| `src/ai_lifecycle/dataset/errors.py` | `7f160fdd0197999609af110cf5ce0c3171777b8a1545abde83eca201c0685146` |
+| `src/ai_lifecycle/dataset/preprocessing_contracts.py` | `d2df1f1dac11fa1d6444e4d68080fca94b50d533be22e33b1c1ccd4f0deabe81` |
+| `src/ai_lifecycle/plugin_management/verification_contracts.py` | `1b78671f4b1c89e8fb07ce59df66381bda07674e81184907ee262ce5ab1c2cd7` |
+| `src/ai_lifecycle/workflow/preprocessing_contracts.py` | `9db04aed70263d140f03eac6ea6f331f4235a3f5729d2f7b73ca379f69ff5824` |
+| `src/ai_lifecycle/workflow/schemas.py` | `c67e1fa4c331a6d615e9a6308b3e18c1efa2421bc2af833ad90ca60d28f80f00` |
+| `tests/architecture/test_import_boundaries.py` | `4116d753c09666b3c7d1c5ca8e0ab1522e6b6476387ff663a93b0850d6af10f8` |
+| `tests/unit/test_preprocessing_contracts.py` | `852c6ae8d2e3863cffa0f419fd4149c2c55405d51d3d33e5a67520ec6c6a6f77` |
+
+Setup documentation/Git QA: **PASS / exit 0**, recorded in the
+[workflow evidence](execution-workflow.md#setup-evidence-and-review-gate).
+The setup result above is historical. Decision A accepts that setup; Decision B
+accepts unchanged M1; Decision C permits bounded offline M2. Current state:
+**6 DONE, 3 BLOCKED, 13 TODO**; none IN_PROGRESS or READY_FOR_REVIEW. M2-003 is the
+first mandatory unresolved gate. M2-002 has offline evidence only; all database,
+Q2/M3–M5 and Git permissions remain absent. STOP; resume at M2-003 after the
+separate resource/permission condition is satisfied.
