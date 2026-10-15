@@ -32,9 +32,17 @@ recording is outside the grant, report it and stop before the affected transitio
 
 ## Startup and deterministic task selection
 
-1. Read AGENTS.md and applicable repository instructions, then docs/current.md's
-   current entry and its links to agent/project_context.md and agent/current_stage.md.
-2. Confirm the derived pointer against the active taskboard; read the relevant
+Natural-language Vietnamese/English request -> [routing](../agent/task_routing.md)
+-> canonical task resolution -> [execution contract](../agent/task_execution_contract.md)
+-> relevant skill/context -> the implementation/verification/review gates below.
+Routing is subordinate to canonical task authority; current_stage is only a pointer,
+and short prompts bypass no permission gate. This extends the existing workflow.
+
+1. Read AGENTS.md where supported/discovered and applicable repository instructions;
+   start with agent/project_context.md, agent/current_stage.md and task_routing.md.
+   Consult only docs/current.md's current entry/relevant links by default.
+2. Confirm the resolved target and any derived pointer used against the active
+   taskboard; read the relevant
    ExecPlan sections. Load project-roadmap.md for wider coverage questions and only
    the design sources/ADRs and local skills relevant to the proposed task.
 3. Before any edit, inspect `git status --short`, `git diff --stat`,
@@ -62,10 +70,10 @@ recording is outside the grant, report it and stop before the affected transitio
    M2 or authorize an unnamed database. If no eligible authorized task exists,
    stop and identify the smallest specific missing decision/permission.
 
-The original startup integration used existing current/ExecPlan reads. B2-02 adds
-contract navigation in .agent/PLANS.md; AGENTS.md remains unchanged.
-This is a human-readable protocol, not a claim
-that a skill, background job or automatic launcher runs it.
+The original startup integration used existing current/ExecPlan reads. B2-02 added
+contract navigation; B2-03 adds the compact AGENTS.md entrypoint and tool-neutral
+routing. This is a human-readable protocol, not proof of automatic file/skill
+discovery or runtime routing by any particular agent.
 
 ## Execution loop within one authorized milestone
 
@@ -210,7 +218,9 @@ parallel work would need explicit nonoverlapping ownership; none is introduced h
 
 ## Cross-session resume prompt
 
-Use this in a new Codex session opened at the repository:
+Historical verbose setup prompt retained below. B2-03 accepts short natural-language
+requests through the routing guidance above; only relevant sections are loaded.
+Actual fresh-session discovery remains to be tested separately.
 
 > Resume the repository-native workflow described in docs/plans/execution-workflow.md.
 > Read AGENTS.md, docs/current.md, project-roadmap.md, the active taskboard and

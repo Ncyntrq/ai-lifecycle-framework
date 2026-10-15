@@ -30,7 +30,9 @@ to this hierarchy; `docs/agent/current_stage.md` is a derived, non-authoritative
 pointer. Specific task/accepted decision authority wins over broad summaries;
 neither navigation file creates task state, a roadmap or permission.
 
-Task resolution/execution must obey the
+Use [task routing](../docs/agent/task_routing.md) to resolve natural-language
+operations/targets and select only relevant sources/skills. Routing grants no
+authorization and creates no task state. Task resolution/execution must obey the
 [task execution contract](../docs/agent/task_execution_contract.md); independent
 review and remediation must obey the [review contract](../docs/agent/review_contract.md).
 Use the [review storage convention](../docs/reviews/README.md) for authorized

@@ -20,7 +20,8 @@ for design constraints; planned capabilities are not evidence of implementation.
 
 ## Authority and routing
 
-[AGENTS.md](../../AGENTS.md) is the repository entrypoint and policy;
+[AGENTS.md](../../AGENTS.md) contains repository policy and serves as the entrypoint
+where supported/discovered;
 [.agent/PLANS.md](../../.agent/PLANS.md) governs ExecPlans, evidence and operational
 safety. These policies and explicit human scope apply throughout. Within them:
 
@@ -49,7 +50,9 @@ test result or milestone acceptance.
 ## Small-context startup and execution boundaries
 
 Follow AGENTS.md's Git/current preflight. From the current handoff, read this file
-and current_stage.md, then confirm the selected task in the canonical taskboard.
+and current_stage.md; use [task routing](task_routing.md) to resolve the operation
+and target, then confirm the selected task in the canonical taskboard. Routing
+selects sources/process only; it creates neither authority nor task state.
 Load only its relevant plan sections, ADRs, source/tests and local
 [skills](../../.agents/skills/). The [execution workflow](../plans/execution-workflow.md)
 defines selection, transitions and review/approval gates. Skills guide scoped

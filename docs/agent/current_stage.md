@@ -25,17 +25,21 @@ before resuming. This is not a second taskboard or an execution grant.
 
 ## Agent-governance bootstrap and repository context
 
-B2-01 navigation is accepted and committed at `dbb8fb4`, per the maintainer's
-B2-02 instruction and observed Git. The B2-01 pending-acceptance prose in
-docs/current.md records its earlier handoff; it is not current bootstrap status.
-B2-02 [execution](task_execution_contract.md) and [review](review_contract.md)
-contracts plus the [review storage convention](../reviews/README.md) are authored;
-independent review and human acceptance remain pending. Offline documentation/Git
-QA on 2026-10-15: PASS / exit 0; seven authorized paths, 80 local links, encoding/
-whitespace/fences and historical-content preservation checked; contradiction
-search inspected. Application/DB/CI/network checks not run by scope. Edits remain
-unstaged; next action is B2-02 independent review. B2 work is separate from product
-milestones; no product state changes or B2-03/B2-04 automation are included.
+B2-01 navigation and B2-02 execution/review contracts are independently reviewed,
+human-accepted and committed, per the maintainer's B2-03 instruction. Observed Git
+confirms `dbb8fb4` and `7cbd0fd` respectively on `main`. The B2-01 pending-acceptance
+prose in docs/current.md is its earlier handoff, not current bootstrap status.
+B2-02's recorded offline QA (seven paths, 80 links, PASS / exit 0) is historical.
+
+B2-03 candidate [routing](task_routing.md) and entrypoint documentation is authored;
+independent review and human acceptance remain pending. Static documentation/Git
+QA on 2026-10-15: PASS / exit 0; six authorized paths, 103 local links (19 section
+anchors), encoding/whitespace/fences and protected historical content checked;
+scenario/contradiction inspection complete. Edits remain unstaged. Next action:
+independent B2-03 review. Application/DB/CI/network checks were not run by scope.
+Static readiness does not prove fresh-session runtime discovery/routing; separate
+Codex/Antigravity pilots remain pending. B2-04 deterministic enforcement is not
+implemented. B2 governance progress changes no product task state.
 
 **SECURITY HOLD ACTIVE; no publication authorized.** The canonical migration/root
 commit is complete; old uncommitted-candidate/legacy-branch statements describe

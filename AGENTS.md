@@ -17,13 +17,31 @@ services and typed contracts across modules, never another module's persistence.
 
 ## Session startup
 
-For a substantive task:
+This file is the repository entrypoint where supported/discovered by the agent;
+automatic discovery by a particular tool is not assumed. Accept natural-language
+Vietnamese or English without special command syntax.
 
-1. Inspect `git status --short`, both cached and uncached diff stats, and recent log.
-2. Read [docs/current.md](docs/current.md); identify the active checkpoint and ExecPlan.
-3. Read that ExecPlan and the architecture/contract documents relevant to the task.
-4. Inspect the actual code and tests before proposing edits.
-5. Identify staged/uncommitted user work and files that must remain untouched.
+Fresh-session bootstrap for substantive work:
+
+1. Inspect `git status --short`, both cached and uncached diff stats, and recent log;
+   identify staged/uncommitted user work and files that must remain untouched.
+2. Start with [project context](docs/agent/project_context.md),
+   [current stage](docs/agent/current_stage.md) and [task routing](docs/agent/task_routing.md).
+   Resolve the requested operation/target from canonical sources, then apply the
+   [task execution contract](docs/agent/task_execution_contract.md).
+3. Read the current entry/relevant links in [docs/current.md](docs/current.md), the
+   resolved canonical task and only its relevant ExecPlan/ADR/skill/source material.
+   Inspect affected code/tests before code edits, or affected documents for doc work.
+4. For review, apply the [review contract](docs/agent/review_contract.md); remain
+   read-only unless separately authorized. current_stage is a derived pointer and
+   review records are evidence; neither owns canonical task state.
+
+Do not ask for context the repository already contains or scan the whole repository
+before resolving the task. Proceed with clearly authorized bounded work; stop at
+the task contract's gates. Git commit, remote publication, destructive and
+security-sensitive operations retain separate permissions. **SECURITY HOLD remains
+ACTIVE; no publication is authorized.** The routing docs are tool-neutral;
+fresh-session discovery/runtime behavior requires separate verification.
 
 For trivial tasks, read only the relevant instructions/context. Git and executed
 checks take precedence over stale status prose; report discrepancies explicitly.

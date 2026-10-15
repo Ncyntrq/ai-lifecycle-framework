@@ -1,0 +1,172 @@
+# Natural-language task routing
+
+Tool-neutral navigation for the existing [execution workflow](../plans/execution-workflow.md).
+**Successful routing does not equal authorization.** This document selects sources
+and process; it owns no task state, roadmap or permission. Preserve the
+[authority hierarchy](project_context.md#authority-and-routing). The
+[task execution contract](task_execution_contract.md) owns execution/authorization
+interpretation; the [review contract](review_contract.md) owns independent review.
+
+## Routing pipeline
+
+```text
+User instruction -> requested operation -> target -> canonical authority
+-> task-contract classification -> authorization -> relevant context/skill
+-> execute or stop -> applicable verification/review and evidence handoff
+```
+
+Accept natural-language Vietnamese and English without special syntax or exact
+keywords. Interpret meaning and context, not a keyword-only parser. Separate
+multiple requested operations and check each boundary; “implement and push” does
+not merge implementation and publication permissions. Once resolved, briefly
+identify the operation, qualified target and governing source; proceed without
+asking the user to repeat information already available in the repository.
+
+## Requested operation
+
+These examples illustrate intent, not executable commands or authorization grants.
+
+| Operation | Example requests | Process to select |
+| --- | --- | --- |
+| STATUS / EXPLAIN | “Tôi nên làm gì tiếp theo?”, “What next?”, “Explain this task.” | Read current evidence; explain status, eligible next action or missing gate. Advice alone does not start implementation. |
+| PLAN / DECOMPOSE | “Phân rã M3-002.”, “Plan this feature.” | Locate existing plan and decomposition gates; use applicable PLANS guidance. Do not convert a planning request into code. |
+| IMPLEMENT / MODIFY | “Làm task M3-003-S2.”, “Implement this slice.” | Resolve canonical scope, then apply the task contract's execution classes and gates. |
+| VERIFY / TEST | “Chạy lại test cho phần vừa làm.”, “Rerun the tests.” | Identify the affected contents and required checks; inspect fixture/resource effects and surviving verification authority. No automatic fixes or exhausted-retry bypass. |
+| REVIEW | “Review task này.”, “Review this change.” | Apply the review contract; independently find requirements and inspect the actual revision/diff. Remain read-only. |
+| REMEDIATE REVIEW FINDINGS | “Sửa theo review.”, “Fix those findings.” | Resolve the review and its task, bound fixes to identified findings, then re-verify and obtain required independent re-review. |
+| CONTINUE / RESUME | “Tiếp tục phần đang làm.”, “Continue the previous task.” | Reconstruct the interrupted operation and surviving grant using the resume procedure below. |
+| GIT RECORDING | “Commit phần này.”, “Commit this change.” | Resolve exact paths/contents and explicit Git scope under AGENTS/PLANS. Protect unrelated work/index; no implicit push. |
+| REMOTE / PUBLICATION | “Push lên GitHub.”, “Publish this.” | Check publication authority and security gates before remote setup or delivery; SECURITY HOLD currently blocks publication. |
+| DESTRUCTIVE / SECURITY-SENSITIVE | “Xóa database test.”, “Reset the database.”, “Change credentials.” | Locate exact target/operation restrictions in the task contract and PLANS; do not execute without required explicit scope. |
+
+## Target resolution order
+
+Prefer the first supported match; use later sources to corroborate it or resolve
+missing detail, never to override an explicit target with a convenient substitute:
+
+1. Exact qualified task/slice ID explicitly supplied by the user.
+2. Exact named task or document section supplied by the user.
+3. Explicit review ID/finding reference and its bound task/revision.
+4. Actual current session/worktree/review context for “task này”, “phần này”,
+   “cái vừa làm”, “phần vừa làm”, “review vừa rồi” or “sửa nó”.
+5. [current_stage.md](current_stage.md) as a convenience pointer for “tiếp tục”,
+   “làm tiếp” or “what next”; distinguish product work from governance bootstrap.
+6. Focused search of canonical taskboard headings/entries for a named feature or
+   domain. Follow the linked roadmap/plan only if no bounded task is found; an
+   unallocated feature needs planning, not a fabricated task ID.
+7. If materially different candidates remain, ask one concise question that
+   distinguishes them. If evidence is absent, ask for the missing target/reference.
+
+For current product work, confirm the candidate in the
+[4.2B taskboard](../plans/checkpoint-4.2b-tasks.md), including its authorization
+ledger, dependencies and linked [ExecPlan](../plans/checkpoint-4.2b.md) sections.
+Qualify IDs by checkpoint; a slice suffix must have an approved canonical mapping.
+An exact ID requires lookup, not a request to explain the task again. If the ID
+does not exist as written, report the actual mapping/planning evidence rather
+than inventing it or silently selecting another task. Classify the target through
+the task contract before any dependent action.
+
+For bounded governance work outside the product board, use its explicit human
+instruction and observed Git evidence; do not manufacture a product task entry.
+Review records identify reviewed contents, not canonical task status. Neither a
+diff nor a record's existence establishes implementation or acceptance authority.
+
+## Continue and references to prior work
+
+For “Tiếp tục”, “Làm tiếp phần đang làm”, or “Tiếp tục task trước”:
+
+1. Inspect actual worktree/index state and relevant diffs first, including new files.
+2. Consult current_stage for the candidate and recorded next action.
+3. Confirm task/operation and partial-work evidence against canonical taskboard and
+   relevant ExecPlan sections (or the explicit bounded governance instruction).
+4. Check that prior authority still covers this action, including exclusions,
+   spent retries, review/acceptance gates and ownership of interrupted work.
+5. Continue only when target and surviving authority are unambiguous; otherwise
+   report the exact blocker or ask the one necessary clarification.
+
+Unfinished files are not permission. A clean worktree does not prove completion.
+Git identifies actual contents; canonical sources determine task state/permission.
+If they contradict current_stage, report the discrepancy and use those sources;
+never silently refresh the pointer or advance state without recording authority.
+
+A fresh session must not invent prior conversational context for “this” or “it”.
+Use the actual diff, bound review records, pointer and canonical references. Resolve
+a uniquely supported target without asking; recency or a single dirty file alone
+is insufficient when its task/scope is unclear. Ask about conflicting review
+revisions or multiple plausible targets only when repository evidence cannot
+separate the requested scope deterministically; unrelated changes alone need no
+question when the target is already clear.
+
+## Progressive context loading and skills
+
+Start with repository entry instructions, [project context](project_context.md),
+current_stage, this routing document and the task execution contract. Perform the
+AGENTS Git preflight; read only the current entry/relevant links in
+[docs/current.md](../current.md), not its historical tail by default. Then load the
+resolved canonical task entry, relevant ledger grants/dependencies and only the
+needed ExecPlan sections, accepted ADRs, skill and affected source/tests. Consult
+[PLANS](../../.agent/PLANS.md) for applicable planning/evidence/operation rules.
+
+Use scoped heading/ID searches and follow direct evidence links. Expand context
+only to resolve a dependency, conflict, ownership question or verification need.
+Do not ingest the entire ExecPlan, every ADR/skill, historical documents or whole
+repository unless the resolved task genuinely requires that breadth. An unresolved
+target calls for focused discovery, not a whole-repository scan.
+
+Review sessions additionally load the review contract; load
+[review storage conventions](../reviews/README.md) when referencing or authoring
+review evidence. Record authoring still needs its documentation scope. For fixes,
+load the identified review/findings and their revision binding before editing.
+
+| Existing repository skill | Load only when applicable |
+| --- | --- |
+| [checkpoint-implementation](../../.agents/skills/checkpoint-implementation/SKILL.md) | Authorized lifecycle checkpoint/substantial feature implementation or continuation. It excludes standalone review and documentation-only setup. |
+| [checkpoint-verification](../../.agents/skills/checkpoint-verification/SKILL.md) | Code testing, review or delivery readiness: executed affected checks and DoD evidence; follow task-specific limits and exact DB permission rules. |
+| [architecture-review](../../.agents/skills/architecture-review/SKILL.md) | Architecture-sensitive decisions/reviews involving ownership, states, contracts, transactions/concurrency, authorization or provenance. It supplies review, not authority to decide architecture or fix. |
+| [database-migration-safety](../../.agents/skills/database-migration-safety/SKILL.md) | Schema/Alembic/constraints or historical data preservation work; add only the necessary implementation/review/verification skills. A skill's DB commands do not grant target access or destructive scope. |
+
+STATUS and ordinary navigation need no implementation skill. Documentation-only
+work uses applicable offline Markdown/Git checks. Load multiple skills only when
+their actual scopes apply; never load all four by default. Skill activation grants
+no authority and is not claimed to happen automatically in any external tool.
+
+## Boundaries, interruptions and scenario expectations
+
+Apply the task contract's [authorization](task_execution_contract.md#authorization-by-operation)
+and [stop rules](task_execution_contract.md#stop-and-clarify-only-at-a-real-boundary),
+without duplicating them here. Routing a migration does not authorize destructive
+operations; locating a finding does not authorize unrelated cleanup; routing a
+publication request cannot release **SECURITY HOLD ACTIVE**. Do not ask again for
+routine reads, bounded implementation choices or local checks already authorized.
+Stop at real gates; ask one concise disambiguating question only when needed.
+
+These are static expected routes, not executed product actions or runtime tests:
+
+| Scenario | Expected route and boundary |
+| --- | --- |
+| A — “Làm M3-002.” | Exact canonical lookup -> IMPLEMENT intent -> placeholder classification. Find only an authorized executable atomic child; otherwise report the exact missing planning/mapping/authorization gate. Never code the placeholder. |
+| B — “Làm M3-003-S2.” | Resolve M3-003 and the planned S2 reference. At the B2-03 baseline, the board maps M3-003 to S1 only; S2 lacks approved mapping/authority and S1 review prerequisites remain open. Explain those gates; imperative wording grants no bypass and creates no S2 ID. |
+| C — “Tiếp tục phần đang làm.” | Worktree -> pointer -> canonical task/ExecPlan -> surviving authority. Continue only a unique authorized operation; at a product blocker report the gate instead. |
+| D — “Review task này.” | Resolve the unique actual diff/task or clarify; independently discover requirements and apply the review contract read-only. |
+| E — “Sửa theo review.” | Find bound review/findings -> in-scope remediation authority -> affected verification -> required independent re-review. No unrelated cleanup. |
+| F — “Commit phần này.” | GIT RECORDING -> identify exact contents/paths and scope. The request can supply explicit bounded commit authority once the target is clear and policy gates hold; clarify only unresolved scope. Include no unrelated changes, preserve unrelated index entries and do not infer push permission. |
+| G — “Push lên GitHub.” | REMOTE / PUBLICATION -> active SECURITY HOLD -> stop. Do not add a remote or push. |
+
+Recheck canonical evidence when these examples are used; they are not a parallel
+taskboard. VERIFY requests select the resolved task's allowed checks, not a default
+full suite. “What next?” reports the canonical next gate/eligible work without
+starting it. Complete authorized work through the existing workflow and contracts;
+verification, independent review, human acceptance and DONE remain separate.
+
+## Discovery and acceptance limits
+
+`docs/agent/*` supplies the common tool-neutral governance model.
+[AGENTS.md](../../AGENTS.md) is the repository entrypoint where supported/discovered;
+file presence does not prove that Codex, Antigravity or another agent loads it or
+its linked skills. B2-03 establishes static routing readiness only. Fresh-session
+runtime acceptance requires separate Codex/Antigravity pilots after independent
+review; no automatic discovery, adapter or handoff is claimed here.
+
+B2-04 deterministic enforcement is not implemented. No parser, checker, permission
+engine, CI enforcement, automatic state regeneration or product work follows from
+this document.
