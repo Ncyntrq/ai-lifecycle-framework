@@ -16,6 +16,7 @@ or new runtime infrastructure is introduced.
 | Active ExecPlan: [4.2B](checkpoint-4.2b.md) | Checkpoint design, milestone acceptance, detailed historical verification/decisions and execution constraints |
 | Active taskboard: [4.2B tasks](checkpoint-4.2b-tasks.md) | Canonical atomic task status, dependencies, scoped authorization records, evidence references and next task |
 | [Current handoff](../current.md) | Short derived pointer to active checkpoint/milestone/task; historical logs are not active authority |
+| [Agent project context](../agent/project_context.md), [current stage](../agent/current_stage.md) | Navigation and derived convenience pointer only; subordinate to canonical tasks/plans/accepted authorities |
 | Git and executed output | Actual contents, index, revision and observed check outcomes; a commit alone is not human acceptance |
 
 The taskboard refines the ExecPlan; it is not a competing architecture or approval
@@ -28,9 +29,11 @@ DONE from a checkbox, a chat summary or an unexplained PASS assertion.
 
 ## Startup and deterministic task selection
 
-1. Read AGENTS.md and applicable repository instructions, then docs/current.md.
-2. Read project-roadmap.md, the active taskboard and its ExecPlan. Read the design
-   sources/ADRs relevant to the proposed task and only relevant local skills.
+1. Read AGENTS.md and applicable repository instructions, then docs/current.md's
+   current entry and its links to agent/project_context.md and agent/current_stage.md.
+2. Confirm the derived pointer against the active taskboard; read the relevant
+   ExecPlan sections. Load project-roadmap.md for wider coverage questions and only
+   the design sources/ADRs and local skills relevant to the proposed task.
 3. Before any edit, inspect `git status --short`, `git diff --stat`,
    `git diff --cached --stat`, `git log -5 --oneline`,
    `git branch --show-current` and `git rev-parse HEAD`. Inspect the actual affected
@@ -157,8 +160,9 @@ unavailable infrastructure means BLOCKED/SKIPPED for affected checks, not VERIFI
 
 No automatic stage/commit/push, branch/worktree change, dependency installation,
 security/ACL change, filesystem probe or deployment follows this protocol.
-Preserve D1–D4/A–B/Q1. M3 remains blocked until Q2 has an approved complete protocol
-and support boundary; deployment OS/filesystem remain undecided. Dataset completion
+Preserve D1–D4/A–B/Q1. M3 remains blocked overall: Q2 Gate A is conditionally
+approved, but Gates B/C remain unsatisfied and later slices require separate
+authority; deployment OS/filesystem remain undecided. Dataset completion
 tests using synthetic descriptors prove DB behavior, not successful D1 publication.
 
 ## Durable evidence and approval format
@@ -202,13 +206,18 @@ obligations hold. Conditional design acceptance is resolved only; no actual
 target/runtime certification. Windows development retained; deployment
 OS/filesystem UNDECIDED, Windows publication DEFERRED.
 M1/M2 APPROVED; M2-001–M2-008 DONE; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
-M3 BLOCKED pending separate explicit human implementation/task-scope authority
-and applicable existing prerequisites; M4/M5 unchanged. A separate 2026-10-12 grant
-permits the [M3-001 planning-only deliverable](checkpoint-4.2b.md#m3-001--artifactstore-implementation-plan-planning-only),
-now ready for human review; M3-001 stays BLOCKED. STOP for plan review and separate
-S1-only authority/canonical task mapping, or exact revisions. No qualification,
-probe, implementation, DB or Git write follows. Only this stale current-gate
-statement is synchronized; execution/resume/status rules are unchanged.
+M3 overall BLOCKED / NOT APPROVED; M4/M5 unchanged. The earlier planning-only
+handoff left M3-001 BLOCKED pending review. The subsequent
+[2026-10-12 plan acceptance and S1-only grant](checkpoint-4.2b-tasks.md#m3-001-plan-acceptance-and-s1-only-implementation-grant--received-2026-10-12)
+completed that planning gate: **M3-001 DONE**, M3-002 TODO, M3-003 S1 BLOCKED.
+The latest [remediation evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12)
+resolves test/Ruff findings; mandatory mypy remains unresolved. S2–S8 remain
+unauthorized. Next gate is review of the
+[Phase 1A Linux typing draft](checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12),
+then separately scoped delivery/execution authority; no CI typing PASS is recorded.
+The [current provenance](../current.md#current--canonical-repository-and-b2-01)
+supersedes old uncommitted-candidate Git wording. SECURITY HOLD remains ACTIVE;
+no publication, qualification, probe, implementation, DB or Git write follows.
 See the [recording QA and handoff](checkpoint-4.2b.md#q2-003-gate-a-acceptance-handoff--recorded-2026-10-12).
 
 ## Setup evidence and review gate

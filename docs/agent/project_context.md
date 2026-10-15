@@ -1,0 +1,79 @@
+# Project context and navigation
+
+Stable navigation only; this file owns neither task state nor the roadmap.
+Canonical workspace: `E:\source\repos\ai-lifecycle-framework`.
+
+The project is a domain-extensible AI lifecycle management framework for Computer
+Vision: reusable lifecycle orchestration, evaluation, human oversight and
+provenance, with domain-specific behavior supplied by plugins. P0 is a modular
+monolith. Core lives in `src/ai_lifecycle/`, plugins in `src/ai_lifecycle_plugins/`.
+Modules communicate through public services and typed contracts, not another
+module's persistence. Workflow owns lifecycle transitions; Dataset owns versions;
+Plugin Management owns registration/resolution; Evaluation owns QualityGatePolicy.
+
+The [implementation plan](../implementation-plan.md) specifies Python 3.12,
+FastAPI, Pydantic v2, SQLAlchemy 2, PostgreSQL, Alembic, uv, pytest, Ruff and mypy.
+Read task-relevant [architecture](../architecture.md),
+[interfaces](../module-interface-design.md), [Domain Contract](../domain-contract.md),
+[state model](../workflow-state-model.md) and [data model](../lifecycle-data-model.md)
+for design constraints; planned capabilities are not evidence of implementation.
+
+## Authority and routing
+
+[AGENTS.md](../../AGENTS.md) is the repository entrypoint and policy;
+[.agent/PLANS.md](../../.agent/PLANS.md) governs ExecPlans, evidence and operational
+safety. These policies and explicit human scope apply throughout. Within them:
+
+1. [4.2B taskboard](../plans/checkpoint-4.2b-tasks.md): canonical individual task
+   states, dependencies, authorization ledger and current selection for 4.2B.
+2. [4.2B ExecPlan](../plans/checkpoint-4.2b.md): checkpoint execution detail,
+   acceptance criteria and evidence. Other checkpoint plans live in `docs/plans/`.
+3. Accepted ADRs: architectural decisions within their scope, in `docs/adr/` and
+   the preserved `docs/decisions/` directory. Start with the
+   [modular-monolith decision](../decisions/ADR-001-modular-monolith.md) or
+   [validation concurrency decision](../adr/0001-validation-invocation-concurrency.md)
+   only when relevant. Task status never overrides an accepted architectural rule.
+4. [Implementation plan](../implementation-plan.md): overall roadmap;
+   [project roadmap](../plans/project-roadmap.md): derived coverage/dependency index.
+   Neither overrides specific task state or accepted decisions.
+5. [docs/current.md](../current.md): current/historical narrative and handoff.
+6. This file: stable navigation, subordinate to the sources above.
+7. [current_stage.md](current_stage.md): small DERIVED, NON-AUTHORITATIVE pointer.
+
+Narrower, more-specific accepted authority wins over broad summaries within its
+scope. Verify Git contents and recorded check evidence; preserve and report
+conflicts instead of inventing missing state or approval. Historical acceptance
+and provenance must remain intact; a new edit or clean snapshot is not a fresh
+test result or milestone acceptance.
+
+## Small-context startup and execution boundaries
+
+Follow AGENTS.md's Git/current preflight. From the current handoff, read this file
+and current_stage.md, then confirm the selected task in the canonical taskboard.
+Load only its relevant plan sections, ADRs, source/tests and local
+[skills](../../.agents/skills/). The [execution workflow](../plans/execution-workflow.md)
+defines selection, transitions and review/approval gates. Skills guide scoped
+work; they grant no authority. Implementation, verification, independent review,
+human acceptance and commit are distinct.
+
+The [verification runner](../../scripts/verify.ps1) is the local code verification
+entrypoint; [.agent/PLANS.md](../../.agent/PLANS.md#standard-verification-runner)
+defines invocation and exact database permission/guard requirements. Run only
+checks appropriate to authorized work. Documentation-only work uses offline
+document/Git checks. Existing [CI](../../.github/workflows/ci.yml) is a draft;
+file presence is not execution evidence or dispatch permission.
+
+**SECURITY HOLD ACTIVE: no publication is authorized.** Preserve the index and
+unrelated work. Do not stage, commit, push, change branches/worktrees, provision or
+alter databases, or change credentials/security settings without the necessary
+explicit scope. Historical original-hold and H2 recovery repositories are outside
+this workspace's authorized scope. Historical payload hashes describe accepted
+snapshots; authorized documentation edits need not retain those payload hashes.
+
+Future interaction invariant: accept natural-language Vietnamese or English;
+Vietnamese does not require a special command syntax. “Làm M3-002.” routes to that
+task's actual prerequisites and authority; “Tiếp tục phần đang làm dở.” routes
+through current_stage.md to canonical selection and partial-work evidence.
+Ambiguity or a missing gate must be resolved, not guessed. B2-01 supplies navigation
+only; automated resolution, review records/handoff and state regeneration belong
+to later B2 phases.

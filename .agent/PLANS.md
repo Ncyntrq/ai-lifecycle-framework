@@ -14,6 +14,9 @@ approval, staging, or commits.
 
 ## Ownership and sources of truth
 
+- `docs/plans/checkpoint-4.2b-tasks.md`: canonical individual task/checkpoint state
+  and scoped authorization ledger for current 4.2B execution; its ExecPlan supplies
+  checkpoint detail. Accepted ADRs govern architecture within their scope.
 - `docs/implementation-plan.md`: overall roadmap and implementation conventions.
 - Architecture, contracts, data/state/interface documents: architectural invariants.
 - ExecPlans: checkpoint execution detail, remaining work, and evidence.
@@ -21,6 +24,11 @@ approval, staging, or commits.
 - ADRs: accepted architectural decisions. New records use `docs/adr/`; preserve
   the existing `docs/decisions/ADR-001-modular-monolith.md` and its numbering.
 - Git: committed history and staged/working-tree contents.
+
+The [agent context](../docs/agent/project_context.md#authority-and-routing) routes
+to this hierarchy; `docs/agent/current_stage.md` is a derived, non-authoritative
+pointer. Specific task/accepted decision authority wins over broad summaries;
+neither navigation file creates task state, a roadmap or permission.
 
 Reference authoritative definitions; do not copy whole documents. When code,
 Git, output, or status documents disagree, record the discrepancy, evidence, and
@@ -124,26 +132,34 @@ required step to pass. It restores the calling directory even on failure.
 
 ### Explicit database target permission
 
-Fixtures use the application Settings/DATABASE_URL and can commit/delete fixture
-records. There is no separate test-database marker or allowlist in the existing
-configuration, and successful connectivity/localhost alone does not prove safety.
+Fixtures use application Settings/DATABASE_URL and can commit/delete fixture
+records. The current [test-only target guard](../tests/integration/database_target_guard.py)
+and [integration admission fixture](../tests/integration/conftest.py) fail closed:
+they require explicit process-local `AI_LIFECYCLE_TEST_DATABASE_TARGET`, `APP_ENV=test`,
+`DATABASE_URL` and `AI_LIFECYCLE_M2_SERVER_ADDRESS`, with an allowlisted exact target
+and read-only server verification (plus revision verification for persistence
+tests) before write-capable engine use.
+Disposable migration tests additionally require their existing opt-in/creation
+proofs. Inspect the guard for exact requirements; do not infer permission from
+those variables, historical grants, successful connectivity or localhost.
 The runner therefore refuses **all database connections/checks/tests by default**.
 After confirming a target is a dedicated development/test database, pass its exact
 identity (host:port/database, with IPv6 host bracketed), for example:
 
 ```powershell
-& .\scripts\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle'
+& .\scripts\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
 ```
 
-This example names the Compose development target from `.env.example`; it is not
-blanket permission to test any server using that identity. The operator must
-explicitly designate the target as development/test. The configuration-only check
+This example names the guard's dedicated persistence test target; it is not
+permission to connect or test. The operator must explicitly authorize the exact
+target and scope. Runner permission does not set or replace the stricter test
+guard's process-local requirements. The runner's separate configuration-only check
 uses the same Settings/.env/environment precedence as pytest, requires an explicitly
 configured APP_ENV of development/test, matches the supplied identity exactly,
 accepts only loopback hosts and `postgresql+pg8000`, and rejects URL query overrides
 or ambiguous database names. It prints no credentials/connection URL. Unsupported
-remote targets fail closed even if explicitly supplied. No new application setting,
-dependency, fixture, or schema abstraction is introduced.
+remote targets fail closed even if explicitly supplied. The test-only guard does
+not change application defaults or grant provisioning/destructive-operation scope.
 
 Identity and operator permission are a conservative boundary, not proof of data
 ownership or that loopback cannot forward elsewhere. Do not pass the permission

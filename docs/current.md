@@ -1,6 +1,48 @@
 # Current project state
 
-## Clean publication candidate context — 2026-10-13
+## CURRENT — canonical repository and B2-01
+
+Recorded **2026-10-15** (Asia/Bangkok). Canonical working repository:
+`E:\source\repos\ai-lifecycle-framework`. B2-01 read-only preflight confirmed
+`main`, HEAD `8d0a4571496e4c945e430abc1220984853463d70`, one commit, no remotes,
+clean working tree and empty index. The clean root commit/migration is complete.
+Legacy commits below describe preserved prior history, not this root's ancestry.
+
+The maintainer-supplied H7/H6 acceptance baseline is 130 payload files,
+1,641,491 bytes, content-map SHA-256
+`707cd581dcc726452c9ae9e4e45a05808a9707a763dc194b853b50ce694727c0`.
+This is historical snapshot provenance, not a hash invariant for B2-01 edits or a
+new payload verification. The historical original-hold and H2 recovery repositories
+remain out of scope and untouched. **SECURITY HOLD remains ACTIVE; no publication
+is authorized.** No remote, delivery or CI execution permission follows migration.
+
+Agent navigation: [project context](agent/project_context.md) →
+[derived current stage](agent/current_stage.md) →
+[canonical 4.2B taskboard](plans/checkpoint-4.2b-tasks.md). The taskboard owns task
+state and authorization records; this file is a broader narrative, not another
+task-status database. Use the [ExecPlan](plans/checkpoint-4.2b.md) for relevant
+execution detail and the [resume workflow](plans/execution-workflow.md) for gates.
+
+B2-01 is documentation-only governance work, separate from product checkpoint
+progress. It adds the two navigation files and reconciles current summaries;
+canonical tasks, accepted plans and historical evidence remain unchanged.
+Independent review/human acceptance remain pending; edits stay unstaged.
+B2-01 offline documentation/Git QA: PASS / exit 0. Six authorized paths only;
+101 local file/section links resolve; UTF-8, final newlines, fences and whitespace
+checked. Historical candidate/Phase 1A/older handoff bodies, workflow setup evidence
+and roadmap phase coverage are byte-preserved. Taskboard/ExecPlan/ADRs unchanged;
+branch/HEAD/commit count/remotes unchanged and index empty. Initial diff whitespace
+failure on newly added CRLF lines was corrected without changing historical bytes;
+final git diff --check and cached check PASS. Contradiction search reviewed:
+remaining pending-root/old Git/failure wording is explicitly historical.
+Application tests/full runner, database, CI and network checks SKIPPED by scope.
+No later B2 work or product acceptance is implied. Next action: independent B2-01
+review; no commit or publication authorized.
+
+## Historical clean publication candidate context — 2026-10-13
+
+The following candidate-stage observations are preserved verbatim. Their pending
+root-commit wording was true then and is superseded by the current provenance above.
 
 This file is carried into an ordinary, uncommitted publication candidate; no
 new Git repository or root commit exists yet. The 26-dirty-path observation in
@@ -18,7 +60,11 @@ H4-R changes only candidate test-target safety and publication context. Its
 offline evidence does not reapprove M2, satisfy S1 typing, or authorize Git/CI.
 SECURITY HOLD remains active. See the [ExecPlan context](plans/checkpoint-4.2b.md#candidate-context-and-supersession--2026-10-13).
 
-## CURRENT — execution handoff
+## Historical execution handoff — 2026-10-12
+
+The following Phase 1A snapshot is retained, including its then-uncommitted source
+and delivery wording. Current Git is described above; product selection and gates
+must be checked in the canonical taskboard.
 
 Recorded **2026-10-12** (Asia/Bangkok): Phase 1A **manual Linux S1 typing
 workflow draft authored**, static QA PASS / exit 0; human review PENDING. No CI executed.

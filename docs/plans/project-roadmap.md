@@ -6,6 +6,13 @@ setup accepted by maintainer Decision A. This is a derived project-wide index of
 authorization to implement pending work. Resume through the
 [execution workflow](execution-workflow.md) and [current handoff](../current.md).
 
+B2-01 reconciliation (2026-10-15): use the
+[canonical repository provenance](../current.md#current--canonical-repository-and-b2-01)
+for current Git and [taskboard](checkpoint-4.2b-tasks.md) for task state. Legacy
+commits and the setup/M2 observations below are historical evidence, not ancestry
+of the clean root commit or current test/DB authority. Agent navigation lives in
+[project_context.md](../agent/project_context.md); it adds no roadmap authority.
+
 ## Sources, baseline and status rules
 
 Design authority: [Architecture](../architecture.md),
@@ -16,7 +23,8 @@ Design authority: [Architecture](../architecture.md),
 [validation concurrency ADR](../adr/0001-validation-invocation-concurrency.md).
 The latter is validation-specific; it is not a future distributed execution design.
 
-Observed Git: master, `1dda49138d46a8722284f09bf9f3560de55fee68`, empty index;
+Historical setup/M2 snapshot: observed Git was master,
+`1dda49138d46a8722284f09bf9f3560de55fee68`, empty index;
 ten prior changed paths, including uncommitted M1 and its two handoff documents.
 Runtime inspection finds Dataset/Version, PluginRegistration, QualityGatePolicy,
 Workflow/ValidationResult and pure preprocessing contracts. Model Lifecycle,
@@ -169,10 +177,12 @@ are **TBD / REQUIRES PLANNING**, not invented as 4.3/5/etc.
 - Status/evidence: checkpoint IN_PROGRESS. M1 APPROVED by actual Decision B for eight
   unchanged fingerprints; all M2-001–M2-008 DONE, M2 formally APPROVED on
   2026-10-11 for the exact verified contents. Checkpoint 4.2B NOT YET APPROVED.
-  Remaining tasks pending; M3 BLOCKED by Q2. Eight prior M1 code/test edits remain
-  uncommitted and protected; disposable M2-007 conditional cleanup complete.
-  Latest M2-008 grant covers only existing ai_lifecycle_m2_test verification;
-  development and deleted disposable targets remain protected.
+  M3 overall BLOCKED / NOT APPROVED: Gate A conditionally accepted, B/C unsatisfied,
+  S1 typing/review unresolved and later slices unauthorized. The earlier M2 handoff
+  recorded eight uncommitted M1 edits and completed disposable M2-007 cleanup;
+  those are historical observations, superseded for Git by the canonical migration.
+  Historical M2-008 authority covered only ai_lifecycle_m2_test verification;
+  it is not current DB permission.
 - Completion criteria: [ExecPlan DoD](checkpoint-4.2b.md#acceptance-criteria-and-definition-of-done);
   optional no-op, exact pins, legal operation transitions, one official successful
   artifact, no failed artifact, D1 publication before atomic DB completion.
@@ -180,12 +190,14 @@ are **TBD / REQUIRES PLANNING**, not invented as 4.3/5/etc.
   belongs to 4.2A. M2-007 migration qualification/conditional cleanup PASS.
   M2-008 corrected standard runner all 11 checks PASS / exit 0: 485 passed/
   1 expected destructive-case skip (54.59s), static checks, exact b62 identity/parity,
-  owned cleanup PASS; architecture NONE retained. M3/M4 remain pending.
+  owned cleanup PASS; architecture NONE retained. M3 S1 is partially implemented
+  but BLOCKED; M4 remains pending. These are recorded results, not fresh checks.
 - Human gates: M1 and setup accepted; conditional exact test-target authority recorded,
   preparation/M2-003–M2-007 scoped checks PASS. M2-008 target grant received;
   exact runner correction/repeat authorized and completed PASS;
-  formal M2 acceptance recorded 2026-10-11. Remaining gates: Q2 supported
-  protocol approval; each later milestone authorization and final acceptance.
+  formal M2 acceptance recorded 2026-10-11. Q2 Gate A subsequently accepted
+  conditionally; remaining gates include B/C, S1 typing/review, each later slice's
+  authorization and final acceptance.
   [Taskboard](checkpoint-4.2b-tasks.md) is canonical for atomic states.
 - ExecPlan: [checkpoint-4.2b.md](checkpoint-4.2b.md). Unresolved: Windows publication
   BLOCKED/DEFERRED under verdict C; deployment OS/filesystem UNDECIDED; M4 malformed
@@ -227,10 +239,13 @@ authority; no future phase is marked complete because a directory or DTO exists.
   PLANNING. Health-only API and empty CLI are observed. Assign checkpoint IDs and
   ExecPlans later; coordinate owners' public interfaces, auth, terminal/failure
   semantics and integration/E2E checks. Phase XIII acceptance must include them.
-- §§61–63: deterministic fake fixture exists but complete seed/setup lifecycle demo
-  and CI jobs are not observed. No .github directory was found; scripts/verify.ps1
-  is a local runner, not proof of CI. Seed scope/CI provider/jobs and exact DB targets
-  remain TBD; core fake-demo, integration and clean-clone verification are required.
+- §§61–63: deterministic fake fixture exists; complete seed/setup lifecycle demo
+  remains pending. At the 2026-10-10 setup no .github directory was found.
+  The later [manual Linux S1 typing draft](../../.github/workflows/ci.yml) exists;
+  [Phase 1A](checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12)
+  records static QA only, no CI execution. scripts/verify.ps1 remains a local
+  runner. Broader CI, core fake-demo, integration and clean-clone verification
+  remain future work; exact execution/DB permission is still required.
 - Agent Workflow Foundation at 2b2bbef is a committed support deliverable, not a new
   product checkpoint ID. This documentation setup extends its links/task tracking;
   no application or automation has been added.
@@ -256,11 +271,17 @@ OS/filesystem UNDECIDED, Windows publication DEFERRED.
 M1/M2 APPROVED; M2-001–M2-008 DONE; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
 M3 overall BLOCKED / NOT APPROVED; M4/M5 unchanged. Actual 2026-10-12 plan acceptance
 and bounded S1 grant make M3-001 DONE for decomposition and append M3-003 only.
-[M3-003 S1 partial implementation](checkpoint-4.2b.md#m3-003-s1-execution-and-review-handoff--2026-10-12)
-is BLOCKED: required mypy Application Control error, one unit guard setup failure
-and test Ruff findings; no readiness/acceptance. Existing M3-002 TODO, S2–S8
-PENDING/unauthorized. STOP for permitted tool environment and bounded S1 remediation/
-reverification decision. No qualification, probe, DB, other implementation or Git write follows.
+[Initial S1 evidence](checkpoint-4.2b.md#m3-003-s1-execution-and-review-handoff--2026-10-12)
+recorded mypy Application Control failure, a unit guard-setup failure and Ruff
+findings. The [subsequent remediation](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12)
+resolved test/Ruff findings (190 tests and Ruff PASS); mypy 2.4.0 returned INTERNAL
+ERROR, cause unverified. M3-003 remains BLOCKED, no readiness/acceptance. M3-002
+TODO; S2–S8 PENDING/unauthorized. Next gate is review of the authored Phase 1A
+Linux typing draft, with separate delivery/dispatch permission still required.
+The current test-only [database target guard](../../tests/integration/database_target_guard.py)
+is present; earlier unit import-guard findings are distinct from DB admission.
+No new runtime check or current DB safety PASS is claimed. SECURITY HOLD ACTIVE;
+no publication, qualification, probe, DB, implementation or Git write follows.
 See the [recording QA and handoff](checkpoint-4.2b.md#q2-003-gate-a-acceptance-handoff--recorded-2026-10-12).
 
 Seven delivery checkpoint records and thirteen phase-coverage rows remain distinct
