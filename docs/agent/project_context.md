@@ -56,6 +56,12 @@ defines selection, transitions and review/approval gates. Skills guide scoped
 work; they grant no authority. Implementation, verification, independent review,
 human acceptance and commit are distinct.
 
+Apply the [task execution contract](task_execution_contract.md) for resolution,
+authorization and completion, the [independent review contract](review_contract.md)
+for review/remediation, and the [review storage convention](../reviews/README.md)
+for authorized evidence records. These define how to work; they do not override
+canonical task state or the authority hierarchy above.
+
 The [verification runner](../../scripts/verify.ps1) is the local code verification
 entrypoint; [.agent/PLANS.md](../../.agent/PLANS.md#standard-verification-runner)
 defines invocation and exact database permission/guard requirements. Run only
@@ -74,6 +80,6 @@ Future interaction invariant: accept natural-language Vietnamese or English;
 Vietnamese does not require a special command syntax. “Làm M3-002.” routes to that
 task's actual prerequisites and authority; “Tiếp tục phần đang làm dở.” routes
 through current_stage.md to canonical selection and partial-work evidence.
-Ambiguity or a missing gate must be resolved, not guessed. B2-01 supplies navigation
-only; automated resolution, review records/handoff and state regeneration belong
-to later B2 phases.
+Ambiguity or a missing gate must be resolved, not guessed. B2-01 supplies navigation;
+B2-02 defines execution/review contracts and review storage conventions. Automated
+resolution, handoff, validation and state regeneration remain later B2 work.

@@ -1,7 +1,7 @@
 # Current stage — convenience pointer
 
 **DERIVED / NON-AUTHORITATIVE. The canonical taskboard and accepted project
-authorities always win.** Refreshed 2026-10-15 for B2-01; verify linked evidence
+authorities always win.** Refreshed 2026-10-15 for B2-02; verify linked evidence
 before resuming. This is not a second taskboard or an execution grant.
 
 ## Product checkpoint
@@ -25,9 +25,17 @@ before resuming. This is not a second taskboard or an execution grant.
 
 ## Agent-governance bootstrap and repository context
 
-B2-01 adds navigation and reconciles summaries; it is separate from product
-milestones and is not a task in the 4.2B board. Documentation authored for
-independent review; human acceptance pending. No later B2 phase is implemented.
+B2-01 navigation is accepted and committed at `dbb8fb4`, per the maintainer's
+B2-02 instruction and observed Git. The B2-01 pending-acceptance prose in
+docs/current.md records its earlier handoff; it is not current bootstrap status.
+B2-02 [execution](task_execution_contract.md) and [review](review_contract.md)
+contracts plus the [review storage convention](../reviews/README.md) are authored;
+independent review and human acceptance remain pending. Offline documentation/Git
+QA on 2026-10-15: PASS / exit 0; seven authorized paths, 80 local links, encoding/
+whitespace/fences and historical-content preservation checked; contradiction
+search inspected. Application/DB/CI/network checks not run by scope. Edits remain
+unstaged; next action is B2-02 independent review. B2 work is separate from product
+milestones; no product state changes or B2-03/B2-04 automation are included.
 
 **SECURITY HOLD ACTIVE; no publication authorized.** The canonical migration/root
 commit is complete; old uncommitted-candidate/legacy-branch statements describe

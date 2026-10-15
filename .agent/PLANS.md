@@ -30,6 +30,13 @@ to this hierarchy; `docs/agent/current_stage.md` is a derived, non-authoritative
 pointer. Specific task/accepted decision authority wins over broad summaries;
 neither navigation file creates task state, a roadmap or permission.
 
+Task resolution/execution must obey the
+[task execution contract](../docs/agent/task_execution_contract.md); independent
+review and remediation must obey the [review contract](../docs/agent/review_contract.md).
+Use the [review storage convention](../docs/reviews/README.md) for authorized
+records. These govern execution/evidence, never override canonical task state,
+and grant no new implementation, state-update, Git or publication authority.
+
 Reference authoritative definitions; do not copy whole documents. When code,
 Git, output, or status documents disagree, record the discrepancy, evidence, and
 resolution needed. A historical checkpoint report is implementation evidence,

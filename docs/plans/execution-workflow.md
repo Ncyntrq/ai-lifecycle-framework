@@ -17,15 +17,18 @@ or new runtime infrastructure is introduced.
 | Active taskboard: [4.2B tasks](checkpoint-4.2b-tasks.md) | Canonical atomic task status, dependencies, scoped authorization records, evidence references and next task |
 | [Current handoff](../current.md) | Short derived pointer to active checkpoint/milestone/task; historical logs are not active authority |
 | [Agent project context](../agent/project_context.md), [current stage](../agent/current_stage.md) | Navigation and derived convenience pointer only; subordinate to canonical tasks/plans/accepted authorities |
+| [Task execution contract](../agent/task_execution_contract.md), [review contract](../agent/review_contract.md), [review records](../reviews/README.md) | B2-02 interpretation, authorization, independent review and evidence conventions within this workflow; no task-state or acceptance authority |
 | Git and executed output | Actual contents, index, revision and observed check outcomes; a commit alone is not human acceptance |
 
 The taskboard refines the ExecPlan; it is not a competing architecture or approval
 source. Do not maintain a second atomic checklist in current.md or the roadmap.
-After each task, update the canonical task first, then derived milestone/roadmap
-rollups when changed, then the handoff pointer. Record detailed check output once
+When task-state/evidence updates are authorized, update the canonical task first,
+then derived milestone/roadmap rollups when changed, then the handoff pointer.
+Record detailed check output once
 in the ExecPlan and link it from the task. If updates are interrupted, reconcile
 these summaries from task evidence and actual files before execution; never infer
-DONE from a checkbox, a chat summary or an unexplained PASS assertion.
+DONE from a checkbox, a chat summary or an unexplained PASS assertion. If required
+recording is outside the grant, report it and stop before the affected transition.
 
 ## Startup and deterministic task selection
 
@@ -52,19 +55,23 @@ DONE from a checkbox, a chat summary or an unexplained PASS assertion.
    Tasks with pending dependencies, planning placeholders or absent permission are
    not executable. Do not skip a blocked task to expand scope. Independent Q2 design
    requires its own explicit authorization and recorded choice of work stream.
-7. Check the authorization ledger and actual human instruction: exact task/milestone
+7. Apply the task contract's resolution classes, then check the authorization ledger
+   and actual human instruction: exact task/milestone
    range, allowed paths/operations, exclusions and remaining approvals. A request
    to "resume" reuses existing authority; it does not accept M1, resolve Q2, grant
    M2 or authorize an unnamed database. If no eligible authorized task exists,
    stop and identify the smallest specific missing decision/permission.
 
-Startup integration needs no change to AGENTS.md or .agent/PLANS.md: their required
-current/ExecPlan reads link here. This is a human-readable protocol, not a claim
+The original startup integration used existing current/ExecPlan reads. B2-02 adds
+contract navigation in .agent/PLANS.md; AGENTS.md remains unchanged.
+This is a human-readable protocol, not a claim
 that a skill, background job or automatic launcher runs it.
 
 ## Execution loop within one authorized milestone
 
-1. Mark the selected task IN_PROGRESS **before** implementation. Record observed
+1. Within authorized canonical-recording scope, mark the selected task IN_PROGRESS
+   **before** implementation; if that required write is excluded, stop and report
+   the missing recording authority. Record observed
    session date, baseline branch/HEAD, affected working-tree hashes or diff identity,
    authorization reference, allowed scope and intended targeted checks. No secrets.
 2. Execute only its approved scope; preserve owner/public-service boundaries,
@@ -86,6 +93,23 @@ that a skill, background job or automatic launcher runs it.
    unsatisfied dependency, critical verification failure, requirement conflict,
    absent DB/destructive-operation authority or the authorized milestone boundary.
    Do not automatically start another milestone. A task list is not blanket consent.
+
+### Independent review, remediation and acceptance
+
+Apply the [task contract's operational stages](../agent/task_execution_contract.md#operational-stages-and-completion)
+inside this loop, without adding board statuses. Implementation produces a bounded
+diff; verification produces executed evidence; required independent review then
+checks both under the [review contract](../agent/review_contract.md). Implementer
+self-review cannot substitute for independent review. Review-only requests remain
+read-only; authorized records follow [docs/reviews](../reviews/README.md).
+
+FAIL leads to authorized in-scope remediation, affected re-verification and
+independent re-review of newly identified contents. The reviewer must confirm
+closure; implementer claims cannot turn FAIL into PASS. Passing review is separate
+from required human acceptance. Only the canonical task's acceptance rules and an
+authorized recording mechanism permit DONE; neither PASS nor human acceptance
+alone bypasses another required gate. Git/publication permissions remain separate.
+B2 governance progress does not advance product tasks.
 
 ## Task status semantics and transitions
 
