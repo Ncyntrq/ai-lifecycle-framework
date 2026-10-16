@@ -5,6 +5,20 @@ authorities always win.** Governance summary refreshed 2026-10-16 for task readi
 verify linked evidence before resuming. This is not a second taskboard or an
 execution grant.
 
+## Publication audit and remediation planning pointer
+
+The 2026-10-16 read-only [publication audit](../reviews/publication-readiness-audit/2026-10-16-r01.md)
+has an immutable FAIL record for main / 4e143bb214953c659ecf931aa96f64f20ced80c1.
+The separate [publication taskboard](../plans/publication-remediation-tasks.md)
+and [ExecPlan](../plans/publication-remediation.md) specify bounded repairs and
+human/verification gates. No remediation implementation is granted or executing;
+this is not product checkpoint state or publication permission.
+
+This additive pointer preserves the original narrative/product section/binding
+below. Stale summaries remain an open AUD-04 / PUB-003 task. See the
+[current audit-recording handoff](../current.md#publication-audit-recording-and-remediation-planning--2026-10-16)
+for the reviewed recording/planning scope. **SECURITY HOLD ACTIVE.**
+
 ## Product checkpoint
 
 - **4.2B — Optional source preprocessing: IN_PROGRESS / NOT YET APPROVED.**

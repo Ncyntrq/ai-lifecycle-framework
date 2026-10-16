@@ -1,5 +1,27 @@
 # Current project state
 
+## Publication audit recording and remediation planning — 2026-10-16
+
+The human authorized recording the completed read-only
+[audit](reviews/publication-readiness-audit/2026-10-16-r01.md) and specifying
+remediation tasks, explicitly excluding fixes, remotes and push. The audit is
+FAIL for readiness at main / 4e143bb214953c659ecf931aa96f64f20ced80c1;
+its full original-subject manifest and executed/omitted checks are immutable.
+
+The separate [publication taskboard](plans/publication-remediation-tasks.md)
+owns this bounded workstream; its [ExecPlan](plans/publication-remediation.md)
+records specification, preservation checks and the next boundary. No task is
+executing or finding closed. Implementation specifications do not grant repair
+authority; license/exposure decisions and final verification retain named gates.
+No 4.2B task/state, exhausted mypy retry or prior acceptance is changed.
+
+This is an additive evidence/navigation handoff only. The prior paragraphs below,
+including stale current-status prose identified by AUD-04, remain unchanged for
+PUB-003; this addition does not claim that finding is fixed. Next: independent
+review of the recording/planning delivery if requested, then separate exact
+task/decision grants. No local Git write, DB/CI/network operation or publication
+is authorized. **SECURITY HOLD ACTIVE; no publication is authorized.**
+
 ## Phase 1A design approval recording — 2026-10-16
 
 The maintainer accepted the Phase 1A Linux S1 typing workflow **design only**
