@@ -25,21 +25,43 @@ before resuming. This is not a second taskboard or an execution grant.
 
 ## Agent-governance bootstrap and repository context
 
-B2-01 navigation and B2-02 execution/review contracts are independently reviewed,
-human-accepted and committed, per the maintainer's B2-03 instruction. Observed Git
-confirms `dbb8fb4` and `7cbd0fd` respectively on `main`. The B2-01 pending-acceptance
-prose in docs/current.md is its earlier handoff, not current bootstrap status.
-B2-02's recorded offline QA (seven paths, 80 links, PASS / exit 0) is historical.
+B2-01/B2-02/B2-03 are independently reviewed, human-accepted and committed per the
+maintainer's B2-04 instruction. Observed history: `dbb8fb4`, `7cbd0fd`, `edaca12`;
+B2-04 baseline `main` / `edaca129b5b0a68a0ff27204c4f686a5e3b8ba83`.
+The [B2-03 independent review](../reviews/governance-B2-03/2026-10-15-r01.md) exists
+and is preserved. The maintainer reports a successful Antigravity fresh-session
+REVIEW routing pilot; broader runtime acceptance is not implied. Older pending
+bootstrap prose and QA counts in handoffs describe their historical snapshots.
 
-B2-03 candidate [routing](task_routing.md) and entrypoint documentation is authored;
-independent review and human acceptance remain pending. Static documentation/Git
-QA on 2026-10-15: PASS / exit 0; six authorized paths, 103 local links (19 section
-anchors), encoding/whitespace/fences and protected historical content checked;
-scenario/contradiction inspection complete. Edits remain unstaged. Next action:
-independent B2-03 review. Application/DB/CI/network checks were not run by scope.
-Static readiness does not prove fresh-session runtime discovery/routing; separate
-Codex/Antigravity pilots remain pending. B2-04 deterministic enforcement is not
-implemented. B2 governance progress changes no product task state.
+B2-04 candidate: offline read-only [checker](../../scripts/check_agent_state.py),
+focused unit tests, source binding and review schema. Local verification environment
+prepared from the locked dev group offline/frozen; no dependency/lock changes.
+Candidate verification on 2026-10-16: targeted pytest 85 passed, one native symlink
+test skipped because Windows denied creation (guard rejection tested separately);
+targeted Ruff and real checker human/JSON modes PASS. The accepted B2-03 six-file
+manifest resolves historically at `edaca129b5b0a68a0ff27204c4f686a5e3b8ba83`.
+Independent review/human acceptance remain pending; next action is independent
+B2-04 review. All deliverable edits remain unstaged. No product state change,
+DB/network work, CI integration or automatic routing/handoff.
+
+The binding below is DERIVED / NON-AUTHORITATIVE. It fingerprints only canonical
+sources used by the product-state assertions above, using raw-byte SHA-256.
+Any change makes the pointer stale; refresh only after authorized canonical review.
+
+<!-- agent-current-stage-binding:v1
+{
+  "sources": [
+    {
+      "path": "docs/plans/checkpoint-4.2b-tasks.md",
+      "sha256": "c4932c5f5f86489a06bd3397efff49f1cb36b42bf17986e1c6d9eb0bf62cf3a5"
+    },
+    {
+      "path": "docs/plans/checkpoint-4.2b.md",
+      "sha256": "ce48f06b15d4fe193c264d26ea89b567d9d227dfb7ee52c3404bf76b71aff38f"
+    }
+  ]
+}
+-->
 
 **SECURITY HOLD ACTIVE; no publication authorized.** The canonical migration/root
 commit is complete; old uncommitted-candidate/legacy-branch statements describe

@@ -33,10 +33,16 @@ recording is outside the grant, report it and stop before the affected transitio
 ## Startup and deterministic task selection
 
 Natural-language Vietnamese/English request -> [routing](../agent/task_routing.md)
--> canonical task resolution -> [execution contract](../agent/task_execution_contract.md)
+-> governance preflight -> canonical task resolution -> [execution contract](../agent/task_execution_contract.md)
 -> relevant skill/context -> the implementation/verification/review gates below.
 Routing is subordinate to canonical task authority; current_stage is only a pointer,
 and short prompts bypass no permission gate. This extends the existing workflow.
+
+For substantive implementation/resume/review, first run
+`python scripts/check_agent_state.py` ([checker](../../scripts/check_agent_state.py)).
+Failure blocks reliance on derived governance: inspect canonical evidence and
+report the discrepancy; do not auto-refresh state. PASS is not authorization or
+acceptance. Trivial read-only questions need not run it; canonical authorities win.
 
 1. Read AGENTS.md where supported/discovered and applicable repository instructions;
    start with agent/project_context.md, agent/current_stage.md and task_routing.md.

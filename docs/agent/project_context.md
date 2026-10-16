@@ -65,6 +65,10 @@ for review/remediation, and the [review storage convention](../reviews/README.md
 for authorized evidence records. These define how to work; they do not override
 canonical task state or the authority hierarchy above.
 
+The offline [governance validator](../../scripts/check_agent_state.py) checks source
+drift, review bindings and explicit invariants before substantive work; it grants
+no authorization and never refreshes state automatically.
+
 The [verification runner](../../scripts/verify.ps1) is the local code verification
 entrypoint; [.agent/PLANS.md](../../.agent/PLANS.md#standard-verification-runner)
 defines invocation and exact database permission/guard requirements. Run only

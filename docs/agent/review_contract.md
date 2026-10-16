@@ -114,4 +114,26 @@ binding again at review completion. Store authorized records under the
 [review storage convention](../reviews/README.md); explicitly exclude the review
 record itself from its subject manifest to avoid a self-referential hash. Any
 changed requirements/evidence used by the review must otherwise be included or
-separately identified. B2-02 defines this convention only; no checker is implemented.
+separately identified. Future records use the structured binding below; historical
+accepted records are preserved without retrofit.
+
+## Deterministic review binding
+
+Future records must include exactly one strict-JSON `agent-review-binding:v1`
+HTML comment as specified in the [storage schema](../reviews/README.md#binding-schema-v1).
+The human report remains required. The normative binding is the per-path raw-byte
+manifest; v1 patch hashes are optional, explicitly supplemental and not recomputed.
+A normative patch-only binding is outside v1 support; an unstated generation
+recipe must never be invented. The legacy numbered Markdown/table format used by
+the first accepted B2-03 review remains supported without hard-coded task hashes.
+
+The [offline checker](../../scripts/check_agent_state.py) validates schema, safe
+paths, related local Git base and one complete live or historical subject snapshot.
+A review verdict of FAIL can have valid evidence: checker PASS does not change
+that verdict, prove reviewer independence/claim truth or confer acceptance.
+Recorded Git-state labels describe the review-time snapshot; historical matching
+does not reconstruct or certify the original index. Changed subjects may match a
+later committed snapshot descended from the base; a working-tree mismatch alone
+does not invalidate a historical record. Preserve required index identities in the
+human report when relevant; v1 verifies worktree subject bytes, not separate index
+snapshots. Unsupported bindings fail closed and need an explicit convention update.

@@ -39,6 +39,12 @@ Use the [review storage convention](../docs/reviews/README.md) for authorized
 records. These govern execution/evidence, never override canonical task state,
 and grant no new implementation, state-update, Git or publication authority.
 
+For substantive implementation/resume/review, run the offline, read-only
+[governance checker](../scripts/check_agent_state.py) before relying on derived
+state: `python scripts/check_agent_state.py` (or `--json`). Failure blocks reliance
+on stale/invalid governance, not inspection of canonical evidence. Refreshes need
+their own scope; PASS neither grants permission nor establishes human acceptance.
+
 Reference authoritative definitions; do not copy whole documents. When code,
 Git, output, or status documents disagree, record the discrepancy, evidence, and
 resolution needed. A historical checkpoint report is implementation evidence,

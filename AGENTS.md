@@ -27,6 +27,10 @@ Fresh-session bootstrap for substantive work:
    identify staged/uncommitted user work and files that must remain untouched.
 2. Start with [project context](docs/agent/project_context.md),
    [current stage](docs/agent/current_stage.md) and [task routing](docs/agent/task_routing.md).
+   For substantive implementation/resume/review, run
+   `python scripts/check_agent_state.py` before relying on derived state. A failure
+   blocks that reliance: inspect canonical evidence, report the cause and refresh
+   only with authority. Checker PASS grants no task or operation permission.
    Resolve the requested operation/target from canonical sources, then apply the
    [task execution contract](docs/agent/task_execution_contract.md).
 3. Read the current entry/relevant links in [docs/current.md](docs/current.md), the
@@ -45,6 +49,7 @@ fresh-session discovery/runtime behavior requires separate verification.
 
 For trivial tasks, read only the relevant instructions/context. Git and executed
 checks take precedence over stale status prose; report discrepancies explicitly.
+Trivial read-only questions do not require the governance checker.
 
 ## Planning policy
 

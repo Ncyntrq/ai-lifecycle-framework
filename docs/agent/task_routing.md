@@ -10,10 +10,18 @@ interpretation; the [review contract](review_contract.md) owns independent revie
 ## Routing pipeline
 
 ```text
-User instruction -> requested operation -> target -> canonical authority
+User instruction -> locate governance / requested operation -> governance preflight
+-> canonical target resolution / authority
 -> task-contract classification -> authorization -> relevant context/skill
 -> execute or stop -> applicable verification/review and evidence handoff
 ```
+
+For substantive implementation/resume/review, run
+`python scripts/check_agent_state.py` (or `--json`) from the repository before
+trusting derived state. This [offline read-only checker](../../scripts/check_agent_state.py)
+validates evidence, not permission. On failure, inspect canonical sources and
+report the precise issue; do not rely on stale pointers, self-refresh bindings or
+advance task state. Trivial read-only questions need not run it.
 
 Accept natural-language Vietnamese and English without special syntax or exact
 keywords. Interpret meaning and context, not a keyword-only parser. Separate
@@ -167,6 +175,8 @@ its linked skills. B2-03 establishes static routing readiness only. Fresh-sessio
 runtime acceptance requires separate Codex/Antigravity pilots after independent
 review; no automatic discovery, adapter or handoff is claimed here.
 
-B2-04 deterministic enforcement is not implemented. No parser, checker, permission
-engine, CI enforcement, automatic state regeneration or product work follows from
-this document.
+B2-04 adds bounded deterministic evidence checks; it does not implement semantic
+task routing, a permission engine, CI enforcement, automatic state regeneration
+or product work. The maintainer reports a successful Antigravity fresh-session
+REVIEW pilot for B2-03; that scoped result does not establish every tool/operation's
+discovery behavior or automatic handoff.
