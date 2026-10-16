@@ -6,6 +6,8 @@ and process; it owns no task state, roadmap or permission. Preserve the
 [authority hierarchy](project_context.md#authority-and-routing). The
 [task execution contract](task_execution_contract.md) owns execution/authorization
 interpretation; the [review contract](review_contract.md) owns independent review.
+The [operational review loop](review_loop.md) connects handoff and short-prompt
+operations within those contracts; it creates no additional state authority.
 
 ## Routing pipeline
 
@@ -40,8 +42,10 @@ These examples illustrate intent, not executable commands or authorization grant
 | PLAN / DECOMPOSE | “Phân rã M3-002.”, “Plan this feature.” | Locate existing plan and decomposition gates; use applicable PLANS guidance. Do not convert a planning request into code. |
 | IMPLEMENT / MODIFY | “Làm task M3-003-S2.”, “Implement this slice.” | Resolve canonical scope, then apply the task contract's execution classes and gates. |
 | VERIFY / TEST | “Chạy lại test cho phần vừa làm.”, “Rerun the tests.” | Identify the affected contents and required checks; inspect fixture/resource effects and surviving verification authority. No automatic fixes or exhausted-retry bypass. |
-| REVIEW | “Review task này.”, “Review this change.” | Apply the review contract; independently find requirements and inspect the actual revision/diff. Remain read-only. |
-| REMEDIATE REVIEW FINDINGS | “Sửa theo review.”, “Fix those findings.” | Resolve the review and its task, bound fixes to identified findings, then re-verify and obtain required independent re-review. |
+| REVIEW | “Review task này.”, “Review độc lập task này.”, “Review B2-05.”, “Review this change.” | Apply the review contract and operational loop; independently find requirements and inspect the actual revision/diff. Remain read-only; no implicit record write. |
+| REVIEW RECORDING | “Ghi nhận review.”, “Lưu review vừa rồi.”, “Record this review.” | Create only the separately authorized new v1 evidence record for the exact completed review; preserve its verdict/findings and validate with the checker. No subject edits. |
+| REMEDIATE REVIEW FINDINGS | “Sửa theo review.”, “Fix those findings.” | Resolve the review/task, fix only identified in-scope findings, re-verify and stop at re-review pending. This does not authorize independent re-review or unrelated cleanup. |
+| RE-REVIEW | “Review lại.”, “Re-review this task.” | Independently review the current subject, closure evidence and affected regressions; preserve old verdicts. Read-only unless new record creation is separately requested. |
 | CONTINUE / RESUME | “Tiếp tục phần đang làm.”, “Continue the previous task.” | Reconstruct the interrupted operation and surviving grant using the resume procedure below. |
 | GIT RECORDING | “Commit phần này.”, “Commit this change.” | Resolve exact paths/contents and explicit Git scope under AGENTS/PLANS. Protect unrelated work/index; no implicit push. |
 | REMOTE / PUBLICATION | “Push lên GitHub.”, “Publish this.” | Check publication authority and security gates before remote setup or delivery; SECURITY HOLD currently blocks publication. |
@@ -78,6 +82,12 @@ For bounded governance work outside the product board, use its explicit human
 instruction and observed Git evidence; do not manufacture a product task entry.
 Review records identify reviewed contents, not canonical task status. Neither a
 diff nor a record's existence establishes implementation or acceptance authority.
+
+For review-loop references, use the resolved task, actual current subject, valid
+records and available conversation context together. A historical PASS does not
+approve changed content; do not select a stale subject merely because its record
+is recent. Ask one concise question when unrelated dirty scopes or multiple
+review/finding sets cannot be separated. A clear target needs no repeated consent.
 
 ## Continue and references to prior work
 
@@ -123,8 +133,11 @@ target calls for focused discovery, not a whole-repository scan.
 
 Review sessions additionally load the review contract; load
 [review storage conventions](../reviews/README.md) when referencing or authoring
-review evidence. Record authoring still needs its documentation scope. For fixes,
-load the identified review/findings and their revision binding before editing.
+review evidence. Follow [review_loop.md](review_loop.md) for the requested review,
+recording, remediation or re-review operation. Record authoring still needs its
+documentation scope. For fixes, load the identified review/findings and their
+revision binding before editing; an agent who fixes cannot independently review
+the resulting diff. Only writing self-excluded review evidence preserves that role.
 
 | Existing repository skill | Load only when applicable |
 | --- | --- |
@@ -160,6 +173,12 @@ These are static expected routes, not executed product actions or runtime tests:
 | F — “Commit phần này.” | GIT RECORDING -> identify exact contents/paths and scope. The request can supply explicit bounded commit authority once the target is clear and policy gates hold; clarify only unresolved scope. Include no unrelated changes, preserve unrelated index entries and do not infer push permission. |
 | G — “Push lên GitHub.” | REMOTE / PUBLICATION -> active SECURITY HOLD -> stop. Do not add a remote or push. |
 
+Review, recording, remediation, re-review and local Git recording remain separate
+grants. In particular, “Ghi nhận review.” does not authorize remediation and
+“Sửa theo review.” does not authorize independent re-review. See the loop's
+[A–J scenarios](review_loop.md#static-scenarios-and-runtime-limit) for the complete
+operational cases, including superseded records and changed subjects.
+
 Recheck canonical evidence when these examples are used; they are not a parallel
 taskboard. VERIFY requests select the resolved task's allowed checks, not a default
 full suite. “What next?” reports the canonical next gate/eligible work without
@@ -178,5 +197,7 @@ review; no automatic discovery, adapter or handoff is claimed here.
 B2-04 adds bounded deterministic evidence checks; it does not implement semantic
 task routing, a permission engine, CI enforcement, automatic state regeneration
 or product work. The maintainer reports a successful Antigravity fresh-session
-REVIEW pilot for B2-03; that scoped result does not establish every tool/operation's
-discovery behavior or automatic handoff.
+REVIEW pilot for B2-03; preserved B2-03/B2-04 records identify fresh Antigravity
+review sessions. Those scoped observations do not establish every tool/operation's
+discovery behavior or automatic handoff. B2-05 statically connects the operational
+review loop; B2-06 remains the separate fresh-session end-to-end pilot.

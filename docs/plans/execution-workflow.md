@@ -18,6 +18,7 @@ or new runtime infrastructure is introduced.
 | [Current handoff](../current.md) | Short derived pointer to active checkpoint/milestone/task; historical logs are not active authority |
 | [Agent project context](../agent/project_context.md), [current stage](../agent/current_stage.md) | Navigation and derived convenience pointer only; subordinate to canonical tasks/plans/accepted authorities |
 | [Task execution contract](../agent/task_execution_contract.md), [review contract](../agent/review_contract.md), [review records](../reviews/README.md) | B2-02 interpretation, authorization, independent review and evidence conventions within this workflow; no task-state or acceptance authority |
+| [Operational review loop](../agent/review_loop.md) | B2-05 process guidance connecting those contracts through repository evidence; no separate handoff state or authority |
 | Git and executed output | Actual contents, index, revision and observed check outcomes; a commit alone is not human acceptance |
 
 The taskboard refines the ExecPlan; it is not a competing architecture or approval
@@ -117,6 +118,16 @@ checks both under the [review contract](../agent/review_contract.md). Implemente
 self-review cannot substitute for independent review. Review-only requests remain
 read-only; authorized records follow [docs/reviews](../reviews/README.md).
 
+Use the [operational review loop](../agent/review_loop.md) at these same gates:
+the implementer leaves discoverable task/base/diff/verification evidence in
+existing authorized locations; a fresh reviewer resolves it independently.
+“Review task này.” requests read-only review; “Ghi nhận review.” separately requests
+only a new bound v1 record and checker validation. “Sửa theo review.” requests
+bounded fixes and re-verification, stopping for “Review lại.” by an independent
+reviewer. If the reviewer fixes the subject, another reviewer must review it;
+merely writing the self-excluded record does not change the reviewer's role.
+Preserve old records and never apply an old PASS to changed contents.
+
 FAIL leads to authorized in-scope remediation, affected re-verification and
 independent re-review of newly identified contents. The reviewer must confirm
 closure; implementer claims cannot turn FAIL into PASS. Passing review is separate
@@ -124,6 +135,14 @@ from required human acceptance. Only the canonical task's acceptance rules and a
 authorized recording mechanism permit DONE; neither PASS nor human acceptance
 alone bypasses another required gate. Git/publication permissions remain separate.
 B2 governance progress does not advance product tasks.
+
+“Commit phần này.” requests bounded local Git recording only after applicable
+task/review/acceptance requirements and final validation. Resolve exact contents,
+protect unrelated work/index and clarify materially mixed scopes once. Do not
+require independent review for commits whose canonical policy does not require it.
+Commit authority does not authorize remote setup, push or publication; SECURITY
+HOLD remains ACTIVE. These operational phases introduce no new taskboard status,
+mutable handoff registry or automatic communication between external agents.
 
 ## Task status semantics and transitions
 

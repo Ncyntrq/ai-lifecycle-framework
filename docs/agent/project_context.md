@@ -65,6 +65,10 @@ for review/remediation, and the [review storage convention](../reviews/README.md
 for authorized evidence records. These define how to work; they do not override
 canonical task state or the authority hierarchy above.
 
+The [operational review loop](review_loop.md) connects these contracts to repository
+handoff, separate review recording, bounded remediation and independent re-review.
+It is process guidance only; Git recording and publication remain separate.
+
 The offline [governance validator](../../scripts/check_agent_state.py) checks source
 drift, review bindings and explicit invariants before substantive work; it grants
 no authorization and never refreshes state automatically.
@@ -88,5 +92,7 @@ Vietnamese does not require a special command syntax. “Làm M3-002.” routes 
 task's actual prerequisites and authority; “Tiếp tục phần đang làm dở.” routes
 through current_stage.md to canonical selection and partial-work evidence.
 Ambiguity or a missing gate must be resolved, not guessed. B2-01 supplies navigation;
-B2-02 defines execution/review contracts and review storage conventions. Automated
-resolution, handoff, validation and state regeneration remain later B2 work.
+B2-02 defines execution/review contracts and review storage conventions. B2-04's
+deterministic validation is operational; B2-05 documents the review loop. Automated
+external-agent handoff and state regeneration are not implemented; full fresh-session
+end-to-end behavior remains the separate B2-06 pilot.

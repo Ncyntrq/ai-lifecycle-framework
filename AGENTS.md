@@ -40,6 +40,11 @@ Fresh-session bootstrap for substantive work:
    read-only unless separately authorized. current_stage is a derived pointer and
    review records are evidence; neither owns canonical task state.
 
+Route “Review task này.”, “Ghi nhận review.”, “Sửa theo review.”, “Review lại.” and
+“Commit phần này.” (or English equivalents) through task_routing.md and the
+[operational review loop](docs/agent/review_loop.md). Review, record creation,
+remediation, independent re-review and Git recording are distinct operations.
+
 Do not ask for context the repository already contains or scan the whole repository
 before resolving the task. Proceed with clearly authorized bounded work; stop at
 the task contract's gates. Git commit, remote publication, destructive and

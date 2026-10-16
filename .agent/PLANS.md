@@ -39,6 +39,10 @@ Use the [review storage convention](../docs/reviews/README.md) for authorized
 records. These govern execution/evidence, never override canonical task state,
 and grant no new implementation, state-update, Git or publication authority.
 
+Use the [operational review loop](../docs/agent/review_loop.md) for repository-native
+handoff and short-prompt review, recording, remediation, re-review and commit
+sequencing within the existing workflow; it adds no state or permission authority.
+
 For substantive implementation/resume/review, run the offline, read-only
 [governance checker](../scripts/check_agent_state.py) before relying on derived
 state: `python scripts/check_agent_state.py` (or `--json`). Failure blocks reliance

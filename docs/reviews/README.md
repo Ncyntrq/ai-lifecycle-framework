@@ -47,6 +47,13 @@ a record needs authorized documentation scope. An authorized recorder may transc
 an actual external review with its source/identity, without claiming to be its
 reviewer or changing its verdict.
 
+“Ghi nhận review.” / “Record this review.” authorizes only the new evidence file;
+follow the [operational recording steps](../agent/review_loop.md#record-a-completed-review),
+including post-write checker validation. New records use schema v1 and become
+immutable once finalized. Re-review recording needs its own authorization and a
+new record; preserve previous records and link superseded scope/findings. No
+mutable “latest” pointer is required. Recording grants no subject-fix authority.
+
 Review records are evidence, **not canonical task status or acceptance authority**.
 PASS does not mark a task DONE or imply human approval. The canonical taskboard
 may link a real record through an authorized evidence update; the record itself

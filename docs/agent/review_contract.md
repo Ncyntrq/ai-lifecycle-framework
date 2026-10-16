@@ -5,6 +5,8 @@ and [task execution contract](task_execution_contract.md). It defines review
 behavior, not product task state or human acceptance. The
 [canonical hierarchy](project_context.md#authority-and-routing) is unchanged.
 This is agent-governance review, distinct from the product's Human Review module.
+Use the [operational review loop](review_loop.md) for short-prompt sequencing and
+handoff; this contract continues to govern review behavior and revision binding.
 
 ## Independence and scope
 
@@ -92,6 +94,10 @@ review. That reviewer becomes an implementer for the changed scope; another
 independent reviewer must review it when independence is required. Any later
 content change invalidates review coverage of affected content until re-reviewed;
 preserve prior verdicts as evidence of their original snapshots.
+
+Writing only the self-excluded review record after a completed read-only review,
+under separate recording authority, does not modify the reviewed subject or make
+its reviewer an implementer. Re-review records use new files; preserve predecessors.
 
 ## Revision and diff binding
 
