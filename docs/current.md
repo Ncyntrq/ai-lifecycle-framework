@@ -1,5 +1,58 @@
 # Current project state
 
+## Task readiness remediation — 2026-10-16
+
+Current governance handoff; the B2-01 CURRENT heading below is preserved historical
+provenance. Product state remains owned by the unchanged taskboard and ExecPlan.
+
+The explicit systemic Task Execution Readiness request authorizes documentation
+contracts/routing, navigation reconciliation and a B2-06 specification, with no
+product edits, checker edits, existing-record edits, network/DB/CI, staging or
+commit. Preflight matched `main` / `403c66c642ac5f3b7d270bcebaee18b6842a1199`,
+clean worktree/index, no remotes and SECURITY HOLD ACTIVE; governance checker PASS.
+
+Implemented: shared [eight-element Definition of Ready](agent/task_execution_contract.md#definition-of-ready),
+zero-edit stop for unready implementation requests, separate planning intent and
+roadmap-next versus executable-next guidance. No new task state or database.
+The [B2-06 specification](plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot)
+uses the existing planning layer and defines actual fresh-session evidence and
+separate review/recording/acceptance/Git gates. Pilot execution is not part of this
+remediation. The [derived pointer](agent/current_stage.md) now reflects B2-05's
+committed implementation and recorded independent PASS; explicit human acceptance
+is not inferred from either fact. Its product section/binding remain unchanged.
+
+Offline validation, 2026-10-16: both governance checker modes PASS / exit 0;
+B2-03/B2-04/B2-05 bind to their historical commits. Existing LEGACY_FORMAT and
+SUPPLEMENTAL_PATCH warnings remain (supplemental patch bytes are not verified).
+The first post-edit run caught replacement of a checker-required literal routing
+sentence and CRLF whitespace in the inserted handoff; both were corrected without
+changing the checker or historical handoff bytes. Final Git whitespace checks for
+working tree and index PASS / exit 0.
+
+Read-only Python stdlib QA via stdin: PASS / exit 0 for nine UTF-8 Markdown files,
+final newlines/fences, 179 local links and 48 anchors. Nine protected files (checker,
+product taskboard/ExecPlan, all existing review records/convention and accepted
+ADRs) are raw-byte identical to HEAD. Product section/source binding, historical
+handoff and workflow status/history tail are preserved. Exact nine-path scope,
+no new files, empty index, unchanged branch/full HEAD/remotes and active hold
+confirmed. Static compatibility inspection distinguishes M3-002 placeholder,
+M3-003 S1 specified but blocked, B2-05 committed/reviewed implementation, and
+B2-06 previously spec-incomplete, now specified but awaiting remediation closure.
+An otherwise eligible B2-06 becomes executable only with its actual pilot grant.
+These are document/scenario checks, not executed fresh-session pilot results.
+Application/full runner, DB, network and CI: SKIPPED by explicit scope.
+
+Implementation and offline validation are complete. Independent review and human
+acceptance of this remediation are pending; all edits remain unstaged and no commit
+is authorized. Next action: independent review of this diff. B2-06 requires accepted, committed remediation before its own
+fresh-session request. Later authorized Git recording can preserve the actual human
+acceptance, reviewed scope and record reference in its commit message, making the
+prerequisite resolvable without changing files bound by the review manifest.
+
+Deferred hardening: evaluate deterministic readiness validation only after the
+contract/evidence convention is reviewed; the checker currently proves integrity,
+not semantic readiness. No parser or automated agent-discovery claim is introduced.
+
 ## CURRENT — canonical repository and B2-01
 
 Recorded **2026-10-15** (Asia/Bangkok). Canonical working repository:

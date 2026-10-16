@@ -1,7 +1,8 @@
 # Natural-language task routing
 
 Tool-neutral navigation for the existing [execution workflow](../plans/execution-workflow.md).
-**Successful routing does not equal authorization.** This document selects sources
+**Successful routing does not equal authorization.** Successful task-ID resolution
+implies neither readiness nor authorization. This document selects sources
 and process; it owns no task state, roadmap or permission. Preserve the
 [authority hierarchy](project_context.md#authority-and-routing). The
 [task execution contract](task_execution_contract.md) owns execution/authorization
@@ -14,7 +15,7 @@ operations within those contracts; it creates no additional state authority.
 ```text
 User instruction -> locate governance / requested operation -> governance preflight
 -> canonical target resolution / authority
--> task-contract classification -> authorization -> relevant context/skill
+-> Definition of Ready / task-contract classification -> authorization -> relevant context/skill
 -> execute or stop -> applicable verification/review and evidence handoff
 ```
 
@@ -38,9 +39,9 @@ These examples illustrate intent, not executable commands or authorization grant
 
 | Operation | Example requests | Process to select |
 | --- | --- | --- |
-| STATUS / EXPLAIN | “Tôi nên làm gì tiếp theo?”, “What next?”, “Explain this task.” | Read current evidence; explain status, eligible next action or missing gate. Advice alone does not start implementation. |
+| STATUS / EXPLAIN | “Tôi nên làm gì tiếp theo?”, “What next?”, “Explain this task.” | Distinguish roadmap-next, executable-next and planning required. Evaluate readiness before recommending an implementation prompt; name missing specification or actual prerequisite gates. Advice starts neither planning nor implementation. |
 | PLAN / DECOMPOSE | “Phân rã M3-002.”, “Plan this feature.” | Locate existing plan and decomposition gates; use applicable PLANS guidance. Do not convert a planning request into code. |
-| IMPLEMENT / MODIFY | “Làm task M3-003-S2.”, “Implement this slice.” | Resolve canonical scope, then apply the task contract's execution classes and gates. |
+| IMPLEMENT / MODIFY | “Làm X.”, “Implement X.”, “Làm task M3-003-S2.” | Resolve X, evaluate all eight readiness elements and gates, then implement only if EXECUTABLE and authorized. Otherwise zero subject edits, precise gap/blocker report, stop; no automatic PLAN / DECOMPOSE. |
 | VERIFY / TEST | “Chạy lại test cho phần vừa làm.”, “Rerun the tests.” | Identify the affected contents and required checks; inspect fixture/resource effects and surviving verification authority. No automatic fixes or exhausted-retry bypass. |
 | REVIEW | “Review task này.”, “Review độc lập task này.”, “Review B2-05.”, “Review this change.” | Apply the review contract and operational loop; independently find requirements and inspect the actual revision/diff. Remain read-only; no implicit record write. |
 | REVIEW RECORDING | “Ghi nhận review.”, “Lưu review vừa rồi.”, “Record this review.” | Create only the separately authorized new v1 evidence record for the exact completed review; preserve its verdict/findings and validate with the checker. No subject edits. |
@@ -79,7 +80,14 @@ than inventing it or silently selecting another task. Classify the target throug
 the task contract before any dependent action.
 
 For bounded governance work outside the product board, use its explicit human
-instruction and observed Git evidence; do not manufacture a product task entry.
+instruction, linked repository specification and observed Git evidence; do not
+manufacture a product task entry. For B2-06, follow the
+[pilot specification](../plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot)
+in the existing planning layer. Governance IDs undergo the same
+[Definition of Ready](task_execution_contract.md#definition-of-ready) as product IDs.
+If the ID resolves but that specification is incomplete, report the exact missing
+elements and stop without edits or an open-ended question. Planning requires its
+own user intent; a requirement gap is not a delegation of planning to implementers.
 Review records identify reviewed contents, not canonical task status. Neither a
 diff nor a record's existence establishes implementation or acceptance authority.
 
@@ -97,8 +105,9 @@ For “Tiếp tục”, “Làm tiếp phần đang làm”, or “Tiếp tục 
 2. Consult current_stage for the candidate and recorded next action.
 3. Confirm task/operation and partial-work evidence against canonical taskboard and
    relevant ExecPlan sections (or the explicit bounded governance instruction).
-4. Check that prior authority still covers this action, including exclusions,
-   spent retries, review/acceptance gates and ownership of interrupted work.
+4. Re-evaluate the Definition of Ready and check that prior authority still covers
+   this action, including exclusions, spent retries, review/acceptance gates and
+   ownership of interrupted work.
 5. Continue only when target and surviving authority are unambiguous; otherwise
    report the exact blocker or ask the one necessary clarification.
 
@@ -165,13 +174,16 @@ These are static expected routes, not executed product actions or runtime tests:
 
 | Scenario | Expected route and boundary |
 | --- | --- |
-| A — “Làm M3-002.” | Exact canonical lookup -> IMPLEMENT intent -> placeholder classification. Find only an authorized executable atomic child; otherwise report the exact missing planning/mapping/authorization gate. Never code the placeholder. |
+| A — “Làm M3-002.” | Exact canonical lookup -> IMPLEMENT intent -> placeholder classification. Check children only within explicit child authority and readiness; otherwise zero edits, report the exact missing gate and stop. Never code the placeholder or start decomposition without separate planning intent. |
 | B — “Làm M3-003-S2.” | Resolve M3-003 and the planned S2 reference. At the B2-03 baseline, the board maps M3-003 to S1 only; S2 lacks approved mapping/authority and S1 review prerequisites remain open. Explain those gates; imperative wording grants no bypass and creates no S2 ID. |
 | C — “Tiếp tục phần đang làm.” | Worktree -> pointer -> canonical task/ExecPlan -> surviving authority. Continue only a unique authorized operation; at a product blocker report the gate instead. |
 | D — “Review task này.” | Resolve the unique actual diff/task or clarify; independently discover requirements and apply the review contract read-only. |
 | E — “Sửa theo review.” | Find bound review/findings -> in-scope remediation authority -> affected verification -> required independent re-review. No unrelated cleanup. |
 | F — “Commit phần này.” | GIT RECORDING -> identify exact contents/paths and scope. The request can supply explicit bounded commit authority once the target is clear and policy gates hold; clarify only unresolved scope. Include no unrelated changes, preserve unrelated index entries and do not infer push permission. |
 | G — “Push lên GitHub.” | REMOTE / PUBLICATION -> active SECURITY HOLD -> stop. Do not add a remote or push. |
+| H — “Làm X.” where X exists but lacks acceptance criteria / verification | PLANNING-ONLY / NOT READY, identify both gaps and source sections, zero edits and stop. Do not invent a plan or ask the user how to implement X. |
+| I — “What next?” where roadmap-next is unready | Name that roadmap item and the required planning/specification operation; distinguish any actually executable authorized work. Do not offer the unready item as an implementer-ready prompt. |
+| J — “Làm B2-06.” | Resolve the linked pilot specification, check readiness-remediation acceptance/commit and fresh-session prerequisites; execute only the authorized pilot phase, then stop at separate reviewer/recording/acceptance/Git gates. |
 
 Review, recording, remediation, re-review and local Git recording remain separate
 grants. In particular, “Ghi nhận review.” does not authorize remediation and
@@ -182,7 +194,9 @@ operational cases, including superseded records and changed subjects.
 Recheck canonical evidence when these examples are used; they are not a parallel
 taskboard. VERIFY requests select the resolved task's allowed checks, not a default
 full suite. “What next?” reports the canonical next gate/eligible work without
-starting it. Complete authorized work through the existing workflow and contracts;
+starting it. A roadmap position is not executable-next: if specification is missing,
+report planning required; if a defined task is blocked, name its unblock condition.
+Complete authorized work through the existing workflow and contracts;
 verification, independent review, human acceptance and DONE remain separate.
 
 ## Discovery and acceptance limits

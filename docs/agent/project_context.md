@@ -65,6 +65,16 @@ for review/remediation, and the [review storage convention](../reviews/README.md
 for authorized evidence records. These define how to work; they do not override
 canonical task state or the authority hierarchy above.
 
+Task identity does not establish execution readiness. Apply the contract's
+[Definition of Ready](task_execution_contract.md#definition-of-ready) to product
+and governance work before edits. “Làm X” on an unready task means zero subject
+edits, a precise gap report and stop; planning requires separate intent.
+Next-work navigation distinguishes roadmap-next, executable-next and specification
+work required before implementation. The derived current stage stores pointers,
+never full task specifications. The existing planning layer holds the
+[B2-06 pilot specification](../plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot);
+it is separate from canonical product task state and does not grant execution.
+
 The [operational review loop](review_loop.md) connects these contracts to repository
 handoff, separate review recording, bounded remediation and independent re-review.
 It is process guidance only; Git recording and publication remain separate.

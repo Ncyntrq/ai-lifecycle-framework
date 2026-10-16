@@ -24,17 +24,81 @@ execution. TODO, a filename, a plan checkbox or an implementer report is not a g
 
 | Class | Required interpretation and action |
 | --- | --- |
-| EXECUTABLE | All must hold: unique task/slice or bounded scope; actual implementation grant; satisfied canonical prerequisites/dependencies; no blocker for that action; operation within current user authority; scope is not a rollup, acceptance or planning placeholder. Proceed within the grant. |
+| EXECUTABLE | All must hold: unique task/slice or bounded scope; all eight [Definition of Ready](#definition-of-ready) elements resolved; actual implementation grant; satisfied canonical prerequisites/dependencies; no blocker for that action; operation within current user authority; scope is not a rollup, acceptance or planning placeholder. Proceed only within the grant. |
 | PLACEHOLDER / ROLLUP | Never implement the placeholder directly. Locate approved atomic children and select only an explicitly authorized, executable child under the existing selection rule. A rollup request alone grants no child implementation. If none is eligible, report the missing decomposition/mapping, authorization or blocker and stop. |
 | BLOCKED | Cite the blocking evidence and exact unblock condition. Do not assume it away or implement dependent work speculatively. A separate bounded diagnosis/remediation grant may address the blocker while the task remains BLOCKED; it does not authorize normal implementation or advancement. |
-| PLANNING-ONLY | Authorize only the granted decomposition/specification and document checks. Proposed slices and accepted plans do not themselves authorize code, tests outside that scope or canonical task creation. |
+| PLANNING-ONLY | Specification/decomposition is the required next operation, not permission to perform it. Execute only when planning was separately requested, within that grant. Proposed slices and accepted plans do not themselves authorize code, tests outside that scope or canonical task creation. An IMPLEMENT request for an incomplete specification stops without edits. |
 | REVIEW-ONLY | Inspect requirements, actual contents/diff and permitted verification; report under the [review contract](review_contract.md). No implementation fixes or task-state writes. Repository review-record authoring also needs its own documentation scope. |
-| AMBIGUOUS | If canonical evidence cannot uniquely resolve materially different tasks/slices or actions, ask one concise clarification question. Do not choose by guesswork. |
+| AMBIGUOUS | Canonical evidence cannot uniquely resolve materially different tasks/slices, actions or conflicting requirements. Report the exact conflict; ask one concise question only for a decision the repository cannot determine. Do not choose by guesswork or ask an open-ended scope question for a known specification gap. |
 
 Use the workflow's earliest eligible task rule only inside the explicitly granted
 milestone range. An exact task request does not authorize a substitute task. A
 blocked task is not permission to jump to later work. Continue eligible sequential
 work within an existing grant without requesting permission for every atomic step.
+
+## Definition of Ready
+
+Task identity and task execution readiness are separate. An ID, roadmap position,
+TODO label, apparently satisfied dependencies or an implementation verb proves
+neither readiness nor authorization. This rule applies equally to product and
+governance tasks, including bounded tasks outside the product board.
+
+Before subject edits, a fresh implementer must resolve all eight elements from
+the canonical task and its authoritative links, without previous chat history:
+
+| Element | Required evidence |
+| --- | --- |
+| 1. Objective / expected outcome | The observable result and purpose of this task. |
+| 2. Authoritative requirements | Requirements or source links identifying the governing task sections, accepted decisions and applicable contracts. |
+| 3. Change boundary and exclusions | Bounded package/module, directory, subsystem, artifact type or semantic scope, with material exclusions. An exhaustive file list is not universally required; supporting files may be discovered inside this boundary. Honor exact path restrictions where explicitly imposed. |
+| 4. Behavioral invariants / functional requirements | Required behavior, constraints and relevant negative cases; for governance, required agent/operation behavior and role boundaries. |
+| 5. Preconditions, dependencies and authorization boundary | Named prerequisites, blocking conditions, permitted operations and separate grants/gates. Evaluate their current satisfaction and the actual user grant separately. |
+| 6. Acceptance criteria | Observable conditions that distinguish a sufficient result from a partial or incorrect one. |
+| 7. Verification route | Applicable checks, expected outcomes and resource/permission limits, including how required skips or failures affect completion. |
+| 8. Review / completion requirements | Required independent review, human acceptance, evidence location and closure mechanism; Git recording remains separately authorized. |
+
+These elements may be distributed across the canonical task entry, linked
+ExecPlan, accepted ADR, relevant execution contract and repository verification
+conventions. Follow explicit links to relevant sections; a generic roadmap mention
+or an unlinked assumption is insufficient. Do not duplicate shared policy in
+every task. Ordinary implementation choices within these resolved constraints
+remain the implementer's responsibility and do not require new planning approval.
+
+Evaluate readiness using the existing classes, not new canonical statuses:
+
+- A rollup without a directly implementable scope remains PLACEHOLDER / ROLLUP.
+- An identified task requiring specification/decomposition is PLANNING-ONLY;
+  `NOT READY / SPEC_INCOMPLETE` may explain the missing elements.
+- Materially conflicting or non-unique requirements are AMBIGUOUS.
+- A sufficiently specified task with an unmet prerequisite/grant remains BLOCKED
+  for that action. Specification completeness does not clear existing blockers.
+- Completed work is reported as completed with its evidence; it is not reopened
+  by an ID or generic implement verb. Any new change needs a resolved scope/grant.
+
+For “Làm X.” / “Implement X.”: resolve X, evaluate all eight elements and existing
+gates, then implement only if EXECUTABLE and authorized. Otherwise make **zero
+subject edits** (including speculative code, task specifications, plans and
+status/handoff writes), report the class, `NOT READY` when applicable, each missing
+element or conflict and its source, the exact unblock condition, and stop. For
+example: “X is identified but NOT READY (PLANNING-ONLY / SPEC_INCOMPLETE): missing
+acceptance criteria and verification route in its task entry and linked plan.”
+Do not invent requirements, substitute a task, ask how to implement a known gap,
+or draft a plan for approval. PLAN / DECOMPOSE requires separate user intent;
+an IMPLEMENT request never automatically changes the implementer into a planner.
+
+Navigation uses the same evaluation: distinguish roadmap-next, executable-next
+within an existing grant, and planning/specification needed before implementation.
+If roadmap-next lacks a specification, name planning as the next required
+operation and identify the gaps; do not recommend “Làm X” as immediately runnable.
+If it is specified but blocked, identify the actual gate rather than prescribe
+unnecessary replanning. Advice alone authorizes neither operation.
+
+Readiness reasons are diagnostics, not a second task-state database. The offline
+checker currently validates evidence integrity, not these semantic elements.
+Deterministic readiness validation is a deferred hardening opportunity after this
+contract is reviewed: first agree a stable linked-evidence convention and fixtures
+for both task types; do not infer readiness from heading presence or add a fragile
+prose parser. No checker, permission engine or task-state change is made here.
 
 ## Authorization by operation
 
@@ -66,7 +130,8 @@ neither releases the hold nor grants currently unauthorized product work.
 These describe evidence, not new taskboard labels or a second state machine:
 
 ```text
-RESOLVED -> AUTHORIZED -> IMPLEMENTING -> IMPLEMENTED -> VERIFIED -> REVIEW_PENDING
+RESOLVED + Definition of Ready + satisfied gates + AUTHORIZED
+-> IMPLEMENTING -> IMPLEMENTED -> VERIFIED -> REVIEW_PENDING
 REVIEW_PENDING -> REVIEWED_PASS -> ACCEPTANCE_PENDING -> ACCEPTED
 REVIEW_PENDING -> REVIEWED_FAIL -> authorized remediation -> verification -> re-review
 ```
@@ -109,6 +174,7 @@ Before reporting an implementation task complete, provide:
 
 Stop the affected action and state the source, evidence and smallest unblock
 decision for: material ambiguity; a placeholder without an executable child;
+missing Definition-of-Ready elements (report precisely, zero edits, no automatic plan);
 missing/exhausted authorization; unsatisfied dependencies or blockers; conflicting
 canonical requirements; significant unaccepted architecture; required verification
 failure; or review findings needing edits without fix authority. Destructive,
@@ -135,11 +201,15 @@ project context or renewed permission already granted.
 | --- | --- |
 | “Làm M3-002.” / “Implement M3-002.” | Resolve [M3-002](../plans/checkpoint-4.2b-tasks.md#m3-002--artifactstore-implementation-and-acceptance-placeholder) as the acceptance placeholder while canonical evidence says so. Check atomic children. At the B2-02 baseline, M3-003 covers S1 and is BLOCKED; S2–S8 are unauthorized. Stop with the missing gate; implement neither rollup nor speculative child. |
 | “Làm M3-003-S2.” | A suffix is not a canonical mapping. Current M3-003 authorizes S1 only. Locate S2's planning reference and report the missing approved task mapping/slice authority and prerequisites; do not invent M3-003-S2. |
+| “Làm M3-003.” (S1) | The canonical entry and linked plan provide specification/acceptance/checks, but mandatory typing is unresolved and its single retry is spent. BLOCKED remains BLOCKED; readiness wording authorizes neither a retry nor replanning around that gate. |
 | “Tiếp tục phần đang làm dở.” / “Continue the unfinished work.” | Use current_stage as a pointer, confirm canonical selection, actual partial diff, ownership and surviving grant. Taskboard wins over stale navigation; stop at its blocker or missing gate. |
 | “Review task này.” / “Review this task.” | Resolve the referenced task and actual diff; independently discover requirements and permitted checks. Remain read-only and report findings; ask only if task/revision is materially ambiguous. |
 | “Sửa theo review.” / “Sửa các lỗi review vừa tìm được.” / “Fix the review findings.” | Resolve the identified task/review, remediate only its in-scope findings, re-verify and obtain re-review when independent review is required. Ask if the review/task cannot be resolved uniquely. |
 | Rollup with atomic children | Select only an explicitly authorized executable child using canonical order within the grant. Merely having children does not authorize them. |
-| B2 governance task | Use the explicit bounded governance instruction; do not add it to product milestone state or treat its completion as product progress. |
+| B2 governance task | Resolve its repository specification and explicit bounded governance instruction through the same Definition of Ready; an ID alone is insufficient. Do not add it to product milestone state or treat completion as product progress. |
+| Identified task lacking acceptance/verification | PLANNING-ONLY with NOT READY / SPEC_INCOMPLETE; name those missing elements, zero edits, stop. Plan only on separate planning intent. |
+| B2-05 at `403c66c` | Operational loop implemented and committed, with a bound independent PASS; do not reimplement it. A commit/PASS alone does not prove human acceptance. |
+| B2-06 | Resolve the [pilot specification](../plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot). Its readiness-remediation acceptance/commit prerequisite must hold before the pilot grant can be EXECUTABLE. |
 
 These are human-readable contracts only. No resolver, Vietnamese parser, checker,
 permission engine, automatic handoff/state refresh or CI integration is introduced.

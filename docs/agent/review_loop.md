@@ -173,3 +173,7 @@ fresh-session reviews for [B2-03](../reviews/governance-B2-03/2026-10-15-r01.md)
 and [B2-04](../reviews/governance-B2-04/2026-10-16-r01.md) remain observed scoped
 evidence. B2-05 provides static protocol readiness only; **B2-06** is the deferred
 fresh-session end-to-end pilot, not completed by documentation validation.
+Its [execution specification](../plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot)
+now defines scope, prerequisites, observations, acceptance and separate phase gates
+in the existing planning layer. Resolve it through the shared Definition of Ready
+before treating a pilot request as executable.

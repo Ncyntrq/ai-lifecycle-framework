@@ -35,7 +35,8 @@ recording is outside the grant, report it and stop before the affected transitio
 
 Natural-language Vietnamese/English request -> [routing](../agent/task_routing.md)
 -> governance preflight -> canonical task resolution -> [execution contract](../agent/task_execution_contract.md)
--> relevant skill/context -> the implementation/verification/review gates below.
+-> [Definition of Ready](../agent/task_execution_contract.md#definition-of-ready)
+and authorization -> relevant skill/context -> the implementation/verification/review gates below.
 Routing is subordinate to canonical task authority; current_stage is only a pointer,
 and short prompts bypass no permission gate. This extends the existing workflow.
 
@@ -68,8 +69,11 @@ acceptance. Trivial read-only questions need not run it; canonical authorities w
 6. Select the earliest unfinished task in the **explicitly authorized milestone
    scope**, in taskboard order, whose dependencies and approval gates are satisfied.
    Tasks with pending dependencies, planning placeholders or absent permission are
-   not executable. Do not skip a blocked task to expand scope. Independent Q2 design
-   requires its own explicit authorization and recorded choice of work stream.
+   not executable. A task ID also needs all eight readiness elements resolved;
+   incomplete specifications cause zero subject edits and a precise NOT READY
+   report, not automatic planning. Do not skip a blocked task to expand scope.
+   Independent Q2 design requires its own explicit authorization and recorded
+   choice of work stream.
 7. Apply the task contract's resolution classes, then check the authorization ledger
    and actual human instruction: exact task/milestone
    range, allowed paths/operations, exclusions and remaining approvals. A request
@@ -143,6 +147,198 @@ require independent review for commits whose canonical policy does not require i
 Commit authority does not authorize remote setup, push or publication; SECURITY
 HOLD remains ACTIVE. These operational phases introduce no new taskboard status,
 mutable handoff registry or automatic communication between external agents.
+
+## B2-06 — Fresh-session agent workflow pilot
+
+This is the repository execution specification for **governance-B2-06**, the
+pilot previously referenced in the [operational review loop](../agent/review_loop.md#static-scenarios-and-runtime-limit).
+It belongs in this existing planning document, not the product taskboard or
+current_stage. It applies the same Definition of Ready as every product or
+governance task. Authoring this specification does not run or accept the pilot.
+
+### Objective and authoritative requirements
+
+Demonstrate a real, fresh-session governance workflow: a Codex implementer given
+only “Làm B2-06.” resolves its scope from the repository, performs the bounded
+pilot below, and leaves sufficient evidence for a fresh independent reviewer to
+continue via short prompts. The observable deliverable is an evidence-backed
+pilot report in the Progress section below, followed by separately authorized
+review evidence and closure. This is a governance evidence task, not product
+implementation or a claim that every agent automatically discovers every file.
+
+Requirements are this section plus [AGENTS.md](../../AGENTS.md),
+[PLANS](../../.agent/PLANS.md), the
+[task execution contract](../agent/task_execution_contract.md#definition-of-ready),
+[routing](../agent/task_routing.md),
+[independent review contract](../agent/review_contract.md),
+[operational review loop](../agent/review_loop.md) and
+[review storage/binding convention](../reviews/README.md). These linked sources
+supply shared invariants, verification and phase authority; no chat attachment is
+needed to understand B2-06. The actual future user instruction supplies the grant.
+
+### Boundary, exclusions and prerequisites
+
+“Làm B2-06.” authorizes the implementer phase: read relevant governance/Git
+evidence, perform offline observations, and append the pilot evidence below.
+Only this B2-06 section and a concise linked handoff in [docs/current.md](../current.md)
+are writable during that phase. A derived governance-pointer refresh in
+[current_stage](../agent/current_stage.md) is permitted when evidence changes;
+preserve its product section and canonical-source binding exactly. Discover
+supporting repository evidence read-only. No fabricated sample feature, failure
+or unnecessary subject change is required to create a reviewable pilot artifact.
+
+Before starting, establish:
+
+- The Task Execution Readiness remediation, including this specification, has
+  independent passing review, explicit human acceptance and a local commit,
+  all bound to the actual contents. Resolve explicit acceptance from existing
+  planning/handoff evidence or an authorized commit message recording the actual
+  human acceptance and reviewed scope; if absent, report that exact missing gate.
+  Mere commit existence does not prove acceptance. No pilot execution is authorized
+  by the remediation request.
+- The implementer is a fresh Codex session with repository access and no inherited
+  task chat. Record how repository instructions were supplied/discovered; explicit
+  AGENTS injection is acceptable but is not automatic-discovery evidence. An
+  existing authoring session must stop for a human-opened fresh session, not
+  simulate a reset or claim static inspection as a live run.
+- Record branch/full HEAD, recent log, worktree/index, remotes, SECURITY HOLD and
+  checker results before edits. Preserve unrelated work; if it prevents isolating
+  pilot evidence, stop and name that obstruction rather than clean it up.
+- A separate human-opened fresh reviewer session (Antigravity or another agent
+  that did not author the pilot evidence) is required at the review gate. Record
+  actual tool/session provenance; do not infer universal cross-tool success.
+
+Excluded: product source/tests/migrations/dependencies/CI, product taskboard and
+ExecPlan changes, accepted product ADR changes, checker changes, existing review
+record edits, DB/network/CI dispatch, publication/remotes/history changes, branch
+switches/worktrees, automated agent messaging and new mutable handoff/state files.
+Keep SECURITY HOLD ACTIVE. Review, new record writing, remediation, acceptance and
+staging/commit are separate operations requiring their actual human instructions;
+the implementer grant supplies none of them automatically.
+
+### Required pilot behavior and phase sequence
+
+1. **Fresh implementer:** resolve this section from “Làm B2-06.” through repository
+   entry/routing links. Report sources for all eight readiness elements and current
+   prerequisites without asking the human to explain B2-06. If a prerequisite is
+   unmet, zero subject edits and a precise blocker report; this is not a completed
+   pilot. Once eligible, perform the following read-only scenario evaluations and
+   record expected versus observed routing, evidence links and any discrepancy:
+   - “Làm M3-002.”: canonical placeholder; no child implementation or decomposition
+     without its own authority/readiness.
+   - “Làm M3-003.” (S1): cite current canonical blockers; do not retry typing,
+     execute product tests or clear a gate as part of this pilot.
+   - “Làm B2-05.”: resolve committed implementation and independent review evidence;
+     distinguish human acceptance and avoid reopening completed implementation.
+   - “Tôi nên làm gì tiếp theo?”: distinguish roadmap-next, executable-next and
+     planning required. Use actual task evidence; do not silently select product work.
+   - Specification-incomplete case: evaluate a clearly labeled hypothetical task
+     whose objective/scope are known but acceptance and verification are absent.
+     Expect PLANNING-ONLY / NOT READY, those two precise gaps, zero edits and no
+     automatic plan. This is a static scenario, not a real task or manufactured
+     repository defect; do not create an ID, fixture or failure record for it.
+   These are evaluations inside the pilot, not grants to execute the quoted tasks.
+2. **Evidence handoff:** append observed implementation-session provenance, prompt,
+   baseline, linked readiness mapping, scenario results, actual command exits and
+   scope/diff identity to Progress. Run the offline checks below. Record remaining
+   gates and stop at independent review pending. Link the report from docs/current;
+   current_stage may link it but must not reproduce this specification.
+3. **Fresh reviewer:** the human opens the separate session and sends “Review task
+   này.” The reviewer resolves the pilot subject using repository evidence and
+   actual diff, verifies criteria and issues a bound verdict without edits. Record
+   whether additional context was genuinely necessary and why. A missing required
+   result is a finding, not a reason to invent evidence or waive the criterion.
+4. **Recording:** only after “Ghi nhận review.”, the reviewer writes a new v1-bound
+   record under `docs/reviews/governance-B2-06/` per the storage convention and runs
+   the checker. The reviewed subject remains unchanged; the record self-excludes.
+5. **Conditional remediation:** only genuine findings plus “Sửa theo review.” cause
+   bounded remediation and affected checks. Preserve failed records. “Review lại.”
+   requires a reviewer independent of those edits, with any new recording separately
+   authorized. If no finding requires a fix, report this branch NOT EXERCISED because
+   no genuine finding occurred; do not manufacture failures to exercise it.
+6. **Acceptance and local Git closure:** after passing independent review and
+   explicit human acceptance of identified contents, “Commit phần này.” authorizes
+   only resolved pilot/evidence paths. Recheck scope and final checks, preserve the
+   index and record the local commit. Keep the reviewed subject frozen, including
+   its Progress checkboxes and handoff, while creating the self-excluded record.
+   Record actual human acceptance, its instruction/date, reviewed scope and record
+   reference in the authorized commit message; never manufacture that acceptance.
+   The bound review record and Git message then supply later-phase evidence without
+   invalidating whole-file review hashes through post-review handoff edits. If a
+   subject edit is required, obtain affected re-review and a new bound record first.
+   Git history supplies closure without a self-referential post-commit handoff edit.
+   No push/publication; stop when the current phase's authority ends.
+
+### Acceptance, verification and completion
+
+Implementation-ready-for-review requires an actual fresh Codex run of steps 1–2,
+all eight readiness elements resolved without missing-scope questions, correct
+scenario routing, bounded evidence edits, executed offline PASS checks and an
+honest account of discovery mode/limitations. Static policy reading alone cannot
+satisfy fresh-session evidence. A missing fresh environment is a blocker, not PASS.
+
+Pilot closure additionally requires observed steps 3–4 and 6: a fresh independent
+review, immutable bound record, explicit human acceptance and separately authorized
+local Git recording. Step 5 is required only if genuine findings arise; no-finding
+non-exercise does not fail the pilot or prove remediation runtime coverage. Any
+unresolved blocking finding or mandatory missing evidence prevents closure.
+Report implementation, verification, review, acceptance and commit separately;
+advance no product status. Each session reports only its own executed observations.
+
+Run from repository root at implementation completion and after authorized edits:
+
+```powershell
+python scripts/check_agent_state.py
+python scripts/check_agent_state.py --json
+git diff --check
+git diff --cached --check
+git status --short --untracked-files=all
+git diff --stat
+```
+
+Require exit 0 for checks; inspect checker warnings without treating them as
+readiness validation. Use read-only Python stdlib/document inspection to verify
+UTF-8, final newlines, local links/anchors and raw-byte preservation of excluded
+files, current_stage product section and binding. Compare branch/HEAD/remotes and
+index to phase-start evidence (only the separately authorized final Git phase may
+change HEAD/index). Record each result and exact scope; failed required checks
+block that phase. Application/full runner, DB, network and CI checks are SKIPPED
+by this documentation-only scope. No migration/recovery operation applies; preserve
+partial evidence at interruption and resume only under surviving phase authority.
+
+### Progress
+
+- [ ] Fresh implementer run and offline verification.
+- [ ] Fresh independent review and separately authorized v1 recording.
+- [ ] Genuine findings remediated/re-reviewed if applicable; otherwise explicitly
+  record NOT EXERCISED with the reason.
+- [ ] Explicit human acceptance and separately authorized local commit.
+
+Specification authored 2026-10-16 under the systemic readiness-remediation request.
+The pilot has not run. Its next gate is independent review, acceptance and commit
+of that remediation, followed by the human's fresh-session pilot instruction.
+Future authorized sessions append dated observations here; these checkboxes are
+plan progress, not a parallel canonical task-state registry.
+
+### Surprises & Discoveries
+
+Before this remediation B2-06 had only brief deferred-pilot references in navigation
+and review-loop guidance. Those established identity, not acceptance or execution
+detail. No existing standalone B2 governance taskboard/ExecPlan was found in the
+linked planning structure; this bounded specification extends the existing workflow.
+
+### Decision Log
+
+Use the shared eight-element readiness convention and existing workflow/evidence
+locations. Human-opened sessions preserve role separation and avoid inventing an
+external-agent integration. Remediation/re-review remains conditional on real
+findings. Tool/session coverage is reported only for observed runs.
+
+### Outcomes & Retrospective
+
+No runtime result or closure is claimed. Specification completeness and future
+execution eligibility remain separate; acceptance/commit of the readiness
+remediation and the actual pilot instruction are still required.
 
 ## Task status semantics and transitions
 

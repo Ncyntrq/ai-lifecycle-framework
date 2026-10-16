@@ -75,6 +75,17 @@ a material change after approval requires review of that changed scope.
 
 ## Required plan contents
 
+Task identity is separate from execution readiness. Product and governance tasks
+must satisfy the [eight-element Definition of Ready](../docs/agent/task_execution_contract.md#definition-of-ready)
+before implementation. Resolve the elements through canonical tasks and linked
+plans, accepted ADRs and shared contracts/conventions; no single-file template is
+required. A bounded module, directory, subsystem, artifact type or semantic scope
+with material exclusions is valid without an exhaustive implementation file list.
+Planning authors must supply missing specifications under separate PLAN / DECOMPOSE
+intent. “Làm X” with an incomplete specification causes zero subject edits and a
+precise NOT READY report, not an unsolicited plan for approval. Maintaining an
+execution plan for an already-ready authorized task remains ordinary execution.
+
 Every substantial checkpoint plan must cover the following. Combine related
 headings when that improves readability; retain all information.
 
@@ -82,7 +93,7 @@ headings when that improves readability; retain all information.
 2. **Baseline and initial state:** exact commit, branch when relevant, staged and
    unstaged changes, protected work, and observed discrepancies.
 3. **Sources and constraints:** relevant design paths/sections and accepted ADRs.
-4. **Scope:** specific behavior/files authorized by the task.
+4. **Scope:** bounded behavior/modules/artifacts and any task-specific path limits.
 5. **Exclusions:** deferred features and operations that are not authorized.
 6. **Modules/interfaces:** actual owners, public APIs/contracts, input/output context.
 7. **Milestones:** prose describing changes, proof of completion, and operational

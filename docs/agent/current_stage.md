@@ -1,7 +1,7 @@
 # Current stage — convenience pointer
 
 **DERIVED / NON-AUTHORITATIVE. The canonical taskboard and accepted project
-authorities always win.** Governance summary refreshed 2026-10-16 for B2-05;
+authorities always win.** Governance summary refreshed 2026-10-16 for task readiness;
 verify linked evidence before resuming. This is not a second taskboard or an
 execution grant.
 
@@ -27,52 +27,35 @@ execution grant.
 ## Agent-governance bootstrap and repository context
 
 B2-01 through B2-04 are independently reviewed, human-accepted and committed per
-the maintainer's B2-05 instruction (attachment
-`154aef1c-8f5f-4e32-add6-8d8ef242e8b9/Pasted text.txt`, received 2026-10-16,
-Asia/Bangkok). Observed history: `dbb8fb4`, `7cbd0fd`, `edaca12`, `60a537a`.
-B2-05 base: `main` / `60a537afe1317724216e66e94cdbed655be721e1`, subject
-`chore(agent): add deterministic governance validation`; preflight worktree clean,
-index empty, remotes 0. The prior pending B2-04 summary is superseded by that
-instruction and Git evidence; older handoff QA/status prose remains historical.
+previously recorded maintainer evidence; history contains `dbb8fb4`, `7cbd0fd`,
+`edaca12` and `60a537a`. Those observations do not advance product state.
 
-The offline read-only [checker](../../scripts/check_agent_state.py) is operational;
-B2-05 preflight PASS validates the source binding and preserved
-[B2-03](../reviews/governance-B2-03/2026-10-15-r01.md) and
-[B2-04](../reviews/governance-B2-04/2026-10-16-r01.md) review records. Both identify
-fresh Antigravity review sessions, preserving the observed routing evidence
-without asserting broad runtime acceptance. Historical B2-04 pytest/Ruff evidence
-is in its record; those code checks are not rerun for documentation-only B2-05.
+B2-05 implementation is committed at
+`403c66c642ac5f3b7d270bcebaee18b6842a1199` on `main`, subject
+`docs(agent): integrate repository-native operational review loop`.
+Its [independent review](../reviews/governance-B2-05/2026-10-16-r01.md) is PASS,
+with no findings; the pre-edit checker matched that record to the live baseline.
+The old candidate/unstaged/review-pending summary is superseded by this Git/review
+evidence. The record itself leaves human acceptance pending; no separate explicit
+B2-05 human-acceptance evidence was located in the inspected repository sources.
+Do not infer it from the commit or review PASS. Historical validation remains in
+the immutable record and Git history, not a fresh test result.
 
-**B2-05 current candidate:** [repository-native operational review loop](review_loop.md)
-plus narrow integration in AGENTS.md, .agent/PLANS.md, project_context.md, this
-pointer, task_routing.md, review_contract.md, docs/reviews/README.md and
-docs/plans/execution-workflow.md. Scope is process documentation: distinguish
-read-only review, separately authorized v1 recording, bounded remediation,
-independent re-review and explicit local Git recording, with no second handoff
-state. Requirements and static scenarios are in review_loop.md; the instruction
-above is the bounded governance authority, not a product taskboard entry.
+Current work is the documentation-only systemic Task Execution Readiness
+remediation. See the [current handoff](../current.md#task-readiness-remediation--2026-10-16)
+for scope, validation and remaining gates. The
+[execution contract](task_execution_contract.md#definition-of-ready) distinguishes
+identity, specification completeness and authorization for all task types.
+This pointer stores no task specification and changes no canonical product state.
 
-B2-05 static validation, 2026-10-16 (Asia/Bangkok):
-`python scripts/check_agent_state.py` and `--json`: PASS / exit 0; B2-03 matches
-historical `edaca12`, B2-04 matches historical `60a537a`. Existing legacy-format
-and supplemental-patch warnings remain; patch bytes are not verified.
-`git diff --check` and `git diff --cached --check`: PASS / exit 0. Read-only
-Python stdlib QA via stdin: PASS / exit 0 for all nine changed/new Markdown files,
-140 local links (27 anchors), UTF-8, final newlines, whitespace and balanced fences.
-Eleven preflight SHA-256 comparisons preserve both review records, checker/test,
-canonical taskboard/ExecPlan, task execution contract, docs/current.md, this
-pointer's product section/source binding and the workflow's historical tail.
-Git inventory: eight modified tracked docs plus the new loop, all unstaged;
-branch/full HEAD/remotes unchanged, index empty, SECURITY HOLD ACTIVE.
-Static scenario inspection A–J: all required routes documented, not runtime tests.
-Application/full-runner, DB, network and CI checks: SKIPPED by scope.
-
-Independent B2-05 review and human acceptance remain pending. All deliverable edits
-remain unstaged; staging/commit/publication, product-state edits, checker/tests,
-existing records, DB/network and CI operations are excluded. docs/current.md and
-the product ExecPlan remain unchanged under this task's explicit path restriction;
-this authorized pointer carries the candidate handoff. Next action is independent
-B2-05 review; B2-06 end-to-end pilots remain deferred.
+Roadmap-next governance work is the
+[B2-06 fresh-session pilot](../plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot).
+Its specification is now defined in the existing planning layer; pilot execution
+has not started. Next required operation is independent review of the readiness
+remediation, then explicit human acceptance and separately authorized commit.
+B2-06 is not currently executable while that prerequisite is pending. For other
+unready roadmap items, identify missing specification and planning required rather
+than recommending immediate implementation. Always evaluate current evidence.
 
 The binding below is DERIVED / NON-AUTHORITATIVE. It fingerprints only canonical
 sources used by the product-state assertions above, using raw-byte SHA-256.

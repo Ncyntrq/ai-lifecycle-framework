@@ -32,7 +32,12 @@ Fresh-session bootstrap for substantive work:
    blocks that reliance: inspect canonical evidence, report the cause and refresh
    only with authority. Checker PASS grants no task or operation permission.
    Resolve the requested operation/target from canonical sources, then apply the
-   [task execution contract](docs/agent/task_execution_contract.md).
+   [task execution contract](docs/agent/task_execution_contract.md) and its
+   [Definition of Ready](docs/agent/task_execution_contract.md#definition-of-ready).
+   An identified task is not necessarily executable. “Làm X” / “Implement X”
+   permits implementation only when ready and authorized; otherwise make zero
+   subject edits, name the precise gaps and stop. Do not invent requirements or
+   switch to PLAN / DECOMPOSE without separate planning intent.
 3. Read the current entry/relevant links in [docs/current.md](docs/current.md), the
    resolved canonical task and only its relevant ExecPlan/ADR/skill/source material.
    Inspect affected code/tests before code edits, or affected documents for doc work.
@@ -63,6 +68,10 @@ lifecycle checkpoints, schema/migration changes, state-transition changes,
 cross-module refactoring, significant public-interface changes, and multi-step
 architectural work. Small targeted fixes may use a shorter plan or update the
 existing ExecPlan. An implementation is not automatically a completed checkpoint.
+Readiness may be resolved through linked authoritative sources; scope may be a
+module/subsystem or semantic boundary, not necessarily an exhaustive file list.
+For next-work advice, distinguish roadmap-next, executable-next and planning
+needed before implementation. An unready roadmap item is not an executable task.
 
 ## Architecture invariants
 
