@@ -1,5 +1,52 @@
 # Checkpoint 4.2B — Optional source preprocessing
 
+## Phase 1A design acceptance — 2026-10-16
+
+The maintainer explicitly approved the reviewed Phase 1A workflow **design only**
+following the current chat's **PASS WITH NON-BLOCKING NOTES** verdict. The direct
+instruction and bounded acceptance are recorded once in the
+[canonical authorization ledger](checkpoint-4.2b-tasks.md#phase-1a-design-acceptance--received-2026-10-16).
+Reviewed baseline: `main` / `d3d91fad9df67708d42dca65c01b9d938070db6d`, clean
+worktree/index, no configured remotes. Workflow raw SHA-256:
+`2e4e3f955582f32b922384a49a26e5c95fefe75ac42af7c0437f3aedf563b2b1`.
+S1, pyproject.toml and uv.lock matched the workflow's fixed hashes; none is edited.
+
+The review executed governance integrity, YAML/duplicate-key and two embedded
+Python AST checks, source/config/lock identity checks and Git whitespace checks:
+PASS. Python AST parsing did not execute the embedded workflow blocks. The first
+YAML attempt lacked PyYAML in the default interpreter; the existing `.venv`
+interpreter supplied PyYAML 6.0.3 and the repeat passed without installation.
+These are the preceding review's checks, not new CI/typing results from recording
+this decision. Actionlint was unavailable; Bash/GitHub runtime, Linux dependency
+sync and mypy remain NOT RUN. The chat report is the review evidence; no separate
+repository review record is claimed.
+
+Accepted observations PH1A-N1–N3 remain: the 2026-10-12 dirty/master baseline is
+historical (current reviewed bytes are committed); Linux runtime success and the
+old mypy INTERNAL ERROR cause are unverified; `--follow-imports=skip` provides
+only scoped S1 evidence. This entry supersedes older pending-design-review/next-
+review wording below, while preserving the historical authoring/check evidence.
+
+- [x] Human acceptance of the identified Phase 1A design received and recorded.
+- [ ] Delivery/remote/push and CI/manual dispatch: expressly excluded, NOT RUN.
+- [ ] Linux typing PASS and independent S1 review/human acceptance: still pending.
+
+Approval-recording QA (2026-10-16): `python scripts/check_agent_state.py`,
+`git diff --check` and `git diff --cached --check` PASS / exit 0. Read-only
+Python `-B` stdin QA PASS / exit 0: four-file scope, UTF-8/newlines/fences,
+seven added local links/anchors, preserved historical tails and 140 other tracked
+files byte-identical; HEAD/index unchanged. Existing LEGACY_FORMAT and
+SUPPLEMENTAL_PATCH checker warnings remain; no new review record or product-state
+advance. The derived pointer's two source hashes were refreshed for this canonical
+decision. Application/full runner, DB, network and CI: SKIPPED by recording scope.
+Edits remain unstaged; no commit is authorized.
+
+STOP after evidence recording. **SECURITY HOLD ACTIVE**; future delivery requires
+satisfied security gates plus explicit repository/manifest/revision/Git scope,
+then separately authorized manual dispatch. M3-003 BLOCKED, M3-002 TODO,
+M1/M2 APPROVED, Gate A conditional, Gates B/C NOT SATISFIED and S2–S8 unauthorized
+remain unchanged. No checkpoint advancement or implementation is authorized.
+
 ## Candidate context and supersession — 2026-10-13
 
 This uncommitted clean publication candidate carries historical development
@@ -19,7 +66,9 @@ No milestone acceptance, database access, CI execution or Git write is granted.
 
 ## Phase 1A — Linux S1 typing workflow draft — 2026-10-12
 
-Status: **draft authored; static review only; human draft review PENDING**.
+Historical authoring status (2026-10-12): **draft authored; static review only;
+human draft review PENDING**. The [2026-10-16 design acceptance](#phase-1a-design-acceptance--2026-10-16)
+above supersedes that review gate only; delivery/execution remain unauthorized.
 [Canonical combined acceptance/authoring grant](checkpoint-4.2b-tasks.md#ci-direction-acceptance-and-phase-1a-authoring-grant--received-2026-10-12)
 is recorded once in the taskboard. This is a bounded CI authoring handoff,
 not a new canonical implementation task or a typing result. M3-003 **BLOCKED**,

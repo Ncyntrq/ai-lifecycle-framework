@@ -1,5 +1,28 @@
 # Current project state
 
+## Phase 1A design approval recording — 2026-10-16
+
+The maintainer accepted the Phase 1A Linux S1 typing workflow **design only**
+following the current chat's PASS WITH NON-BLOCKING NOTES review. The exact
+instruction, reviewed revision/workflow digest, accepted observations and exclusions
+are recorded in the [canonical authorization ledger](plans/checkpoint-4.2b-tasks.md#phase-1a-design-acceptance--received-2026-10-16),
+with the [ExecPlan acceptance handoff](plans/checkpoint-4.2b.md#phase-1a-design-acceptance--2026-10-16).
+The review snapshot is `main` / `d3d91fad9df67708d42dca65c01b9d938070db6d`;
+worktree/index were clean and no remote was configured before this recording.
+Historical Phase 1A pending-review and uncommitted-baseline wording below is
+superseded only for this design acceptance/current provenance.
+
+This documentation-only recording updates the taskboard, ExecPlan, this handoff
+and the derived current-stage product pointer/binding. Workflow, source, tests,
+config/lock, existing review records and unrelated governance evidence are protected.
+Approval-recording offline QA PASS / exit 0; details and unchanged-content checks
+are in the linked ExecPlan. Four documentation files remain unstaged.
+STOP after recording; no delivery, remote setup, push, CI/manual dispatch,
+staging/commit or product execution is authorized. **SECURITY HOLD ACTIVE**.
+M3-003 stays BLOCKED; no Linux typing PASS or S1/M3 acceptance; Gates B/C remain
+NOT SATISFIED and S2–S8 unauthorized. Future delivery/execution requires separate
+exact authority and applicable security gates.
+
 ## B2-06 implementer handoff — 2026-10-16
 
 The fresh Codex pilot implementer phase is documented in the

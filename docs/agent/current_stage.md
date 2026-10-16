@@ -17,9 +17,12 @@ execution grant.
   Mandatory typing remains unresolved after mypy 2.4.0 INTERNAL ERROR; cause
   unverified. Historical test/Ruff findings were resolved. Independent S1 review
   and human acceptance remain pending; **S2–S8 remain unauthorized**.
-- Next gate: human review of the [Phase 1A Linux S1 typing draft](../plans/checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12).
-  No Linux typing PASS is recorded. Delivery and manual dispatch require separate
-  exact authorization; no product implementation task is currently selected to run.
+- Phase 1A design human-approved on 2026-10-16 per the
+  [canonical acceptance](../plans/checkpoint-4.2b-tasks.md#phase-1a-design-acceptance--received-2026-10-16).
+  STOP after approval recording; delivery, remote setup, push and CI/manual dispatch
+  are expressly excluded. No Linux typing PASS is recorded. Future delivery and
+  dispatch require applicable security gates and separate exact authorization;
+  no product implementation task is currently selected to run.
 - Q2 **Gate A APPROVED — CONDITIONAL; Gates B/C NOT SATISFIED**. See
   [canonical acceptance](../plans/checkpoint-4.2b-tasks.md#formal-q2-003-gate-a-acceptance--recorded-2026-10-12).
   Windows publication is deferred; deployment OS/filesystem remains undecided.
@@ -69,11 +72,11 @@ Any change makes the pointer stale; refresh only after authorized canonical revi
   "sources": [
     {
       "path": "docs/plans/checkpoint-4.2b-tasks.md",
-      "sha256": "c4932c5f5f86489a06bd3397efff49f1cb36b42bf17986e1c6d9eb0bf62cf3a5"
+      "sha256": "22bb5f924f14e985868bd1f5e504e5d96a50c4011ece50fe969d53bbf9914c76"
     },
     {
       "path": "docs/plans/checkpoint-4.2b.md",
-      "sha256": "ce48f06b15d4fe193c264d26ea89b567d9d227dfb7ee52c3404bf76b71aff38f"
+      "sha256": "dcf021d13e21b649f5d745e724e223631a3b6b0022deefbe2e025ac8cd036eab"
     }
   ]
 }

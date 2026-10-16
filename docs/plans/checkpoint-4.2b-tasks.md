@@ -9,9 +9,9 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 
 ## Current selection and milestone rollup
 
-- Current selection (2026-10-12): **M3-003 S1 BLOCKED**; Phase 1A Linux S1 typing workflow draft authored for human review only, not executed. No canonical task executing or advanced. Q2-001/Q2-002/Q2-003 DONE; Gate A APPROVED — CONDITIONAL.
+- Current selection (2026-10-16): **M3-003 S1 BLOCKED**; Phase 1A Linux S1 typing workflow design human-approved for the reviewed bytes only, not executed. See the [design acceptance](#phase-1a-design-acceptance--received-2026-10-16). No canonical task executing or advanced. Q2-001/Q2-002/Q2-003 DONE; Gate A APPROVED — CONDITIONAL.
 - Last completed task: **M3-001 DONE**, actual human-accepted planning/decomposition and approved M3-003 mapping only. M1/M2 APPROVED; M2-001–M2-008 DONE; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
-- Next action: STOP for review of the [Phase 1A draft and static QA](checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12). Human approval must identify the GitHub repository, delivery manifest/revision and any Git-write scope before delivery, then separately authorize a manual CI run for the matching S1 digest. Gates B/C NOT SATISFIED; no automatic S2 or S1 acceptance.
+- Next action: STOP after recording Phase 1A design acceptance. Delivery, remote setup, push and CI execution are expressly excluded; SECURITY HOLD remains ACTIVE. Any future delivery requires satisfied security gates and explicit GitHub repository, delivery manifest/revision and Git-write scope; manual dispatch requires separate exact authorization. Gates B/C NOT SATISFIED; no automatic S2 or S1 acceptance.
 - Historical M2-007 disposable DB: ai_lifecycle_m2_migration_test (OID 25389 / owner 10) was qualified and conditionally dropped; absence verified then. No target creation/reuse or DB connection occurred in this acceptance task.
 - Earlier M2-008 verification grant covered only existing ai_lifecycle_m2_test. This acceptance grants no new DB access; ai_lifecycle and the deleted migration target remain protected.
 - Historical S1 verification (not rerun in Phase 1A): 190 pytest cases PASS / 0 in 0.93s; Ruff lint/format PASS / 0. Mandatory single mypy retry BLOCKED / exit 1 INTERNAL ERROR, no typing diagnostics. [Remediation and integrity evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12); historical failed run preserved below.
@@ -26,6 +26,34 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 | M5 Verification/Handoff | PENDING; requires implemented pipeline, authorized DB/migration verification and human acceptance |
 
 ## Authorization ledger and shared task constraints
+
+### Phase 1A design acceptance — received 2026-10-16
+
+Source: direct maintainer instruction in the current chat, received/recorded
+2026-10-16 (Asia/Bangkok), following the read-only Phase 1A design review:
+
+> Tôi phê duyệt thiết kế Phase 1A theo verdict trên. Ghi nhận phê duyệt này vào đúng canonical planning evidence. Không delivery, không remote, không push và không chạy CI.
+
+Accepted scope: the Phase 1A workflow design reviewed as **PASS WITH NON-BLOCKING
+NOTES**, at `main` / `d3d91fad9df67708d42dca65c01b9d938070db6d`, with clean
+worktree/index. The exact `.github/workflows/ci.yml` raw-byte SHA-256 is
+`2e4e3f955582f32b922384a49a26e5c95fefe75ac42af7c0437f3aedf563b2b1`.
+The unchanged S1/config/lock identities remain those guarded by that workflow.
+The review report is in this chat; no repository review record is created or
+implied by this approval recording. See the [acceptance handoff](checkpoint-4.2b.md#phase-1a-design-acceptance--2026-10-16).
+
+The accepted non-blocking observations remain explicit: PH1A-N1, the authoring
+baseline is historical and future delivery must identify current contents;
+PH1A-N2, Linux provisioning/sync/typing remain unexecuted and the old INTERNAL
+ERROR cause is unverified; PH1A-N3, scoped `--follow-imports=skip` typing cannot
+establish whole-project correctness, storage qualification or milestone acceptance.
+
+This authorizes only bounded approval-evidence recording and corresponding
+handoff/derived-pointer reconciliation. It grants no delivery, remote/repository
+setup, push, CI/manual dispatch, staging/commit, dependency sync/install, product
+implementation, DB/storage operations or release of **SECURITY HOLD ACTIVE**.
+M3-003 remains BLOCKED; no Linux typing PASS, S1/M3 acceptance, S2–S8 authority,
+Gate B/C satisfaction or checkpoint advancement follows.
 
 ### CI direction acceptance and Phase 1A authoring grant — received 2026-10-12
 
