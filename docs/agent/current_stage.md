@@ -41,21 +41,24 @@ B2-05 human-acceptance evidence was located in the inspected repository sources.
 Do not infer it from the commit or review PASS. Historical validation remains in
 the immutable record and Git history, not a fresh test result.
 
-Current work is the documentation-only systemic Task Execution Readiness
-remediation. See the [current handoff](../current.md#task-readiness-remediation--2026-10-16)
-for scope, validation and remaining gates. The
-[execution contract](task_execution_contract.md#definition-of-ready) distinguishes
-identity, specification completeness and authorization for all task types.
-This pointer stores no task specification and changes no canonical product state.
+Current governance work is the
+[B2-06 fresh-session pilot implementer report](../plans/execution-workflow.md#implementer-observation--2026-10-16-asiabangkok).
+Task Execution Readiness remediation has independent PASS in
+[its bound record](../reviews/governance-task-readiness/2026-10-16-r01.md),
+local commit `265ceb9d5acbb567712ad66b458e49d48ec2f269`, and explicit
+human acceptance received 2026-10-16 in the pilot chat and quoted in the report.
+This supersedes the previous pending-review/acceptance/commit pointer.
 
-Roadmap-next governance work is the
-[B2-06 fresh-session pilot](../plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot).
-Its specification is now defined in the existing planning layer; pilot execution
-has not started. Next required operation is independent review of the readiness
-remediation, then explicit human acceptance and separately authorized commit.
-B2-06 is not currently executable while that prerequisite is pending. For other
-unready roadmap items, identify missing specification and planning required rather
-than recommending immediate implementation. Always evaluate current evidence.
+The B2-06 implementer has resolved all eight readiness elements, evaluated the
+five required scenarios and prepared bounded evidence for independent review.
+See the [current handoff](../current.md#b2-06-implementer-handoff--2026-10-16)
+and report for executed verification and limitations. This session observed
+explicit AGENTS injection, not automatic discovery. Roadmap-next B2-06 has
+started; its next phase requires a human-opened fresh independent reviewer and
+“Review task này.”, then separate recording/acceptance/Git instructions.
+B2-06 closure is pending; no product implementation or state advancement follows.
+For other unready roadmap work, identify missing specification or prerequisite
+gates before recommending implementation. This pointer owns no task specification.
 
 The binding below is DERIVED / NON-AUTHORITATIVE. It fingerprints only canonical
 sources used by the product-state assertions above, using raw-byte SHA-256.

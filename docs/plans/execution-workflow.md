@@ -308,17 +308,133 @@ partial evidence at interruption and resume only under surviving phase authority
 
 ### Progress
 
-- [ ] Fresh implementer run and offline verification.
+- [x] Fresh implementer run and offline verification.
 - [ ] Fresh independent review and separately authorized v1 recording.
 - [ ] Genuine findings remediated/re-reviewed if applicable; otherwise explicitly
   record NOT EXERCISED with the reason.
 - [ ] Explicit human acceptance and separately authorized local commit.
 
-Specification authored 2026-10-16 under the systemic readiness-remediation request.
+Historical specification note (before this pilot): authored 2026-10-16 under the systemic readiness-remediation request.
 The pilot has not run. Its next gate is independent review, acceptance and commit
 of that remediation, followed by the human's fresh-session pilot instruction.
 Future authorized sessions append dated observations here; these checkboxes are
 plan progress, not a parallel canonical task-state registry.
+
+#### Implementer observation — 2026-10-16 (Asia/Bangkok)
+
+**Scope and provenance.** This is the actual fresh Codex desktop implementer
+session initiated with “Làm B2-06.”, with repository access and no inherited
+authoring-task chat. Repository AGENTS instructions were explicitly supplied in
+the user context, with workspace/environment metadata; this is injected-entrypoint
+evidence, not proof of automatic file discovery. The implementer followed
+project_context -> current_stage/task_routing -> task_execution_contract -> this
+specification, then inspected linked requirements and Git evidence. No missing
+scope question was needed. No subagent, external-agent messaging or simulated
+session reset was used. The five scenarios below are read-only evaluations within
+this live session, not five independently launched sessions or product executions.
+
+**Prerequisite stop and release.** The initial request correctly stopped with
+zero edits: review PASS and the local commit existed, but explicit human acceptance
+was absent from the inspected handoff, record and commit message. The maintainer
+then supplied, in this same pilot chat on 2026-10-16:
+
+> Tôi chấp thuận Task Execution Readiness remediation tại 265ceb9 theo review governance-task-readiness/2026-10-16-r01. Tiếp tục B2-06.
+
+This accepts only the prerequisite remediation at
+`265ceb9d5acbb567712ad66b458e49d48ec2f269`, bound to the
+[readiness review](../reviews/governance-task-readiness/2026-10-16-r01.md),
+and resumes the B2-06 implementer grant. It is not acceptance of this new pilot
+report or permission to commit it. That prerequisite record reports independent
+Antigravity fresh-session PASS; the pre-edit checker matched all its subject bytes
+to the live baseline. Its local commit was inspected, not inferred from prose.
+The current session did not author that remediation.
+
+**Phase-start evidence.** Branch `main`; full HEAD
+`265ceb9d5acbb567712ad66b458e49d48ec2f269`; no remotes; clean
+worktree and index, no untracked files. Recent log: `265ceb9`, `403c66c`,
+`60a537a`, `edaca12`, `7cbd0fd`. SECURITY HOLD ACTIVE.
+Pre-edit `python scripts/check_agent_state.py`: PASS / exit 0.
+A focused `rg --files -g AGENTS.md docs` returned no nested entrypoint
+(exit 1 means no matches, not a failed required verification).
+
+**Readiness mapping, resolved before subject edits.**
+
+| Element | Source and observed resolution |
+| --- | --- |
+| 1. Objective | [Objective and authoritative requirements](#objective-and-authoritative-requirements): live fresh-session routing and a reviewable pilot report. |
+| 2. Authority | That section's linked AGENTS, PLANS, task/review/routing/loop/storage contracts were read; this specification governs the bounded task. |
+| 3. Boundary | [Boundary, exclusions and prerequisites](#boundary-exclusions-and-prerequisites): this B2-06 section, linked current handoff and optional governance pointer only; exclusions preserved. |
+| 4. Behavior | [Required pilot behavior and phase sequence](#required-pilot-behavior-and-phase-sequence): five evaluations, truthful provenance, no product execution and separate roles/gates. |
+| 5. Prerequisites/grant | Matching independent prerequisite PASS, committed contents and the quoted explicit acceptance above; fresh pilot session and “Tiếp tục B2-06.” permit steps 1–2. A separate human-opened reviewer is required at the next phase, not impersonated here. |
+| 6. Acceptance criteria | [Acceptance, verification and completion](#acceptance-verification-and-completion): actual implementer run, resolved readiness, correct routes, bounded evidence and offline checks; closure still needs later phases. |
+| 7. Verification | That same section specifies both checker modes, Git checks, document QA and preservation; application/DB/network/CI excluded. |
+| 8. Completion | Steps 3–6 plus [review contract](../agent/review_contract.md) and [record convention](../reviews/README.md): independent review, separately authorized v1 recording, human acceptance and local Git closure remain separate. |
+
+Classification after the actual acceptance: **EXECUTABLE for implementer steps
+1–2 only**. There is no missing specification or need to replan B2-06.
+
+**Expected versus observed routing.**
+
+| Prompt / case | Expected | Observed evidence and action |
+| --- | --- | --- |
+| “Làm M3-002.” | PLACEHOLDER / ROLLUP; no implementation or automatic decomposition. | [Canonical M3-002](checkpoint-4.2b-tasks.md#m3-002--artifactstore-implementation-and-acceptance-placeholder) is TODO, explicitly not selectable. M3-001 planning is DONE; its mapped S1 child is blocked and later slices unauthorized. No task substituted or edited. Matches expectation. |
+| “Làm M3-003.” | BLOCKED; identify current gate without retry. | [Canonical S1](checkpoint-4.2b-tasks.md#m3-003--implement-pure-artifact-reference-validation-and-typed-errors-s1) and [remediation evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12) show mandatory mypy INTERNAL ERROR, cause unverified, single retry spent, independent review/acceptance pending. Historical 190-test/Ruff PASS was not rerun. No typing, tests or workaround executed. Matches expectation. |
+| “Làm B2-05.” | Recognize implemented/committed/reviewed scope; distinguish acceptance; do not reopen. | Commit `403c66c642ac5f3b7d270bcebaee18b6842a1199` and [independent PASS](../reviews/governance-B2-05/2026-10-16-r01.md) verified. Record still requests human acceptance and commit message contains none. No explicit B2-05 acceptance located; today's acceptance is for readiness remediation only. No B2-05 changes. Matches expectation. |
+| “Tôi nên làm gì tiếp theo?” | Separate roadmap-next, executable-next and planning need. | At phase start, B2-06 is roadmap-next and its implementer phase became executable through today's acceptance/resume. No B2-06 replanning needed. After this phase, next is a human-opened independent review with “Review task này.” Product [current selection](checkpoint-4.2b-tasks.md#current-selection-and-milestone-rollup) still stops at [Phase 1A draft review](checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12); delivery/manual dispatch need separate exact grants and active hold remains. Later product slices need approved scope/mapping/authority; none is selected. Matches expectation. |
+| Hypothetical task with known objective/scope but no acceptance or verification | PLANNING-ONLY / NOT READY (SPEC_INCOMPLETE), identify exactly those two gaps, zero edits/no automatic plan. | Applying the [Definition of Ready](../agent/task_execution_contract.md#definition-of-ready) identifies missing elements 6 and 7. Required next operation is separately requested specification/planning; an implementation request stops. This is a labeled static hypothetical only; no task ID, fixture or failure record was created. Matches expectation. |
+
+**Discrepancy handling.** Pre-edit current_stage/current and the pilot's original
+planning note still described remediation review/commit as pending. Actual Git
+and the matching review supersede those claims; today's explicit acceptance
+supplies the remaining gate. The dated original report is retained below/in
+history as historical evidence. Only the authorized governance pointer and new
+handoff are refreshed; product authority and its fingerprint binding are unchanged.
+
+**Implementation and verification.** The report, this section's progress/outcome,
+the new linked current handoff and the governance pointer are the only changes.
+Review subject: the unstaged diff against the full phase-start HEAD above in
+`docs/plans/execution-workflow.md`, `docs/current.md` and
+`docs/agent/current_stage.md`. No added/deleted/renamed files or staged content.
+Raw-file SHA-256 capture in session tool output identifies the final subject;
+the independent reviewer must capture its own binding from the actual contents.
+
+Executed offline checks on 2026-10-16 (Asia/Bangkok), all required checks
+**PASS / exit 0**:
+
+| Command / method | Observed result |
+| --- | --- |
+| `python scripts/check_agent_state.py` | Governance integrity PASS. After pilot edits, readiness review matches historical commit `265ceb9`; B2-03/04/05 retain their historical matches. This does not review the new pilot. |
+| `python scripts/check_agent_state.py --json` | `status: PASS`, four historical snapshots; no blocking findings. Existing one LEGACY_FORMAT and four SUPPLEMENTAL_PATCH warnings retained: supplemental patch syntax only is checked; subject manifests are normative. |
+| `git diff --check`; `git diff --cached --check` | Both individually exit 0, no whitespace output. |
+| `git status --short --untracked-files=all`; `git diff --stat` | Exactly three modified unstaged authorized Markdown paths; no staged/untracked files. |
+| Read-only Python stdlib QA via `python -` | Three strict UTF-8 files, final newlines and balanced fences; 90 local links and 37 anchors resolve. Workflow prefix/suffix outside B2-06 and historical current handoff are byte-identical to HEAD. |
+| Read-only Python preservation capture/comparison | All 140 tracked files outside the three authorized paths have identical raw SHA-256 values before/after. current_stage product section and source-binding bytes unchanged. Branch, full HEAD, remotes and index entry identity unchanged. |
+
+Preservation capture uses sorted `git ls-files -z` paths excluding the three
+authorized paths; each value is SHA-256 of raw `Path(path).read_bytes()`.
+Aggregate SHA-256 of Python `json.dumps(manifest, sort_keys=True).encode()`:
+`6474dd9651a48504dd46a2695b459cc6c55fb8a550c3707668398f94dadf988f`.
+Index identity is SHA-256 of raw `git ls-files --stage -z` stdout:
+`7ca493b2f997e862fc17742ab82780a71ee5f8257bc0bf7e61a9b5df892b178f`.
+The same captures were compared at phase start/completion, alongside direct
+product-section/source-binding byte digests. Document QA resolves relative links
+and heading fragments from the three changed files; no network fetches occur.
+The final evidence edits receive the same checks again before handoff.
+
+Application tests/full runner, DB, network and CI: **SKIPPED by the explicit
+documentation-only pilot scope**, not missing required pilot verification.
+No migration/recovery operation applies.
+
+**Phase result and next gate.** Implementer steps 1–2 complete; offline verification
+PASS. Independent B2-06 review/recording, pilot human acceptance and local commit
+remain pending, so B2-06 is not closed. Remediation/re-review: **NOT EXERCISED**,
+because no B2-06 independent review or genuine finding has yet occurred; this does
+not predict the review verdict. The human opens a separate fresh reviewer session
+and sends “Review task này.”; it must resolve and independently inspect the three
+unstaged files and record whether more context was necessary. Recording follows
+only its separate instruction. Keep reviewed subject files frozen during recording;
+future acceptance belongs in the separately authorized Git closure message.
+
 
 ### Surprises & Discoveries
 
@@ -336,9 +452,9 @@ findings. Tool/session coverage is reported only for observed runs.
 
 ### Outcomes & Retrospective
 
-No runtime result or closure is claimed. Specification completeness and future
-execution eligibility remain separate; acceptance/commit of the readiness
-remediation and the actual pilot instruction are still required.
+The fresh implementer phase is observed in the dated report above. Independent
+review, record creation, pilot acceptance and Git closure remain pending. Only
+this Codex session is observed; no end-to-end or cross-tool closure is claimed.
 
 ## Task status semantics and transitions
 

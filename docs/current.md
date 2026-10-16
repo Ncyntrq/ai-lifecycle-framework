@@ -1,5 +1,33 @@
 # Current project state
 
+## B2-06 implementer handoff — 2026-10-16
+
+The fresh Codex pilot implementer phase is documented in the
+[B2-06 observation report](plans/execution-workflow.md#implementer-observation--2026-10-16-asiabangkok).
+The initial “Làm B2-06.” correctly stopped without edits for missing prerequisite
+acceptance. The maintainer then explicitly accepted Task Execution Readiness
+remediation at `265ceb9` per `governance-task-readiness/2026-10-16-r01`
+and instructed “Tiếp tục B2-06.”; the exact instruction is preserved in the report.
+This supersedes the readiness handoff's old pending-review/commit/acceptance prose.
+
+Baseline: `main` / `265ceb9d5acbb567712ad66b458e49d48ec2f269`,
+clean worktree/index, no remotes. Scope: B2-06 section in execution-workflow,
+this linked handoff and current_stage governance pointer only. All eight readiness
+elements were resolved from repository sources; five read-only scenario evaluations
+match the required routes. Explicit AGENTS injection was observed; automatic
+discovery and other tools' runtime behavior are not established.
+
+Implementation and offline verification PASS: both checker modes, both Git
+whitespace checks, UTF-8/link/anchor QA and protected-byte/index comparisons;
+details and limitations are in the linked report. Independent B2-06
+review, separately authorized record creation, human acceptance and Git closure
+remain pending. Next: human opens a fresh independent reviewer session and sends
+“Review task này.”; the reviewer resolves these three unstaged files and reports
+read-only. This implementer cannot supply that independent review. Conditional
+remediation/re-review has not been exercised because no B2-06 review has occurred.
+No B2-06 acceptance, staging or commit is authorized. Product state unchanged;
+**SECURITY HOLD ACTIVE; no publication authorized.**
+
 ## Task readiness remediation — 2026-10-16
 
 Current governance handoff; the B2-01 CURRENT heading below is preserved historical
