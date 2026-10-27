@@ -12,14 +12,13 @@ from datetime import UTC, datetime
 from threading import Barrier
 
 import pytest
+from database_target_guard import create_test_engine
 from pydantic import ValidationError
-from sqlalchemy import Engine, delete, event, select, text
+from sqlalchemy import Engine, delete, event, select
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import DBAPIError, IntegrityError, OperationalError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import NullPool
-
-from database_target_guard import create_test_engine
 
 from ai_lifecycle.dataset.errors import (
     PreparedDataArtifactNotFoundError,

@@ -10,6 +10,78 @@ Implementation detail and shared requirements are in the
 
 ## Authorization ledger and current selection
 
+### AUD-02 / PUB-001 human acceptance and completion — 2026-10-18 (Asia/Bangkok)
+
+Direct human instruction in this acceptance chat:
+
+> Tôi chấp nhận AUD-02 / PUB-001 theo review PASS WITH NON-BLOCKING NOTES hiện tại, bao gồm giới hạn PUB001-N01 đã ghi nhận.
+>
+> Ghi nhận human acceptance và chuyển AUD-02 / PUB-001 sang DONE nếu contract hiện đã được thỏa mãn đầy đủ.
+>
+> Không sửa implementation, không thay đổi index, không stage, commit hay push.
+
+**PUB-001 DONE; human acceptance RECEIVED.** The accepted scope is the bounded
+nine-file import/format repair in independent review
+[`aud02-pub001-2026-10-18-r01`](../reviews/publication-PUB-001/aud02-pub001-2026-10-18-r01.md),
+verdict **PASS WITH NON-BLOCKING NOTES**. Pre-edit governance validation PASS
+(17 review bindings; five existing compatibility warnings), and all 25 reviewed
+subject hashes/sizes match live. No blocking finding remains. The
+[completion assessment](publication-remediation.md#aud-02--pub-001-human-acceptance-and-completion--2026-10-18-asiabangkok)
+maps implementation, verification, independent review and this explicit human
+acceptance/recording grant to the shared completion requirements. Git recording
+is a separate operation and is not a prerequisite for this task's DONE state.
+
+AUD-02 is closed for this reviewed repair scope. PUB001-N01 is accepted as a
+non-blocking provenance limitation, not erased or represented as resolved: the
+next separately authorized full run should durably retain its raw log and
+execution-time candidate/HEAD/index manifest. Earlier pending statements below
+are historical and superseded for PUB-001 only. PUB-V01, other task states,
+AUD-03/PUB002-R01, the immutable original audit FAIL and SECURITY HOLD remain
+unchanged. Only this board, its ExecPlan and the current handoff are updated.
+
+### AUD-02 / PUB-001 shared verification recording grant — 2026-10-18
+
+Human instruction: record the current fresh full-verification PASS as shared
+AUD-02 evidence, explicitly on the current working tree, not a task-only or
+index-only candidate. Only this board, its ExecPlan and the current handoff are
+updated. Implementation/index/staging/commit/push changes are excluded.
+
+Current selection: **PUB-001 IMPLEMENTED; shared full-verification PASS recorded;
+independent re-review/acceptance/completion pending**. The
+[canonical evidence and limitations](publication-remediation.md#aud-02--pub-001-shared-full-verification-evidence--2026-10-18-asiabangkok)
+supersede older missing-full-run statements for shared evidence only. This is
+not isolated candidate verification, finding closure, DONE or PUB-V01 completion.
+Other task states, historical evidence and SECURITY HOLD remain unchanged.
+
+### AUD-02 / PUB-001 repair grant — 2026-10-16
+
+Direct human instruction in this implementation chat: **“Làm AUD-02.”**
+AUD-02 maps uniquely to PUB-001. Its entry and shared requirements resolve all
+eight readiness elements. This authorizes the nine named tests' import/format
+repair, affected offline checks and bounded board/ExecPlan/current handoff updates.
+Preflight: main / d6733f42456e218a2ef92ae0b1a8d8aa12e0d395, empty index;
+pre-existing AUD-03 source/test/review and three documentation changes are protected.
+All nine PUB-001 subjects match the audited 4e143bb revision. Governance checker
+PASS with the existing legacy/supplemental-patch warnings. Fresh Ruff reproduces
+exactly 8 I001 + 1 F401 + 5 E501 and one format failure.
+
+Current selection: **PUB-001 IMPLEMENTED; full verification BLOCKED**. This supersedes earlier selection
+statements only for this repair; PUB-002's implementation and evidence remain.
+Full runner/mypy/DB remain gated by PUB-V01. Independent review, human acceptance,
+closure recording and Git operations remain separate. SECURITY HOLD ACTIVE.
+
+Targeted result: full-repository Ruff lint/format PASS (99 files formatted),
+offline guard suite PASS (44 tests), and AST/diff inspection confirms unchanged
+test/fixture bodies and gateway aliases, with only the authorized unused import
+removed. See [execution evidence](publication-remediation.md#aud-02--pub-001-execution--2026-10-16).
+This is not full VERIFIED, READY_FOR_REVIEW, independent closure or DONE.
+Post-edit governance checker FAIL / REVIEW_BINDING: the existing PUB-002 review
+binds the three shared documents now updated for AUD-02. Its source/test hashes
+still match; the immutable review was not changed. See the execution evidence
+for this additional unresolved evidence gate.
+
+### Original recording/planning grant (historical)
+
 Direct human request in the audit chat on 2026-10-16:
 
 > Ghi nhận audit này thành durable repository evidence và tạo các remediation task execution-ready cho các finding cần sửa. Không sửa finding, không tạo remote và không push.
@@ -31,7 +103,7 @@ the linked shared requirements; unresolved decisions/permissions are named.
 
 | ID | Type / finding | State | Dependencies and exact next boundary |
 | --- | --- | --- | --- |
-| PUB-001 | Test-only Ruff remediation / AUD-02 | TODO | Future bounded implementation grant; full verification gate described below remains separate. |
+| PUB-001 | Test-only Ruff remediation / AUD-02 | DONE | Independent review aud02-pub001-2026-10-18-r01 PASS WITH NON-BLOCKING NOTES; targeted and shared verification PASS; human acceptance/completion recorded 2026-10-18 including PUB001-N01. Final candidate verification remains PUB-V01. |
 | PUB-002 | Safe PRE_EXECUTION diagnostics / AUD-03 | TODO | Future bounded implementation grant; no product S1 retry or DB access implied. |
 | PUB-003 | Reconcile current summaries / AUD-04 | TODO | Future documentation-remediation grant; use actual Git/review evidence, not assumptions. |
 | PUB-D01 | Human license/reporting decision / AUD-05 | BLOCKED | Exact license/ownership and approved security reporting policy/channel from maintainer. |
@@ -114,7 +186,10 @@ only under the local-test grant; these use mocked/denied targets, not a real DB.
 Inspect the changed-test diff for behavioral identity. Preserve actual outputs
 and any failure; standard runner only after PUB-V01's exact gates.
 **Review/completion:** shared requirements; closure evidence specifically maps
-8 I001 + 1 F401 + 5 E501 and the format failure. Status: TODO, not granted/run.
+8 I001 + 1 F401 + 5 E501 and the format failure. Status: **DONE** under the
+2026-10-18 acceptance/completion ledger above; independent review PASS WITH
+NON-BLOCKING NOTES, shared full-verification PASS and explicit human acceptance
+including PUB001-N01. This closes only AUD-02's reviewed repair scope.
 
 ## PUB-002 — Sanitize produced PRE_EXECUTION failure messages
 
@@ -303,3 +378,16 @@ then explicit task/decision grants. Earliest technically bounded repair is PUB-0
 it is not currently authorized, and its full verification gate is not silently
 waived. See the ExecPlan for this delivery's executed offline QA and preserved
 subjects. **SECURITY HOLD ACTIVE; no publication is authorized.**
+
+<!-- gov-rb-001-pointer:start -->
+## Related governance task — REVIEW_BINDING durability
+
+The 2026-10-16 human planning instruction is recorded in the standalone
+[GOV-RB-001 canonical task/ExecPlan](review-binding-durability.md). It specifies
+durable exact-byte snapshots for every future review recording and recovery of
+the existing AUD-03 binding while preserving its FAIL record and all AUD-02/AUD-03
+work. This is a separate governance task, not an additional publication finding.
+The linked plan owns its state/grants; no implementation is authorized by this
+pointer. Existing PUB-001/PUB-002 verification, re-review and acceptance gates
+remain; binding recovery cannot close PUB002-R01 or release SECURITY HOLD.
+<!-- gov-rb-001-pointer:end -->

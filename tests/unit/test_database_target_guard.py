@@ -5,19 +5,21 @@ import importlib.util
 import io
 import os
 import sys
+from collections.abc import Iterator
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
+from typing import Literal
 from unittest.mock import Mock
 
 import pytest
-from sqlalchemy.engine import make_url
+from sqlalchemy.engine import URL, make_url
 
 ROOT = Path(__file__).resolve().parents[2]
 INTEGRATION = ROOT / "tests" / "integration"
 
 
-def load_module(name: str, path: Path):
+def load_module(name: str, path: Path) -> ModuleType:
     spec = importlib.util.spec_from_file_location(name, path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -46,10 +48,13 @@ def valid_environment(*, migration: bool = False) -> dict[str, str]:
 
 
 @pytest.fixture(autouse=True)
-def isolated_environment(monkeypatch):
+def isolated_environment(monkeypatch: pytest.MonkeyPatch) -> Iterator[Mock]:
     for key in (
-        guard.TARGET_VARIABLE, "DATABASE_URL", "APP_ENV",
-        "AI_LIFECYCLE_M2_SERVER_ADDRESS", "AI_LIFECYCLE_M2_MIGRATION_OPT_IN",
+        guard.TARGET_VARIABLE,
+        "DATABASE_URL",
+        "APP_ENV",
+        "AI_LIFECYCLE_M2_SERVER_ADDRESS",
+        "AI_LIFECYCLE_M2_MIGRATION_OPT_IN",
         "AI_LIFECYCLE_M2_CREATED_THIS_RUN",
     ):
         monkeypatch.delenv(key, raising=False)
@@ -88,14 +93,29 @@ def isolated_environment(monkeypatch):
         ("AI_LIFECYCLE_M2_SERVER_ADDRESS", "not-an-address"),
     ],
     ids=[
-        "missing-intent", "blank-intent", "malformed-intent", "development-intent",
-        "unapproved-intent", "ambiguous-intent", "missing-url", "blank-url",
-        "malformed-url", "malformed-port", "development-url", "mismatched-url",
-        "different-host", "different-port", "query-override", "different-driver",
-        "missing-environment", "development-environment", "missing-server", "invalid-server",
+        "missing-intent",
+        "blank-intent",
+        "malformed-intent",
+        "development-intent",
+        "unapproved-intent",
+        "ambiguous-intent",
+        "missing-url",
+        "blank-url",
+        "malformed-url",
+        "malformed-port",
+        "development-url",
+        "mismatched-url",
+        "different-host",
+        "different-port",
+        "query-override",
+        "different-driver",
+        "missing-environment",
+        "development-environment",
+        "missing-server",
+        "invalid-server",
     ],
 )
-def test_rejects_unsafe_configuration_before_engine_access(key, value):
+def test_rejects_unsafe_configuration_before_engine_access(key: str, value: str | None) -> None:
     env = valid_environment()
     if value is None:
         env.pop(key)
@@ -106,11 +126,9 @@ def test_rejects_unsafe_configuration_before_engine_access(key, value):
 
 
 @pytest.mark.parametrize("migration", [False, True], ids=["persistence", "disposable-migration"])
-def test_explicit_approved_configuration_passes_without_connection(migration):
+def test_explicit_approved_configuration_passes_without_connection(migration: bool) -> None:
     target = guard.validate_test_target(valid_environment(migration=migration), migration=migration)
-    assert target.url.database == (
-        guard.MIGRATION_DATABASE if migration else guard.TEST_DATABASE
-    )
+    assert target.url.database == (guard.MIGRATION_DATABASE if migration else guard.TEST_DATABASE)
     assert str(target.address) == "127.0.0.1"
 
 
@@ -118,7 +136,7 @@ def test_explicit_approved_configuration_passes_without_connection(migration):
     "missing",
     ["AI_LIFECYCLE_M2_MIGRATION_OPT_IN", "AI_LIFECYCLE_M2_CREATED_THIS_RUN"],
 )
-def test_disposable_target_still_requires_both_existing_proofs(missing):
+def test_disposable_target_still_requires_both_existing_proofs(missing: str) -> None:
     env = valid_environment(migration=True)
     env.pop(missing)
     with pytest.raises(guard.UnsafeTestDatabaseTarget):
@@ -135,11 +153,25 @@ def test_disposable_target_still_requires_both_existing_proofs(missing):
         ("test_plugin_resolver.py", "session"),
         ("test_quality_gate_policy_service.py", "get_engine"),
         ("test_preprocessing_service.py", "m2_engine"),
-        ("test_preprocessing_migrations.py", "test_disposable_migration_parity_preservation_roundtrip"),
+        (
+            "test_preprocessing_migrations.py",
+            "test_disposable_migration_parity_preservation_roundtrip",
+        ),
     ],
-    ids=["shared", "validation", "workflow-worker", "registry", "resolver", "policy-observer", "M2", "migration"],
+    ids=[
+        "shared",
+        "validation",
+        "workflow-worker",
+        "registry",
+        "resolver",
+        "policy-observer",
+        "M2",
+        "migration",
+    ],
 )
-def test_independent_gateway_cannot_bypass_missing_target(monkeypatch, filename, entry):
+def test_independent_gateway_cannot_bypass_missing_target(
+    monkeypatch: pytest.MonkeyPatch, filename: str, entry: str
+) -> None:
     monkeypatch.delenv(guard.TARGET_VARIABLE)
     module = load_module("_offline_" + Path(filename).stem, INTEGRATION / filename)
     function = getattr(module, entry)
@@ -151,23 +183,23 @@ def test_independent_gateway_cannot_bypass_missing_target(monkeypatch, filename,
 
 
 class FakeConnection:
-    def __init__(self, engine):
+    def __init__(self, engine: "FakeEngine") -> None:
         self.engine = engine
 
-    def __enter__(self):
+    def __enter__(self) -> "FakeConnection":
         return self
 
-    def __exit__(self, *args):
+    def __exit__(self, *args: object) -> Literal[False]:
         return False
 
-    def begin(self):
+    def begin(self) -> "FakeConnection":
         return self
 
-    def exec_driver_sql(self, sql):
+    def exec_driver_sql(self, sql: str) -> None:
         self.engine.statements.append(sql)
         assert sql == "SET TRANSACTION READ ONLY"
 
-    def execute(self, sql):
+    def execute(self, sql: object) -> SimpleNamespace:
         statement = str(sql)
         self.engine.statements.append(statement)
         if "current_database" in statement:
@@ -177,23 +209,23 @@ class FakeConnection:
 
 
 class FakeEngine:
-    def __init__(self, url):
+    def __init__(self, url: URL) -> None:
         self.url = url
         self.identity = (url.database, "127.0.0.1", 5432)
         self.revisions = ["b62f4e9a730c"]
-        self.statements = []
+        self.statements: list[str] = []
         self.connections = 0
         self.disposed = False
 
-    def connect(self):
+    def connect(self) -> FakeConnection:
         self.connections += 1
         return FakeConnection(self)
 
-    def dispose(self):
+    def dispose(self) -> None:
         self.disposed = True
 
 
-def reconcile_settings(monkeypatch):
+def reconcile_settings(monkeypatch: pytest.MonkeyPatch) -> URL:
     url = make_url(os.environ["DATABASE_URL"])
     monkeypatch.setattr(
         guard, "get_settings", lambda: SimpleNamespace(database_url=url, app_env="test")
@@ -202,7 +234,9 @@ def reconcile_settings(monkeypatch):
 
 
 @pytest.mark.parametrize("factory", ["cached", "independent"])
-def test_admitted_engine_is_verified_read_only_before_return(monkeypatch, factory):
+def test_admitted_engine_is_verified_read_only_before_return(
+    monkeypatch: pytest.MonkeyPatch, factory: str
+) -> None:
     url = reconcile_settings(monkeypatch)
     engine = FakeEngine(url)
     monkeypatch.setattr(guard, "application_engine", lambda: engine)
@@ -213,17 +247,22 @@ def test_admitted_engine_is_verified_read_only_before_return(monkeypatch, factor
     assert len(engine.statements) == 3
 
 
-def test_cached_settings_mismatch_rejected_before_factory(monkeypatch):
+def test_cached_settings_mismatch_rejected_before_factory(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        guard, "get_settings",
+        guard,
+        "get_settings",
         lambda: SimpleNamespace(database_url="sqlite://", app_env="test"),
     )
     with pytest.raises(guard.UnsafeTestDatabaseTarget):
         guard.create_test_engine()
 
 
-@pytest.mark.parametrize("mismatch", ["database", "address", "internal-port", "revision", "engine-url"])
-def test_actual_server_or_engine_mismatch_never_returns_engine(monkeypatch, mismatch):
+@pytest.mark.parametrize(
+    "mismatch", ["database", "address", "internal-port", "revision", "engine-url"]
+)
+def test_actual_server_or_engine_mismatch_never_returns_engine(
+    monkeypatch: pytest.MonkeyPatch, mismatch: str
+) -> None:
     url = reconcile_settings(monkeypatch)
     engine = FakeEngine(url)
     if mismatch == "database":
@@ -244,7 +283,9 @@ def test_actual_server_or_engine_mismatch_never_returns_engine(monkeypatch, mism
         assert engine.connections == 0
 
 
-def test_disposable_engine_preserves_independent_revision_proof(monkeypatch):
+def test_disposable_engine_preserves_independent_revision_proof(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     for key, value in valid_environment(migration=True).items():
         monkeypatch.setenv(key, value)
     url = reconcile_settings(monkeypatch)
@@ -255,15 +296,17 @@ def test_disposable_engine_preserves_independent_revision_proof(monkeypatch):
     assert len(engine.statements) == 2  # Existing DisposableProof checks each changing revision.
 
 
-def test_rejection_does_not_expose_authentication_material(monkeypatch):
+def test_rejection_does_not_expose_authentication_material(monkeypatch: pytest.MonkeyPatch) -> None:
     marker = "OFFLINE_AUTH_MARKER"
-    monkeypatch.setenv("DATABASE_URL", "postgresql+pg8000://user:" + marker + "@localhost:55432/wrong")
+    monkeypatch.setenv(
+        "DATABASE_URL", "postgresql+pg8000://user:" + marker + "@localhost:55432/wrong"
+    )
     with pytest.raises(guard.UnsafeTestDatabaseTarget) as error:
         guard.get_test_engine()
     assert marker not in str(error.value)
 
 
-def test_all_integration_engine_imports_use_guarded_gateways():
+def test_all_integration_engine_imports_use_guarded_gateways() -> None:
     violations = []
     for path in INTEGRATION.glob("*.py"):
         if path.name == "database_target_guard.py":
@@ -282,7 +325,9 @@ def test_all_integration_engine_imports_use_guarded_gateways():
     assert not violations
 
 
-def test_direct_pytest_admission_rejects_before_fixture_or_body(monkeypatch):
+def test_direct_pytest_admission_rejects_before_fixture_or_body(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.delenv(guard.TARGET_VARIABLE)
     selected = [
         ("test_dataset_service.py", "test_register_dataset_and_query_exact_dataset"),
@@ -297,14 +342,26 @@ def test_direct_pytest_admission_rejects_before_fixture_or_body(monkeypatch):
     for filename, name in selected:
         if name is None:
             root = ast.parse((INTEGRATION / filename).read_text(encoding="utf-8"))
-            name = next(n.name for n in root.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test_"))
+            name = next(
+                n.name
+                for n in root.body
+                if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")
+            )
         nodes.append(str(INTEGRATION / filename) + "::" + name)
     output = io.StringIO()
     with redirect_stdout(output), redirect_stderr(output):
-        result = pytest.main([
-            *nodes, "-q", "--capture=sys", "--tb=short", "-p", "no:cacheprovider",
-            "-p", "no:tmpdir",
-        ])
+        result = pytest.main(
+            [
+                *nodes,
+                "-q",
+                "--capture=sys",
+                "--tb=short",
+                "-p",
+                "no:cacheprovider",
+                "-p",
+                "no:tmpdir",
+            ]
+        )
     assert result == pytest.ExitCode.TESTS_FAILED
     assert "explicit dedicated test target required" in output.getvalue()
     assert "passed" not in output.getvalue()

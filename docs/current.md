@@ -1,5 +1,556 @@
 # Current project state
 
+## AUD-02 / PUB-001 human-accepted and DONE — 2026-10-18 (Asia/Bangkok)
+
+**PUB-001 DONE; human acceptance RECEIVED; AUD-02 closed for the reviewed
+import/format repair scope.** The human explicitly accepted independent review
+[`aud02-pub001-2026-10-18-r01`](reviews/publication-PUB-001/aud02-pub001-2026-10-18-r01.md)
+(**PASS WITH NON-BLOCKING NOTES**), including PUB001-N01, and authorized DONE
+if the contract is satisfied. The
+[canonical ledger](plans/publication-remediation-tasks.md#aud-02--pub-001-human-acceptance-and-completion--2026-10-18-asiabangkok)
+and [completion assessment](plans/publication-remediation.md#aud-02--pub-001-human-acceptance-and-completion--2026-10-18-asiabangkok)
+record all satisfied gates: bounded implementation, targeted/shared verification
+PASS, independent review with no blocking findings, durable evidence and explicit
+human acceptance/completion authority. Pre-edit checker PASS; all 25 reviewed
+subjects match live hashes/sizes. Earlier pending handoffs are historical and
+superseded for PUB-001 only.
+
+PUB001-N01 remains an accepted provenance limitation. The shared full run covers
+a mixed working tree; no isolated final-candidate verification is inferred. At
+the next separately authorized full run, retain its raw log durably with the
+execution-time candidate/HEAD/index manifest. PUB-V01, AUD-03/PUB002-R01, other
+tasks/product state and the immutable original audit FAIL remain unchanged.
+Only the board, ExecPlan and this handoff are updated; no implementation change,
+runner/mypy/DB rerun, index change, staging, commit or push. SECURITY HOLD ACTIVE.
+
+Acceptance-recording QA: `python scripts/check_agent_state.py` PASS / exit 0
+after the state update, all 17 bindings valid (PUB-001 resolves via its durable
+archive); five existing compatibility warnings. Scoped `git diff --check HEAD`
+PASS / exit 0. All 22 reviewed subjects outside the three authorized documents
+retain their reviewed hashes/sizes; raw index SHA-256 remains
+`ed7fa05fedc5433795c2cfe4cb298fa397ba84629f60fa4a5a790daef97a4cae`.
+
+## AUD-02 shared full-verification PASS recorded — 2026-10-18 (Asia/Bangkok)
+
+The [canonical PUB-001 evidence](plans/publication-remediation.md#aud-02--pub-001-shared-full-verification-evidence--2026-10-18-asiabangkok)
+reuses the fresh supplied run as shared verification for AUD-02. Overall PASS;
+mypy 93 files, pytest 980 passed/4 skipped, Ruff/DB/Alembic and both policy gates
+PASS/0. Raw log SHA-256 was rechecked:
+`b7d1f1192ca55947839ba4218392e0aba15967c73e7cd0335ed70b65f35d7f1c`.
+Cached raw Git remains FAIL/2 with 58 eligible immutable findings.
+
+Run provenance is the **current mixed working tree**, not a task-only or
+index-only candidate. No complete execution-time subject/index manifest exists;
+wrapper exit/preservation assertions retain human-report provenance. The linked
+evidence retains external-Temp-log, migration-opt-in and platform-symlink limits.
+No runner or DB rerun occurred. PUB-001 remains IMPLEMENTED; independent
+re-review, acceptance and completion remain pending. PUB-V01/finding closure and
+other task states are unchanged. Only the board, ExecPlan and this handoff change;
+implementation/index are preserved, with no stage, commit or push. SECURITY HOLD ACTIVE.
+
+
+## GOV-WS-001 human-accepted and DONE — 2026-10-18 (Asia/Bangkok)
+
+The human explicitly accepted the integration after policy activation, the
+typing repair reviewed PASS, the fresh full-verification evidence and all
+recorded limitations, and authorized completion recording. The
+[canonical acceptance and completion assessment](plans/immutable-evidence-whitespace.md#human-acceptance-and-completion--2026-10-18-asiabangkok)
+records **GOV-WS-001 DONE**: policy ADOPTED, integration/repair IMPLEMENTED,
+independent reviews PASS, supplied full verification PASS, acceptance RECEIVED.
+All earlier pending/NOT DONE handoffs below are historical and superseded for
+this task; no review record or verdict is rewritten.
+
+Acceptance binds the r03 integration review, 2026-10-18-r01 remediation re-review
+and fresh log SHA-256
+`b7d1f1192ca55947839ba4218392e0aba15967c73e7cd0335ed70b65f35d7f1c`.
+Full verification records mypy PASS (93 files), pytest 980 passed/4 skipped,
+Ruff/DB/Alembic and both policy gates PASS; the disclosed coverage/provenance
+limits are accepted. Raw cached Git retains FAIL/2 with 58 eligible immutable
+findings as designed. Implementation/dependencies still match the latest review;
+no fresh runner or DB invocation occurred during this recording.
+
+Only this handoff and the plan change. Implementation, index, HEAD, staged
+candidate, historical evidence and unrelated AUD work stay protected. There is
+no remaining GOV-WS-001 completion gate. Git recording and publication remain
+separate; no staging, commit or push occurred. SECURITY HOLD ACTIVE.
+
+## GOV-WS-001 fresh full verification PASS recorded — 2026-10-18 (Asia/Bangkok)
+
+The [canonical verification and completion assessment](plans/immutable-evidence-whitespace.md#fresh-full-verification-recorded--2026-10-18-asiabangkok)
+records the human-supplied fresh run on `localhost:55432/ai_lifecycle_m2_test`.
+Raw log SHA-256 matches
+`b7d1f1192ca55947839ba4218392e0aba15967c73e7cd0335ed70b65f35d7f1c`.
+Overall PASS; human-reported VERIFY_EXIT=0; mypy PASS (93 source files), pytest
+980 passed/4 skipped, Ruff/DB/Alembic and both policy gates PASS. Raw cached Git
+retains FAIL/2 with 58 eligible immutable-evidence findings. The plan preserves
+the exact external log path, encoding, skips and execution-binding limitations.
+These are inspected supplied results; no full runner or database rerun occurred.
+
+Independent activation r03 and typing-remediation 2026-10-18-r01 are PASS, with
+all 25 latest reviewed subjects matching live before this evidence update.
+**Policy ADOPTED; reviewed implementation unchanged; supplied full verification
+PASS; NOT DONE pending explicit human acceptance of post-r02 integration/remediation.**
+The existing acceptance is bound to r02; the conditional DONE instruction does
+not explicitly accept the later reviewed bytes. The task contract requires that
+acceptance before completion. Next: accept the latest reviewed scope and supplied
+verification, including disclosed limitations, then record DONE. Only the plan
+and this handoff change; preserve implementation, evidence and index. SECURITY
+HOLD ACTIVE; no staging, commit, push or publication authority follows.
+
+## GOV-WS-001 full verification FAIL; scoped typing repair — 2026-10-17 (Asia/Bangkok)
+
+The [canonical evidence and repair handoff](plans/immutable-evidence-whitespace.md#failed-full-verification-and-bounded-typing-repair--2026-10-17-asiabangkok)
+records the direct remediation grant and verified external log checksum.
+**Policy ADOPTED; typing repair IMPLEMENTED; scoped verification PASS;
+independent re-review PENDING; supplied full verification FAIL;
+fresh full verification PENDING; NOT DONE.**
+
+The supplied log hash matches
+`ec0404769cfab9eb619a3d365e7aaab668f0c0c24dfb61d416f1a0249e203c00`.
+It records overall FAIL/1 solely for mypy's invariant `dict` argument at
+`tests/unit/test_git_whitespace.py:127`; 980 pytest PASS/4 SKIP, DB/Alembic,
+Ruff and both policy gates PASS. Raw cached Git remains FAIL/2 with 58 eligible
+findings. These are inspected external results, not commands rerun by this agent.
+The plan retains the exact raw log path, size/encoding, skips and provenance limits.
+
+The read-only `retain` parameter now accepts `Mapping[str, bytes | None]`.
+Local scoped mypy reproduced the error before the fix (FAIL/1), then passed
+(PASS/0, one source file); the affected fixture passed (1 passed/117 deselected),
+as did Ruff lint/format. The fix changes only an import and the helper annotation.
+
+Post-handoff governance and both real policy probes PASS (15 worktree review
+snapshots; unchanged cached 58 findings/raw FAIL/2). Documentation QA resolves
+70 local links. Preservation confirms 188/191 prior files unchanged, exactly the
+authorized test/plan/handoff edits, no new file, and unchanged HEAD/index/staged patch.
+
+Prior r03 PASS and all record/archive/recovery bytes stay historical and intact.
+This session is now an implementer; a distinct reviewer must re-review the new
+bytes. Next: independent re-review and a newly authorized full-verification run.
+No fresh full runner, canonical mypy or DB invocation, DONE transition, index
+change, stage, commit or push is authorized by this handoff. SECURITY HOLD ACTIVE.
+
+## GOV-WS-001 adopted policy activated — 2026-10-17 (Asia/Bangkok)
+
+The human requested continuation after policy acceptance. The
+[canonical integration handoff](plans/immutable-evidence-whitespace.md#adopted-policy-integration--2026-10-17-asiabangkok)
+records the new bounded grant and evidence. **Policy ADOPTED; activation IMPLEMENTED;
+integration review PENDING; full verification BLOCKED; NOT DONE.**
+
+Runner whitespace aggregation now uses both policy gates by default; raw Git
+results remain visible diagnostics. The proposal switch and independent unguarded
+raw-diff calls are removed. Other checks and database guards remain unchanged.
+CLI reporting is neutral; classification/environment/proof behavior is unchanged.
+Four conventions now require the adopted gate and pre-capture draft QA for new
+recording. Existing evidence, historical verdicts and acceptance remain intact.
+
+Affected offline tests: **22 passed / 96 deselected**, including ten mock runner
+cases. Ruff lint/format PASS. Preflight governance PASS with 14 bindings and five
+existing warnings. Candidate probes/preservation and remaining coverage limits
+are detailed in the plan. These are bounded checks, not a full-runner PASS.
+
+The 41-path staged candidate and unrelated AUD work stay protected. No real full
+runner, canonical mypy, database, record capture, staging, commit or push ran.
+Next: review this integration delta and obtain exact full-verification invocation/
+development-test-target authority. The adopted policy is retained; the prior r02
+PASS is not extended to these new bytes. SECURITY HOLD ACTIVE.
+
+
+## GOV-WS-001 human acceptance and policy adoption — 2026-10-17 (Asia/Bangkok)
+
+**IMPLEMENTED; human acceptance RECEIVED; whitespace policy ADOPTED;
+full verification BLOCKED; NOT DONE.** Direct human instruction:
+
+> Tôi chấp nhận GOV-WS-001 theo review PASS hiện tại và chấp thuận policy whitespace cho immutable evidence như đặc tả đã review. Ghi nhận human acceptance. Chưa chuyển DONE nếu full verification theo contract vẫn còn thiếu. Không stage, commit hay push.
+
+The [canonical acceptance](plans/immutable-evidence-whitespace.md#human-acceptance-and-policy-adoption--2026-10-17-asiabangkok)
+binds this decision to [independent r02 PASS](reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r02.md).
+All 20 reviewed subject hashes/sizes matched before these evidence-only edits.
+GOV-WS-R01/R02 are closed for that reviewed snapshot; prior FAIL evidence and
+all records/archives/bindings remain immutable. Earlier pending handoffs below
+are historical for the superseded review, adoption and acceptance gates.
+
+Full standard-runner/mypy/database verification is still missing for this scope;
+five platform-link skips remain disclosed. This recording runs no new code tests
+or full verification and does not mark full VERIFIED or DONE. The policy is
+human-adopted; runner activation still needs its separately authorized integration
+edit. Current mandatory raw gates and the recorded cached raw FAIL remain.
+Next: obtain exact integration/full-verification authority and resources, execute
+and record remaining checks, then assess completion under the canonical contract.
+No stage, commit, push or publication. SECURITY HOLD ACTIVE.
+
+## GOV-WS-001 review remediation handoff — 2026-10-17 (Asia/Bangkok)
+
+Direct instruction **“Sửa theo review.”** authorized fixes for GOV-WS-R01/R02 in
+[review r01](reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r01.md).
+**Remediation IMPLEMENTED; independent re-review PENDING.** The immutable verdict
+remains FAIL. The agent that performed these fixes cannot independently review them.
+
+The gate now checks execution inputs before raw diff, rechecks them around the
+invocation, and applies the same check to fallback diagnostics. It refuses
+unsupported repository/index/ignored/info attributes, configuration includes,
+whitespace/EOL overrides, automatic CRLF conversion and clean/process filters.
+User/system attributes are excluded from the child process. Refused raw checks
+are explicitly unavailable; attempted invocations that return no result are
+reported separately and are not retried. No repository config is rewritten.
+
+Executed verification: RED 24 failures, GREEN 24 passes; combined regressions
+**219 passed / 5 platform skips**; after the final timeout/reporting adjustment,
+**22 affected tests passed**. Ruff lint/format PASS. Actual symlink/junction
+coverage remains unavailable. Main-fix cached probe retained all 58 findings and
+raw FAIL/2 with the same diagnostic hash; worktree probe PASS with 13 snapshots.
+The [canonical plan](plans/immutable-evidence-whitespace.md#review-remediation-verification--2026-10-17-asiabangkok)
+records commands, limits and final post-handoff checks.
+Post-handoff governance PASS: 13 bindings, five existing warnings; final
+candidate probes and preservation PASS. Details and the unchanged raw FAIL/2
+are recorded in the plan. These checks precede this evidence-only summary.
+
+Scope is the CLI, its tests, that plan and this additive handoff. The preserved
+187-file baseline includes all prior records/archives/recovery and unrelated AUD
+work; the index and staged patch remain protected. Full runner/mypy/DB execution,
+policy adoption, human acceptance, DONE and Git recording remain separate gates.
+Next: independent re-review against the new bytes. SECURITY HOLD ACTIVE.
+
+## GOV-WS-001 implementation handoff — 2026-10-17 (Asia/Bangkok)
+
+Direct instruction **“Làm GOV-WS-001.”** authorized the bounded proposal described
+in the [canonical plan](plans/immutable-evidence-whitespace.md#implementation-grant-and-current-handoff--2026-10-17-asiabangkok).
+**IMPLEMENTED; independent review and human policy adoption PENDING.** No DONE or
+full verification is claimed. Earlier planning-only statements below are historical.
+
+The new candidate-aware CLI retains raw Git output, validates complete selected
+review evidence and admits only proven immutable CRLF/EOF findings as a proposal.
+It rejects ordinary/mixed defects and invalid evidence even when raw Git is clean.
+It includes read-only draft QA. Four convention documents propose the recording
+and adoption rules; the PowerShell runner's proposal switch adds diagnostics while
+keeping the current raw gates mandatory. No checker/capture implementation or
+finalized evidence was changed.
+
+Executed evidence: combined regression **173 passed / 4 platform skips**; final
+new-gate suite **71 passed / 2 platform skips**; Ruff lint/format PASS. Actual
+symlink/junction cases remain unverified on this Windows environment. Real cached
+probe: proposed PASS with exactly **58 findings in six files**, while raw Git
+remains **FAIL / exit 2**. Worktree probe and governance integrity PASS (12 bindings,
+five existing warnings); detailed commands and preservation QA are in the plan.
+
+The 41-path index/staged patch, retained records/archives/recovery and unrelated
+AUD work are preserved. No full runner, canonical mypy, database, capture, stage,
+commit or push was performed. Next: independent review of the actual proposal;
+policy adoption, remaining verification grants and human task acceptance are
+separate. GOV-RB/GOV-TYP acceptances and AUD-03 FAIL remain unchanged.
+**SECURITY HOLD ACTIVE.**
+
+
+<!-- gov-ws-001-planning:start -->
+## GOV-WS-001 whitespace/evidence task recording — 2026-10-17 (Asia/Bangkok)
+
+The human authorized recording the diagnosis as repository task
+[GOV-WS-001](plans/immutable-evidence-whitespace.md), with no implementation and
+the existing index/candidate protected. That standalone plan owns the canonical
+specification and authorization ledger. **PENDING; specification complete;
+implementation NOT STARTED.** All eight readiness elements, scope, invariants,
+negative cases, commands and independent review/policy-adoption gates are specified.
+
+Exact request **“Làm GOV-WS-001”** resolves to that plan under the existing
+governance-task routing; a future implementation grant can start bounded proposal
+implementation/offline checks after fresh preservation preflight. No additional
+decomposition or product-task mapping is needed. Policy adoption, full verification
+resource grants, review recording, human task acceptance and Git remain separate.
+
+Diagnosis: raw `git diff --cached --check` FAIL / exit 2, exactly 58 findings in six
+immutable review/recovery files: 54 CRLF findings and four extra EOF blank lines.
+Each affected blob matches retained binding/payload bytes; none is ordinary code
+or live documentation. Current contracts/runner have no applicable waiver.
+The new plan proposes a strict evidence-aware gate; it creates no effective
+exception. The current raw whitespace blocker remains.
+
+The 41-path GOV-RB/GOV-TYP staged candidate, all review records/archives/recovery,
+AUD-02/AUD-03 implementation/status hunks and earlier document bodies are protected.
+GOV-RB-001/GOV-TYP-001 acceptance remains; AUD-03 FAIL/PUB002-R01 remains open.
+This recording adds the plan and this handoff only. No implementation, staging,
+commit, full-runner/mypy/DB invocation or publication follows. SECURITY HOLD ACTIVE.
+<!-- gov-ws-001-planning:end -->
+
+## GOV-RB-001 and GOV-TYP-001 human acceptance — 2026-10-17 (Asia/Bangkok)
+
+**GOV-RB-001 DONE; GOV-TYP-001 DONE.** Direct human instruction:
+
+> Tôi chấp nhận GOV-RB-001 và GOV-TYP-001 theo các review PASS hiện tại. Ghi nhận human acceptance và chuyển hai task sang DONE nếu contract cho phép. Không stage, commit hay push.
+
+The canonical [GOV-RB-001 acceptance](plans/review-binding-durability.md#human-acceptance-and-canonical-completion--2026-10-17-asiabangkok)
+is bound to [r02 PASS](reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r02.md),
+which closes GOVRB-R01. The canonical [GOV-TYP-001 acceptance](plans/canonical-mypy-baseline.md#human-acceptance-and-canonical-completion--2026-10-17-asiabangkok)
+is bound to [r01 PASS WITH NON-BLOCKING NOTES](reviews/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.md).
+Both tasks permit DONE after their recorded verification, independent review,
+human acceptance and authorized completion recording; this instruction supplies
+the latter two gates. Pre-edit governance checker PASS; all GOV-RB r02 subjects
+and all three GOV-TYP implementation files match the reviewed bytes.
+
+The review archives and records remain unchanged. Human-reported full-runner
+provenance limits, TYP-R01 and platform coverage limits remain disclosed;
+acceptance records no new code verification. Earlier pending handoffs below
+are historical and superseded only for these two governance tasks.
+AUD-03 FAIL/PUB002-R01, other publication tasks and product checkpoint state
+remain unchanged. Git recording remains pending; no stage, commit or push.
+**SECURITY HOLD ACTIVE.** No further completion action is required for these tasks.
+
+Acceptance-recording QA: UTF-8, final newlines, fences and local link targets PASS;
+only the two canonical plans and this handoff changed. All 179 other captured
+files, HEAD and raw index remain unchanged. Both Git whitespace checks PASS.
+No implementation, full-runner, mypy or database checks were rerun.
+
+<!-- gov-rb-001-r01-fresh-runner:start -->
+## GOV-RB-001 fresh runner after GOVRB-R01 — 2026-10-17
+
+**GOVRB-R01 REMEDIATION IMPLEMENTED; fresh standard runner PASS (human-reported);
+INDEPENDENT RE-REVIEW PENDING.** The human reports a fresh standard-runner PASS
+on the current working tree after remediation. The
+[canonical post-remediation evidence](plans/review-binding-durability.md#fresh-standard-runner-after-govrb-r01-human-reported--2026-10-17)
+supersedes the missing fresh-runner blocker in the preceding handoff below.
+
+The latest report contains no detailed output, counts, numeric exit code or
+run-time manifest; earlier runner totals/environment details are not attributed
+to this run. The three symlink/junction skips from the focused remediation suite
+remain disclosed; their status in this fresh runner was not supplied.
+
+Stop at **INDEPENDENT RE-REVIEW PENDING**. The next operation is an independent
+re-review of GOVRB-R01 and the actual remediated candidate/evidence. GOV-RB-001
+FAIL/GOVRB-R01 and AUD-03 FAIL/PUB002-R01 remain open; no acceptance or DONE is
+inferred. This recording performs no verification or implementation changes,
+commit or push. SECURITY HOLD ACTIVE. Earlier handoffs retain their dated evidence.
+<!-- gov-rb-001-r01-fresh-runner:end -->
+
+<!-- gov-rb-001-r01-remediation:start -->
+## GOV-RB-001 GOVRB-R01 remediation — 2026-10-17
+
+The human instruction “Sửa theo review.” and continuation authorize the bounded
+repair of the sole blocking finding in
+[gov-rb-001-2026-10-17-r01](reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.md).
+The resolver now skips oversized later live/history candidates using a dedicated
+bounded-read exception, while archive/record/manifest/path/base validation remains
+strict. The capture implementation and existing evidence artifacts are preserved.
+
+The [canonical remediation evidence](plans/review-binding-durability.md#govrb-r01-remediation--2026-10-17)
+records reproduction (4 failed / 2 passed before the fix), affected pytest
+**110 passed / 3 platform skips**, final six-regression rerun PASS and Ruff PASS.
+Final checker text/JSON PASS resolves all 11 records with five existing warnings;
+GOV-RB-001's old FAIL resolves through its preserved archive. Preservation checks,
+document QA and both Git whitespace checks pass; HEAD/index and 176 files outside
+the four-path remediation scope are preserved.
+Three real symlink/junction skips remain disclosed. Fresh canonical mypy/full
+runner/DB checks were not invoked; their exact grants are absent. The previous
+human-reported runner PASS does not extend to this changed candidate.
+
+**REMEDIATION IMPLEMENTED; INDEPENDENT RE-REVIEW PENDING; fresh full verification
+BLOCKED.** Next: authorized fresh verification and an independent re-review of
+GOVRB-R01 and retained validation guarantees. GOV-RB-001's immutable FAIL/GOVRB-R01
+and AUD-03 FAIL/PUB002-R01 remain open pending the respective closure processes.
+No human acceptance, DONE, staging, commit or publication is inferred.
+SECURITY HOLD ACTIVE. Earlier handoffs remain dated evidence.
+<!-- gov-rb-001-r01-remediation:end -->
+
+<!-- gov-rb-001-runner-pass:start -->
+## GOV-RB-001 standard runner evidence — 2026-10-16
+
+**IMPLEMENTED; standard runner Overall PASS (human-reported); INDEPENDENT REVIEW
+PENDING.** The human reports the run on the current working tree outside the
+sandbox, in a child PowerShell with ExecutionPolicy Bypass at process scope only.
+Results: Ruff lint/format PASS; mypy src migrations tests PASS (92 source files);
+Alembic heads/current/check PASS at b62f4e9a730c; full pytest **857 passed,
+3 skipped**; both Git whitespace checks PASS; Overall PASS, exit 0.
+
+The [canonical GOV-RB-001 evidence](plans/review-binding-durability.md#standard-runner-evidence-human-reported--2026-10-16)
+records provenance and limits. The latest summary supplies no raw log/run-time
+manifest or skip names/reasons. Prior scoped symlink/junction skips remain
+historical context; the three latest skips are disclosed and require reviewer
+assessment, not inferred coverage. No agent-executed rerun or persistent policy
+change is claimed. Earlier typing/full-runner blockers below are superseded for
+the reported candidate only; their dated evidence remains intact.
+
+Next: a fresh independent reviewer assesses GOV-RB-001's actual snapshot/diff,
+retention/recovery behavior, preserved concurrent work and verification evidence.
+**AUD-03 FAIL/PUB002-R01 remain open.** Review recording, human acceptance,
+canonical completion and Git remain separate; GOV-RB-001 is not DONE.
+This turn changes evidence/handoff only, with no verification or implementation
+changes, commit or push. SECURITY HOLD ACTIVE.
+<!-- gov-rb-001-runner-pass:end -->
+
+<!-- gov-typ-001-runner-pass:start -->
+## GOV-TYP-001 standard runner PASS — 2026-10-16
+
+The maintainer reports standard runner **Overall PASS / exit 0** outside the
+sandbox on the current working tree: Ruff lint/format PASS; mypy PASS over 92
+source files; Alembic heads/current PASS at b62f4e9a730c; full pytest 857 passed,
+3 skipped; Alembic check and both Git whitespace checks PASS.
+
+The [canonical task evidence](plans/canonical-mypy-baseline.md#standard-runner-pass-reported-by-maintainer--2026-10-16)
+records this human-reported result and its provenance limits. The runner used a
+child PowerShell with process-scoped `-ExecutionPolicy Bypass`; no persistent
+execution-policy change was reported. No agent-executed rerun is claimed.
+
+State: **IMPLEMENTED; full verification PASS (human-reported); INDEPENDENT REVIEW
+PENDING**. This supersedes the prior missing-runner blocker/readiness assessment
+for this candidate. Next action is a fresh independent review of GOV-TYP-001;
+review recording, human acceptance, completion and Git remain separate gates.
+
+No additional command or verification was executed in this recording turn, as
+instructed. Earlier handoffs remain dated evidence. SECURITY HOLD ACTIVE.
+<!-- gov-typ-001-runner-pass:end -->
+
+<!-- gov-typ-001-mypy-pass:start -->
+## GOV-TYP-001 human-reported canonical mypy PASS — 2026-10-16
+
+The maintainer reports one canonical mypy run outside the sandbox on the current
+working tree: **PASS**. The [task evidence](plans/canonical-mypy-baseline.md#canonical-mypy-pass-reported-by-maintainer--2026-10-16)
+records provenance and limits: raw output, numeric exit code, exact run time and
+run-time manifest were not supplied; no agent-executed rerun is claimed. The
+three task files and protected snapshot regression test still match their tested
+candidate hashes. Previous scoped pytest (331 passed / 3 platform skips) and Ruff
+PASS remain applicable to those unchanged test contents.
+
+The typing blocker is superseded by the reported PASS. State remains
+**IMPLEMENTED; full verification BLOCKED; independent review/acceptance pending**.
+The task's mandatory standard-runner evidence is still missing, so it is not fully
+ready for a passing independent review. Read-only inspection may be separately
+requested, with the missing mandatory evidence disclosed as a blocking gate.
+No independent verdict or requirement waiver is recorded.
+
+No mypy, runner or DB operation was run in this evidence-recording turn, as
+instructed. Next gate is separately authorized full verification, then a fresh
+independent reviewer. No commit/push; SECURITY HOLD ACTIVE. Older handoffs below
+remain dated evidence, superseded only for the latest typing result/next action.
+<!-- gov-typ-001-mypy-pass:end -->
+
+<!-- gov-typ-001-implementation:start -->
+## GOV-TYP-001 implementation handoff — 2026-10-16
+
+Direct human instruction “Làm GOV-TYP-001.” authorized the bounded three-file
+baseline typing repair and affected offline checks. State: **IMPLEMENTED;
+canonical typing/full verification BLOCKED**, pending a separately authorized
+canonical mypy invocation, required full verification, independent review and
+human acceptance. No fresh mypy result or resolution of all 37 errors is claimed.
+
+The [task plan](plans/canonical-mypy-baseline.md#implementation-handoff--2026-10-16-asiabangkok)
+contains the task-only diff, raw-byte identities, preservation evidence and commands.
+Scoped pytest: **331 passed, 3 platform skips, exit 0** using a fresh ignored
+repository-local temp directory. The initial default-temp attempt failed with
+227 passed/107 setup errors. Ruff lint/format and pre-edit governance checker PASS.
+Real symlink/junction evidence remains unavailable. Existing AUD-02/AUD-03/GOV-RB-001
+work and immutable reviews are preserved; the index remains empty.
+
+Next: a separately granted single `uv run --no-sync mypy src migrations tests`
+invocation in a permitted context. Runner/DB and review/acceptance/Git gates remain
+separate. No commit/push; SECURITY HOLD ACTIVE. Earlier handoffs below retain their
+original bytes and describe their dated snapshots.
+<!-- gov-typ-001-implementation:end -->
+
+<!-- gov-rb-001-baseline-handoff:start -->
+## GOV-RB-001 canonical typing evidence and GOV-TYP-001 — 2026-10-16
+
+Latest human-reported canonical mypy run outside the sandbox: **37 errors in
+three baseline files; zero GOV-RB-001 diagnostics**. The global gate remains FAIL.
+The [canonical follow-up evidence](plans/review-binding-durability.md#canonical-mypy-follow-up-and-baseline-handoff--2026-10-16)
+records provenance, limitations, the import/two-annotation remediation and prior
+scoped pytest/Ruff results. This supersedes older typing-blocker descriptions
+below for the latest reported run; those dated records remain intact.
+
+[GOV-TYP-001](plans/canonical-mypy-baseline.md) is a separate, specification-complete
+task to repair 30 baseline guard-test diagnostics, six agent-state diagnostics
+and one artifact-reference diagnostic. **PENDING; implementation NOT STARTED**;
+the current instruction authorizes evidence/task planning only and excludes any
+new verification. A future implementation grant and separately renewed canonical
+mypy invocation authority are needed. No code or checks are run by this handoff.
+
+GOV-RB-001 remains **IMPLEMENTED; full verification BLOCKED**. Restoring mypy alone
+does not clear runner/DB, platform, independent review, acceptance or Git gates.
+AUD-02/AUD-03/GOV-RB-001 code, existing evidence and the index are preserved;
+AUD-03's immutable FAIL and PUB002-R01 remain open. SECURITY HOLD ACTIVE.
+<!-- gov-rb-001-baseline-handoff:end -->
+
+<!-- gov-rb-001-mypy-attempt:start -->
+## GOV-RB-001 mypy attempt — 2026-10-16
+
+The human authorized exactly one new mypy invocation for `src migrations tests`,
+excluding the standard runner, database connections and data changes. Executed
+`uv run --no-sync mypy src migrations tests` once: **FAIL / exit 1 before type
+checking**, because Windows Application Control blocked loading the mypy module/DLL.
+No typing result was produced. The one-invocation grant is spent; no retry,
+standard runner or database operation was performed. No security policy was changed.
+
+The [canonical attempt evidence](plans/review-binding-durability.md#mypy-verification-attempt--2026-10-16)
+supersedes the earlier missing-mypy-grant description for this attempt only.
+State remains **IMPLEMENTED; full verification BLOCKED**. A future mypy attempt
+needs a permitted execution context and a new bounded invocation grant. Runner/DB
+grants, real symlink/junction verification and independent review/acceptance remain
+outstanding. SECURITY HOLD ACTIVE. Earlier handoffs are dated evidence.
+<!-- gov-rb-001-mypy-attempt:end -->
+
+<!-- gov-rb-001-execution:start -->
+## GOV-RB-001 implementation handoff — 2026-10-16
+
+Direct human instructions “Làm GOV-RB-001.” and “Tiếp tục phần đang làm.” authorized
+bounded implementation and offline checks. The [canonical execution evidence](plans/review-binding-durability.md#implementation-handoff--2026-10-16)
+records preservation, implementation, recovery, executed checks and remaining gates.
+
+Implemented binding v2 with mandatory durable archives, strict validation, atomic
+capture without overwrite, and backward compatibility for old v1/legacy records.
+The AUD-03 archive matches all five original subjects; its immutable FAIL record
+and PUB002-R01 remain open. Current AUD-02/AUD-03 work and dated evidence are
+preserved. Checker integrity PASS now resolves all nine records; this does not
+approve current product changes. The derived current-stage pointer remains stale.
+
+State: **IMPLEMENTED; full verification BLOCKED** by exact runner/mypy and DB
+resource grants. Focused checks and platform skips are detailed in the plan.
+Independent review, recording, human acceptance and completion remain pending.
+Changes are unstaged; no commit/push. **SECURITY HOLD ACTIVE.** Previous handoff
+bytes are preserved below and describe their dated snapshots.
+<!-- gov-rb-001-execution:end -->
+
+<!-- gov-rb-001-handoff:start -->
+## REVIEW_BINDING durability task specification — 2026-10-16
+
+Direct human instruction authorized recording the diagnosis as an execution-ready
+task, with no implementation changes or edits to the FAIL record. The standalone
+[GOV-RB-001 ExecPlan](plans/review-binding-durability.md) owns its specification,
+state and planning grant. It covers durable snapshots for every future authorized
+review recording and safe recovery of the old AUD-03 snapshot without reverting
+AUD-02. Specification complete; implementation NOT STARTED and requires its own
+explicit instruction. No independent review or human acceptance is inferred.
+
+Diagnosis: AUD-03's two source/test hashes match; three shared documents changed
+under AUD-02. Their reviewed bytes were reconstructed in memory and all matched
+the immutable manifest. The checker currently has no archive route, so its known
+REVIEW_BINDING failure remains. AUD-03's FAIL and PUB002-R01 stay open; full
+verification/PUB-V01 gates, current implementation and publication states remain.
+No snapshot recovery, source/test edit, staging, commit or push follows this plan.
+SECURITY HOLD ACTIVE. Earlier handoff bytes are preserved below.
+<!-- gov-rb-001-handoff:end -->
+
+## AUD-02 / PUB-001 implementation handoff — 2026-10-16
+
+Direct human instruction **“Làm AUD-02.”** authorized the nine-file test-only
+import/format repair and bounded offline verification. The
+[publication board](plans/publication-remediation-tasks.md) owns task state;
+[execution evidence](plans/publication-remediation.md#aud-02--pub-001-execution--2026-10-16)
+records the baseline, commands and remaining gates.
+
+All 8 I001 + 1 F401 + 5 E501 and the format failure are corrected. Full-repository
+Ruff lint/format PASS (99 formatted files); offline database-guard tests PASS
+(44 tests). Diff/AST checks preserve test bodies, safety guards and gateway aliases.
+Existing AUD-03 source/test/review work is preserved; the earlier Ruff-failure
+statements below describe the historical AUD-03 verification, not current results.
+The derived current-stage no-implementation summary is stale; use the canonical
+board. Its separate AUD-04 reconciliation was not performed here.
+
+Status: **IMPLEMENTED; full verification BLOCKED** by PUB-V01's renewed mypy and
+exact DB/resource authority. Full runner/mypy/real DB tests were not run.
+Independent re-review, human acceptance and closure remain pending. No full
+VERIFIED, READY_FOR_REVIEW or DONE claim. Changes are unstaged; no commit/push.
+Post-edit governance checker FAIL / REVIEW_BINDING: the existing PUB-002 review's
+three shared document hashes predate this authorized update. Its source/test
+hashes still match. The old record remains immutable; evidence reconciliation
+and independent re-review require their separate scope.
+**SECURITY HOLD ACTIVE.** Earlier handoffs remain preserved below.
+
 ## Publication audit recording and remediation planning — 2026-10-16
 
 The human authorized recording the completed read-only

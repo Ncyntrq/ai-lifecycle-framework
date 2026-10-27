@@ -2,6 +2,7 @@ import uuid
 from typing import Any
 
 import pytest
+from database_target_guard import get_test_engine as get_engine
 from pydantic import ValidationError
 from sqlalchemy import delete, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
@@ -24,7 +25,6 @@ from ai_lifecycle.evaluation import (
     RegisterQualityGatePolicyCommand,
 )
 from ai_lifecycle.evaluation.models import QualityGatePolicy
-from database_target_guard import get_test_engine as get_engine
 from ai_lifecycle.plugin_management.artifact_integrity import LocalPluginArtifactHasher
 from ai_lifecycle.plugin_management.errors import PluginRegistrationNotFoundError
 from ai_lifecycle.plugin_management.models import PluginRegistration

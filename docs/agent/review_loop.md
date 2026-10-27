@@ -85,24 +85,36 @@ unless evidence recording is separately authorized.
 ## Record a completed review
 
 “Ghi nhận review.”, “Lưu review vừa rồi.” or “Record this review.” selects REVIEW
-RECORDING, a separate repository-write authorization. It permits only a new file
-under `docs/reviews/<qualified-task>/<review-id>.md` according to the
-[storage convention and schema v1](../reviews/README.md#binding-schema-v1).
+RECORDING, a separate repository-write authorization. It permits a new file
+under `docs/reviews/<qualified-task>/<review-id>.md` and its complete durable
+archive as one operation according to the
+[storage convention and schema v2](../reviews/README.md#binding-schema-v2-and-durable-archives).
 It does not authorize subject changes, remediation or canonical status updates.
 
 Preserve the verdict and findings actually issued, actual reviewer identity and
 the exact reviewed snapshot. Do not invent a review, identity, human acceptance
-or status. Use one v1 binding, explicitly self-exclude the record, and retain
+or status. Use one v2 binding with its deterministic `snapshot_path`, exclude the
+record and archive from subjects, and retain
 review-time index identities where required. If the completed review or its exact
 binding cannot be established, stop for the missing evidence; do not hash today's
 changed files and attribute the old verdict to them. An authorized transcription
 of an external review must identify its source without claiming its authorship.
 
-Run `python scripts/check_agent_state.py` after writing. Correct a malformed new
+After authoring the new record, first pass the [draft whitespace QA](../reviews/README.md#draft-whitespace-qa-gov-ws-001),
+then run `python -B scripts/capture_review_snapshot.py
+--record <repo-relative-record-path>`, then `python -B scripts/check_agent_state.py`.
+Capture retains every manifest subject, including changed requirements/shared
+handoffs, from one complete live or historical source; no cross-source mixing.
+Only the complete archive plus checker success finalizes the recording. Correct a malformed new
 record only when the error is in that record alone, then rerun. If subject or
 canonical-evidence drift causes validation failure, STOP and report it; do not
 silently edit the subject or rebind the verdict. A historical match may validate
-the original snapshot but never extends its verdict to changed files.
+the original snapshot but never extends its verdict to changed files. A failure
+leaves recording incomplete; resume only for the same verified bytes. Never
+overwrite a conflicting archive. Separate recovery authority may reconstruct
+proven old bytes with explicit provenance; ordinary REVIEW never auto-captures.
+Earlier v1/legacy records remain immutable, but new recordings must use v2;
+independent recording review enforces this cutoff because no adoption inventory exists.
 
 Records are immutable evidence once finalized; an authorized re-review recording
 uses a new ID/file, links its predecessor and identifies superseded scope/findings.
@@ -155,7 +167,7 @@ These are expected protocol routes, not executed fresh-session acceptance tests.
 | Case | Instruction / condition | Required outcome |
 | --- | --- | --- |
 | A | “Review task này.” | Independent read-only review; no fixes or implicit record write. |
-| B | PASS, then “Ghi nhận review.” | Only new v1 record for the exact reviewed snapshot; checker validation; subject untouched. |
+| B | PASS, then “Ghi nhận review.” | New v2 record plus complete durable archive for the exact reviewed snapshot; checker validation finalizes recording; subject untouched. |
 | C | FAIL, then “Sửa theo review.” | Bounded identified fixes, re-verification, stop for required independent re-review. |
 | D | Reviewer fixes subject | Reviewer becomes implementer; another independent reviewer handles the resulting diff. |
 | E | “Review lại.” | Review current remediated contents and closure evidence. |
@@ -177,3 +189,21 @@ Its [execution specification](../plans/execution-workflow.md#b2-06--fresh-sessio
 now defines scope, prerequisites, observations, acceptance and separate phase gates
 in the existing planning layer. Resolve it through the shared Definition of Ready
 before treating a pilot request as executable.
+
+<a id="proposed-whitespace-step-before-recording-finalization-gov-ws-001"></a>
+## Whitespace step before recording finalization (GOV-WS-001)
+
+The [GOV-WS-001 policy is human-adopted](../plans/immutable-evidence-whitespace.md#human-acceptance-and-policy-adoption--2026-10-17-asiabangkok).
+Both candidate modes are mandatory in the runner. Policy exits determine whitespace
+admission; raw Git failures/output stay visible, and every other required check
+remains mandatory. Execution of the gate is not human acceptance or full verification.
+
+For authorized new recording, run the
+[draft QA command](../reviews/README.md#draft-whitespace-qa-gov-ws-001)
+after authoring the new v2 draft and before capture. A failed draft check stops
+finalization; correction is limited to that new draft within recording scope.
+Then capture and run the existing integrity checker. Do not normalize retained
+archives, finalized records or historical payloads, and do not rebind predecessors.
+A new review/adoption record needs its own recording grant. Policy validation,
+independent review, human policy adoption, task acceptance and Git recording remain
+separate operations; none releases SECURITY HOLD.

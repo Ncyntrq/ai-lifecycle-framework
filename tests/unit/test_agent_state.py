@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -73,11 +74,11 @@ def repository(tmp_path: Path) -> tuple[Path, str]:
     return tmp_path, git(tmp_path, "rev-parse", "HEAD")
 
 
-def block(name: str, data: dict) -> str:
+def block(name: str, data: dict[str, Any]) -> str:
     return f"<!-- {name}:v1\n{json.dumps(data)}\n-->\n"
 
 
-def stage_data(root: Path) -> dict:
+def stage_data(root: Path) -> dict[str, Any]:
     sources = []
     for path in checker.SOURCES:
         write(root, path, b"canonical evidence\r\n")
@@ -85,7 +86,7 @@ def stage_data(root: Path) -> dict:
     return {"sources": sources}
 
 
-def review_data(base: str, data: bytes = b"reviewed\r\n") -> dict:
+def review_data(base: str, data: bytes = b"reviewed\r\n") -> dict[str, Any]:
     return {
         "review_id": "review-example",
         "task": "task-example: bounded documentation",
@@ -103,7 +104,7 @@ def review_data(base: str, data: bytes = b"reviewed\r\n") -> dict:
     }
 
 
-def parse(root: Path, data: dict):
+def parse(root: Path, data: dict[str, Any]) -> Any:
     return checker.parse_review(root, RECORD, block("agent-review-binding", data))
 
 
@@ -406,7 +407,7 @@ def governance_fixture(root: Path, base: str) -> None:
 def test_end_to_end_deterministic_json_and_exit(
     repository: tuple[Path, str],
     monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     root, base = repository
     governance_fixture(root, base)

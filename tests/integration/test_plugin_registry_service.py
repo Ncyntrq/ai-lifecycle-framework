@@ -2,6 +2,7 @@ import uuid
 from collections.abc import Iterator
 
 import pytest
+from database_target_guard import create_test_engine
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -11,7 +12,6 @@ from ai_lifecycle.common.authorization import (
     Role,
 )
 from ai_lifecycle.domain_contract import PluginCapability
-from database_target_guard import create_test_engine
 from ai_lifecycle.plugin_management.artifact_integrity import (
     LocalPluginArtifactHasher,
 )

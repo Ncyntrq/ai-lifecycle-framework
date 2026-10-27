@@ -1,0 +1,355 @@
+"""Offline safety evidence only: no integration body, driver or network is admitted."""
+
+import ast
+import importlib.util
+import io
+import os
+import sys
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+from sqlalchemy.engine import make_url
+
+ROOT = Path(__file__).resolve().parents[2]
+INTEGRATION = ROOT / "tests" / "integration"
+
+
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+guard = load_module("database_target_guard", INTEGRATION / "database_target_guard.py")
+
+
+def valid_environment(*, migration: bool = False) -> dict[str, str]:
+    database = guard.MIGRATION_DATABASE if migration else guard.TEST_DATABASE
+    result = {
+        guard.TARGET_VARIABLE: "localhost:55432/" + database,
+        "DATABASE_URL": "postgresql+pg8000://localhost:55432/" + database,
+        "APP_ENV": "test",
+        "AI_LIFECYCLE_M2_SERVER_ADDRESS": "127.0.0.1",
+    }
+    if migration:
+        result.update(
+            AI_LIFECYCLE_M2_MIGRATION_OPT_IN=database,
+            AI_LIFECYCLE_M2_CREATED_THIS_RUN=database,
+        )
+    return result
+
+
+@pytest.fixture(autouse=True)
+def isolated_environment(monkeypatch):
+    for key in (
+        guard.TARGET_VARIABLE,
+        "DATABASE_URL",
+        "APP_ENV",
+        "AI_LIFECYCLE_M2_SERVER_ADDRESS",
+        "AI_LIFECYCLE_M2_MIGRATION_OPT_IN",
+        "AI_LIFECYCLE_M2_CREATED_THIS_RUN",
+    ):
+        monkeypatch.delenv(key, raising=False)
+    for key, value in valid_environment().items():
+        monkeypatch.setenv(key, value)
+    forbidden = Mock(side_effect=AssertionError("Unexpected real engine or settings access"))
+    monkeypatch.setattr(guard, "get_settings", forbidden)
+    monkeypatch.setattr(guard, "application_engine", forbidden)
+    monkeypatch.setattr(guard, "create_engine", forbidden)
+    yield forbidden
+    assert forbidden.call_count == 0
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        (guard.TARGET_VARIABLE, None),
+        (guard.TARGET_VARIABLE, ""),
+        (guard.TARGET_VARIABLE, "not-an-endpoint"),
+        (guard.TARGET_VARIABLE, "localhost:55432/ai_lifecycle"),
+        (guard.TARGET_VARIABLE, "localhost:55432/unapproved_test"),
+        (guard.TARGET_VARIABLE, " localhost:55432/" + guard.TEST_DATABASE),
+        ("DATABASE_URL", None),
+        ("DATABASE_URL", ""),
+        ("DATABASE_URL", "malformed"),
+        ("DATABASE_URL", "postgresql+pg8000://localhost:bad/" + guard.TEST_DATABASE),
+        ("DATABASE_URL", "postgresql+pg8000://localhost:55432/ai_lifecycle"),
+        ("DATABASE_URL", "postgresql+pg8000://localhost:55432/another_database"),
+        ("DATABASE_URL", "postgresql+pg8000://127.0.0.1:55432/" + guard.TEST_DATABASE),
+        ("DATABASE_URL", "postgresql+pg8000://localhost:5432/" + guard.TEST_DATABASE),
+        ("DATABASE_URL", "postgresql+pg8000://localhost:55432/" + guard.TEST_DATABASE + "?x=y"),
+        ("DATABASE_URL", "sqlite://"),
+        ("APP_ENV", None),
+        ("APP_ENV", "development"),
+        ("AI_LIFECYCLE_M2_SERVER_ADDRESS", None),
+        ("AI_LIFECYCLE_M2_SERVER_ADDRESS", "not-an-address"),
+    ],
+    ids=[
+        "missing-intent",
+        "blank-intent",
+        "malformed-intent",
+        "development-intent",
+        "unapproved-intent",
+        "ambiguous-intent",
+        "missing-url",
+        "blank-url",
+        "malformed-url",
+        "malformed-port",
+        "development-url",
+        "mismatched-url",
+        "different-host",
+        "different-port",
+        "query-override",
+        "different-driver",
+        "missing-environment",
+        "development-environment",
+        "missing-server",
+        "invalid-server",
+    ],
+)
+def test_rejects_unsafe_configuration_before_engine_access(key, value):
+    env = valid_environment()
+    if value is None:
+        env.pop(key)
+    else:
+        env[key] = value
+    with pytest.raises(guard.UnsafeTestDatabaseTarget):
+        guard.validate_test_target(env)
+
+
+@pytest.mark.parametrize("migration", [False, True], ids=["persistence", "disposable-migration"])
+def test_explicit_approved_configuration_passes_without_connection(migration):
+    target = guard.validate_test_target(valid_environment(migration=migration), migration=migration)
+    assert target.url.database == (guard.MIGRATION_DATABASE if migration else guard.TEST_DATABASE)
+    assert str(target.address) == "127.0.0.1"
+
+
+@pytest.mark.parametrize(
+    "missing",
+    ["AI_LIFECYCLE_M2_MIGRATION_OPT_IN", "AI_LIFECYCLE_M2_CREATED_THIS_RUN"],
+)
+def test_disposable_target_still_requires_both_existing_proofs(missing):
+    env = valid_environment(migration=True)
+    env.pop(missing)
+    with pytest.raises(guard.UnsafeTestDatabaseTarget):
+        guard.validate_test_target(env, migration=True)
+
+
+@pytest.mark.parametrize(
+    ("filename", "entry"),
+    [
+        ("conftest.py", "db_session"),
+        ("test_domain_validation.py", "validation_case"),
+        ("test_workflow_service.py", "get_engine"),
+        ("test_plugin_registry_service.py", "session"),
+        ("test_plugin_resolver.py", "session"),
+        ("test_quality_gate_policy_service.py", "get_engine"),
+        ("test_preprocessing_service.py", "m2_engine"),
+        (
+            "test_preprocessing_migrations.py",
+            "test_disposable_migration_parity_preservation_roundtrip",
+        ),
+    ],
+    ids=[
+        "shared",
+        "validation",
+        "workflow-worker",
+        "registry",
+        "resolver",
+        "policy-observer",
+        "M2",
+        "migration",
+    ],
+)
+def test_independent_gateway_cannot_bypass_missing_target(monkeypatch, filename, entry):
+    monkeypatch.delenv(guard.TARGET_VARIABLE)
+    module = load_module("_offline_" + Path(filename).stem, INTEGRATION / filename)
+    function = getattr(module, entry)
+    function = getattr(function, "__wrapped__", function)
+    with pytest.raises(guard.UnsafeTestDatabaseTarget):
+        result = function()
+        if hasattr(result, "__next__"):
+            next(result)
+
+
+class FakeConnection:
+    def __init__(self, engine):
+        self.engine = engine
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def begin(self):
+        return self
+
+    def exec_driver_sql(self, sql):
+        self.engine.statements.append(sql)
+        assert sql == "SET TRANSACTION READ ONLY"
+
+    def execute(self, sql):
+        statement = str(sql)
+        self.engine.statements.append(statement)
+        if "current_database" in statement:
+            return SimpleNamespace(one=lambda: self.engine.identity)
+        assert statement == "SELECT version_num FROM alembic_version"
+        return SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: self.engine.revisions))
+
+
+class FakeEngine:
+    def __init__(self, url):
+        self.url = url
+        self.identity = (url.database, "127.0.0.1", 5432)
+        self.revisions = ["b62f4e9a730c"]
+        self.statements = []
+        self.connections = 0
+        self.disposed = False
+
+    def connect(self):
+        self.connections += 1
+        return FakeConnection(self)
+
+    def dispose(self):
+        self.disposed = True
+
+
+def reconcile_settings(monkeypatch):
+    url = make_url(os.environ["DATABASE_URL"])
+    monkeypatch.setattr(
+        guard, "get_settings", lambda: SimpleNamespace(database_url=url, app_env="test")
+    )
+    return url
+
+
+@pytest.mark.parametrize("factory", ["cached", "independent"])
+def test_admitted_engine_is_verified_read_only_before_return(monkeypatch, factory):
+    url = reconcile_settings(monkeypatch)
+    engine = FakeEngine(url)
+    monkeypatch.setattr(guard, "application_engine", lambda: engine)
+    monkeypatch.setattr(guard, "create_engine", lambda *a, **k: engine)
+    result = guard.get_test_engine() if factory == "cached" else guard.create_test_engine()
+    assert result is engine and engine.connections == 1
+    assert engine.statements[0] == "SET TRANSACTION READ ONLY"
+    assert len(engine.statements) == 3
+
+
+def test_cached_settings_mismatch_rejected_before_factory(monkeypatch):
+    monkeypatch.setattr(
+        guard,
+        "get_settings",
+        lambda: SimpleNamespace(database_url="sqlite://", app_env="test"),
+    )
+    with pytest.raises(guard.UnsafeTestDatabaseTarget):
+        guard.create_test_engine()
+
+
+@pytest.mark.parametrize(
+    "mismatch", ["database", "address", "internal-port", "revision", "engine-url"]
+)
+def test_actual_server_or_engine_mismatch_never_returns_engine(monkeypatch, mismatch):
+    url = reconcile_settings(monkeypatch)
+    engine = FakeEngine(url)
+    if mismatch == "database":
+        engine.identity = ("different_database", "127.0.0.1", 5432)
+    elif mismatch == "address":
+        engine.identity = (url.database, "127.0.0.2", 5432)
+    elif mismatch == "internal-port":
+        engine.identity = (url.database, "127.0.0.1", 55432)
+    elif mismatch == "revision":
+        engine.revisions = ["unexpected"]
+    else:
+        engine.url = make_url("sqlite://")
+    monkeypatch.setattr(guard, "create_engine", lambda *a, **k: engine)
+    with pytest.raises(guard.UnsafeTestDatabaseTarget):
+        guard.create_test_engine()
+    assert engine.disposed
+    if mismatch == "engine-url":
+        assert engine.connections == 0
+
+
+def test_disposable_engine_preserves_independent_revision_proof(monkeypatch):
+    for key, value in valid_environment(migration=True).items():
+        monkeypatch.setenv(key, value)
+    url = reconcile_settings(monkeypatch)
+    engine = FakeEngine(url)
+    engine.revisions = []
+    monkeypatch.setattr(guard, "create_engine", lambda *a, **k: engine)
+    assert guard.create_test_engine(migration=True) is engine
+    assert len(engine.statements) == 2  # Existing DisposableProof checks each changing revision.
+
+
+def test_rejection_does_not_expose_authentication_material(monkeypatch):
+    marker = "OFFLINE_AUTH_MARKER"
+    monkeypatch.setenv(
+        "DATABASE_URL", "postgresql+pg8000://user:" + marker + "@localhost:55432/wrong"
+    )
+    with pytest.raises(guard.UnsafeTestDatabaseTarget) as error:
+        guard.get_test_engine()
+    assert marker not in str(error.value)
+
+
+def test_all_integration_engine_imports_use_guarded_gateways():
+    violations = []
+    for path in INTEGRATION.glob("*.py"):
+        if path.name == "database_target_guard.py":
+            continue
+        root = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(root):
+            if isinstance(node, ast.ImportFrom):
+                if node.module in {"sqlalchemy", "sqlalchemy.engine"} and any(
+                    name.name == "create_engine" for name in node.names
+                ):
+                    violations.append(path.name)
+                if node.module == "ai_lifecycle.infrastructure.database" and any(
+                    name.name == "get_engine" for name in node.names
+                ):
+                    violations.append(path.name)
+    assert not violations
+
+
+def test_direct_pytest_admission_rejects_before_fixture_or_body(monkeypatch):
+    monkeypatch.delenv(guard.TARGET_VARIABLE)
+    selected = [
+        ("test_dataset_service.py", "test_register_dataset_and_query_exact_dataset"),
+        ("test_domain_validation.py", "test_result_unique_fk_and_deletion_restriction"),
+        ("test_workflow_service.py", "test_caller_controls_start_outcome_commit_and_rollback"),
+        ("test_plugin_registry_service.py", None),
+        ("test_plugin_resolver.py", None),
+        ("test_quality_gate_policy_service.py", None),
+        ("test_preprocessing_service.py", "test_creation_pins_flush_only_and_caller_rollback"),
+    ]
+    nodes = []
+    for filename, name in selected:
+        if name is None:
+            root = ast.parse((INTEGRATION / filename).read_text(encoding="utf-8"))
+            name = next(
+                n.name
+                for n in root.body
+                if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")
+            )
+        nodes.append(str(INTEGRATION / filename) + "::" + name)
+    output = io.StringIO()
+    with redirect_stdout(output), redirect_stderr(output):
+        result = pytest.main(
+            [
+                *nodes,
+                "-q",
+                "--capture=sys",
+                "--tb=short",
+                "-p",
+                "no:cacheprovider",
+                "-p",
+                "no:tmpdir",
+            ]
+        )
+    assert result == pytest.ExitCode.TESTS_FAILED
+    assert "explicit dedicated test target required" in output.getvalue()
+    assert "passed" not in output.getvalue()

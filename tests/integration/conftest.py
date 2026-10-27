@@ -2,14 +2,13 @@ import os
 from collections.abc import Iterator
 
 import pytest
-from sqlalchemy.orm import Session
-
 from database_target_guard import (
     MIGRATION_DATABASE,
     UnsafeTestDatabaseTarget,
     get_test_engine,
     validate_test_target,
 )
+from sqlalchemy.orm import Session
 
 
 @pytest.fixture(scope="session", autouse=True)

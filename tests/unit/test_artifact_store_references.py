@@ -30,15 +30,12 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/ai_lifecycle/infrastructure/
 @pytest.mark.parametrize("reference", REFERENCES)
 def test_canonical_references_return_only_exact_uuid_identities(reference: str) -> None:
     assert _parse_artifact_reference(reference) == IDENTITIES
-    assert (
-        _require_artifact_reference(
-            reference,
-            expected_reference=reference,
-            workflow_id=WORKFLOW_ID,
-            operation_id=OPERATION_ID,
-            artifact_id=ARTIFACT_ID,
-        )
-        is None
+    _require_artifact_reference(
+        reference,
+        expected_reference=reference,
+        workflow_id=WORKFLOW_ID,
+        operation_id=OPERATION_ID,
+        artifact_id=ARTIFACT_ID,
     )
 
 

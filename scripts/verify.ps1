@@ -157,8 +157,15 @@ print('Permitted development/test target: ' + target)
             Add-Result 'Pytest full suite' 'SKIPPED' 0 'Database target safety, revision reads, and migration agreement must all PASS.'
             Add-Result 'Alembic metadata' 'SKIPPED' 0 'Database target safety, revision reads, and migration agreement must all PASS.'
         }
-        $null = Invoke-Check 'Git working-tree whitespace' 'git' @('diff', '--check')
-        $null = Invoke-Check 'Git index whitespace' 'git' @('diff', '--cached', '--check')
+        # GOV-WS-001 policy adopted in the canonical plan (2026-10-17).
+        # The gate retains raw diagnostics and exits; only policy exits aggregate.
+        # Do not invoke unguarded raw diff separately (attributes/filters may run).
+        $null = Invoke-Check 'Working-tree whitespace policy' '.venv/Scripts/python.exe' @(
+            '-B', 'scripts/check_git_whitespace.py', '--worktree'
+        )
+        $null = Invoke-Check 'Index whitespace policy' '.venv/Scripts/python.exe' @(
+            '-B', 'scripts/check_git_whitespace.py', '--cached'
+        )
     }
     else {
         Add-Result 'Standard checks' 'SKIPPED' 0 'Prerequisite tool/environment failure; see FAIL entries.'

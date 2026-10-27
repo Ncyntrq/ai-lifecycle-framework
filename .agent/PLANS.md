@@ -149,8 +149,8 @@ It resolves the repository
 root from its own location and restores the caller's location. It uses the
 existing `.venv` through uv with `--no-sync` to avoid installing dependencies.
 Its standard checks are Ruff lint, Ruff format check, mypy (`src migrations tests`),
-full pytest (`-q --tb=short`), Alembic check, and both uncached/cached Git whitespace
-checks. It reads Alembic heads/current and reports whether their revision sets
+full pytest (`-q --tb=short`), Alembic check, and both working-tree/cached whitespace
+policy gates (with raw Git diagnostics retained). It reads Alembic heads/current and reports whether their revision sets
 agree. It never upgrades/stamps/resets a schema, autoformats, or changes Git state.
 
 The script checks local tools and `.venv`, executes independent checks after a
@@ -236,3 +236,34 @@ This local standard adapts OpenAI's [AGENTS.md guidance](https://learn.chatgpt.c
 [ExecPlan recipe](https://developers.openai.com/cookbook/articles/codex_exec_plans).
 The recipe is inspiration, not an overriding repository policy: this repository
 uses explicit scope/review/approval gates and does not adopt automatic commits.
+
+<a id="gov-ws-001-proposed-whitespace-gate-not-adopted"></a>
+## GOV-WS-001 adopted whitespace gate
+
+The [human adoption](../docs/plans/immutable-evidence-whitespace.md#human-acceptance-and-policy-adoption--2026-10-17-asiabangkok)
+accepts the reviewed immutable-evidence policy. The subsequent continuation grant
+activates it in `scripts/verify.ps1`: both `--worktree` and `--cached` modes of
+`scripts/check_git_whitespace.py` are required by default. The former proposal
+switch is removed. The CLI exposes a neutral policy label; executing it cannot
+supply adoption, task acceptance or invocation/database authority.
+
+The runner displays the gate's full raw diagnostics and native raw exit but
+aggregates the policy exit: 0 for valid integrity with no ineligible findings,
+1 for ineligible findings, 2 for validation/Git/parser/environment/drift errors.
+A raw FAIL may coexist with policy PASS only with the reviewed exact-byte proofs.
+Raw FAIL remains visibly FAIL evidence; it is never relabeled as a raw PASS.
+The runner does not separately execute unguarded raw diffs, which could invoke
+unsupported filters or use attributes outside the candidate. The gate's reviewed
+environment admission applies before raw dispatch, including fallback diagnostics.
+All other checks, native-exit aggregation, PowerShell 5.1 behavior and database
+permission guards remain unchanged. Missing required checks still prevent full PASS.
+
+Only exact retained review records, separately anchored valid archives, and
+validated retained recovery copies/inventories qualify. Only CR immediately before
+LF (without preceding trailing space/tab/CR) and extra EOF blank lines are eligible.
+Source/tests, live docs/plans, README/CONVENTIONS and recovery helpers always fail
+admission for their own findings, even if included in a manifest. Legacy evidence
+without durable proof retains integrity compatibility but has no exception.
+Integrity is checked even when raw Git is clean. No path/hash allowlist, persistent
+Git config change, evidence normalization or policy expansion is permitted.
+Record/archive hashes prove consistency, not authorship or human acceptance.

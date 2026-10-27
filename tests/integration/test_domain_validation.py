@@ -7,6 +7,7 @@ from threading import Barrier, Event
 from typing import Any, NoReturn, cast
 
 import pytest
+from database_target_guard import get_test_engine as get_engine
 from sqlalchemy import delete, event, select
 from sqlalchemy.exc import DBAPIError, OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
@@ -29,7 +30,6 @@ from ai_lifecycle.evaluation import (
 )
 from ai_lifecycle.evaluation.models import QualityGatePolicy
 from ai_lifecycle.infrastructure.database import create_session_factory
-from database_target_guard import get_test_engine as get_engine
 from ai_lifecycle.plugin_management.artifact_integrity import LocalPluginArtifactHasher
 from ai_lifecycle.plugin_management.models import (
     PluginRegistration,

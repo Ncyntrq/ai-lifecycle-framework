@@ -24,15 +24,14 @@ from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from sqlalchemy import Engine, inspect, select, text
-from sqlalchemy.orm import Session
-from sqlalchemy.pool import NullPool
-
 from database_target_guard import (
     configured_test_target,
     create_test_engine,
     validate_test_target,
 )
+from sqlalchemy import Engine, inspect, select, text
+from sqlalchemy.orm import Session
+from sqlalchemy.pool import NullPool
 
 from ai_lifecycle.dataset.models import Dataset, DatasetVersion
 from ai_lifecycle.dataset.preprocessing_contracts import (

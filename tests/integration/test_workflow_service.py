@@ -7,6 +7,7 @@ from threading import Event
 from typing import Any, NoReturn, cast
 
 import pytest
+from database_target_guard import get_test_engine as get_engine
 from pydantic import ValidationError
 from sqlalchemy import delete, inspect, select, text
 from sqlalchemy.exc import DBAPIError, OperationalError
@@ -30,7 +31,6 @@ from ai_lifecycle.evaluation import (
     RegisterQualityGatePolicyCommand,
 )
 from ai_lifecycle.evaluation.models import QualityGatePolicy
-from database_target_guard import get_test_engine as get_engine
 from ai_lifecycle.plugin_management.artifact_integrity import LocalPluginArtifactHasher
 from ai_lifecycle.plugin_management.errors import (
     PluginRegistrationNotFoundError,
