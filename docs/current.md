@@ -1,5 +1,93 @@
 # Current project state
 
+<!-- gov-wp-001-m2-acceptance-handoff:start -->
+## Human acceptance: GOV-WP-001 Milestone M2 accepted (M2 complete) — 2026-10-26 (Asia/Bangkok)
+
+[GOV-WP-001 canonical plan](plans/work-package-independent-review.md)
+and [Work Package registry](work-packages/README.md).
+
+**GOV-WP-001 Milestone M2 ACCEPTED and COMPLETE; active work stream specifications adopted.**
+
+The human explicitly stated "Chấp nhận Milestone M2 của GOV-WP-001.", granting official human acceptance for the Work Package registry, template, and initial active work stream specifications:
+- [Work Package Registry](work-packages/README.md)
+- [Work Package Template](work-packages/TEMPLATE.md)
+- [WP-PUB-01 specification](work-packages/publication/WP-PUB-01.md) (canonical PUB-002 / AUD-03)
+- [WP-4.2B-01 specification](work-packages/product-4.2b/WP-4.2B-01.md) (canonical M3-003 S1)
+
+Acceptance binds to independent review `gov-wp-001-2026-10-26-r02`:
+- Verdict: **PASS** (zero blocking findings).
+- Record: [docs/reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.md](reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.md)
+- Durable snapshot: [docs/review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.json](review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.json)
+- Bound subjects: 6 M2 deliverables (manifest SHA-256 and byte sizes validated).
+
+Execution status: WP-PUB-01 and WP-4.2B-01 specifications are adopted and ready for operation authorization. Canonical task states and blockers remain:
+- PUB-002 repair exists, full candidate verification/review gates remain open.
+- M3-003 S1 remains BLOCKED pending separate human typing decision; single retry exhausted.
+- WP-GOV-01 (COMMIT-A) remains specified and frozen pending execution/Git authorization.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.**
+
+Next operational step: Milestone M3 operations upon separate explicit grants.
+<!-- gov-wp-001-m2-acceptance-handoff:end -->
+
+<!-- gov-wp-001-m2-handoff:start -->
+## GOV-WP-001 M2 documentation handoff — 2026-10-26 (Asia/Bangkok)
+
+[Active M2 evidence](plans/work-package-independent-review.md#milestone-m2-materialization--2026-10-26)
+and [Work Package registry](work-packages/README.md).
+
+M1 remains human accepted for its historical reviewed contents. Under the user
+instruction "Làm Milestone M2 của GOV-WP-001.", M2 now has a standard template,
+registry and complete draft specifications for
+[WP-PUB-01](work-packages/publication/WP-PUB-01.md) (canonical PUB-002/AUD-03) and
+[WP-4.2B-01](work-packages/product-4.2b/WP-4.2B-01.md) (canonical M3-003 S1).
+Only four new documents, the active plan and this handoff are M2 subjects.
+
+Status: documentation VERIFIED / READY_FOR_REVIEW. Independent M2
+review, separately authorized v2 recording and human acceptance remain pending;
+the M1 PASS does not cover these changes. WP metadata stays DRAFT; no canonical
+task state or operation permission changes.
+
+PUB-002's repair already exists but full verification/review gates remain open.
+M3-003 S1 remains BLOCKED: mandatory typing unresolved and the single retry spent.
+The exact specifications preserve narrow source/test scope and future resource/
+verification admission. COMMIT-A retains its separate verification/resource/Git
+gates. The broader stream outline does not override these canonical constraints.
+
+Fresh startup and post-edit governance: PASS / exit 0 (24 reviews, five pre-existing
+warnings). Documentation QA: PASS (six scoped documents, 76 links/anchors, metadata
+and eight DoR sections in each WP). Adopted worktree/cached whitespace gates: PASS
+after sandbox-temp access errors were resolved with process-local workspace temp.
+Index/HEAD digests match exactly; protected tracked overlay counts match preflight.
+The command-local full-tree inventory could not be reopened, so full pre/post byte
+identity is not claimed. See the active plan for executed evidence. Application tests, mypy/full runner,
+DB/storage, code edits, Git writes and publication are outside this M2 phase.
+
+Next action: independent review of the six documentation
+subjects. Execution of a WP and COMMIT-A requires separate authority and satisfied
+gates. **SECURITY HOLD ACTIVE.** Older handoffs below are historical.
+<!-- gov-wp-001-m2-handoff:end -->
+
+<!-- gov-wp-001-acceptance-handoff:start -->
+## Human acceptance: GOV-WP-001 accepted (M1 complete) - 2026-10-26 (Asia/Bangkok)
+
+[GOV-WP-001 canonical plan and specification](plans/work-package-independent-review.md)
+
+**GOV-WP-001 ACCEPTED; Milestone M1 COMPLETE; Work Package (WP) + Independent Review (IR) operational model adopted.**
+
+The human explicitly stated "Chấp nhận task GOV-WP-001.", granting official human acceptance for the Work Package (WP) + Independent Review (IR) architecture, lifecycle state machine, 8-element Definition of Ready standard, and active stream migration matrix.
+
+Acceptance binds to independent review `gov-wp-001-2026-10-26-r01`:
+- Verdict: **PASS** (zero blocking findings).
+- Record: [docs/reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.md](reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.md)
+- Durable snapshot: [docs/review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.json](review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.json)
+- Bound subject: `docs/plans/work-package-independent-review.md` (SHA-256: `0fed7b2e4689b91f859406bd971a0a2b07b1d7988cba63271a5a496327ac1361`, 21,316 bytes at review capture; updated with additive acceptance evidence).
+
+Next operational steps:
+1. Milestone M2: Author granular Work Package specifications for active work streams: `WP-PUB-01` (Publication Remediation Workflow Service Cleanup) and `WP-4.2B-01` (Checkpoint 4.2B M3-003 S1 ArtifactStore Reference Validation).
+2. `WP-GOV-01` (Foundation Commit A execution) remains specified and ready for local commit upon separate explicit Git grant.
+3. SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.
+<!-- gov-wp-001-acceptance-handoff:end -->
+
 ## AUD-02 / PUB-001 human-accepted and DONE — 2026-10-18 (Asia/Bangkok)
 
 **PUB-001 DONE; human acceptance RECEIVED; AUD-02 closed for the reviewed

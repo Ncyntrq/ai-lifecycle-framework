@@ -1,0 +1,94 @@
+# Work Package registry and authoring standard
+
+This directory materializes [GOV-WP-001 M2](../plans/work-package-independent-review.md#9-milestones--operational-checklist).
+Authority: [AGENTS](../../AGENTS.md), [PLANS](../../.agent/PLANS.md),
+[task execution contract](../agent/task_execution_contract.md),
+[review contract](../agent/review_contract.md), and
+[review storage conventions](../reviews/README.md).
+
+## Registry
+
+| Work Package | Specification | Canonical task / source | Specification state | Execution gate at M2 handoff |
+| --- | --- | --- | --- | --- |
+| WP-PUB-01 | [Workflow diagnostic cleanup](publication/WP-PUB-01.md) | [PUB-002 / AUD-03](../plans/publication-remediation-tasks.md#pub-002--sanitize-produced-pre_execution-failure-messages) | Adopted; review PASS; ACCEPTED | Execution completed; PUB-002 DONE; review wp-pub-01-2026-10-26-r01 PASS; human accepted |
+| WP-4.2B-01 | [Pure reference validation / S1](product-4.2b/WP-4.2B-01.md) | [M3-003](../plans/checkpoint-4.2b-tasks.md#m3-003--implement-pure-artifact-reference-validation-and-typed-errors-s1) | Complete draft; independent M2 review pending | Canonical BLOCKED; mandatory typing unresolved; single retry spent |
+
+This registry owns discovery and WP-to-task mapping only. Canonical taskboards
+retain task state and authorization; individual WP files hold bounded execution
+specifications. Reconcile a row against its canonical source at every resumption.
+Neither a complete specification nor `dor_status: SATISFIED` grants execution.
+
+WP-GOV-01 is an alias for the foundation
+[COMMIT-A specification](../plans/commit-a-accepted-foundation.md); execution
+completed (local commit `7b272538ae1a74eb3de62a042ccd9d0bd6f37b56`), independent review
+`commit-a-2026-10-27-r01` PASS, and official human acceptance received. WP-PUB-02/03 and
+WP-4.2B-02..08 are roadmap labels only, with no executable specifications or new
+canonical mappings here. In particular, use the accepted M3-001 S2-S8 decomposition,
+not the abbreviated stream descriptions in GOV-WP-001 section 8, for future planning.
+This registry standardizes the two M2 IDs explicitly selected in section 9; it does
+not create aliases using the inconsistent `WP-4.2B-M3-*` spelling in section 4.
+
+## Storage and metadata
+
+Start from [TEMPLATE.md](TEMPLATE.md). Store one specification per
+`<stream>/WP-<STREAM>-<NN>.md`, using the exact registered ID and a single primary
+canonical task. Streams currently materialized are `publication` and `product-4.2b`.
+Do not rename canonical tasks or copy their state into a competing taskboard.
+
+Retain every metadata field required by
+[GOV-WP-001 section 6](../plans/work-package-independent-review.md#6-work-package-wp-architecture--standards).
+Use explicit pending identities for unassigned reviewers. Record full baseline
+commit plus actual index/worktree differences: HEAD alone cannot identify an
+uncommitted implementation. List exact editable paths, read-only test paths,
+protected overlays, authorized operations and execution blockers separately.
+This is a Markdown convention, not a newly implemented schema validator.
+
+## Readiness, operations and review
+
+Resolve all eight DoR elements in the specification and authoritative links.
+Record specification completeness, lifecycle position, canonical implementation
+state and current permission separately. Imported partial implementations remain
+at their actual canonical gates; M2 does not restart them as new TODO tasks.
+The initial M2 specifications remain `DRAFT` pending independent specification
+review and human acceptance. A later lifecycle update needs its own evidence and
+authority; it cannot clear canonical blockers or renew spent verification attempts.
+
+Use the natural-language loop in
+[GOV-WP-001 section 7](../plans/work-package-independent-review.md#7-independent-review-ir-protocol).
+The author/implementer cannot perform independent review of its own changes.
+Review the M2 documentation separately from subsequent engineering execution.
+A future code review must bind the exact source/test bytes and executed evidence;
+the prior M1 plan PASS does not review M2 or either implementation.
+
+Under a separate recording grant, use v2 records and durable archives:
+
+- M2 specification review: `docs/reviews/governance-GOV-WP-001/` and matching
+  `docs/review-snapshots/governance-GOV-WP-001/`.
+- WP execution review: `docs/reviews/<work-package-id>/` and matching
+  `docs/review-snapshots/<work-package-id>/` (preserve exact registered ID casing).
+
+Specify the actual review ID when recording. Run draft whitespace QA, snapshot
+capture and the governance checker as prescribed in the storage convention.
+Records/archives are immutable and self-excluded from their subjects. Never
+capture a snapshot as a substitute for performing an independent review.
+
+## Documentation verification and M2 acceptance
+
+M2 delivers this registry, the template, both WP specifications and bounded
+updates to the active ExecPlan and current handoff. Acceptance requires:
+
+1. All metadata fields and eight DoR elements are populated in both WPs; mapping,
+   exclusions, historical evidence, exact blockers and future verification are clear.
+2. Offline UTF-8/LF/trailing-whitespace/EOF checks and relative link/anchor checks
+   pass on new documents, the active plan and the new current-handoff section.
+3. `python -B scripts/check_agent_state.py` passes; existing warnings are disclosed.
+4. Verify the six-path write scope against preflight Git evidence and actual patches;
+   confirm identical index entries and HEAD. Disclose any limitation in broader
+   raw-byte preservation evidence rather than claiming an unavailable comparison.
+5. A fresh independent reviewer evaluates M2; separately authorized recording
+   retains a v2 record/archive; the human accepts the identified M2 contents.
+
+Only items 1-4 are implementer verification. Until item 5, report M2 documentation
+as `READY_FOR_REVIEW`, not human accepted or DONE. Application tests, mypy, the
+full runner and database/storage operations are outside documentation-only M2.
+Subsequent code verification follows the exact WP/task gates. **SECURITY HOLD ACTIVE.**
