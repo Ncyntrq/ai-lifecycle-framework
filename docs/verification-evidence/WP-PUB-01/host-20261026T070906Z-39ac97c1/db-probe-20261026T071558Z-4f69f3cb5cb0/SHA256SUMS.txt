@@ -1,0 +1,30 @@
+# Historical evidence successor reference
+
+The original report/checksum inventory/output is retained in the archive.
+Historical claims are unchanged. This storage migration reruns no checks
+and changes no old verdicts. This notice is not executable historical code.
+
+[Retained archive](../../../GOV-EP-004/retained/WP-PUB-01-originals.tar.gz); [provenance](../../../GOV-EP-004/provenance.json).
+
+<!-- evidence-reference-v1:begin -->
+```json
+{
+  "git_mode": "100644",
+  "git_oid": "81ed8d027941e5ba488845de021f6aefd6329aac",
+  "historical_claims": "Original report/checksum inventory/output retained; no checks rerun or old verdicts changed.",
+  "kind": "historical-evidence-reference",
+  "member": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/db-probe-20261026T071558Z-4f69f3cb5cb0/SHA256SUMS.txt",
+  "original_logical_path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/db-probe-20261026T071558Z-4f69f3cb5cb0/SHA256SUMS.txt",
+  "original_sha256": "2d73f456916f186207d585bed9b2c61d6c6be138cd82068f784e5543b787ce0a",
+  "original_size": 2590,
+  "package_path": "docs/verification-evidence/GOV-EP-004/retained/WP-PUB-01-originals.tar.gz",
+  "package_sha256": "7a82736b5c6166c6a0e08f0f4eddc9930e276fd007686d529b5fafb942411bc8",
+  "provenance_manifest_path": "docs/verification-evidence/GOV-EP-004/provenance.json",
+  "provenance_manifest_sha256": "962681d5825ce25280cadae44999806621c4fb7094a16293cb462c84d5315624",
+  "role": "affected-successor",
+  "schema": "evidence-reference-v1",
+  "supersession_role": "storage-reference-only; historical claims unchanged",
+  "task_id": "GOV-EP-004"
+}
+```
+<!-- evidence-reference-v1:end -->

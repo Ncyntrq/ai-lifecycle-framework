@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "name": "RETENTION_BUILD_AND_VALIDATION_AFTER",
+    "observed_at": "2026-10-27T18:32:20.836147+00:00",
+    "raw_index_sha256": "197099a92ffcd2d1fcb4a05c35ddec9f179464f7659afa8d85609fb3ceee7aac"
+  },
+  "extraction": "PENDING",
+  "manifest_sha256": "962681d5825ce25280cadae44999806621c4fb7094a16293cb462c84d5315624",
+  "mode": "retention-only API",
+  "originals": 298,
+  "package_sha256": "7a82736b5c6166c6a0e08f0f4eddc9930e276fd007686d529b5fafb942411bc8",
+  "relationships": 346,
+  "status": "PASS",
+  "successor_qualification": "NOT PERFORMED"
+}

@@ -12,6 +12,7 @@ Authority: [AGENTS](../../AGENTS.md), [PLANS](../../.agent/PLANS.md),
 | --- | --- | --- | --- | --- |
 | WP-PUB-01 | [Workflow diagnostic cleanup](publication/WP-PUB-01.md) | [PUB-002 / AUD-03](../plans/publication-remediation-tasks.md#pub-002--sanitize-produced-pre_execution-failure-messages) | Adopted; review PASS; ACCEPTED | Execution completed; PUB-002 DONE; review wp-pub-01-2026-10-26-r01 PASS; human accepted |
 | WP-4.2B-01 | [Pure reference validation / S1](product-4.2b/WP-4.2B-01.md) | [M3-003](../plans/checkpoint-4.2b-tasks.md#m3-003--implement-pure-artifact-reference-validation-and-typed-errors-s1) | Complete draft; independent M2 review pending | Canonical BLOCKED; mandatory typing unresolved; single retry spent |
+| WP-GOV-02 | [WP-PUB-01 evidence packaging and provenance](../plans/wp-pub-01-evidence-provenance-remediation.md) | [GOV-EP-004](../plans/wp-pub-01-evidence-provenance-remediation.md) (ExecPlan alias, following WP-GOV-01) | Implementation ACCEPTED; review PASS | Implementation ACCEPTED; review gov-ep-004-2026-10-28-r01 PASS; human acceptance received; M4 index transition and local Git recording remain pending separate explicit authorization; frozen index preserved; GOV-EP-004 commit must precede WP-PUB-01; SECURITY HOLD ACTIVE |
 
 This registry owns discovery and WP-to-task mapping only. Canonical taskboards
 retain task state and authorization; individual WP files hold bounded execution

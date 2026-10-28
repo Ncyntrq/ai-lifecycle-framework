@@ -1,0 +1,18 @@
+{
+  "git_mode": "100644",
+  "git_oid": "ad5af758f7cc55a9a16dfdd8f9bdde0a24cea2ff",
+  "historical_claims": "Original report/checksum inventory/output retained; no checks rerun or old verdicts changed.",
+  "kind": "historical-evidence-reference",
+  "member": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/completion-assessment.json",
+  "original_logical_path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/completion-assessment.json",
+  "original_sha256": "42e25aa2a3632b0d691936e72b956d175c7395505802d4dee3a1c187ddd50d6a",
+  "original_size": 2145,
+  "package_path": "docs/verification-evidence/GOV-EP-004/retained/WP-PUB-01-originals.tar.gz",
+  "package_sha256": "7a82736b5c6166c6a0e08f0f4eddc9930e276fd007686d529b5fafb942411bc8",
+  "provenance_manifest_path": "docs/verification-evidence/GOV-EP-004/provenance.json",
+  "provenance_manifest_sha256": "962681d5825ce25280cadae44999806621c4fb7094a16293cb462c84d5315624",
+  "role": "affected-successor",
+  "schema": "evidence-reference-v1",
+  "supersession_role": "storage-reference-only; historical claims unchanged",
+  "task_id": "GOV-EP-004"
+}

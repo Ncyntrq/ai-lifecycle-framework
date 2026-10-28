@@ -1,0 +1,1033 @@
+{
+  "authority_sha256": "7ce2ca51f948f09ec911782d1e7c02bbae419cdc0f625c2bb1174dbe6a21d497",
+  "batch_size": 24,
+  "observed_at": "2026-10-27T18:45:07.154333+00:00",
+  "package_sha256": "7a82736b5c6166c6a0e08f0f4eddc9930e276fd007686d529b5fafb942411bc8",
+  "paths": [
+    {
+      "original_sha256": "4c9dc2dc449ba587a9a6f9887fbd97547a1cbdf79aba5431a97a95662ff1939b",
+      "original_size": 9117,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/SHA256SUMS.txt",
+      "successor_sha256": "3e4382b64b3ede88895897ddd991532c521186007e2f3d250d4a5f94942897e2",
+      "successor_size": 1579
+    },
+    {
+      "original_sha256": "86d3908d05c38127b9a9647d8f6a4fd2e936999d142320927ad0df82b4ae74a3",
+      "original_size": 241875,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/after.json",
+      "successor_sha256": "e9d12c870812fc0317b5235063f46493c4a85472c40aaa291565230db6676296",
+      "successor_size": 1099
+    },
+    {
+      "original_sha256": "86d3908d05c38127b9a9647d8f6a4fd2e936999d142320927ad0df82b4ae74a3",
+      "original_size": 241875,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/before.json",
+      "successor_sha256": "61699ae6ae9c331fda844529d557b043ba97b40e5582d91a52ad6c5994a29759",
+      "successor_size": 1101
+    },
+    {
+      "original_sha256": "f01405038cd552f328e3e127796130894cb9186c14286bf8541f58e3ab47a4ed",
+      "original_size": 695,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/candidate.json",
+      "successor_sha256": "da1b29e5e0d9c14d3e5ffd430711c3e483c7f3ff9bebc31a0b80427af588fd6e",
+      "successor_size": 1104
+    },
+    {
+      "original_sha256": "1f294d1ad51b8e544db66de6b8b890e2135c05122e40d55781675b092616ac0a",
+      "original_size": 6820,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/commands.json",
+      "successor_sha256": "9de238a9319cbb00c50a310881fd8bb17ee64c4a47d3015206ff6cd0a786a4a3",
+      "successor_size": 1103
+    },
+    {
+      "original_sha256": "da273aba76705d78569b92b7b480dbae56600d5680d7fed4288a23a22510c420",
+      "original_size": 1685,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/completion-assessment.json",
+      "successor_sha256": "3812b474c982896a24d477617ce595377b18a1b412693ea3353377b2390d0ca2",
+      "successor_size": 1129
+    },
+    {
+      "original_sha256": "f48d6ac9e3d6cfa96040555af50a71829c807d7709daa089b875bcea320ab146",
+      "original_size": 227,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/db-admission.json",
+      "successor_sha256": "a468cb27f3c78c781330ce5c8e3888a0b93346f5e0d44a884acdd6f9ec9d2b3b",
+      "successor_size": 1110
+    },
+    {
+      "original_sha256": "2205c6570462389085c2ce95e7c02f2f4218e7fea803531aa4b2a4de6b77281f",
+      "original_size": 653,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/docker-probe.json",
+      "successor_sha256": "34e330e5715a0474de48dee2f52ef70fc2d52202ed3c5d5738eaedafa764d12e",
+      "successor_size": 1110
+    },
+    {
+      "original_sha256": "43ba86795b1a3cb6d9374d792331465beb9bf2a12d812a95ff0c1941ea79ff3a",
+      "original_size": 1381,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-preflight.json",
+      "successor_sha256": "9dfea4d8d6dfa4b869ad12ed4eca1b5e15aa3beb51f147dae1e35c38711993eb",
+      "successor_size": 1117
+    },
+    {
+      "original_sha256": "cdda2b886e688e58ed7363f075fcf6f6dd6cb467b674b5b222378742e01c3286",
+      "original_size": 104376,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-preflight.stdout.log",
+      "successor_sha256": "d901e03bd173be5960f321538ff1a1a42f67acdc284b624d2c44f259319d370d",
+      "successor_size": 1605
+    },
+    {
+      "original_sha256": "3b440abfcddd4606b5923d0937381e59cc8166208116e65ac68a93c5b861ab1a",
+      "original_size": 1264,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/exact-postfocused.json",
+      "successor_sha256": "bb03be47f3d1afbb5710ddb01a22977c4f0cc8926668e75b5e1b56c4eca7cd25",
+      "successor_size": 1139
+    },
+    {
+      "original_sha256": "aaa01ed30f35e563a486abf362963d1f7facd602eec4d2b659f54b6da90b2a4f",
+      "original_size": 104380,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/exact-postfocused.stdout.log",
+      "successor_sha256": "b3bb3781643a19e2611d6912236d3e6959297c3922743290de551c9844db8d2c",
+      "successor_size": 1633
+    },
+    {
+      "original_sha256": "a1ae22969f689178dad6212796533439f8708328072d4dc93cf85cbc98579302",
+      "original_size": 580,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/governance.json",
+      "successor_sha256": "fd8b60d8b10fefa04de14deb8a408c0c6a00f0808fbbf3d337e339f79769f960",
+      "successor_size": 1124
+    },
+    {
+      "original_sha256": "34f1d3587b8398b05de55c0ba81ed66bb925b8e75e1518dd613474d5c1ea848c",
+      "original_size": 8625,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/governance.stdout.log",
+      "successor_sha256": "fc79bc64c3ed249ca4c834afe5b53887039352cb128ed4de39d160d60319ff6c",
+      "successor_size": 1617
+    },
+    {
+      "original_sha256": "ce838f2652b725b37bbb435055da16aaf76ae1d14a51f8eb1b62326d66e64f89",
+      "original_size": 1390,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/summary.json",
+      "successor_sha256": "ecc57b465c58119029c8ea16febc60996fe28a9a62a388304969cdf603bccbfc",
+      "successor_size": 1119
+    },
+    {
+      "original_sha256": "8f79365933ab9ad7517c0423a4a519b9bc143c5c488ffc41e72a3576ec3eb8cd",
+      "original_size": 607,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/whitespace-cached.json",
+      "successor_sha256": "6b1662648699d365611590e74405aa8204b2192bdd58225e3b0901e7ae71c9d6",
+      "successor_size": 1138
+    },
+    {
+      "original_sha256": "79bb34fb0372fde01728de04c83543b8bc35982f0b1c8c297eec8a55d3600187",
+      "original_size": 163707,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/whitespace-cached.stdout.log",
+      "successor_sha256": "901d8da55a6e0511227d7491c4f9f3085e3070e9188ff78353f180bf272fa9db",
+      "successor_size": 1633
+    },
+    {
+      "original_sha256": "3bd3fe05a75b60d24625e4f6e708af3f83e2c283729fa26935175ec217aaa630",
+      "original_size": 611,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/whitespace-worktree.json",
+      "successor_sha256": "32e5b3b2e3cbe871c719f3fd25440056df08f6c1ebb70ef948c5d000e0446d84",
+      "successor_size": 1142
+    },
+    {
+      "original_sha256": "2ff8c5c5f395dda8d7a73a2189392407c4e053c3431c817e29c37a6667d88f45",
+      "original_size": 380093,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/whitespace-worktree.stdout.log",
+      "successor_sha256": "d649f756597de67e6a0d97341e365d2aaca22da2c6bb9df78ef7eaedc4a2145c",
+      "successor_size": 1637
+    },
+    {
+      "original_sha256": "2b0679da17945af4f5688d33e7aaa877925cc615200976c0619a2f4f055cd4cb",
+      "original_size": 582,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/worktree-rerun.json",
+      "successor_sha256": "430aff9d679a917175cb4d54871bfd902ea6b610153c0b7f61520d666c690a3a",
+      "successor_size": 1132
+    },
+    {
+      "original_sha256": "e63e13c3ca4cba0eab5a28784db66d706f43dd8aacb4d4af53eaacc7d1bc1015",
+      "original_size": 383216,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/final-qa/worktree-rerun.stdout.log",
+      "successor_sha256": "940fa502f2f97bdaa65b4dd32c98bf4383e51eeac79225c6b0f28d291996e773",
+      "successor_size": 1627
+    },
+    {
+      "original_sha256": "5068e075a8570856b7c83db7bf6868abe9d1b7c5976a6dd4fe8c0f373b33669b",
+      "original_size": 1866,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/focused-rerun/command.json",
+      "successor_sha256": "fa31269dcb3a1bf202efea0e26ddb2e6230b0889a298420872992d01dad2f957",
+      "successor_size": 1129
+    },
+    {
+      "original_sha256": "43cd99558d15418b844ab0b7cfa8b36e20342b0cd56d4b33f5296771b52fe4e7",
+      "original_size": 486,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/focused-rerun/stdout.log",
+      "successor_sha256": "73620c7e30aaf5e6077ef10c76e36e8f7537a3323628251d584d9a8514898377",
+      "successor_size": 1604
+    },
+    {
+      "original_sha256": "bc48d2821c1c6b2f878c063f737f2da9cc3e6d17bd4bb7e94e1637666b84c60c",
+      "original_size": 1216,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/full-verification.json",
+      "successor_sha256": "d0e149a170c152574c4eebaadb2f704c8a945999886e6912dbbdf20169898ecd",
+      "successor_size": 1121
+    },
+    {
+      "original_sha256": "ed53cdcae50866a8d6b72be0325a27c3574ac93838f6b3ba97f9a034ffcef614",
+      "original_size": 208993,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/full-verification.stdout.log",
+      "successor_sha256": "1fbb9af5850958461d19725bfc22b493038a9478fcdc4f60e126b4cf814cc197",
+      "successor_size": 1609
+    },
+    {
+      "original_sha256": "b891676e49464d275ef99201da5716eb875f4e4936515e720e5458ed38ee1bd1",
+      "original_size": 1239,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/offline-pytest.json",
+      "successor_sha256": "d8f56a676feb3ff5a3c339807b75bfb80c34dc314f472ffd53f0ce5eff14020a",
+      "successor_size": 1115
+    },
+    {
+      "original_sha256": "f0af44ddfa7dc02b3beb9216b36e588de6da10454642b89b8035dc4c0b817c25",
+      "original_size": 44806,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/offline-pytest.stdout.log",
+      "successor_sha256": "1aac956f3bb5b24dd665dc3ac1da4f5279d7214c60ad4dadc24b45c52cb6fd85",
+      "successor_size": 1602
+    },
+    {
+      "original_sha256": "5b1f368ff1b859e7bcc6eeceb729f8f1909b1d5a5ac6d82854538bc815e347ed",
+      "original_size": 243766,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/offline-pytest.xml",
+      "successor_sha256": "21dd620b6632493bb24e57981f3e4ae978e869e260830be3f41039fc7749fe1e",
+      "successor_size": 1589
+    },
+    {
+      "original_sha256": "d6cc95129f0fbdc0cb11dc4bee75c675cbabe6b109a875152651a9c1393bf545",
+      "original_size": 1023,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/prepare-final.json",
+      "successor_sha256": "b1639e4c76bb2ed704de8f36e0039473c34e747ea2c73e818cb6eb29245a82d0",
+      "successor_size": 1113
+    },
+    {
+      "original_sha256": "9e946de0907f46807eb0891d4f4f4c430341431a73e0614893c38c4015afb536",
+      "original_size": 291232,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/prepare-final.stdout.log",
+      "successor_sha256": "8b3fc0bdaa2f8f334018d075ba3bcd18f07949828bc68dc6fb45c967b02cc2fe",
+      "successor_size": 1601
+    },
+    {
+      "original_sha256": "6708fd492783f37d433180eeeb0a5b1a4a853eb9a545876953b6a9fbe815b97c",
+      "original_size": 1035,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/prepare-seed.json",
+      "successor_sha256": "d5a15e3446a94526381b2df785e53a137e6334ed30e1e95583ffbd20a162be9a",
+      "successor_size": 1111
+    },
+    {
+      "original_sha256": "86bf8d616686c95a8c370b2976e138b1ad06bf3f30096cd78f34d2f7c58a86b6",
+      "original_size": 283537,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/prepare-seed.stdout.log",
+      "successor_sha256": "8ebf173f41a33edfe56cfede4ee2b798a83d2440ca9fe8abc9a0a478dbccab20",
+      "successor_size": 1599
+    },
+    {
+      "original_sha256": "8ba63a3c5918e198273b9cb1d55c610521d343cb902b8ba71d77e2c2b8b3119d",
+      "original_size": 250,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/preservation.json",
+      "successor_sha256": "b580084072eab2add671715732d30f8e4da9d674283e684d8ee1b683d944ee6c",
+      "successor_size": 1110
+    },
+    {
+      "original_sha256": "66d599899b19960b449c4eedb4c13af8de5faa41b805c1156261072304f6f438",
+      "original_size": 1064,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/full-verification.json",
+      "successor_sha256": "8f73305a4891b8d00ad944b008ef30812d8ce22782cd8c8a001351b9724e5ca0",
+      "successor_size": 1139
+    },
+    {
+      "original_sha256": "3383c18f9f4dbe3f1a7f78bfb336e261884b64f32b344cd6e73dc0fd6c86a6c0",
+      "original_size": 541788,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/full-verification.stdout.log",
+      "successor_sha256": "97ecabceef0b2906a9c7086e14980ed4a0038e308cd82fcc5a0e72a00a493877",
+      "successor_size": 1633
+    },
+    {
+      "original_sha256": "e8b52b7202fdc751ad7e36390541498756ae0636748cc78c779376390e2d5d08",
+      "original_size": 696,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/ps51-module-probe.json",
+      "successor_sha256": "221281075b7a184d251ff9f2977b0566301e42859e3fc21358ca24a5c9c366e4",
+      "successor_size": 1138
+    },
+    {
+      "original_sha256": "9237c222623dda8ac0271bffa6df009fccf41f66a28d809e29697a2696f3f333",
+      "original_size": 201,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/ps51-module-probe.stdout.log",
+      "successor_sha256": "53a7df9bf57fb528ea3c3fd01a34cb5f41a1417562c14ea96405fb49cf889403",
+      "successor_size": 1630
+    },
+    {
+      "original_sha256": "681d3c6bd141bfabac2dd34f42fa2456d8dea5ee880b6b90c004416a514eaa58",
+      "original_size": 567,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/result.json",
+      "successor_sha256": "8503fd02f5522a2e7f33c620dad901a7ceff9baed77b1222d6b078501d422327",
+      "successor_size": 1116
+    },
+    {
+      "original_sha256": "9752ba3a1521db818662ed323ff984344f023963084761681b1df5b807e68c2b",
+      "original_size": 936,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/01-Exact-candidate-preflight.json",
+      "successor_sha256": "ae751dce4a89fbf29d32ba791d2b4aa5580d307684305f3ef10068ad55336549",
+      "successor_size": 1234
+    },
+    {
+      "original_sha256": "d7684a99de810b5dd7f71dde6e5ae0e6be345211765a649e14cb692ccfa4f629",
+      "original_size": 104404,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/01-Exact-candidate-preflight.log",
+      "successor_sha256": "81c246130e13765763b6edabc3146578fe6c178964aa98acfbf4b6440af5b40f",
+      "successor_size": 1721
+    },
+    {
+      "original_sha256": "72845693bffbbc72fd257ef03b4170f5ed6631c49a626259045be6554370fbc0",
+      "original_size": 408,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/02-Ruff-lint.json",
+      "successor_sha256": "71466f9711cf53929cb4486bceca07cacd58150a0c8154ecaa065a8f1c476df9",
+      "successor_size": 1202
+    },
+    {
+      "original_sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "original_size": 20,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/02-Ruff-lint.log",
+      "successor_sha256": "9abe1eeacf8a1935c7722f5171b6a941bb84732a26c021a4c0346fe2eb792c36",
+      "successor_size": 1685
+    },
+    {
+      "original_sha256": "efda91c87bf988634e43c9413c176770dea50215c145a46b6de00da6258d2999",
+      "original_size": 417,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/03-Ruff-format.json",
+      "successor_sha256": "b3da91f6cee94c9d20a4e9a81519c8a3982195cc872545fc3e1ee33b6a4de6cd",
+      "successor_size": 1206
+    },
+    {
+      "original_sha256": "78a8ef542a70a3fcd4c2bc92f315124863264c4ee03844fffedb1855f8d19ed8",
+      "original_size": 29,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/03-Ruff-format.log",
+      "successor_sha256": "962d1176eea08b718065d77631f8d1fd8b1f9f80dfda53f10b5c97e864293648",
+      "successor_size": 1689
+    },
+    {
+      "original_sha256": "106f0e29123826c0039decda41dad007dacd6c2fe4526299a05853ffca57fcb5",
+      "original_size": 421,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/04-Mypy.json",
+      "successor_sha256": "42839aa8974ebf3f32b7412f2226322b2189f39304c13e79598a47f00f058b1f",
+      "successor_size": 1192
+    },
+    {
+      "original_sha256": "ed645a187acaf39aa147ebc514c5c84dfaf2784e0bb6184a8d66b978a2e958f1",
+      "original_size": 45,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/04-Mypy.log",
+      "successor_sha256": "6588e2b06d64db637d2d3c6e259ce8f163d9d766e85d1987d73be425268e929c",
+      "successor_size": 1675
+    },
+    {
+      "original_sha256": "12d75f25b3af28f9425abc12eee98ef127c8fa67544d6e3207e79be8d785a63b",
+      "original_size": 409,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/05-Alembic-heads.json",
+      "successor_sha256": "4765e05f9fd39206206fc9db45afd589ce82f56f126b3c3191779a6aa409f405",
+      "successor_size": 1210
+    },
+    {
+      "original_sha256": "e5e3255c328a6d2f2085c058d9866efae24527440afd3f84eb0486754f122060",
+      "original_size": 21,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/05-Alembic-heads.log",
+      "successor_sha256": "0efa96c7123ce9724c70c1921601feca7f3babfc857fab1b2cc9de87d6894bf2",
+      "successor_size": 1693
+    },
+    {
+      "original_sha256": "1ca2bbd12e50336b375dd28ee0b8b7dc04e21017a4c621165c815cde3d11f60e",
+      "original_size": 447,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/06-Database-target-safety.json",
+      "successor_sha256": "c7f5ee9c9a274a5f05211e6d69e633183ea7194e4459ac426130ac5454c8024c",
+      "successor_size": 1228
+    },
+    {
+      "original_sha256": "1483b65e5ed375e4a211bd5d07ea15b8572ec1987fb279aeb59d1f43116e3819",
+      "original_size": 89,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/06-Database-target-safety.log",
+      "successor_sha256": "d711c29072bdcfbec0230f8717cfc1f9222573f7c9db722fa157702397dbff64",
+      "successor_size": 1711
+    },
+    {
+      "original_sha256": "33c21a1a8ac290a89075ed4b93d74fc701810689c38799932c7418bbd2ed0578",
+      "original_size": 456,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/11-Working-tree-whitespace-policy.json",
+      "successor_sha256": "993576ba2a80eae35345658ef02268ec276eb68aebfef11107fc779661213661",
+      "successor_size": 1244
+    },
+    {
+      "original_sha256": "a6b4a2a96a64a8e6fac066e3839fd3b592d66758144a2e962f114302e8b0008c",
+      "original_size": 135169,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/11-Working-tree-whitespace-policy.log",
+      "successor_sha256": "3af0f730ce0cb7e632f73a57df9795e5ccb8f3b7db69bdbe3dbb108c3a4bd36f",
+      "successor_size": 1731
+    },
+    {
+      "original_sha256": "d6e747a3ff59ec798880bb520f440ff082c1388bd48ee80026bd46b3e5a1c359",
+      "original_size": 454,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/12-Index-whitespace-policy.json",
+      "successor_sha256": "3550e95a4854a71994e1e89150c4a788bd0f727371508406ee9a770a5182d85b",
+      "successor_size": 1230
+    },
+    {
+      "original_sha256": "4ef470f9efb1faf79f0396d88eee8478673cb27be1288e817dc93bcdfc302176",
+      "original_size": 202298,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/12-Index-whitespace-policy.log",
+      "successor_sha256": "2a2bd865552e12cce2d048baecef4a120b713cc948fe32123b1cfeaf525374ac",
+      "successor_size": 1717
+    },
+    {
+      "original_sha256": "60d7a7337f9daedb39efc7ed32ab7280171f2fed96c6d9aaa282adf4010334ca",
+      "original_size": 935,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/13-Exact-candidate-postflight.json",
+      "successor_sha256": "a891ef31c938ed9ffe0b1566ab43e87390f6b9b31136b0121d154f93907157c4",
+      "successor_size": 1236
+    },
+    {
+      "original_sha256": "3e0d967d1c4147d7bf5180058242d2a088fe4298f0986894ed3581dcb54aeadf",
+      "original_size": 104448,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/ps51-run/run-d5866c853430445c88d95e569e725b9d/13-Exact-candidate-postflight.log",
+      "successor_sha256": "2c1994f214e8670689c8472e60961cc1e88630b010a072c2fbf369fbfb2632cd",
+      "successor_size": 1723
+    },
+    {
+      "original_sha256": "eebb59e6440c2df3f3287067bf8d417e570f7a7315be80644cabbf4326de4486",
+      "original_size": 779,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/result.json",
+      "successor_sha256": "7a42a788fa10d37b18ef01b35c6c4e0ad9f662f681fb329dba8668d6ce4801d5",
+      "successor_size": 1098
+    },
+    {
+      "original_sha256": "36680a02d6a1f0bfecfe7b99427eedb344616a212965500633ab4b05d2c300d1",
+      "original_size": 104404,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/run-b66738c261be4cc0a651c2c40107c4b0/01-Exact-candidate-preflight.log",
+      "successor_sha256": "b5c39460870bf58d8c1d09d3eb6e32dc8cc87baf25b019eaec26479bcd7f9f97",
+      "successor_size": 1697
+    },
+    {
+      "original_sha256": "9b0b040deaefd005089f332f095d6d75fc5c4a8fd449d84e225ae2bcee47ba0a",
+      "original_size": 104404,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/run-b66738c261be4cc0a651c2c40107c4b0/03-Exact-candidate-postflight.log",
+      "successor_sha256": "9b6e6ccde767fc855799c688bbe51bf3e6cef9180a4e4ac5ae84be0bc8c812f5",
+      "successor_size": 1699
+    },
+    {
+      "original_sha256": "96c845479bd8ecf64f227f70a4ef5db518d76286b42d3e30f8214193abacf198",
+      "original_size": 102680,
+      "path": "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/selection.json",
+      "successor_sha256": "7271fd5d7d321db7863252942acae12b913eec6219c67ec04b491439b5eddfb2",
+      "successor_size": 1107
+    },
+    {
+      "original_sha256": "f9ae446d813d262085207e53bb95c6c426b2b46d7981734c022504d363143a5d",
+      "original_size": 12171,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/SHA256SUMS.txt",
+      "successor_sha256": "b0b1e6a73db0841e9c9908b38e51f05d44abb04b6f4c9f88fee14316e849588f",
+      "successor_size": 1590
+    },
+    {
+      "original_sha256": "965d193740d6910c7d91cc4515bb977d8fc610ef4b15a240ce7fc4397097bb16",
+      "original_size": 283993,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/Verify-WP-PUB-01.ps1",
+      "successor_sha256": "623aca863f066aca66d59bd16db11093e3e61f27a8c675359d32f93cfc0648a9",
+      "successor_size": 1603
+    },
+    {
+      "original_sha256": "823817228238247dfa1fc1168b2eec3a3f1ef2fb63dcc85a45a88c307cebbc54",
+      "original_size": 332,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/admin-admission.json",
+      "successor_sha256": "237f0eb2418301570f4e48bb772d15f58c0e520f346c86f5c9a4601529990b20",
+      "successor_size": 1126
+    },
+    {
+      "original_sha256": "dc43da8d1bcc9e980a3e85f1ba2f57ad489e8f10171e978b5eeabd21c8a07124",
+      "original_size": 254128,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/baseline-files.json",
+      "successor_sha256": "e616959ac9704c5571c7e6653e7d6c91d22e0f725b47396baa386470f66637ef",
+      "successor_size": 1127
+    },
+    {
+      "original_sha256": "fe6a55207bd8c7b6594f635536f0d75fd7bd7483688c58e8e50ac78288bd4776",
+      "original_size": 165108,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/binding.json",
+      "successor_sha256": "970984beaaa7e1bd0fde118017b97aa95c085baab9aa16fa6b87ee71fd9d75cc",
+      "successor_size": 1113
+    },
+    {
+      "original_sha256": "7f9d61a3a71f20be248a048880a49af0ed7a9583a7627850bee3380803fff890",
+      "original_size": 1136,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/build-provenance.json",
+      "successor_sha256": "0504f8a4068e5795f36b96641f4735b72549ded13075d52f10a28f0be51f267f",
+      "successor_size": 1129
+    },
+    {
+      "original_sha256": "e4a82601d893c1c7a4f92623ac96062e73053a301b00df66eb003094a6afa0b1",
+      "original_size": 284020,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/Verify-WP-PUB-01.ps1",
+      "successor_sha256": "f66e050ebd50e51ead02cc092e927dfacb59cb78f03b416c63cb35c89f8bb74c",
+      "successor_size": 1629
+    },
+    {
+      "original_sha256": "eabaa004995c42b509104686fcc60b23d0d27bc5257a56d06792b3dc7a153157",
+      "original_size": 165119,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/binding.json",
+      "successor_sha256": "d18db955b270432522d4a746f069c516aab882985554884b0616e025a95fa9fc",
+      "successor_size": 1133
+    },
+    {
+      "original_sha256": "ba59cb78da2c554684e0ade8480eb339219b4b4cfdbc706ba6e177b97e82ec54",
+      "original_size": 1136,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/build-provenance.json",
+      "successor_sha256": "c21038631ed6592bf2545b97f4d34dc213b1bdd1e1330eff0f2fd013ee2fda9c",
+      "successor_size": 1149
+    },
+    {
+      "original_sha256": "407e2ae0e372a402ae9f69d5fcb00a8d9ad0fe52d33a1edabd93c9bf4d8974c5",
+      "original_size": 6961,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/build_host_bundle.py",
+      "successor_sha256": "a2e7ebdf75fc3fc9983e2a369be750d1336aee85f2375e3c8204eee288f6be1e",
+      "successor_size": 1627
+    },
+    {
+      "original_sha256": "8b486def57a6f0361580288de79282c93c3588d3b83b8931d9467ffd61c60432",
+      "original_size": 2590,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/db-probe-20261026T071850Z-37551d9f14b3/SHA256SUMS.txt",
+      "successor_sha256": "f9e3995b9c210cb231c2a650b547517a53083a995ddbd19df6158d6c52a395e3",
+      "successor_size": 1699
+    },
+    {
+      "original_sha256": "9d6b19c37a50008917f85626973b4e348d9256271530eb2867ef5cb18e2c90cf",
+      "original_size": 295,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/db-probe-20261026T071850Z-37551d9f14b3/db-readonly-preflight.stdout.bin",
+      "successor_sha256": "5a963e834a909f784aeed457081dc339e6dbf3a7e717d774d726a3eba68501a1",
+      "successor_size": 1734
+    },
+    {
+      "original_sha256": "47936ee1bb82f1320e426f7c91cc9f1a67b31db1b2335114d8b4c94c72182ec2",
+      "original_size": 83,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/db-probe-20261026T071850Z-37551d9f14b3/db-target-guard.stdout.bin",
+      "successor_sha256": "d6ef262a731c80cc3ed4df5400a552b1b92e6474b37996cad04b851263af878f",
+      "successor_size": 1721
+    },
+    {
+      "original_sha256": "7cda24bdb1db79e77ce609a7ffcebbdea3df5aabc00e06aad73d0585441b0d26",
+      "original_size": 104413,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/db-probe-20261026T071850Z-37551d9f14b3/exact-preflight.stdout.bin",
+      "successor_sha256": "4288cdf06247a98b8f6e8ecf4500d0beb87079b1e8d2cd9be74a0156022f6072",
+      "successor_size": 1725
+    },
+    {
+      "original_sha256": "994635123ca97a43fbf482608989c2f51a559f7b588a786fe2f47cd16dd4af67",
+      "original_size": 2346,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/db-probe-20261026T071850Z-37551d9f14b3/operator.py",
+      "successor_sha256": "65dafd0282ae56774ae891542c0f819590864d1a1bf2fd3c630c739e6c920fae",
+      "successor_size": 1693
+    },
+    {
+      "original_sha256": "b86b2d3a9947b5e7228bc8aa761d8e5da0aec24c453f223a2df2b80a8ff2b76d",
+      "original_size": 387,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/db-probe-20261026T071850Z-37551d9f14b3/wp-persistence.stdout.bin",
+      "successor_sha256": "775b112b3f3410d722cd2131a0cff25793b711d644e842454347af355ad44bbc",
+      "successor_size": 1720
+    },
+    {
+      "original_sha256": "bafa580dff49a29b7adbb3b05f96b86911b02a31e586fbdef9f9dea7529fadf3",
+      "original_size": 1026,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/launcher-as-generated.ps1",
+      "successor_sha256": "bc1f7523cf3de7c2c1b20536561d1418bbd24b082e9e914f6e253da3caa30805",
+      "successor_size": 1637
+    },
+    {
+      "original_sha256": "9537389292545dade4fb368a92438b379f760082a04b7680cbc121970eb4209a",
+      "original_size": 255,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/launcher-e7e593e6b42b4f60ab5dcf7878243cfa.json",
+      "successor_sha256": "b19c775187f702222929cf130b13035a7b87356837ad7d0bc0e8abfd5006476d",
+      "successor_size": 1198
+    },
+    {
+      "original_sha256": "cecf31dcbac23ae1689e191e436fa0168c9ee940efeb2dd5a2726f2c69447e48",
+      "original_size": 539,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/launcher-finalization.json",
+      "successor_sha256": "ed1d6f50ad13d4fa8b2cd83e7f2e07d2c63e7631c4842341ea32ee5a9ec0dff6",
+      "successor_size": 1158
+    },
+    {
+      "original_sha256": "65c4791c6d12d5b9db0a08614ad6435ee119d853926e5631b8fd4b2bb65340dd",
+      "original_size": 1353,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/launcher.ps1",
+      "successor_sha256": "d5cc20f4fdd67c4424dee84e25b54af9702d4f35f4ac76030b638e027adf0555",
+      "successor_size": 1611
+    },
+    {
+      "original_sha256": "9c09913976247ee6f3eb8359447e50da03d365cf088f3751a377f2ceb3373103",
+      "original_size": 8237,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/persistence_probe.py",
+      "successor_sha256": "7ebebff0250c1924e66f8a50fdd2bb20d34a011dac3839085c4ab81a4a10dace",
+      "successor_size": 1627
+    },
+    {
+      "original_sha256": "6f999d8aa5f9a6efcd17d166c4e350d7a3c135947c667d9ce3742e1af69c44dc",
+      "original_size": 414,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/powershell-parser.json",
+      "successor_sha256": "6a5ebced10603e1ab1cdd1390b1cb66f5320ba40d6ac4aa9e9d91416bc58b8ec",
+      "successor_size": 1150
+    },
+    {
+      "original_sha256": "14e96027682074745f162d68af7fb4bec0646f11b394aa9d54223ecd7ea5fa7c",
+      "original_size": 386,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/powershell-parser.stdout.log",
+      "successor_sha256": "6fc944d066487d79ff3fa97dea0ac6a2315fa5f4f6661384ee5aa88e11a85e5e",
+      "successor_size": 1642
+    },
+    {
+      "original_sha256": "abfcb243d629c68cadd30b2c1e7c6fccc36da801f97a7df8f02cc7bfb48cb3e3",
+      "original_size": 7959,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/SHA256SUMS.txt",
+      "successor_sha256": "234a7e12bb855539150d8bf2c08116d54a12ee6096da24ada3891fbf4f2bee65",
+      "successor_size": 1695
+    },
+    {
+      "original_sha256": "9d6b19c37a50008917f85626973b4e348d9256271530eb2867ef5cb18e2c90cf",
+      "original_size": 295,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/db-readonly-preflight.stdout.bin",
+      "successor_sha256": "370555dbf6c30ac7d844454501fbddbea4eb5015dfc9645569c9666a76fa3902",
+      "successor_size": 1730
+    },
+    {
+      "original_sha256": "47936ee1bb82f1320e426f7c91cc9f1a67b31db1b2335114d8b4c94c72182ec2",
+      "original_size": 83,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/db-target-guard.stdout.bin",
+      "successor_sha256": "08068a0a78d1919375129cb7ca1cbb9925370520a5f6347ee6d64689eb888f32",
+      "successor_size": 1717
+    },
+    {
+      "original_sha256": "08fbe0b740d56f820f2f93a4ee29891858418c8b32a92175d1f1a3087b2a1ccf",
+      "original_size": 544104,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/exact-full.stdout.bin",
+      "successor_sha256": "5aec4f7402f98016fc28ed9c766b31be236cbe125cce18a9e524f18ab8f0cbe6",
+      "successor_size": 1711
+    },
+    {
+      "original_sha256": "55d6c34688d7a908826b40e8e6a0a3a05c8fddf6d42e95c01148d2022e72e035",
+      "original_size": 104413,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/exact-preflight.stdout.bin",
+      "successor_sha256": "e6aeb72dd31c9b85a0eef00b9dbd5edefaead112b2660318057f6b4a60f3f0a6",
+      "successor_size": 1721
+    },
+    {
+      "original_sha256": "d088c82aed88f84631e81daa357ac42ac4220ac0542c2f0973af0d585bf3c2dd",
+      "original_size": 4440,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/governance.stdout.bin",
+      "successor_sha256": "cada7283f838814dce8b3958e26acf5fb5555e94e54103ac496de0e37d493242",
+      "successor_size": 1709
+    },
+    {
+      "original_sha256": "e4a82601d893c1c7a4f92623ac96062e73053a301b00df66eb003094a6afa0b1",
+      "original_size": 284020,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/operator-harness.ps1",
+      "successor_sha256": "56d209a6ce695c3e733054c253759259a0f5f04048ac2a5463b79c5c14bddbfb",
+      "successor_size": 1709
+    },
+    {
+      "original_sha256": "4ef470f9efb1faf79f0396d88eee8478673cb27be1288e817dc93bcdfc302176",
+      "original_size": 202298,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/public-reference-cached.stdout.bin",
+      "successor_sha256": "c700e83b9977955a36e572d677302fef9226ce8f50a68dd277fea547a840f791",
+      "successor_size": 1737
+    },
+    {
+      "original_sha256": "a6b4a2a96a64a8e6fac066e3839fd3b592d66758144a2e962f114302e8b0008c",
+      "original_size": 135169,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/public-reference-worktree.stdout.bin",
+      "successor_sha256": "66bead43dadbb43fb5798ecf60f6e6545408b26277e66660cf4f7e8bc6a8fdb3",
+      "successor_size": 1741
+    },
+    {
+      "original_sha256": "7a3132241460b0cde86c199df1f6274491e33d03c4565c681c5ed8362534a639",
+      "original_size": 936,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/01-Exact-candidate-preflight.json",
+      "successor_sha256": "988d5ec346a148325c22cdeaff1d34c5d66cd9711f5ea1f7bdfe81ee42f39c54",
+      "successor_size": 1320
+    },
+    {
+      "original_sha256": "9f9376036ca8cd88f41a5aa18f217e96f78d3c227220b32a23c903b59f205b32",
+      "original_size": 104448,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/01-Exact-candidate-preflight.log",
+      "successor_sha256": "f6325f38e56f1321b73438db4e3b2e25a821dc151cd66827df3d2fd56c1f204e",
+      "successor_size": 1813
+    },
+    {
+      "original_sha256": "aca53d6c3d09498236a46fbaa7d313c7155806c13d4a7fa5289147381a861bbb",
+      "original_size": 408,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/02-Ruff-lint.json",
+      "successor_sha256": "9ed31fe2cc8aade1107d717ba912111e7eac6b08e62c27322877c6469f941245",
+      "successor_size": 1288
+    },
+    {
+      "original_sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "original_size": 20,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/02-Ruff-lint.log",
+      "successor_sha256": "93f1fe5ff874c19ff50ea05ce44f9a179ffb6cc7c798765dc8bc435261b24755",
+      "successor_size": 1777
+    },
+    {
+      "original_sha256": "901b8de88dfe3c5c1a2622ec5fda1f2e5dcbed92d08bc1fe0fe54f46f57f4c68",
+      "original_size": 417,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/03-Ruff-format.json",
+      "successor_sha256": "1f8d7fffa3e8a3b573329047a9d9151a7b21555d881c0ab25ff9d57308aaa54c",
+      "successor_size": 1292
+    },
+    {
+      "original_sha256": "78a8ef542a70a3fcd4c2bc92f315124863264c4ee03844fffedb1855f8d19ed8",
+      "original_size": 29,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/03-Ruff-format.log",
+      "successor_sha256": "9576ac06d7f18bb3674d139ca3d4e736f689a1bd9b1f5577165e78dc0ea41a71",
+      "successor_size": 1781
+    },
+    {
+      "original_sha256": "93f7b5965945efc3ac8a0f28b6ab8b800f1c0323aaca86ec20990558bd045020",
+      "original_size": 421,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/04-Mypy.json",
+      "successor_sha256": "2b648471fd6afa8cbbb3f6e2847198816b9e113940cbe3a14b1d40abc3032515",
+      "successor_size": 1278
+    },
+    {
+      "original_sha256": "ed645a187acaf39aa147ebc514c5c84dfaf2784e0bb6184a8d66b978a2e958f1",
+      "original_size": 45,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/04-Mypy.log",
+      "successor_sha256": "c7f7b284d6881d4685e3ab11fef8be6948dda5fc69c1c81a7a7a2ed8f939fce4",
+      "successor_size": 1767
+    },
+    {
+      "original_sha256": "87a6abfadf3286ab2b78905c0c72dc1ddc7c041543e5ce4b53e3155e87df8ceb",
+      "original_size": 409,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/05-Alembic-heads.json",
+      "successor_sha256": "c1e7b6ba094d0c973aca7ac6e1a0b044b0b10590cd8b492da6fb0a868ed98d72",
+      "successor_size": 1296
+    },
+    {
+      "original_sha256": "e5e3255c328a6d2f2085c058d9866efae24527440afd3f84eb0486754f122060",
+      "original_size": 21,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/05-Alembic-heads.log",
+      "successor_sha256": "3f0047bf70e14c1fd1b7f9a7f748098058a83ebd33ec74a630175149d9f44761",
+      "successor_size": 1785
+    },
+    {
+      "original_sha256": "5f847c00f7fd8dd07cba196c6637dda4fd2b69dfa03691577302d9e47dc9ad01",
+      "original_size": 447,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/06-Database-target-safety.json",
+      "successor_sha256": "4c4bff0c19f09852ad4378c823eaf52ba10b4a59d227bb3466bb9f7039586f3d",
+      "successor_size": 1314
+    },
+    {
+      "original_sha256": "a946ff82af55c1cc1fa6de936853c7a5031873bbbf3ceb6b19c55e738d477b92",
+      "original_size": 73,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/06-Database-target-safety.log",
+      "successor_sha256": "ad6bd06debc23cc474e20ac5237c304bd8826278341d98aaa1540d99660da7c9",
+      "successor_size": 1803
+    },
+    {
+      "original_sha256": "5e7502028c1246a8ae469d13a29a5d2be6de528f8933e3f80f6298e81d00ba60",
+      "original_size": 411,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/07-Alembic-current.json",
+      "successor_sha256": "3fa8aa1863464ed82fbd1a9ba6965e8a6cb3a66ac702b5aad9a94813ce7eb465",
+      "successor_size": 1300
+    },
+    {
+      "original_sha256": "720d7dabe3e0caba431cdf8090a554148017df5884221482b9178a28674a8a7a",
+      "original_size": 151,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/07-Alembic-current.log",
+      "successor_sha256": "74e24848813842d8d7ceb91878e62cfc5787913850f14b8ae13c3c70834f0395",
+      "successor_size": 1790
+    },
+    {
+      "original_sha256": "a8cbe765d82dd6f9bfb2abd1f18cf96040e7e742dc538b3c6003e6983a74276c",
+      "original_size": 426,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/09-Pytest-full-suite.json",
+      "successor_sha256": "22422e5e31ea2ae521e04f16f55368d78a17792c0f9a472223db41fb9649af30",
+      "successor_size": 1304
+    },
+    {
+      "original_sha256": "db47d300e1ad99fa730bb3da46f7e4f1f9e9cecafd74256c9781d250b489e7ec",
+      "original_size": 1567,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/09-Pytest-full-suite.log",
+      "successor_sha256": "958c98233697d015072de3b647ca974c4179807b1ceb0b4e97d86bc8e513f9ad",
+      "successor_size": 1795
+    },
+    {
+      "original_sha256": "b850ec07baec1a331d46118095672de7aefafd1958f370c4ad89b1d618ae2a73",
+      "original_size": 409,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/10-Alembic-metadata.json",
+      "successor_sha256": "063450ada63fee84462160e31037b22924f19276554bee150f4518cae862a78b",
+      "successor_size": 1302
+    },
+    {
+      "original_sha256": "54371131047361e3f1cc9688d8de2235fefd852c7ef4503977b8f9f878fc4f92",
+      "original_size": 728,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/10-Alembic-metadata.log",
+      "successor_sha256": "cfe19a4a6c4e20f039a47a9eb8c7a71519e3987bc4a946e7a369054a1c197fdd",
+      "successor_size": 1792
+    },
+    {
+      "original_sha256": "48dd3fa49b1384b7bcbef6a67e6eb9bec1350867ea8bd76c024f3d12a672869f",
+      "original_size": 456,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/11-Working-tree-whitespace-policy.json",
+      "successor_sha256": "f685c31a256bb1deb199c2e3b37625438e76ab7f2d97a6140a60e70d3478e17c",
+      "successor_size": 1330
+    },
+    {
+      "original_sha256": "a6b4a2a96a64a8e6fac066e3839fd3b592d66758144a2e962f114302e8b0008c",
+      "original_size": 135169,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/11-Working-tree-whitespace-policy.log",
+      "successor_sha256": "d798f04380f68ce262fde66fc16b6493b7232c5ee0edb48b261e54e5da053259",
+      "successor_size": 1823
+    },
+    {
+      "original_sha256": "c2dd236ef8d9bec674287caf92e800e98edd5d44dda8251a9f0eaab8766584f2",
+      "original_size": 454,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/12-Index-whitespace-policy.json",
+      "successor_sha256": "e247b3ae1d87a90d2a75b0562c712d516c027e7a187d343319a60cf5c4c4c9d0",
+      "successor_size": 1316
+    },
+    {
+      "original_sha256": "4ef470f9efb1faf79f0396d88eee8478673cb27be1288e817dc93bcdfc302176",
+      "original_size": 202298,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/12-Index-whitespace-policy.log",
+      "successor_sha256": "864e93622e0d736dc6a110fa133e962e0a707148bc99e111bfe3eff95d85d109",
+      "successor_size": 1809
+    },
+    {
+      "original_sha256": "b75b74d164e8b89c5dc1963754d9b9df4c5a74c7743e1ebe8e51263c6c6bdf2e",
+      "original_size": 935,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/13-Exact-candidate-postflight.json",
+      "successor_sha256": "5a181c8a0e130dc913c8313cdb9fb4aaccf105a9a8a4841d3d38b5715d667d26",
+      "successor_size": 1322
+    },
+    {
+      "original_sha256": "48a1b343e51f6f21035bbb81e6adf61297354d6d8ca4b5d2c63a718f8692853f",
+      "original_size": 104472,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/run-21cfa731d434469f91d063385974eadf/13-Exact-candidate-postflight.log",
+      "successor_sha256": "3663d93ab3d61297fe108fcb4251b83ba8ccc553c85734ee5fce4a18cc4b8e5b",
+      "successor_size": 1815
+    },
+    {
+      "original_sha256": "b86b2d3a9947b5e7228bc8aa761d8e5da0aec24c453f223a2df2b80a8ff2b76d",
+      "original_size": 387,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/bundle-r2/verify-20261026T073348Z-7d8002e8a744/wp-persistence.stdout.bin",
+      "successor_sha256": "fb5ff685de4c2f9f97331ddae250a24f0488c804fad2689dd1c794ba0561e15a",
+      "successor_size": 1716
+    },
+    {
+      "original_sha256": "dd61b05aaeca459c4a772d3a3d9267cbd02052761655dc1a9b08ed6521442ac0",
+      "original_size": 1715,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/completion-assessment.json",
+      "successor_sha256": "dead8ce8347b75a7a0a1aca78c3ab43cec16bb56743a3e5930d8e296c69ee992",
+      "successor_size": 1139
+    },
+    {
+      "original_sha256": "2d73f456916f186207d585bed9b2c61d6c6be138cd82068f784e5543b787ce0a",
+      "original_size": 2590,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/db-probe-20261026T071558Z-4f69f3cb5cb0/SHA256SUMS.txt",
+      "successor_sha256": "744eecadf5b633e1f8b3740b2fc72c6b2b3237183066f53ddf3863d101cace6f",
+      "successor_size": 1673
+    },
+    {
+      "original_sha256": "9d6b19c37a50008917f85626973b4e348d9256271530eb2867ef5cb18e2c90cf",
+      "original_size": 295,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/db-probe-20261026T071558Z-4f69f3cb5cb0/db-readonly-preflight.stdout.bin",
+      "successor_sha256": "84f7d6fe5c98bd1eef17ab6d756a2505f2ce39948adab19324fc5405b6ff230a",
+      "successor_size": 1708
+    },
+    {
+      "original_sha256": "47936ee1bb82f1320e426f7c91cc9f1a67b31db1b2335114d8b4c94c72182ec2",
+      "original_size": 83,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/db-probe-20261026T071558Z-4f69f3cb5cb0/db-target-guard.stdout.bin",
+      "successor_sha256": "c77bebff19b8641d9b59c600136ceb3c6b9cd23ac2dc2e7ef3f1f06f267f2e38",
+      "successor_size": 1695
+    },
+    {
+      "original_sha256": "fc12531b8fbd8798dba33079a7dc4b3aee2859b51d147cf98ae0afd948d6a6a8",
+      "original_size": 104413,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/db-probe-20261026T071558Z-4f69f3cb5cb0/exact-preflight.stdout.bin",
+      "successor_sha256": "c960bcdd1fccd779c1166da55a8c30977d4f7dccb26fb7744b167089daba0d4f",
+      "successor_size": 1699
+    },
+    {
+      "original_sha256": "d18021cdbce33208bfd856f4a904c1366f6f8cd33f29ec560e1fd284daaa4fcd",
+      "original_size": 200,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/db-probe-20261026T071558Z-4f69f3cb5cb0/wp-persistence.stdout.bin",
+      "successor_sha256": "3e80a84c775ebda1d0977f1020ce2d0274066f7baa53ec8876efdf95884b41c6",
+      "successor_size": 1694
+    },
+    {
+      "original_sha256": "736edc5810561f97f49bda59a3da9a0fc8de22b0a3bc93fd28adde560389d769",
+      "original_size": 1099,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/candidate-final.json",
+      "successor_sha256": "e2c70ce14559de49f3bebe0db589eda15c376ef65c0e5dc628deeec42acecacc",
+      "successor_size": 1145
+    },
+    {
+      "original_sha256": "c37d81c738912df867b57dea944e0f71d15759abe69f00f237611720baaad722",
+      "original_size": 104378,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/candidate-final.stdout.log",
+      "successor_sha256": "b32b67ac9810e4f73f826fbfe6a01042c9beb3b7183f7449f648ca2561e3db98",
+      "successor_size": 1639
+    },
+    {
+      "original_sha256": "15c37c72b024e30c40adeb249850801e89e85d4eeb23373946987fb4903268c0",
+      "original_size": 444,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/governance.json",
+      "successor_sha256": "a43a7b638915dd98b31edf7dbb819ca1a2948bcd03573e2127fa664e18a8c466",
+      "successor_size": 1134
+    },
+    {
+      "original_sha256": "34f1d3587b8398b05de55c0ba81ed66bb925b8e75e1518dd613474d5c1ea848c",
+      "original_size": 8625,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/governance.stdout.log",
+      "successor_sha256": "02cfa9ccaf39ee63708cedf1cd55c26105d889bc0b896abd42861cc984e5fe76",
+      "successor_size": 1627
+    },
+    {
+      "original_sha256": "477d36c87bbe92232a5b8c7060592ef2bd2215e6ec590f647ae431df160f8f6c",
+      "original_size": 464,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/whitespace-cached.json",
+      "successor_sha256": "97d1dd2dc2d25110273c0a96eb8e07c15843a1d920216d13a62cb1f2eff917ff",
+      "successor_size": 1148
+    },
+    {
+      "original_sha256": "298ed0f999e3b6f185f516502bb370e2100a8798e98df7c1932318fdc404ae01",
+      "original_size": 164177,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/whitespace-cached.stdout.log",
+      "successor_sha256": "6a97378b9e9682540656a47b9f90f7e3c0ceeab780f483c33bc3fcadc3e3cd2b",
+      "successor_size": 1643
+    },
+    {
+      "original_sha256": "910d87ea1188365591a0bca630017265b191b04d9e6f2cc378428984399b96f2",
+      "original_size": 466,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/whitespace-worktree.json",
+      "successor_sha256": "f7f4e68869a243827ce50bc3d66d59f767c935fbd8f5ccfa6b3e31c7439d7396",
+      "successor_size": 1152
+    },
+    {
+      "original_sha256": "c005ccb8b4977775fdb93928ec5216ea7bfcb2f91cb533e8fb08aa319e32a4e3",
+      "original_size": 407003,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/final-qa/whitespace-worktree.stdout.log",
+      "successor_sha256": "d853ddaf58ea94b99bb495d7bb07cab1c2ac0c03d3f9d5bfcfbdeca3455f01e1",
+      "successor_size": 1647
+    },
+    {
+      "original_sha256": "53e642e18f98f3f566d6c6286c6a9831bbd71025be794c3f02af1b705ad0141a",
+      "original_size": 986,
+      "path": "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/launcher.ps1",
+      "successor_sha256": "e7aff2a768d79eb55c23bbe00162822b1d1f53ac5f8e9f4d6f5add6dd4b07ed5",
+      "successor_size": 1584
+    },
+    {
+      "original_sha256": "6da446c40ed508a37bf6ae6e60d64375a2843a695246a94ce84e9b3a06e70eb7",
+      "original_size": 2215,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/SHA256SUMS.txt",
+      "successor_sha256": "d801d26666b5679124e8d9d8dda35dbd5c792f8ba50a03ab92e8f2f885420557",
+      "successor_size": 1591
+    },
+    {
+      "original_sha256": "1932cc2a659181f9c89d9cede27c8ca7f3420da9a58f64f6fe6bd15ac6927933",
+      "original_size": 292490,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/baseline-files.json",
+      "successor_sha256": "c8065775ec590adb01990558eaa15fd49a9a23867af2e5232007585f6d73f5d3",
+      "successor_size": 1129
+    },
+    {
+      "original_sha256": "42e25aa2a3632b0d691936e72b956d175c7395505802d4dee3a1c187ddd50d6a",
+      "original_size": 2145,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/completion-assessment.json",
+      "successor_sha256": "54781e0c92cd493be5768d338efa19692ecc553bdc8b5542f44e6205d65a1e68",
+      "successor_size": 1141
+    },
+    {
+      "original_sha256": "60a5949192c553d18b5d3e07bd052a94108da87d9a143b358f3b112c71648091",
+      "original_size": 1100,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/candidate-final.json",
+      "successor_sha256": "e3ed626c376acc8f19178e2e97724c859d508a41e5d01988565e83885f928d66",
+      "successor_size": 1147
+    },
+    {
+      "original_sha256": "b1f0ccae48c9b9de370a4ee29d0e62dc04871c7378e229c1a246bd507d959ca5",
+      "original_size": 104403,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/candidate-final.stdout.log",
+      "successor_sha256": "bfab54465924a5f33980db80a79d0fce3321ec1f8bdd752566f09aacd19f8c41",
+      "successor_size": 1641
+    },
+    {
+      "original_sha256": "15c37c72b024e30c40adeb249850801e89e85d4eeb23373946987fb4903268c0",
+      "original_size": 444,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/governance.json",
+      "successor_sha256": "47c41b6e911c288b3a5c3bf9bd6118441dd1bb5c2e51173be7ab6f58fc68c2f9",
+      "successor_size": 1136
+    },
+    {
+      "original_sha256": "34f1d3587b8398b05de55c0ba81ed66bb925b8e75e1518dd613474d5c1ea848c",
+      "original_size": 8625,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/governance.stdout.log",
+      "successor_sha256": "9bec4bf69d6aa053cb2ddfc9b294c8ab1bf1cd704494d7989eff825113c02b17",
+      "successor_size": 1629
+    },
+    {
+      "original_sha256": "b1c309de1df43a1541f83b2b348f374cf3235f41b1e9753ebf5a2b7b8a3fd2e9",
+      "original_size": 464,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/whitespace-cached.json",
+      "successor_sha256": "c39ad08c282b983a09e75c753a55ed5ce98648dd1ea842778ea058d541905fbe",
+      "successor_size": 1150
+    },
+    {
+      "original_sha256": "b26bd86b2eec2036845a1447467cd5c66bb238a912ad49fd3ab1ecaca7bdb9a4",
+      "original_size": 164690,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/whitespace-cached.stdout.log",
+      "successor_sha256": "8489b41e9a5d6df09baf805329256458a6a010310eebc2e365e5d0a6c56a0420",
+      "successor_size": 1645
+    },
+    {
+      "original_sha256": "a6455ce4b5c8b4548ade81ce0ca988bbd8f63429ff88c23e1b657c041f97e6b0",
+      "original_size": 466,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/whitespace-worktree.json",
+      "successor_sha256": "30e9e6fcf0696c2bc7815d8b469dfb7dae852aea53509117b95a57e3acd0b8cf",
+      "successor_size": 1154
+    },
+    {
+      "original_sha256": "acc6875e88b73ec9bc0e40a5c68da5624694027fac1e57108bf8689f0284bd96",
+      "original_size": 435745,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/final-qa/whitespace-worktree.stdout.log",
+      "successor_sha256": "a531e2b816aa48cfd2b4309362839b0320f9956ac0e2e703a418b34651670312",
+      "successor_size": 1649
+    },
+    {
+      "original_sha256": "cf39993be484035d430b95c1653dc0983f3e2a1a9805d2512be9dd1f96d91d1b",
+      "original_size": 1304,
+      "path": "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/verification-summary.json",
+      "successor_sha256": "dc42a8cddbde7616a9da6a0eaf32d966bdbec5a637fb93a40e52dfe61efbd5bd",
+      "successor_size": 1139
+    }
+  ],
+  "preservation": {
+    "after": {
+      "label": "PRESERVATION_AFTER",
+      "observed_at": "2026-10-27T18:45:10.749182+00:00",
+      "raw_index_sha256": "197099a92ffcd2d1fcb4a05c35ddec9f179464f7659afa8d85609fb3ceee7aac"
+    },
+    "before": {
+      "label": "PRESERVATION_BEFORE",
+      "observed_at": "2026-10-27T18:45:07.155339+00:00",
+      "raw_index_sha256": "197099a92ffcd2d1fcb4a05c35ddec9f179464f7659afa8d85609fb3ceee7aac"
+    },
+    "inventory_count": 1772,
+    "protected_files": 1614
+  },
+  "provenance_sha256": "962681d5825ce25280cadae44999806621c4fb7094a16293cb462c84d5315624",
+  "source_admission_sha256": "f4ee1bb77998c5b0a3f020f505fbf54d304692427a616dec12791d0dadb1ebc3",
+  "task_id": "GOV-EP-004"
+}

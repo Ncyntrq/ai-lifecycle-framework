@@ -1,0 +1,8 @@
+{
+  "instruction": "I authorize M2\u2013M3 implementation for GOV-EP-004 / WP-GOV-02.\n\nUse the accepted plan, adopted amendments, and successful M1 admission evidence.\n\nExecute the remaining implementation and verification autonomously. Fix in-scope defects, produce complete evidence, and stop at READY_FOR_REVIEW or a genuine blocker.\n\nPreserve the frozen 306-path Git index and all protected state outside authorized M2 changes. No staging, commits, push, publication, or Docker/DB operations.\n\nSECURITY HOLD ACTIVE.",
+  "observed_at": "2026-10-27T18:10:30.047977+00:00",
+  "security_hold": "ACTIVE",
+  "source_admission_sha256": "f4ee1bb77998c5b0a3f020f505fbf54d304692427a616dec12791d0dadb1ebc3",
+  "task_id": "GOV-EP-004",
+  "work_package_id": "WP-GOV-02"
+}

@@ -1,0 +1,11 @@
+{
+  "admission_sha256": "f4ee1bb77998c5b0a3f020f505fbf54d304692427a616dec12791d0dadb1ebc3",
+  "affected": 144,
+  "checksum_relationships": 346,
+  "clean": 154,
+  "observed_at": "2026-10-27T18:15:15.337896+00:00",
+  "originals": 298,
+  "protected_non_evidence": 8,
+  "purpose": "Independent pins established before any package/provenance or successor generation. No later automatic pin regeneration.",
+  "script_sha256_at_pin_establishment": "e6f0509c7e6a1ef7dc60ba3b08f04cc418913b126635dd8bcbc94a4ec4675151"
+}
