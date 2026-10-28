@@ -1,5 +1,35 @@
 # ExecPlan: Transition Workflow to Work Package + Independent Review Model
 
+## PUB-003 mapping adopted — 2026-10-28
+
+Under explicit human instruction ("Tôi chấp nhận PLAN WP-PUB-04 và mapping PUB-003 / AUD-04 theo Independent Review wp-pub-04-plan-2026-10-28-r01."),
+[WP-PUB-04](../work-packages/publication/WP-PUB-04.md) is ACCEPTED and ADOPTED for canonical
+[PUB-003 / AUD-04](publication-remediation-tasks.md#pub-003--reconcile-current-gitreview-summaries):
+current Git/review-summary reconciliation only. Independent review
+[`wp-pub-04-plan-2026-10-28-r01`](../reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md)
+passed with PASS WITH NON-BLOCKING NOTES, and durable snapshot is retained.
+WP-PUB-02 remains diagnostics/runner integration; WP-PUB-03 remains candidate re-audit.
+
+The [registry entry](../work-packages/README.md#adopted-pub-003-mapping--2026-10-28)
+reflects the adopted mapping. Canonical PUB-003 remains TODO; AUD-04 remains open.
+Implementation and Git operations require separate explicit grants. SECURITY HOLD ACTIVE.
+
+## PUB-003 additive mapping proposal - 2026-10-28
+
+Under the human's separate PUB-003 PLAN grant, propose
+[WP-PUB-04](../work-packages/publication/WP-PUB-04.md) for existing canonical
+[PUB-003 / AUD-04](publication-remediation-tasks.md#pub-003--reconcile-current-gitreview-summaries):
+current Git/review-summary reconciliation only. This is an additive PLAN proposal
+pending independent review and human adoption; it changes neither the accepted
+M1/M2 model nor section 8's existing scopes. WP-PUB-02 remains diagnostics/runner
+integration; WP-PUB-03 remains candidate re-audit. Neither acquires a new
+specification or execution grant through this proposal.
+
+The [registry proposal](../work-packages/README.md#proposed-pub-003-mapping--2026-10-28)
+is discoverability only. PUB-003 stays TODO, and the six-file PLAN stops at
+READY_FOR_REVIEW after offline QA. Review recording, human acceptance and later
+implementation/Git operations retain their separate gates. SECURITY HOLD ACTIVE.
+
 Task Identifier: **GOV-WP-001**
 Canonical Plan: `docs/plans/work-package-independent-review.md`
 Status: **M1 & M2 ACCEPTED; MILESTONES M1 & M2 COMPLETE**

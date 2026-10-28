@@ -1,5 +1,162 @@
 # Current project state
 
+## WP-PUB-04 Local Git Recording - 2026-10-29 (Asia/Bangkok)
+
+The human separately authorizes Local Git Recording for WP-PUB-04, including
+the accepted PLAN and PUB-003 / AUD-04 implementation, with bounded commit
+selection and preservation of all unrelated work. Earlier no-Git statements
+describe the preceding grants. SECURITY HOLD remains ACTIVE; no push, remote
+change or publication is authorized or performed.
+
+One atomic documentation commit records the accepted PLAN/mapping, implementation,
+human acceptance and both existing independent review/snapshot pairs. This keeps
+their shared status documents coherent without inventing an intermediate state.
+The selected boundary is nine documentation paths plus four WP-PUB-04 evidence
+files. In docs/current.md only the 124-line WP-PUB-04 prefix addition and this
+operational receipt are selected against e987e6b810e187f143912cd80562c349635c4501.
+Older unrelated additions and the historical 53-line ending difference remain
+outside the index. Review and archive bytes are preserved exactly.
+
+Preflight governance text PASS / exit 0 (five historical compatibility warnings,
+zero errors); raw Git worktree/cached checks PASS; initial document/preservation
+QA PASS (81 local links/anchors and a 1,800-file inventory). Final governance JSON,
+both whitespace policy gates, raw Git and frozen document/preservation checks gate
+the commit. The retained recording evidence contains each actual command, exit,
+log hash and selected blob manifest; postflight compares the actual parent/tree,
+13-path delta, blob bytes/modes, empty staged delta and protected working files.
+Application tests, mypy, full runner, DB and CI are SKIPPED by the documentation
+scope. This receipt supplies no new independent review or human acceptance.
+
+PUB-003 stays DONE, AUD-04 CLOSED and WP-PUB-04 ACCEPTED under the recorded human
+acceptance. Other task, product and security gates are unchanged. Next: report
+the verified local commit and stop; further work needs its applicable authority.
+
+[Local recording evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/28/01a1834b-ce0f-7a71-9b92-31a32ca9f7b5/).
+
+<a id="pub-003-human-acceptance--2026-10-28"></a>
+## Human acceptance: WP-PUB-04 implementation & PUB-003 / AUD-04 accepted (DONE) — 2026-10-28 (Asia/Bangkok)
+
+[WP-PUB-04 specification](work-packages/publication/WP-PUB-04.md),
+[Independent review record](reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md),
+[Durable snapshot](review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json),
+[canonical taskboard ledger](plans/publication-remediation-tasks.md#pub-003-human-acceptance-and-completion--2026-10-28),
+and [work package registry](work-packages/README.md#adopted-pub-003-mapping--2026-10-28).
+
+**WP-PUB-04 implementation ACCEPTED; canonical task PUB-003 DONE; finding AUD-04 CLOSED.**
+
+The human explicitly stated:
+> Tôi chấp nhận implementation WP-PUB-04 / PUB-003 / AUD-04
+> theo Independent Review wp-pub-04-2026-10-28-r01.
+
+Official human acceptance completes the current Git and review summary reconciliation:
+- Work Package: [WP-PUB-04](work-packages/publication/WP-PUB-04.md) — ACCEPTED.
+- Canonical task: [PUB-003 / AUD-04](plans/publication-remediation-tasks.md#pub-003--reconcile-current-gitreview-summaries) — DONE; AUD-04 CLOSED.
+- Independent review: [docs/reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md](reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings).
+  - Note `NOTE-PUB04-I01`: YAML frontmatter target_files scope alignment completed.
+  - Note `NOTE-PUB04-I02`: Working-tree isolation and uncommitted user work preserved.
+- Durable snapshot: [docs/review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json](review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json).
+
+Task states and blockers:
+- Canonical PUB-003 is **DONE**; finding AUD-04 is **CLOSED**.
+- Checkpoint 4.2B remains **IN_PROGRESS / NOT YET APPROVED**; PUB-D01, PUB-004, PUB-D02, and PUB-V01 retain their existing gates.
+- Non-permissions: this acceptance grants NO staging, commits, push, remote changes, or publication.
+- **SECURITY HOLD remains strictly ACTIVE; no publication authorized.**
+
+<a id="pub-003-implementation-handoff--2026-10-28"></a>
+## PUB-003 implementation handoff -- 2026-10-28
+
+Current operation: implement accepted [WP-PUB-04](work-packages/publication/WP-PUB-04.md#implementation-execution--2026-10-28)
+for [PUB-003 / AUD-04](plans/publication-remediation-tasks.md#pub-003-implementation-grant--2026-10-28)
+under the separate human grant, stopping at READY_FOR_REVIEW. PLAN/mapping
+acceptance is recorded; implementation review and human acceptance are separate.
+**Implementation IMPLEMENTED; offline verification PASS; WP-PUB-04
+READY_FOR_REVIEW.** Governance text/JSON, both whitespace-policy modes and raw
+Git checks passed; document QA verified 22 local links and 1,791 protected files.
+The first worktree gate detected an author anchor edit (policy exit 2/raw exit 0);
+the frozen-input recheck passed. Logs, exact delta and final recheck scope are in
+the specification. No application/full-runner/mypy/DB/CI checks apply here.
+
+Git evidence: clean canonical root `8d0a4571496e4c945e430abc1220984853463d70`,
+then later local commits including B2-05 `403c66c`, B2-06 `d3d91fa`, Phase 1A
+recording `4e143bb`, GOV-EP-004 `1b893be`, WP-PUB-01 `3491f68` and closure
+`e987e6b810e187f143912cd80562c349635c4501` (current `main` preflight HEAD).
+The index is empty. The 1,798-file preflight inventory includes protected mixed
+uncommitted work; HEAD does not identify those bytes. Root-pending/old dirty
+baseline claims below describe their dated snapshots, not this Git state.
+
+B2-05 has [independent PASS](reviews/governance-B2-05/2026-10-16-r01.md) and
+commit `403c66c642ac5f3b7d270bcebaee18b6842a1199`. B2-06 has
+[independent PASS](reviews/governance-B2-06/2026-10-16-r01.md) for implementer
+steps 1-2 and the three-file handoff, and commit
+`d3d91fad9df67708d42dca65c01b9d938070db6d`. Both records leave human acceptance
+pending; neither commit message supplies it. No separate explicit acceptance
+was located in the inspected records/report/handoffs/messages. Do not request
+the already recorded B2-06 review again merely from the older handoff; pilot
+closure remains unproven. The accepted Task Execution Readiness prerequisite
+has separate evidence in the [pilot report](plans/execution-workflow.md#implementer-observation--2026-10-16-asiabangkok).
+Automatic discovery and remediation/re-review runtime are not established.
+
+[Product canonical state](plans/checkpoint-4.2b-tasks.md#current-selection-and-milestone-rollup)
+is unchanged: 4.2B IN_PROGRESS / NOT YET APPROVED, M1/M2 APPROVED, M3-001 DONE,
+M3-002 TODO, M3-003 S1 BLOCKED with typing retry spent; Q2 Gate A conditional,
+Gates B/C NOT SATISFIED, S2-S8 unauthorized. AUD-04 remains open pending
+independent review and separate acceptance/completion. Next: fresh Independent
+Review of the implementation delta and offline QA. No staging, commit or
+publication. **SECURITY HOLD ACTIVE.**
+
+## Historical handoffs through PLAN acceptance -- retained 2026-10-28
+
+All preceding-phase entries below are preserved verbatim with their dates.
+Their CURRENT, next-review, unstaged, pending-root and no-implementation wording
+applies to those earlier operations. The current grant and handoff supersede
+those navigation instructions only within PUB-003; review verdicts, acceptance
+records and historical failures retain their meaning.
+
+## Human acceptance: WP-PUB-04 PLAN & PUB-003 / AUD-04 mapping accepted — 2026-10-28 (Asia/Bangkok)
+
+[WP-PUB-04 specification](work-packages/publication/WP-PUB-04.md),
+[Independent review record](reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md),
+[Durable snapshot](review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json),
+[canonical taskboard ledger](plans/publication-remediation-tasks.md#pub-003-plan-human-acceptance-and-mapping-adoption--2026-10-28),
+and [work package registry](work-packages/README.md#adopted-pub-003-mapping--2026-10-28).
+
+**WP-PUB-04 PLAN and mapping to PUB-003 / AUD-04 ACCEPTED and ADOPTED.**
+
+The human explicitly stated:
+> Tôi chấp nhận PLAN WP-PUB-04 và mapping PUB-003 / AUD-04 theo Independent Review wp-pub-04-plan-2026-10-28-r01.
+
+Official human acceptance adopts the Work Package specification and canonical mapping:
+- Work Package: [WP-PUB-04](work-packages/publication/WP-PUB-04.md)
+- Canonical task: [PUB-003 / AUD-04](plans/publication-remediation-tasks.md#pub-003--reconcile-current-gitreview-summaries) (Reconcile current Git and review summaries).
+- Independent review: [docs/reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md](reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings).
+  - Note `NOTE-PUB04-01`: Disclosed YAML frontmatter target_files scope alignment; phase boundaries distinct.
+  - Note `NOTE-PUB04-02`: Working-tree isolation and preservation of uncommitted user work verified.
+- Durable snapshot: [docs/review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json](review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json).
+- Adopted mapping: `WP-PUB-04 -> PUB-003 / AUD-04`. Roadmap scopes for `WP-PUB-02` (diagnostics & runner integration) and `WP-PUB-03` (candidate re-audit / PUB-V01) remain preserved.
+- Implementation status: **PUB-003 implementation remains TODO; AUD-04 remains open.**
+- Non-permissions: This acceptance adopts the PLAN and mapping only. It grants **NO** implementation, remediation edits to target subjects (`README.md`, `current_stage.md`, `checkpoint-4.2b.md`), staging, commit, push, or publication.
+- Next operational step: Separate explicit implementation grant for PUB-003 remediation under the four permitted canonical subjects defined in WP-PUB-04 §3.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.**
+
+## PUB-003 PLAN / proposed WP-PUB-04 — 2026-10-28 (Asia/Bangkok)
+
+The human authorizes PLAN for PUB-003, appropriate Work Package mapping and
+necessary planning documentation, stopping before implementation. The
+[WP-PUB-04 specification](work-packages/publication/WP-PUB-04.md) proposes a new
+mapping to existing PUB-003 / AUD-04. WP-PUB-02 diagnostics/runner integration and
+WP-PUB-03 candidate re-audit retain their roadmap scopes. This is PLAN review
+scope only; adoption awaits independent review and human acceptance.
+
+The six-file delivery comprises the new specification plus additive blocks in
+this handoff, the WP registry, the WP model roadmap, the publication taskboard
+and the publication ExecPlan. All previous bytes and unrelated work are protected.
+See the specification for baseline, exact phase boundaries, QA evidence and
+review instructions. PUB-003 remains TODO and AUD-04 open; no remediation is
+performed. Next: fresh independent PLAN review after offline QA, then separately
+authorized recording and human acceptance. **SECURITY HOLD ACTIVE.**
+
 ## Documentation closure local Git recording - 2026-10-28 (Asia/Bangkok)
 
 The human separately authorized local Git recording of the ACCEPTED

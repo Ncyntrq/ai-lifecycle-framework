@@ -1,5 +1,23 @@
 # Checkpoint 4.2B — Optional source preprocessing
 
+## Current provenance reconciliation -- 2026-10-28
+
+Canonical Git root `8d0a4571496e4c945e430abc1220984853463d70` already exists;
+later local commits reach `main` / `e987e6b810e187f143912cd80562c349635c4501`
+at this PUB-003 preflight. The index is empty; the mixed working tree contains
+protected uncommitted work. See the [current handoff](../current.md#pub-003-implementation-handoff--2026-10-28).
+
+All dated sections below retain evidence of their recorded snapshots. The
+2026-10-13 uncommitted/future-root candidate wording is historical. The
+2026-10-16 approval-recording edits were subsequently committed at
+`4e143bb214953c659ecf931aa96f64f20ced80c1`; their unstaged/STOP wording describes
+that recording operation. Phase 1A design acceptance covers its identified scope.
+M1/M2 APPROVED, 4.2B IN_PROGRESS / NOT YET APPROVED, M3-003 S1 BLOCKED with its
+typing retry spent, Q2 Gate A conditional, Gates B/C NOT SATISFIED and S2-S8
+unauthorized remain as the [canonical board](checkpoint-4.2b-tasks.md#current-selection-and-milestone-rollup)
+records. This reconciliation supplies no new product verification, acceptance,
+Linux typing PASS or delivery/dispatch grant. **SECURITY HOLD ACTIVE.**
+
 ## Phase 1A design acceptance — 2026-10-16
 
 The maintainer explicitly approved the reviewed Phase 1A workflow **design only**

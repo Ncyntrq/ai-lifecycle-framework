@@ -1,5 +1,19 @@
 # Work Package registry and authoring standard
 
+<a id="adopted-pub-003-mapping--2026-10-28"></a>
+<a id="proposed-pub-003-mapping--2026-10-28"></a>
+## Adopted PUB-003 mapping — 2026-10-28
+
+| Work Package | Specification | Canonical source | Lifecycle gate |
+| --- | --- | --- | --- |
+| WP-PUB-04 | [Current-summary reconciliation](publication/WP-PUB-04.md) | [PUB-003 / AUD-04](../plans/publication-remediation-tasks.md#pub-003--reconcile-current-gitreview-summaries) | Implementation ACCEPTED under independent review [wp-pub-04-2026-10-28-r01](../reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md) and official human acceptance; canonical PUB-003 DONE; AUD-04 CLOSED; Git recording separate |
+
+The human explicitly accepted the implementation: "Tôi chấp nhận implementation WP-PUB-04 / PUB-003 / AUD-04 theo Independent Review wp-pub-04-2026-10-28-r01."
+WP-PUB-04 implementation is ACCEPTED; canonical task PUB-003 is DONE; AUD-04 is CLOSED.
+WP-PUB-02/03 retain their original roadmap definitions (diagnostics/runner integration and candidate re-audit).
+Git recording remains a separate grant; no commit or publication.
+**SECURITY HOLD ACTIVE.**
+
 This directory materializes [GOV-WP-001 M2](../plans/work-package-independent-review.md#9-milestones--operational-checklist).
 Authority: [AGENTS](../../AGENTS.md), [PLANS](../../.agent/PLANS.md),
 [task execution contract](../agent/task_execution_contract.md),

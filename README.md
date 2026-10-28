@@ -2,14 +2,16 @@
 
 ## Development snapshot and provenance
 
-This publication candidate is a reviewed development-stage snapshot of the AI
-Lifecycle Framework; the MVP and Checkpoint 4.2B are not complete. A separately
-authorized new Git history is intended to begin from the reviewed publication
-baseline. No new repository, root commit or GitHub publication is claimed here.
-Earlier development commits remain separately preserved as restricted legacy
-history. Their SHA references, verification results, acceptance records and
-operational permissions do not automatically apply to a new root commit.
-See [the current handoff](docs/current.md) for unchanged milestone states.
+This repository contains a development-stage snapshot of the AI Lifecycle
+Framework; the MVP and Checkpoint 4.2B are not complete. The canonical clean
+root is `8d0a4571496e4c945e430abc1220984853463d70` (2026-10-15), followed by
+later local commits on `main`; the 2026-10-28 reconciliation baseline is
+`e987e6b810e187f143912cd80562c349635c4501`. Pre-root development SHA references
+belong to separately preserved legacy history. Historical verification and
+acceptance apply only to their identified contents and scopes.
+See [the current handoff](docs/current.md#pub-003-implementation-handoff--2026-10-28)
+for Git/review evidence, acceptance gates and protected uncommitted work.
+**SECURITY HOLD ACTIVE; no publication authorized.**
 
 Direct integration tests require explicit process-local
 `AI_LIFECYCLE_TEST_DATABASE_TARGET` (the exact approved host:port/database),

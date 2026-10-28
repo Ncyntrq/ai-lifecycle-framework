@@ -1,23 +1,19 @@
 # Current stage — convenience pointer
 
 **DERIVED / NON-AUTHORITATIVE. The canonical taskboard and accepted project
-authorities always win.** Governance summary refreshed 2026-10-16 for task readiness;
-verify linked evidence before resuming. This is not a second taskboard or an
-execution grant.
+authorities always win.** Navigation reconciled 2026-10-28 under accepted
+WP-PUB-04 / PUB-003. Verify canonical evidence before resuming; this pointer
+is neither a second taskboard nor an execution grant.
 
 ## Publication audit and remediation planning pointer
 
-The 2026-10-16 read-only [publication audit](../reviews/publication-readiness-audit/2026-10-16-r01.md)
-has an immutable FAIL record for main / 4e143bb214953c659ecf931aa96f64f20ced80c1.
-The separate [publication taskboard](../plans/publication-remediation-tasks.md)
-and [ExecPlan](../plans/publication-remediation.md) specify bounded repairs and
-human/verification gates. No remediation implementation is granted or executing;
-this is not product checkpoint state or publication permission.
-
-This additive pointer preserves the original narrative/product section/binding
-below. Stale summaries remain an open AUD-04 / PUB-003 task. See the
-[current audit-recording handoff](../current.md#publication-audit-recording-and-remediation-planning--2026-10-16)
-for the reviewed recording/planning scope. **SECURITY HOLD ACTIVE.**
+The 2026-10-16 [publication audit](../reviews/publication-readiness-audit/2026-10-16-r01.md)
+retains its immutable FAIL. The [publication taskboard](../plans/publication-remediation-tasks.md#pub-003-human-acceptance-and-completion--2026-10-28)
+owns current selection and gates. PUB-001, PUB-002, and PUB-003 are DONE for their
+recorded scopes; AUD-02, AUD-03, and AUD-04 are closed. Consult the
+[current acceptance handoff](../current.md#pub-003-human-acceptance--2026-10-28)
+and [WP-PUB-04](../work-packages/publication/WP-PUB-04.md) for evidence. PUB-D01/PUB-D02,
+PUB-004 and PUB-V01 retain their independent gates. **SECURITY HOLD ACTIVE; no publication authorized.**
 
 ## Product checkpoint
 
@@ -51,31 +47,32 @@ B2-05 implementation is committed at
 `403c66c642ac5f3b7d270bcebaee18b6842a1199` on `main`, subject
 `docs(agent): integrate repository-native operational review loop`.
 Its [independent review](../reviews/governance-B2-05/2026-10-16-r01.md) is PASS,
-with no findings; the pre-edit checker matched that record to the live baseline.
+with no findings; its binding is retained against the historical reviewed snapshot.
 The old candidate/unstaged/review-pending summary is superseded by this Git/review
 evidence. The record itself leaves human acceptance pending; no separate explicit
 B2-05 human-acceptance evidence was located in the inspected repository sources.
 Do not infer it from the commit or review PASS. Historical validation remains in
 the immutable record and Git history, not a fresh test result.
 
-Current governance work is the
-[B2-06 fresh-session pilot implementer report](../plans/execution-workflow.md#implementer-observation--2026-10-16-asiabangkok).
-Task Execution Readiness remediation has independent PASS in
-[its bound record](../reviews/governance-task-readiness/2026-10-16-r01.md),
-local commit `265ceb9d5acbb567712ad66b458e49d48ec2f269`, and explicit
-human acceptance received 2026-10-16 in the pilot chat and quoted in the report.
-This supersedes the previous pending-review/acceptance/commit pointer.
+The [B2-06 implementer report](../plans/execution-workflow.md#implementer-observation--2026-10-16-asiabangkok)
+is dated 2026-10-16. Task Execution Readiness remediation has independent PASS in
+[its record](../reviews/governance-task-readiness/2026-10-16-r01.md), commit
+`265ceb9d5acbb567712ad66b458e49d48ec2f269`, and separate explicit human acceptance
+quoted in that report. That acceptance covers the prerequisite remediation.
 
-The B2-06 implementer has resolved all eight readiness elements, evaluated the
-five required scenarios and prepared bounded evidence for independent review.
-See the [current handoff](../current.md#b2-06-implementer-handoff--2026-10-16)
-and report for executed verification and limitations. This session observed
-explicit AGENTS injection, not automatic discovery. Roadmap-next B2-06 has
-started; its next phase requires a human-opened fresh independent reviewer and
-“Review task này.”, then separate recording/acceptance/Git instructions.
-B2-06 closure is pending; no product implementation or state advancement follows.
+B2-06 itself already has [independent PASS](../reviews/governance-B2-06/2026-10-16-r01.md)
+for implementer steps 1-2 and the three-file handoff, and local commit
+`d3d91fad9df67708d42dca65c01b9d938070db6d`. Its record leaves pilot human
+acceptance pending; the commit message contains no acceptance statement. No
+separate explicit B2-06 acceptance was located in the inspected report, record,
+handoffs or commit message, so closure remains unproven. Do not repeat the
+already recorded review solely because older handoffs request it. Changed
+contents require their own review when applicable. The pilot observed explicit
+AGENTS injection; automatic discovery and remediation/re-review runtime remain
+unproven. See the [current reconciliation](../current.md#pub-003-implementation-handoff--2026-10-28).
 For other unready roadmap work, identify missing specification or prerequisite
-gates before recommending implementation. This pointer owns no task specification.
+gates before recommending implementation. No product task is selected by this
+pointer; S1's spent typing attempt and product gates remain unchanged.
 
 The binding below is DERIVED / NON-AUTHORITATIVE. It fingerprints only canonical
 sources used by the product-state assertions above, using raw-byte SHA-256.
@@ -90,7 +87,7 @@ Any change makes the pointer stale; refresh only after authorized canonical revi
     },
     {
       "path": "docs/plans/checkpoint-4.2b.md",
-      "sha256": "dcf021d13e21b649f5d745e724e223631a3b6b0022deefbe2e025ac8cd036eab"
+      "sha256": "12b61ce6d11082cb51a415444ec7a08807bd4f3ef1f27a92c076b1e0996659fc"
     }
   ]
 }
@@ -98,7 +95,7 @@ Any change makes the pointer stale; refresh only after authorized canonical revi
 
 **SECURITY HOLD ACTIVE; no publication authorized.** The canonical migration/root
 commit is complete; old uncommitted-candidate/legacy-branch statements describe
-historical snapshots, not current Git. See [current provenance](../current.md#current--canonical-repository-and-b2-01).
+historical snapshots, not current Git. See [current provenance](../current.md#pub-003-human-acceptance--2026-10-28).
 The ExecPlan retains dated candidate history; its provenance wording does not
 override current Git, and this reconciliation changes no canonical task state.
 
