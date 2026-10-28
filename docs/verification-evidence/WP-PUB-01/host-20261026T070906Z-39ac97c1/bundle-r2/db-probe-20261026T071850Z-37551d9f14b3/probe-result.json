@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "DB identity/revision and seven-code durability only",
+  "full_runner": "NOT RUN",
+  "native_admin": false,
+  "security_hold": "ACTIVE",
+  "db_preflight": "PASS",
+  "persistence_exit": 0
+}

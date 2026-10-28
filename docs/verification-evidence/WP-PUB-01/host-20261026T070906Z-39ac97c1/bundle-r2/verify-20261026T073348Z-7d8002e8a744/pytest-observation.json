@@ -1,0 +1,5 @@
+{
+  "PYTEST_ADDOPTS": "--junitxml=\"E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\WP-PUB-01\\host-20261026T070906Z-39ac97c1\\bundle-r2\\verify-20261026T073348Z-7d8002e8a744\\full-pytest.xml\" --basetemp=\"E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-host-20261026T070906Z-39ac97c1\\runs\\20261026T073348Z-7d8002e8a744\\full-pytest\"",
+  "selection_filters": [],
+  "full_suite": true
+}

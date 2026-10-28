@@ -1,0 +1,75 @@
+{
+  "schema": "junit-public-reference-v1",
+  "sources": {
+    "tests/contract/test_domain_plugin_contract.py": "b812e361d8233cac383dca7cf5b53e95258c101239e00da48974414974b3a0ab",
+    "tests/unit/test_plugin_loader.py": "a21d3c722b423cd6785e58bbed6a6b588469a0f7904a262aa27402b2d2db71f9"
+  },
+  "cases": [
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_plugin_metadata_and_declared_capabilities_are_valid[python://ai_lifecycle_plugins.fake_demo:plugin]",
+      "public_reference": "python://ai_lifecycle_plugins.fake_demo:plugin"
+    },
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_plugin_metadata_and_declared_capabilities_are_valid[python://ai_lifecycle_plugins.validation_only_demo:plugin]",
+      "public_reference": "python://ai_lifecycle_plugins.validation_only_demo:plugin"
+    },
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_declared_capability_satisfies_domain_contract[python://ai_lifecycle_plugins.fake_demo:plugin-VALIDATION]",
+      "public_reference": "python://ai_lifecycle_plugins.fake_demo:plugin"
+    },
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_declared_capability_satisfies_domain_contract[python://ai_lifecycle_plugins.fake_demo:plugin-PREPROCESSING]",
+      "public_reference": "python://ai_lifecycle_plugins.fake_demo:plugin"
+    },
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_declared_capability_satisfies_domain_contract[python://ai_lifecycle_plugins.fake_demo:plugin-TRAINING]",
+      "public_reference": "python://ai_lifecycle_plugins.fake_demo:plugin"
+    },
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_declared_capability_satisfies_domain_contract[python://ai_lifecycle_plugins.fake_demo:plugin-EVALUATION]",
+      "public_reference": "python://ai_lifecycle_plugins.fake_demo:plugin"
+    },
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_declared_capability_satisfies_domain_contract[python://ai_lifecycle_plugins.fake_demo:plugin-QUALITY_GATE_POLICY]",
+      "public_reference": "python://ai_lifecycle_plugins.fake_demo:plugin"
+    },
+    {
+      "classname": "tests.contract.test_domain_plugin_contract",
+      "name": "test_declared_capability_satisfies_domain_contract[python://ai_lifecycle_plugins.validation_only_demo:plugin-VALIDATION]",
+      "public_reference": "python://ai_lifecycle_plugins.validation_only_demo:plugin"
+    },
+    {
+      "classname": "tests.unit.test_plugin_loader",
+      "name": "test_rejects_uncontrolled_or_malformed_reference[os://ai_lifecycle_plugins.primary_demo:plugin]",
+      "public_reference": "os://ai_lifecycle_plugins.primary_demo:plugin"
+    },
+    {
+      "classname": "tests.unit.test_plugin_loader",
+      "name": "test_rejects_uncontrolled_or_malformed_reference[python://ai_lifecycle_plugins.primary_demo]",
+      "public_reference": "python://ai_lifecycle_plugins.primary_demo"
+    },
+    {
+      "classname": "tests.unit.test_plugin_loader",
+      "name": "test_rejects_uncontrolled_or_malformed_reference[python://ai_lifecycle_plugins.primary_demo:]",
+      "public_reference": "python://ai_lifecycle_plugins.primary_demo:"
+    },
+    {
+      "classname": "tests.unit.test_plugin_loader",
+      "name": "test_rejects_uncontrolled_or_malformed_reference[python://ai_lifecycle_plugins.bad-name:plugin]",
+      "public_reference": "python://ai_lifecycle_plugins.bad-name:plugin"
+    },
+    {
+      "classname": "tests.unit.test_plugin_loader",
+      "name": "test_rejects_uncontrolled_or_malformed_reference[python://ai_lifecycle_plugins.primary_demo:bad-name]",
+      "public_reference": "python://ai_lifecycle_plugins.primary_demo:bad-name"
+    }
+  ],
+  "provenance": "pinned source AST; no test execution or output-derived values"
+}

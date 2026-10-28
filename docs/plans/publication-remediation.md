@@ -8,6 +8,258 @@ task/state/authorization record. The 4.2B board, product ExecPlan, accepted ADRs
 prior evidence, exhausted S1 typing retry and SECURITY HOLD remain authoritative
 and unchanged by this planning delivery.
 
+## WP-PUB-01 / PUB-002 human acceptance and completion — 2026-10-26
+
+**PUB-002 DONE; WP-PUB-01 ACCEPTED.**
+Authority: direct human instruction **"Chấp nhận WP-PUB-01."**
+Bound to independent review [`wp-pub-01-2026-10-26-r01`](../reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md) (verdict **PASS**)
+and durable archive [`wp-pub-01-2026-10-26-r01.json`](../review-snapshots/WP-PUB-01/wp-pub-01-2026-10-26-r01.json).
+Predecessor finding PUB002-R01 is reviewer-confirmed closed by durable native full verification and dedicated test DB persistence
+evidence at [`ready-20261026T080654Z-664964a7`](../verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/README.md).
+Canonical task PUB-002 (AUD-03) transition to DONE is complete. Source and test implementations remain preserved.
+No Git commit, push or publication authorized; SECURITY HOLD remains ACTIVE.
+
+## WP-PUB-01 native qualification — 2026-10-26
+
+**Verification VERIFIED; WP-PUB-01 READY_FOR_REVIEW.** The existing host/admin,
+contract DB and retry grant, followed by "Đã xác nhận UAC" and continuation,
+produced an actual native-admin full execution PASS / exit 0. The previous UAC/
+runtime blockers are resolved for this exact subject; older verdicts stay retained.
+
+[Durable readiness/evidence](../verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/README.md)
+binds the unchanged 474-file candidate, manifest
+`d76e15a688d6991ee1381c736da9a3c1e7b80cf18962d066dae723f19c0873d5`,
+tree `652829b7a19bb3598268f44ec1428c9c0fb82fe7`. All active code/test pins match;
+four postfreeze handoff documents are separate from the verified source inventory.
+
+- [x] Native wrapper and full runner exit 0; all 12 required command records PASS.
+- [x] Ruff lint/format, canonical mypy, heads/current/metadata and DB identity/revision.
+- [x] Full pytest: **1121 passed, 1 skipped, 0 errors/failures** (1122 cases).
+- [x] Sole skip is the explicitly excluded destructive migration roundtrip.
+- [x] All five required native symlink/junction cases PASS; no native skip.
+- [x] Seven-code durable persistence PASS: caller commit, separate-session reads,
+  exact safe reasons, per-case cleanup and historical Workflow preservation.
+- [x] Exact pre/postflight, both whitespace policy gates, raw log hashes and
+  canonical/candidate preservation PASS; complete raw evidence retained.
+- [ ] Independent architecture/security re-review and PUB002-R01 closure confirmation.
+- [ ] Separately authorized review recording and explicit human acceptance.
+
+Decision: qualify the frozen repair-inclusive candidate with the accepted strict
+host verifier; retain source, old FAIL/SKIPPED records and all admission guards.
+No policy/ACL/Developer Mode, schema operation, provisioning/reset/recreate/stamp,
+dependency change or canonical Git write occurred. Cached raw Git exit 2 remains
+visible as eligible immutable evidence, with adopted policy exit 0.
+
+Outcome: bounded WP verification is complete. PUB-002 remains IMPLEMENTED with
+VERIFIED evidence; missing-evidence finding PUB002-R01 awaits independent closure,
+not self-approval. Next: fresh independent re-review of actual repair and full/
+native/persistence evidence, separate recording and acceptance. Git/publication
+remain separate; SECURITY HOLD ACTIVE. Global PUB-V01 is not marked complete.
+
+## WP-PUB-01 host-admin continuation — 2026-10-26
+
+Resumption after the human's **"Đã xác nhận UAC"** response: launch the pinned
+native-admin child, verify its actual token and collect full-run/native/durability
+evidence. The parent process remains non-admin; no security setting is changed.
+Do not change canonical files while the child takes its preservation snapshot.
+All verdicts below describe the prior handoff until the new run completes.
+
+The [new host/admin and existing-service grant](publication-remediation-tasks.md#wp-pub-01-host-admin-and-existing-service-continuation--2026-10-26)
+permits necessary verification retries within the unchanged contract target and
+excludes provisioning/reset/recreate/migrate/stamp, canonical Git writes and
+publication. State: BLOCKED on native Windows admission; previous FAIL/SKIPPED
+evidence stays retained. [Current durable handoff](../verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/README.md).
+
+Fresh source/candidate hash check PASS. Reuse the exact 474-file candidate whose
+source/test bytes still match canonical. The four live handoff documents postdate
+the freeze and are pinned independently for preservation, rather than silently
+replacing frozen candidate metadata. Docker Desktop and the existing validated
+PostgreSQL container were started, without recreation or new volume; container
+is healthy. Fresh read-only DB identity/revision and target guard PASS:
+`ai_lifecycle_m2_test`, server `172.19.0.2:5432`, actual/head `b62f4e9a730c`.
+Seven-code durability PASS / exit 0: caller commit, independent session/raw-row/
+public-query reads, exact messages, per-case cleanup and historical Workflow
+preservation. A retained first fixture attempt hit DuplicatePluginVersionError
+because cleanup was deferred across cases; cleanup/history preservation PASS.
+Only its external successor probe changed; source/tests/candidate remain intact.
+
+Native RunAs returned "The operation was canceled by the user"; no Administrator
+probe ran. The successor full verifier/launcher is pinned with unchanged strict
+secret/provenance/DB/full/native guards and zero PS parse errors, but has not run.
+No UAC bypass, ACL/Developer Mode or policy change. Existing authority remains;
+Windows consent/token is the concrete missing human step.
+
+Next: complete native Windows UAC/admin admission, execute the prepared pinned
+launcher and require complete full verification plus five native cases PASS.
+It repeats guarded DB/durability checks; only fixture-owned UUID rows may be
+created/cleaned. No schema/security/Git operation or historical evidence edit.
+READY_FOR_REVIEW/PUB002-R01 closure are not claimed. Independent re-review,
+recording and human acceptance follow mandatory verification.
+
+## WP-PUB-01 exact verification attempt — 2026-10-26
+
+Authority: the [new exact verification grant](publication-remediation-tasks.md#wp-pub-01-exact-verification-grant--2026-10-26)
+renews full runner/canonical mypy authority and admits guarded persistence tests
+on `localhost:55432/ai_lifecycle_m2_test`. It excludes migrations, provisioning,
+reset/stamp, canonical staging/unstaging, commit/push and publication.
+
+### Progress and executed verification
+
+- [x] Freeze the 474-file repair-inclusive selection; prepare seed/final candidate
+  with the accepted helper and copy the existing runtime without install/sync.
+- [x] Execute the unchanged exact Windows PowerShell 5.1 runner, retain both the
+  initial environment FAIL and the corrected invocation's actual results.
+- [x] Execute the offline suite and focused environment/native-link retry.
+- [x] Preserve the 1377 original canonical file bytes, HEAD/raw index/logical
+  entries/staged patch and all old candidate source/manifest/Git identities.
+- [ ] DB server/revision admission, real persistence regression and full suite.
+- [ ] Three mandatory native symlink cases, independent re-review and acceptance.
+
+[Durable command/log/manifest evidence](../verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/README.md)
+binds tree `652829b7a19bb3598268f44ec1428c9c0fb82fe7`, manifest SHA-256
+`d76e15a688d6991ee1381c736da9a3c1e7b80cf18962d066dae723f19c0873d5`.
+The source/test hashes in the local-continuation section below still match.
+
+Full runner: **FAIL / exit 2**. Exact pre/postflight, full Ruff lint/format,
+`mypy src migrations tests` (96 files), Alembic heads (`b62f4e9a730c`) and both
+whitespace policy gates PASS. Worktree raw Git exit 0; cached raw Git exit 2 is
+eligible immutable evidence with policy exit 0. DB safety fails configuration-only
+admission; Alembic current, agreement, full pytest and metadata are SKIPPED.
+Docker engine pipe and TCP localhost:55432 are unavailable. No credentials or
+DB connection were accessed, no fake configuration supplied, no schema operation.
+
+Offline execution: 916 passed, 5 failed, 5 skipped in 1015.17s, exit 1.
+Focused retry: 8 passed, 3 skipped in 39.14s, exit 0. All six affected PowerShell
+cases and both junction cases PASS on retry. Three symlink cases cannot execute
+on this platform even outside sandbox; required skips still block full readiness.
+The two runs are separate evidence, not a relabeled green complete suite.
+
+### Surprises & Discoveries / Decision Log
+
+PowerShell 5.1 inherited PowerShell 7's module directories, causing the initial
+runner and five offline cases to fail on `Get-FileHash`. The child-only native
+PS5.1 module path probe passes and the corrected runner completes; no source,
+persistent execution policy, ACL, Developer Mode or privilege setting changed.
+Preserve original failures. Do not fix source or provision infrastructure to
+obtain a PASS. The grant now covers candidate/full-run/mypy/contract DB tests;
+missing runtime capability, rather than a repeated permission request, is the
+remaining verification gate. No product typing state or finding is self-approved.
+
+### Outcomes & Retrospective
+
+PUB-002 remains IMPLEMENTED / full verification BLOCKED; PUB002-R01 is open.
+Next: restore availability of the existing dedicated target, admit its actual
+server/revision, execute persistence/full checks and the three native symlink
+cases in a capable context. Preserve this frozen candidate or bind a new one if
+selected contents change. Independent re-review, separately authorized recording
+and human acceptance follow mandatory evidence; SECURITY HOLD ACTIVE.
+
+## WP-PUB-01 local continuation — 2026-10-26
+
+Authority: **"Làm WP-PUB-01."**, the adopted
+[WP](../work-packages/publication/WP-PUB-01.md) and
+[canonical ledger](publication-remediation-tasks.md#wp-pub-01-local-continuation-grant--2026-10-26).
+All eight DoR elements resolve through those sources. M2 specification review r02
+PASS and explicit human acceptance are recorded in GOV-WP-001. The old registry/
+WP M2-pending prose is stale; the parent acceptance supersedes it. This execution
+continues imported implementation with local checks and bounded evidence updates.
+No source/test change is needed; no implementation or review is repeated.
+
+### Progress
+
+- [x] Inspect Git, canonical requirements, existing source/test and fixtures.
+- [x] Startup governance PASS / exit 0: 26 reviews, five existing compatibility
+  warnings (one LEGACY_FORMAT, four SUPPLEMENTAL_PATCH).
+- [x] Execute affected offline pytest and changed-file Ruff lint/format.
+- [x] Reconcile prior candidate coverage and preserve imported implementation.
+- [ ] Full candidate/resource admission and full/persistence verification.
+- [ ] Independent re-review of PUB002-R01, recording and human acceptance.
+
+### Subject binding and fresh verification
+
+Working tree on `main`, HEAD `d6733f42456e218a2ef92ae0b1a8d8aa12e0d395`;
+65 pre-existing staged paths and eight unstaged paths, plus untracked work.
+The implementation is an unstaged overlay; its regression test is untracked.
+Raw SHA-256 before checks (these source/test bytes are retained):
+
+| Subject | SHA-256 |
+| --- | --- |
+| `src/ai_lifecycle/workflow/service.py` | `dc039e2cfe67d2e3fe607c5d05890a57d18e5dd58c41c55025340fdc9d557e8d` |
+| `tests/unit/test_preexecution_diagnostics.py` | `5049a47e1dbe5d0082c5d4e015eeaece8cc6e2eafd53862dd6e04058afab0e6f` |
+
+Commands from the canonical workspace, existing `.venv`, no dependency sync:
+
+```powershell
+& .\.venv\Scripts\python.exe -B -m pytest -q --tb=short -p no:cacheprovider tests/unit/test_preexecution_diagnostics.py tests/unit/test_workflow_schemas.py tests/unit/test_workflow_state.py tests/architecture
+& .\.venv\Scripts\python.exe -B -m ruff check src/ai_lifecycle/workflow/service.py tests/unit/test_preexecution_diagnostics.py
+& .\.venv\Scripts\python.exe -B -m ruff format --check src/ai_lifecycle/workflow/service.py tests/unit/test_preexecution_diagnostics.py
+```
+
+All three commands PASS / exit 0: `140 passed in 5.84s`, `All checks passed!`,
+`2 files already formatted`. No required skip in the selected suite. Tests cover
+all seven safe messages, capability context, owner/role and repeated-start guards,
+unexpected/infrastructure/termination propagation, flush-only transaction ownership
+and historical message readability. Fixtures use mocks; no DB fixture is collected.
+This proves in-memory row assignment and returned snapshots, not durable storage.
+
+### Surprises & Discoveries
+
+The retained [latest GOV-ISO manifest](../verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261023T032645Z-944b943bf665/exact-manifest.json),
+SHA-256 `97760455ae93813a7c53fdc05efc96a7ca05cf68064f00d2d892c50beafac095`,
+selects tree `271b537328894fddc3f99700716b94030f3bbe77`. Its active service has
+blob `d43f3f4067272196ae0081e1e00f2a7b79dbdb33` and raw SHA-256
+`1027729f08de07eadf3e97ed46cf52b95baf7bec4213190654ae379409fd3c27`;
+the active diagnostic unit test is absent. Thus its later full PASS cannot qualify
+this repair. The COMMIT-A specification independently excludes both active subjects.
+Historical recovery copies are evidence, not the code run by that candidate.
+PUB-001 is DONE; older AUD-02 lint failures are not asserted as current failures.
+
+### Decision Log
+
+Retain the existing correct implementation and historical RED/GREEN evidence.
+The current instruction permits bounded local continuation; it does not supply
+PUB-V01's separately required exact candidate/full-run/canonical mypy/exact DB and
+fixture/scenario admission. Full runner, canonical mypy and real persistence
+regression are SKIPPED / BLOCKED; no target is contacted or provisioned.
+
+### Outcomes & Retrospective
+
+PUB-002 remains IMPLEMENTED / full verification BLOCKED. PUB002-R01 remains open;
+this is neither independent re-review nor VERIFIED/READY_FOR_REVIEW/DONE or human
+acceptance. Next action: authorize/select a stable repair-inclusive candidate and
+the missing full-run/typing/DB scenario scope, execute mandatory checks, then obtain
+independent re-review, separately authorized evidence recording and acceptance.
+No Git write/publication action is taken; SECURITY HOLD ACTIVE.
+
+## GOV-ISO-001 implementation handoff pointer — 2026-10-19
+
+The subsequent instruction “Làm GOV-ISO-001.” grants the bounded implementation
+and targeted checks in the [standalone ExecPlan](exact-candidate-isolation.md).
+Follow that plan for current results. Full-run, canonical mypy and exact DB grants
+remain separate; PUB-V01 stays BLOCKED. The original FAIL and prior acceptances
+below remain historical evidence; no staging, commit or publication follows.
+
+## Exact-candidate verification FAIL — 2026-10-19 (Asia/Bangkok)
+
+The supplied exact staged tree `174191f1021616395c3ae12b545c8c4c870d39d1`
+has historical full verification FAIL/1: 17 failed, 923 passed, 4 skipped.
+The [durable diagnosis](../verification-evidence/GOV-ISO-001/2026-10-19/README.md)
+retains byte-identical raw log/manifest copies and their verified SHA-256 values.
+Candidate worktree materialization differs from index on 171 EOL-only paths;
+nine archive record bindings match index but fail against candidate raw bytes.
+The cached output crash is secondary; a new read-only JSON probe exposes
+`diagnostic content differs from selected candidate`. Full verification was
+not rerun during this recording, and the historical FAIL is not relabeled.
+
+The human authorized evidence/provenance analysis and an execution-ready
+[GOV-ISO-001 follow-up](exact-candidate-isolation.md). That standalone plan owns
+the bounded transport/preflight, cached isolation, fixture and rendering repair
+specification, acceptance matrix and future verification/review gates. Code
+implementation and full-run authority remain separate and absent in this session.
+Canonical/candidate inputs and the index are protected; no stage/commit/push.
+PUB-V01 remains BLOCKED pending this follow-up and its other prerequisites;
+prior accepted scopes remain unchanged. SECURITY HOLD ACTIVE.
+
 ## AUD-02 / PUB-001 human acceptance and completion — 2026-10-18 (Asia/Bangkok)
 
 **PUB-001 DONE; AUD-02 closed for its bounded reviewed repair scope.** The
@@ -104,6 +356,11 @@ The later AUD-02 / PUB-001 grant and result are in its
 [execution handoff](#aud-02--pub-001-execution--2026-10-16). This permits only the
 specified test import/format repair and evidence updates; earlier observations
 and AUD-03 work remain preserved as dated evidence.
+
+The current AUD-03 / PUB-002 implementation grant and evidence are in the
+[execution handoff](#aud-03--pub-002-execution--2026-10-16) below. They supersede
+the original no-remediation scope for PUB-002 only. Original recording/planning
+observations below remain historical; other tasks and product authorities do not change.
 
 Persist the completed audit so another session can reproduce its subjects and
 resolve each finding without chat history. Specify bounded fixes for lint,
@@ -270,6 +527,8 @@ the affected verification/completion gate BLOCKED.
 - [ ] Independent review of this recording/planning delivery, human acceptance and
   any separately authorized local commit.
 - [ ] Future remediation/verification/decisions; no execution grant recorded.
+- [x] AUD-03 / PUB-002 bounded repair and offline targeted regression verification
+  under the later direct human grant; full verification remains BLOCKED.
 
 ## Surprises & Discoveries
 

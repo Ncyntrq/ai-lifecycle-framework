@@ -1,0 +1,14 @@
+{
+  "root": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo",
+  "manifest": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\manifest.json",
+  "manifest_sha256": "d76e15a688d6991ee1381c736da9a3c1e7b80cf18962d066dae723f19c0873d5",
+  "tree": "652829b7a19bb3598268f44ec1428c9c0fb82fe7",
+  "git": {
+    "head": "d6733f42456e218a2ef92ae0b1a8d8aa12e0d395",
+    "index_sha256": "86d1812f14aa370e42f6970a44ef6fb874fa36e17fc96b0ea61bb62a8ea7d90e",
+    "entries_sha256": "5a00015890b7889cf6f43e83b7126d9131284639397e72b1884b4771c7c10d6a",
+    "staged_patch_sha256": "163ba361cf7b4713e41f60fbae235509a42d8d6e68db99861efeb6d349f25518"
+  },
+  "selected_file_count": 474,
+  "subject_count": 470
+}

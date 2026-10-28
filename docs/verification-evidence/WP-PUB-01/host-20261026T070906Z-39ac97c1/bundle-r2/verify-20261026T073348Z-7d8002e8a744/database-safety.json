@@ -1,0 +1,10 @@
+{
+  "APP_ENV": "test",
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "server_address": "172.19.0.2",
+  "address_source": "fresh read-only SQL host(inet_server_addr())",
+  "container_address_agreement": true,
+  "migration_opt_in_unset": true,
+  "DATABASE_URL_value_omitted": true,
+  "query_overrides": false
+}

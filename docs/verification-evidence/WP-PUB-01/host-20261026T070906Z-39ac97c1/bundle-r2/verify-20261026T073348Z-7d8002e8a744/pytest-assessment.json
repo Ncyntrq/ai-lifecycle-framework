@@ -1,0 +1,39 @@
+{
+  "native_cases": [
+    {
+      "classname": "tests.unit.test_agent_state",
+      "name": "test_symlink_escape",
+      "status": "PASS"
+    },
+    {
+      "classname": "tests.unit.test_git_whitespace",
+      "name": "test_worktree_symlink_and_directory_rejected",
+      "status": "PASS"
+    },
+    {
+      "classname": "tests.unit.test_git_whitespace",
+      "name": "test_actual_worktree_junction_rejected",
+      "status": "PASS"
+    },
+    {
+      "classname": "tests.unit.test_review_snapshot",
+      "name": "test_actual_archive_junction_rejected",
+      "status": "PASS"
+    },
+    {
+      "classname": "tests.unit.test_review_snapshot",
+      "name": "test_actual_archive_symlink_rejected",
+      "status": "PASS"
+    }
+  ],
+  "five_native_pass": true,
+  "skipped": [
+    {
+      "classname": "tests.integration.test_preprocessing_migrations",
+      "name": "test_disposable_migration_parity_preservation_roundtrip",
+      "status": "SKIPPED"
+    }
+  ],
+  "unexpected_skips": [],
+  "failures": []
+}

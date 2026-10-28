@@ -1,0 +1,37 @@
+{
+  "command": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\.venv\\Scripts\\python.exe",
+    "-B",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\scripts\\prepare_exact_candidate.py",
+    "preflight",
+    "--root",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo",
+    "--manifest",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\manifest.json",
+    "--manifest-sha256",
+    "d76e15a688d6991ee1381c736da9a3c1e7b80cf18962d066dae723f19c0873d5",
+    "--report",
+    "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\WP-PUB-01\\host-20261026T070906Z-39ac97c1\\db-probe-20261026T071558Z-4f69f3cb5cb0\\exact-preflight.inventory.json"
+  ],
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo",
+  "started_at": "2026-10-26T07:16:00.727591+00:00",
+  "migration_opt_in_unset": true,
+  "created_this_run_unset": true,
+  "bytecode_prefix": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-host-20261026T070906Z-39ac97c1\\runs\\20261026T071558Z-4f69f3cb5cb0\\exact-preflight-pycache",
+  "runtime_env": {
+    "PYTHONPATH": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\src",
+    "UV_PROJECT_ENVIRONMENT": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\.venv",
+    "UV_OFFLINE": "1",
+    "PYTEST_ADDOPTS": ""
+  },
+  "stdout_sha256": "fc12531b8fbd8798dba33079a7dc4b3aee2859b51d147cf98ae0afd948d6a6a8",
+  "stdout_raw_bytes_retained": true,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_raw_bytes_retained": true,
+  "native_exit_code": 0,
+  "execution_exit_code": 0,
+  "process_state": "COMPLETED",
+  "native_exit_observed": true,
+  "bytecode_namespace_empty": true,
+  "completed_at": "2026-10-26T07:16:36.744988+00:00"
+}

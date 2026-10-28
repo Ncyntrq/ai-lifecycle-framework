@@ -1,0 +1,29 @@
+{
+  "command": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-c",
+    "\nimport ipaddress,json,os,sys\nfrom alembic.config import Config\nfrom alembic.script import ScriptDirectory\nfrom sqlalchemy import create_engine,text\nfrom sqlalchemy.engine import make_url\nreport={\"status\":\"FAIL\",\"migration_opt_in_unset\":\"AI_LIFECYCLE_M2_MIGRATION_OPT_IN\" not in os.environ}\ntry:\n    assert report[\"migration_opt_in_unset\"]\n    assert \"AI_LIFECYCLE_M2_SERVER_ADDRESS\" not in os.environ\n    assert os.environ[\"APP_ENV\"]==\"test\"\n    assert os.environ[\"AI_LIFECYCLE_TEST_DATABASE_TARGET\"]==\"localhost:55432/ai_lifecycle_m2_test\"\n    url=make_url(os.environ[\"DATABASE_URL\"])\n    assert (url.drivername,url.host,url.port,url.database)==(\"postgresql+pg8000\",\"localhost\",55432,\"ai_lifecycle_m2_test\") and not url.query\n    report[\"candidate_heads\"]=sorted(ScriptDirectory.from_config(Config(\"alembic.ini\")).get_heads())\n    engine=create_engine(url,connect_args={\"timeout\":5})\n    try:\n        with engine.connect() as conn,conn.begin():\n            conn.exec_driver_sql(\"SET TRANSACTION READ ONLY\")\n            row=conn.execute(text(\"SELECT current_database(),host(inet_server_addr()),inet_server_port()\")).one()\n            report[\"actual_identity\"]={\"database\":row[0],\"server_address\":row[1],\"server_port\":row[2]}\n            report[\"actual_revisions\"]=sorted(conn.execute(text(\"SELECT version_num FROM alembic_version\")).scalars())\n    finally:\n        engine.dispose()\n    assert row[0]==\"ai_lifecycle_m2_test\" and row[2]==5432\n    ipaddress.ip_address(row[1])\n    assert report[\"candidate_heads\"] and report[\"actual_revisions\"]==report[\"candidate_heads\"]\n    report[\"status\"]=\"PASS\"\nexcept Exception as exc:\n    report[\"exception_type\"]=type(exc).__name__\n    report[\"message\"]=\"Read-only target/revision preflight failed; credential-bearing exception text omitted\"\nprint(json.dumps(report,indent=2))\nsys.exit(0 if report[\"status\"]==\"PASS\" else 2)\n"
+  ],
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo",
+  "started_at": "2026-10-26T07:19:43.842249+00:00",
+  "migration_opt_in_unset": true,
+  "created_this_run_unset": true,
+  "bytecode_prefix": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-host-20261026T070906Z-39ac97c1\\runs\\20261026T071850Z-37551d9f14b3\\db-readonly-preflight-pycache",
+  "runtime_env": {
+    "PYTHONPATH": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\src",
+    "UV_PROJECT_ENVIRONMENT": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\.venv",
+    "UV_OFFLINE": "1",
+    "PYTEST_ADDOPTS": ""
+  },
+  "stdout_sha256": "9d6b19c37a50008917f85626973b4e348d9256271530eb2867ef5cb18e2c90cf",
+  "stdout_raw_bytes_retained": true,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_raw_bytes_retained": true,
+  "native_exit_code": 0,
+  "execution_exit_code": 0,
+  "process_state": "COMPLETED",
+  "native_exit_observed": true,
+  "bytecode_namespace_empty": true,
+  "completed_at": "2026-10-26T07:19:51.596914+00:00"
+}

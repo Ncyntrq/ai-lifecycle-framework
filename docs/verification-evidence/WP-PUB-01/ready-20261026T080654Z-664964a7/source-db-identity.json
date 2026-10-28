@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "migration_opt_in_unset": true,
+  "candidate_heads": [
+    "b62f4e9a730c"
+  ],
+  "actual_identity": {
+    "database": "ai_lifecycle_m2_test",
+    "server_address": "172.19.0.2",
+    "server_port": 5432
+  },
+  "actual_revisions": [
+    "b62f4e9a730c"
+  ]
+}

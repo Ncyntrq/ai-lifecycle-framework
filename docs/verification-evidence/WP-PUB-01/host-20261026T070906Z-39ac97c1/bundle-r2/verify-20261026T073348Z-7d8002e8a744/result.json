@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "mode": "verify",
+  "full_runner": "PASS",
+  "security_hold": "ACTIVE",
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "db_preflight": "PASS",
+  "full_runner_state": "COMPLETED",
+  "runner_native_exit_observed": true,
+  "runner_exit_code": 0,
+  "runner_observed_at": "2026-10-26T08:04:44.065908+00:00",
+  "runner_completed_at": "2026-10-26T08:04:44.065908+00:00",
+  "five_native_pass": true,
+  "wp_persistence": "PASS",
+  "runner_directories": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\run-21cfa731d434469f91d063385974eadf"
+  ],
+  "preservation": "PASS",
+  "raw_evidence_complete": true
+}

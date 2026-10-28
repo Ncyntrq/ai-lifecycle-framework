@@ -1,0 +1,30 @@
+{
+  "command": [
+    "docker",
+    "inspect",
+    "--format",
+    "{\"id\":{{json .Id}},\"image\":{{json .Config.Image}},\"project\":{{json (index .Config.Labels \"com.docker.compose.project\")}},\"service\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"state\":{{json .State.Status}},\"health\":{{json .State.Health.Status}},\"ports\":{{json .NetworkSettings.Ports}},\"networks\":{{json .NetworkSettings.Networks}}}",
+    "ai-lifecycle-framework-db-1"
+  ],
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo",
+  "started_at": "2026-10-26T07:16:36.988814+00:00",
+  "migration_opt_in_unset": true,
+  "created_this_run_unset": true,
+  "bytecode_prefix": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-host-20261026T070906Z-39ac97c1\\runs\\20261026T071558Z-4f69f3cb5cb0\\docker-identity-pycache",
+  "runtime_env": {
+    "PYTHONPATH": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\src",
+    "UV_PROJECT_ENVIRONMENT": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\wp-pub01-20261026T062617Z-55bf3217\\exact-candidate\\repo\\.venv",
+    "UV_OFFLINE": "1",
+    "PYTEST_ADDOPTS": ""
+  },
+  "stdout_sha256": "dbc50e06607e603d25e99c67bf1d157361a27fbea783e1aa7ca10f4778ed116d",
+  "stdout_raw_bytes_retained": true,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_raw_bytes_retained": true,
+  "native_exit_code": 0,
+  "execution_exit_code": 0,
+  "process_state": "COMPLETED",
+  "native_exit_observed": true,
+  "bytecode_namespace_empty": true,
+  "completed_at": "2026-10-26T07:16:37.204526+00:00"
+}

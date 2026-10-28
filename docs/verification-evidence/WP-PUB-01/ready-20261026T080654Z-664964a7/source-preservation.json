@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "canonical": true,
+    "candidate": true,
+    "manifest_sha256": true,
+    "candidate_inputs": true,
+    "canonical_files": true
+  },
+  "status": "PASS"
+}

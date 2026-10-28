@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
 from ai_lifecycle.dataset.errors import DatasetVersionNotFoundError
 from ai_lifecycle.dataset.service import DatasetQueryService
+from ai_lifecycle.domain_contract import PluginCapability
 from ai_lifecycle.evaluation import (
     QualityGatePolicyDisabledError,
     QualityGatePolicyNotFoundError,
@@ -70,20 +71,42 @@ def _validation_to_snapshot(result: ValidationResult) -> ValidationResultSnapsho
     )
 
 
+_PRE_EXECUTION_MESSAGES = {
+    PreExecutionFailureCode.SOURCE_DATASET_UNAVAILABLE: (
+        "Pinned source DatasetVersion is unavailable."
+    ),
+    PreExecutionFailureCode.EVALUATION_DATASET_UNAVAILABLE: (
+        "Pinned evaluation DatasetVersion is unavailable."
+    ),
+    PreExecutionFailureCode.PLUGIN_UNAVAILABLE: "Pinned plugin is unavailable.",
+    PreExecutionFailureCode.CAPABILITY_UNAVAILABLE: "Pinned plugin capability is unavailable.",
+    PreExecutionFailureCode.POLICY_UNAVAILABLE: "Pinned QualityGatePolicy is unavailable.",
+    PreExecutionFailureCode.CONFIGURATION_INVALID: "Pinned lifecycle configuration is invalid.",
+    PreExecutionFailureCode.PINNED_CONTEXT_MISMATCH: (
+        "Pinned lifecycle context identity does not match."
+    ),
+}
+
+
 class _PreExecutionFailure(Exception):
-    def __init__(self, reason: WorkflowFailureReason) -> None:
-        self.reason = reason
-        super().__init__(reason.message)
+    def __init__(
+        self,
+        code: PreExecutionFailureCode,
+        required_capability: PluginCapability | None = None,
+    ) -> None:
+        # Only fixed descriptions enter new stored/returned diagnostics. Historical
+        # WorkflowFailureReason payloads remain unrestricted and readable.
+        self.reason = WorkflowFailureReason(
+            code=code,
+            message=_PRE_EXECUTION_MESSAGES[code],
+            required_capability=required_capability,
+        )
+        super().__init__(self.reason.message)
 
 
 def _require_exact_id(actual: uuid.UUID, pinned: uuid.UUID) -> None:
     if actual != pinned:
-        raise _PreExecutionFailure(
-            WorkflowFailureReason(
-                code=PreExecutionFailureCode.PINNED_CONTEXT_MISMATCH,
-                message=f"Resolved identity {actual} does not match pinned identity {pinned}",
-            )
-        )
+        raise _PreExecutionFailure(PreExecutionFailureCode.PINNED_CONTEXT_MISMATCH)
 
 
 class WorkflowCommandService:
@@ -156,11 +179,7 @@ class WorkflowCommandService:
         try:
             configuration = LifecycleConfig.model_validate(workflow.lifecycle_config)
         except ValidationError as exc:
-            raise _PreExecutionFailure(
-                WorkflowFailureReason(
-                    code=PreExecutionFailureCode.CONFIGURATION_INVALID, message=str(exc)
-                )
-            ) from exc
+            raise _PreExecutionFailure(PreExecutionFailureCode.CONFIGURATION_INVALID) from exc
 
         for version_id, failure_code in (
             (
@@ -175,46 +194,28 @@ class WorkflowCommandService:
             try:
                 version = self._dataset_query.require_dataset_version(version_id)
             except DatasetVersionNotFoundError as exc:
-                raise _PreExecutionFailure(
-                    WorkflowFailureReason(code=failure_code, message=str(exc))
-                ) from exc
+                raise _PreExecutionFailure(failure_code) from exc
             _require_exact_id(version.id, version_id)
 
         try:
             registration = self._plugin_query.require_registration(workflow.plugin_registration_id)
         except PluginRegistrationNotFoundError as exc:
-            raise _PreExecutionFailure(
-                WorkflowFailureReason(
-                    code=PreExecutionFailureCode.PLUGIN_UNAVAILABLE, message=str(exc)
-                )
-            ) from exc
+            raise _PreExecutionFailure(PreExecutionFailureCode.PLUGIN_UNAVAILABLE) from exc
         _require_exact_id(registration.id, workflow.plugin_registration_id)
         if registration.validation_status.value != "VALID" or registration.status.value != "ACTIVE":
-            raise _PreExecutionFailure(
-                WorkflowFailureReason(
-                    code=PreExecutionFailureCode.PLUGIN_UNAVAILABLE,
-                    message="Pinned PluginRegistration must be VALID and ACTIVE",
-                )
-            )
+            raise _PreExecutionFailure(PreExecutionFailureCode.PLUGIN_UNAVAILABLE)
 
         for capability in configuration.required_capabilities:
             if capability not in registration.capabilities:
                 raise _PreExecutionFailure(
-                    WorkflowFailureReason(
-                        code=PreExecutionFailureCode.CAPABILITY_UNAVAILABLE,
-                        message=f"Pinned plugin does not declare required capability: {capability}",
-                        required_capability=capability,
-                    )
+                    PreExecutionFailureCode.CAPABILITY_UNAVAILABLE,
+                    required_capability=capability,
                 )
 
         try:
             policy = self._policy_query.require_active_policy(workflow.quality_gate_policy_id)
         except (QualityGatePolicyNotFoundError, QualityGatePolicyDisabledError) as exc:
-            raise _PreExecutionFailure(
-                WorkflowFailureReason(
-                    code=PreExecutionFailureCode.POLICY_UNAVAILABLE, message=str(exc)
-                )
-            ) from exc
+            raise _PreExecutionFailure(PreExecutionFailureCode.POLICY_UNAVAILABLE) from exc
         _require_exact_id(policy.id, workflow.quality_gate_policy_id)
 
         for capability in configuration.required_capabilities:
@@ -228,11 +229,8 @@ class WorkflowCommandService:
                 )
             except PluginManagementError as exc:
                 raise _PreExecutionFailure(
-                    WorkflowFailureReason(
-                        code=PreExecutionFailureCode.CAPABILITY_UNAVAILABLE,
-                        message=str(exc),
-                        required_capability=capability,
-                    )
+                    PreExecutionFailureCode.CAPABILITY_UNAVAILABLE,
+                    required_capability=capability,
                 ) from exc
             _require_exact_id(resolved.plugin_registration_id, workflow.plugin_registration_id)
             if (
@@ -241,11 +239,8 @@ class WorkflowCommandService:
                 or resolved.capability_type is not capability
             ):
                 raise _PreExecutionFailure(
-                    WorkflowFailureReason(
-                        code=PreExecutionFailureCode.PINNED_CONTEXT_MISMATCH,
-                        message="Resolver did not return the exact requested plugin capability",
-                        required_capability=capability,
-                    )
+                    PreExecutionFailureCode.PINNED_CONTEXT_MISMATCH,
+                    required_capability=capability,
                 )
 
 
