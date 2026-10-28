@@ -10,6 +10,68 @@ Implementation detail and shared requirements are in the
 
 ## Authorization ledger and current selection
 
+### Documentation closure local Git recording - 2026-10-28 (Asia/Bangkok)
+
+The human separately authorizes local Git recording for the ACCEPTED
+GOV-EP-004 / WP-PUB-01 documentation closure: the three closure documents
+and existing `gov-doc-closure-2026-10-28-r01` review/snapshot only. The
+[recording handoff](../current.md#documentation-closure-local-git-recording---2026-10-28-asiabangkok)
+defines content selection, fresh verification and preservation boundaries.
+All unrelated uncommitted work remains outside the selected delta. Earlier
+no-Git statements apply to their historical grants. This records no new
+acceptance or task transition. **SECURITY HOLD ACTIVE; no publication.**
+
+### GOV-EP-004 and WP-PUB-01 local recording closure — 2026-10-28 (Asia/Bangkok)
+
+The current human grant authorizes documentation-only governance closure in
+`docs/current.md`, `docs/work-packages/README.md` and this taskboard, including a
+narrow additive update to the protected current handoff. Preserve all prior
+content and unstaged changes; no review/snapshot/code/test edit or Git write.
+
+**PUB-002 remains DONE; WP-PUB-01 remains ACCEPTED; local Git recording is
+COMPLETE.** This reconciles the earlier separate/pending Git statements with
+verified commit `3491f68807f45c390ee74567aca0ae44f0815304`, direct child of
+`1b893beeec0dda1ceaa6017e1f4816f4507e8f9f`, tree
+`4e87fd3c6db574f88d8e34013b3b69c26313ea92`, exactly 162 paths.
+The prior [human acceptance](#wp-pub-01--pub-002-human-acceptance-and-completion--2026-10-26-asiabangkok)
+and [independent PASS review](../reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md)
+remain the acceptance/finding-closure authority; Git recording supplies no new
+acceptance. PUB002-R01 and AUD-03 remain closed for that reviewed scope.
+
+The prerequisite **GOV-EP-004 / WP-GOV-02 M4 local recording is COMPLETE** at
+`1b893beeec0dda1ceaa6017e1f4816f4507e8f9f`, parent
+`c5fef6b18cd6b712b9b7c2f3feff2f1213f1aedc`, tree
+`5180364b34838dc78153e031881956fb88764e1c`, exactly 194 paths (144 successors
+and 50 governance artifacts). Implementation acceptance is recorded in its
+[canonical plan](wp-pub-01-evidence-provenance-remediation.md#decision-log), bound
+to [review gov-ep-004-2026-10-28-r01](../reviews/governance-GOV-EP-004/gov-ep-004-2026-10-28-r01.md),
+**PASS WITH NON-BLOCKING NOTES**, zero blocking findings. The required isolated
+GOV-EP-004-before-WP-PUB-01 sequence is satisfied.
+
+Retained final recording receipts:
+[GOV-EP-004 PASS](C:/Users/Nguyen/AppData/Local/Temp/gov-ep-004-m4-shared-20261028-r01/result.json),
+[WP-PUB-01 PASS](C:/Users/Nguyen/AppData/Local/Temp/wp-pub-01-local-20261028T111613Z-a1454879/result.json).
+Fresh [independent read-only commit comparison PASS](C:/Users/Nguyen/AppData/Local/Temp/gov-doc-closure-q1uwvfvg/commit-verification.json)
+confirms both manifest-bound parent/tree/path/mode/blob/size/SHA-256 sets, the
+162-entry protected handoff and zero remaining staged paths. These host-local
+temporary receipts are separate from the immutable repository review records.
+
+This additive receipt supersedes only the historical pending local recording
+statements. Earlier failures, raw-index transition UNPROVEN status and accepted
+review notes remain historical evidence. PUB-003/PUB-004, PUB-D01/PUB-D02 and
+PUB-V01 retain their existing states and gates; this bounded closure does not
+complete the broader summary-remediation task or global publication verification.
+The documentation closure is **ACCEPTED**. Independent review
+[`gov-doc-closure-2026-10-28-r01`](../reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md)
+is **PASS WITH NON-BLOCKING NOTES**; official human acceptance is recorded in the
+[current closure handoff](../current.md#human-acceptance-gov-ep-004-and-wp-pub-01-documentation-closure-accepted--2026-10-28-asiabangkok).
+Executed governance checks PASS (exit 0; five historical compatibility warnings);
+worktree/cached whitespace policy gates and raw Git checks PASS (exit 0; zero
+findings/errors); additive content, local links and 1,790-file protected
+preservation checks PASS.
+Stop at this handoff. No staging, new commit, push, remote change or publication
+is authorized or performed. **SECURITY HOLD ACTIVE.**
+
 ### WP-PUB-01 / PUB-002 human acceptance and completion — 2026-10-26 (Asia/Bangkok)
 
 Direct human instruction in this acceptance chat:

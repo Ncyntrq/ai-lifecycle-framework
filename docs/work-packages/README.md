@@ -29,6 +29,28 @@ not the abbreviated stream descriptions in GOV-WP-001 section 8, for future plan
 This registry standardizes the two M2 IDs explicitly selected in section 9; it does
 not create aliases using the inconsistent `WP-4.2B-M3-*` spelling in section 4.
 
+### Current local recording receipt — 2026-10-28 (Asia/Bangkok)
+
+The table's earlier handoff wording is historical for these two recording gates.
+**WP-GOV-02 / GOV-EP-004 implementation remains ACCEPTED; M4 local Git recording
+is COMPLETE** at `1b893beeec0dda1ceaa6017e1f4816f4507e8f9f` (194 paths).
+Its accepted implementation review is **PASS WITH NON-BLOCKING NOTES**
+(`gov-ep-004-2026-10-28-r01`), with zero blocking findings.
+**WP-PUB-01 remains ACCEPTED; canonical PUB-002 remains DONE; local Git recording
+is COMPLETE** at direct child `3491f68807f45c390ee74567aca0ae44f0815304`
+(the 162 preserved entries). GOV-EP-004 preceded WP-PUB-01 as required.
+See the [current closure receipt](../current.md#gov-ep-004-and-wp-pub-01-local-git-recording-closure--2026-10-28-asiabangkok)
+and [canonical taskboard ledger](../plans/publication-remediation-tasks.md#gov-ep-004-and-wp-pub-01-local-recording-closure--2026-10-28-asiabangkok)
+for the accepted reviews, human acceptance, verified trees and recording evidence.
+This additive registry reconciliation preserves the original table and every
+existing byte; it creates no new task state, acceptance or Git authority.
+The new closure documentation is **ACCEPTED** following independent review
+[`gov-doc-closure-2026-10-28-r01`](../reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md)
+(**PASS WITH NON-BLOCKING NOTES**) and official human acceptance recorded in
+[docs/current.md](../current.md#human-acceptance-gov-ep-004-and-wp-pub-01-documentation-closure-accepted--2026-10-28-asiabangkok).
+Other work package and product gates are unchanged.
+**SECURITY HOLD ACTIVE; no publication authorized.**
+
 ## Storage and metadata
 
 Start from [TEMPLATE.md](TEMPLATE.md). Store one specification per

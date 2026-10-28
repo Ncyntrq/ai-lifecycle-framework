@@ -1,5 +1,123 @@
 # Current project state
 
+## Documentation closure local Git recording - 2026-10-28 (Asia/Bangkok)
+
+The human separately authorized local Git recording of the ACCEPTED
+GOV-EP-004 / WP-PUB-01 documentation closure. This operation records only
+the closure and acceptance additions in the three documents named below,
+plus the existing independent review and its immutable durable snapshot.
+Earlier no-Git statements describe the preceding documentation-only grant.
+
+Selected paths: `docs/current.md`, `docs/plans/publication-remediation-tasks.md`,
+`docs/work-packages/README.md`,
+`docs/reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md` and
+`docs/review-snapshots/governance-doc-closure/gov-doc-closure-2026-10-28-r01.json`.
+The current handoff is selected by content: older uncommitted sections and
+the pre-existing 53-line ending difference remain outside this commit.
+
+Fresh preflight governance PASS / exit 0 with five historical compatibility
+warnings; review/archive integrity, prior commit metadata and preservation
+of the 1,795-file baseline PASS. Final selected-content, local-link, raw Git
+and worktree/cached whitespace checks gate the commit; its actual parent,
+tree, five-path delta and protected work are checked afterward. Review and
+human acceptance remain the evidence linked below; this operational receipt
+does not claim a new independent review or application/DB/full-runner result.
+Initial sandbox-private temporary-directory failures are retained separately;
+verification uses writable scratch storage without changing repository policy.
+No product state or other task gate changes. **SECURITY HOLD ACTIVE.**
+
+## Human acceptance: GOV-EP-004 and WP-PUB-01 documentation closure accepted — 2026-10-28 (Asia/Bangkok)
+
+[Current closure receipt](#gov-ep-004-and-wp-pub-01-local-git-recording-closure--2026-10-28-asiabangkok),
+[canonical taskboard ledger](plans/publication-remediation-tasks.md#gov-ep-004-and-wp-pub-01-local-recording-closure--2026-10-28-asiabangkok),
+and [work package registry](work-packages/README.md#current-local-recording-receipt--2026-10-28-asiabangkok).
+
+**Documentation-only governance closure for GOV-EP-004 and WP-PUB-01 ACCEPTED.**
+
+The human explicitly stated "I accept the documentation-only governance closure for GOV-EP-004 / WP-PUB-01.", granting official human acceptance for the documentation-only governance closure:
+- Independent review: [docs/reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md](reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (zero blocking findings).
+  - Note `NOTE-DOC-01`: Disclosed host-local scratch receipt isolation; commit OIDs and preservation verified directly.
+  - Note `NOTE-DOC-02` (RESOLVED): 53 LF lines in historical Phase 1A section confirmed pre-dating closure.
+- Durable snapshot: [docs/review-snapshots/governance-doc-closure/gov-doc-closure-2026-10-28-r01.json](review-snapshots/governance-doc-closure/gov-doc-closure-2026-10-28-r01.json).
+- Bound scope: exact documentation closure in `docs/current.md`, `docs/work-packages/README.md`, and `docs/plans/publication-remediation-tasks.md`, reconciling local commits `1b893bee` (GOV-EP-004) and `3491f688` (WP-PUB-01).
+
+Task states and blockers:
+- GOV-EP-004 / WP-GOV-02 and WP-PUB-01 / PUB-002 local recording governance closure is **ACCEPTED**.
+- Checkpoint 4.2B remains **IN_PROGRESS / NOT YET APPROVED**; PUB-003, PUB-D01, PUB-004, PUB-D02, and PUB-V01 retain their existing gates.
+- Non-permissions: this acceptance grants NO staging, commits, push, remote changes or publication.
+- **SECURITY HOLD remains strictly ACTIVE; no publication authorized.**
+
+## GOV-EP-004 and WP-PUB-01 local Git recording closure — 2026-10-28 (Asia/Bangkok)
+
+Authority: the human authorized documentation-only governance closure in exactly
+`docs/current.md`, `docs/work-packages/README.md` and
+`docs/plans/publication-remediation-tasks.md`, explicitly permitting this narrow
+current-handoff update while preserving all existing content and unstaged work.
+This is a receipt for completed local recording; it grants no new Git operation.
+
+- **GOV-EP-004 / WP-GOV-02: implementation ACCEPTED; M4 local Git recording
+  COMPLETE.** Accepted implementation review
+  [gov-ep-004-2026-10-28-r01](reviews/governance-GOV-EP-004/gov-ep-004-2026-10-28-r01.md)
+  is **PASS WITH NON-BLOCKING NOTES**, with zero blocking findings; human
+  implementation acceptance is recorded in the
+  [canonical plan](plans/wp-pub-01-evidence-provenance-remediation.md#decision-log).
+  Local commit `1b893beeec0dda1ceaa6017e1f4816f4507e8f9f`, parent
+  `c5fef6b18cd6b712b9b7c2f3feff2f1213f1aedc`, tree
+  `5180364b34838dc78153e031881956fb88764e1c`: exactly 194 paths
+  (144 successors and 50 governance artifacts).
+- **WP-PUB-01 ACCEPTED; PUB-002 DONE; local Git recording COMPLETE.** Accepted
+  [review wp-pub-01-2026-10-26-r01](reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md)
+  is **PASS** and confirms PUB002-R01 closed; the
+  [taskboard acceptance](plans/publication-remediation-tasks.md#wp-pub-01--pub-002-human-acceptance-and-completion--2026-10-26-asiabangkok)
+  records the actual human acceptance. Local commit
+  `3491f68807f45c390ee74567aca0ae44f0815304`, direct parent
+  `1b893beeec0dda1ceaa6017e1f4816f4507e8f9f`, tree
+  `4e87fd3c6db574f88d8e34013b3b69c26313ea92`: exactly the 162 preserved
+  WP-PUB-01 entries. The required two-commit order is satisfied.
+
+Both retained local recording results are PASS:
+[GOV-EP-004 M4](C:/Users/Nguyen/AppData/Local/Temp/gov-ep-004-m4-shared-20261028-r01/result.json)
+and [WP-PUB-01](C:/Users/Nguyen/AppData/Local/Temp/wp-pub-01-local-20261028T111613Z-a1454879/result.json).
+Fresh [independent read-only commit comparison](C:/Users/Nguyen/AppData/Local/Temp/gov-doc-closure-q1uwvfvg/commit-verification.json)
+PASS verifies both parents/trees, exact path sets, modes, blob IDs, sizes and
+SHA-256 against the recording manifests, including the 162-entry handoff and
+zero remaining staged paths. This comparison is separate from engineering review
+and acceptance of this new documentation. Local temporary receipts are retained
+host evidence; they are not newly committed repository review records.
+
+This receipt supersedes earlier BLOCKED-at-M1, pending-M4, pending-Commit-B and
+pending-Git statements only for these completed operations. Historical handoffs,
+failed attempts, immutable reviews/snapshots and the UNPROVEN historical
+`ae312... -> 197099...` raw-index transition remain intact. Review notes and the
+historical verification limitations remain as recorded. Product checkpoint 4.2B,
+PUB-003/PUB-004, maintainer decisions and global PUB-V01 remain at their existing
+gates; no fresh application/full-runner/mypy/DB result is claimed.
+
+Qualification checks executed for this closure:
+
+- Governance: `python -B scripts/check_agent_state.py` and `--json` PASS / exit 0;
+  five historical compatibility warnings, zero errors.
+- Whitespace: `python -B scripts/check_git_whitespace.py --worktree` and
+  `--cached` PASS / exit 0; both raw Git exits 0, zero findings/errors.
+  `git diff --check` and `git diff --cached --check` PASS / exit 0.
+- Preservation/document QA PASS: exactly three additive document changes; all
+  1,790 other tracked/untracked files byte-identical, every original document
+  line retained in order; HEAD/branch/raw and logical index/cached patch/Git
+  configuration/inventory unchanged. New text is UTF-8/LF, whitespace-clean,
+  with resolved local links/anchors. [Final document/preservation report](C:/Users/Nguyen/AppData/Local/Temp/gov-doc-closure-q1uwvfvg/documentation-qa.json).
+- Initial sandbox Git-admission errors were resolved by native read-only checks.
+  One worktree attempt correctly failed concurrent-input drift after a new
+  heading punctuation correction; the subsequent frozen-input rerun PASS above
+  supersedes that attempt only. No failure was waived or historical evidence edited.
+
+**Documentation closure ACCEPTED.** Independent review
+[`gov-doc-closure-2026-10-28-r01`](reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md)
+is **PASS WITH NON-BLOCKING NOTES**; official human acceptance is received and
+recorded above. Stop here: no staging, commit, push, remote change or
+publication is authorized or performed in this closure.
+**SECURITY HOLD ACTIVE.**
+
 ## Human acceptance: WP-PUB-01 / PUB-002 accepted (DONE) — 2026-10-26 (Asia/Bangkok)
 
 [WP-PUB-01 specification](work-packages/publication/WP-PUB-01.md),
