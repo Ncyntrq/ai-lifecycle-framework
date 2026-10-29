@@ -1,5 +1,176 @@
 # Publication remediation taskboard
 
+## PUB-D01 and PUB-004 Local Git Recording -- 2026-10-29 (Asia/Bangkok)
+
+The human explicitly authorizes Local Git Recording for accepted PUB-D01 and
+PUB-004 / AUD-05, delegates bounded commit selection, requires preservation of
+unrelated work and repository verification, and retains SECURITY HOLD ACTIVE.
+This grant supersedes earlier no-Git restrictions for this recording only.
+No push, remote change, publication, branch/worktree change or CI dispatch is
+authorized. PUB-D01/PUB-004 remain DONE; AUD-05 remains CLOSED. PUB-D02, PUB-V01
+and all product/resource gates are unchanged.
+
+### Progress and selected scope
+
+One atomic documentation commit records the maintainer decision, accepted
+implementation, human acceptance, derived navigation and existing independent
+review/snapshot pair aud05-pub004-2026-10-29-r01. The ten selected paths are
+README.md, CONTRIBUTING.md, CHANGELOG.md, SECURITY.md, docs/agent/current_stage.md,
+docs/current.md, docs/plans/publication-remediation-tasks.md,
+docs/plans/publication-remediation.md, and that pair under
+docs/reviews/publication-PUB-004/ and docs/review-snapshots/publication-PUB-004/.
+The four reviewed policy/onboarding files and both evidence files retain their
+exact pre-recording bytes. Historical working-tree/pending-review wording in the
+accepted changelog describes its implementation-time snapshot; the later review,
+acceptance and containing Git commit supply current evidence.
+
+### Surprises & Discoveries / Decision Log
+
+Baseline HEAD is eb89eecbe0f2f59c286a6e80cf08f5b90be5ac4a on main, with an empty
+staged delta and 1,805 tracked/untracked files inventoried. docs/current.md mixes
+the 136-line PUB-D01/PUB-004 prefix with older unrelated changes. Only that prefix
+and this receipt are selected against HEAD; its remaining baseline bytes stay
+outside the commit. Other dirty governance plans, tooling, tests and evidence
+remain untouched. The human authorized compatibility anchor repairs and verification environment
+recovery. Two additive HTML anchors in the ExecPlan/current handoff preserve
+links from immutable evidence; current_stage.md points to the existing heading.
+No accepted prose, reviewed policy file, review record or snapshot is changed.
+Earlier blocked attempts remain retained in external receipts. The remaining
+subject edits in this operation are this additive receipt
+in the taskboard, ExecPlan and current handoff; no implementation is revised.
+
+### Verification and Outcomes & Retrospective
+
+Preflight governance text PASS / exit 0 validates 38 records with five historical
+compatibility warnings and no errors. Raw worktree/cached Git whitespace checks
+PASS / exit 0. Final offline gates cover governance JSON, both whitespace policy
+modes, raw Git, UTF-8/control-byte/Markdown/link QA including untracked subjects,
+reviewed-byte equality, exact staged contents and preservation of the baseline.
+The retained receipts own each executed command, exit and result; any required
+failure blocks the commit. Postflight checks the actual parent/tree, exact ten
+changed paths and blob modes/hashes, empty staged delta, unchanged branch/remotes
+and protected working files. The containing commit plus successful postflight
+establish local recording completion without a self-referential commit hash.
+
+Application/full runner, mypy, pytest, DB, migrations, install/service execution
+and CI are SKIPPED by this documentation-only scope. No fresh independent review,
+new human acceptance or publication readiness is claimed. Next: report the local
+commit and verification, then stop. SECURITY HOLD ACTIVE; no publication.
+
+[Local recording receipts](C:/Users/Nguyen/.codex/visualizations/2026/10/29/01a186a0-f2c6-73f2-9ba5-0d370dc9b117/pub-recording/).
+
+## PUB-004 human acceptance and completion -- 2026-10-29 (Asia/Bangkok)
+
+Human acceptance received: canonical task PUB-004 is DONE; finding AUD-05 is CLOSED.
+Bound to Independent Review [aud05-pub004-2026-10-29-r01](../reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md) (verdict PASS)
+and durable snapshot [aud05-pub004-2026-10-29-r01.json](../review-snapshots/publication-PUB-004/aud05-pub004-2026-10-29-r01.json).
+Implementation of development onboarding and policy documentation (`README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md`)
+is accepted under maintainer decision PUB-D01. Local Git recording separate; no commit or publication. SECURITY HOLD ACTIVE.
+
+### Progress and milestone mapping
+
+- [x] FIND-PUB004-01: replace the vertical-tab byte in CONTRIBUTING.md with literal `\v`; verified 0 control characters.
+- [x] FIND-PUB004-02: reconcile detailed status with IN_PROGRESS and READY_FOR_REVIEW gate.
+- [x] Independent re-review completed: aud05-pub004-2026-10-29-r01 PASS.
+- [x] Review recording and durable snapshot captured under repository governance.
+- [x] Human acceptance received: PUB-004 DONE; AUD-05 CLOSED.
+- [ ] Git recording: separate authorization required.
+
+## PUB-004 findings remediation -- 2026-10-29 (Asia/Bangkok)
+
+The human authorizes remediation of FIND-PUB004-01 and FIND-PUB004-02 only,
+verification including untracked files, and delivery at READY_FOR_REVIEW for
+independent re-review. SECURITY HOLD ACTIVE; no Git recording or publication.
+
+### Progress and finding mapping
+
+- [x] FIND-PUB004-01: replace the vertical-tab byte in CONTRIBUTING.md with the
+  literal backslash and v in the scripts/verify.ps1 path; verify exact command bytes.
+- [x] FIND-PUB004-02: reconcile the detailed PUB-004 status with IN_PROGRESS and
+  the READY_FOR_REVIEW gate, retaining independent re-review/human acceptance.
+- [ ] Independent re-review and reviewer-confirmed closure; AUD-05 remains open.
+
+### Surprises & Discoveries
+
+The read-only external review issued FAIL, one BLOCKING and one NON-BLOCKING
+finding. Its supplied report was located through the ai-lifecycle-framework chat
+and its attached text; no repository review record was authored. FIND-PUB004-01
+confirmed an authoring escape bug. Historical PASS receipts omitted raw control-
+byte detection and cannot establish absence of that defect. Preserve those logs.
+NOTE-PUB004-01's repository checker gap is outside this bounded remediation;
+explicit local QA covers tracked and untracked subject bytes without changing tooling.
+
+### Decision Log
+
+2026-10-29: apply only the two authorized findings. Keep README.md, CHANGELOG.md
+and SECURITY.md byte-identical to the remediation baseline. Preserve private/no-
+public-license/no-formal-reporting policy, code, metadata, lockfile, CI and all
+review evidence. Canonical PUB-004 remains IN_PROGRESS; prior FAIL remains FAIL.
+
+### Verification and Outcomes & Retrospective
+
+[Remediation receipts](C:/Users/Nguyen/.codex/visualizations/2026/10/28/01a18393-989f-7d92-894a-f1fdccd8d45d/pub004-remediation/)
+retain baseline/original bytes, exact edits, per-command logs/exits and final
+results.json with subject hashes. Required checks cover both governance modes,
+both whitespace policy modes, raw Git, full raw-byte control-character and UTF-8
+scans on all seven tracked/untracked subjects, new-text whitespace/fences/links,
+exact command bytes, exact edit replay and protected inventory/HEAD/raw/logical
+index preservation. Results.json records actual outcomes; any required failure
+prevents READY_FOR_REVIEW. No application/full runner/mypy/DB/CI/install/service
+execution; migration/recovery not applicable. After PASS, stop at
+READY_FOR_REVIEW for independent re-review; this is no self-approval or acceptance.
+
+## PUB-004 implementation -- 2026-10-29 (Asia/Bangkok)
+
+The human authorizes PUB-004 implementation and verification under its existing
+specification and recorded PUB-D01 decision, stopping at READY_FOR_REVIEW.
+This supersedes the preceding grant's PUB-004 exclusion only. No staging, commit
+or publication is authorized. SECURITY HOLD ACTIVE.
+
+PUB-003 and PUB-D01 are DONE. All eight readiness elements resolve through the
+canonical PUB-004 specification, shared requirements and PUB-D01 decision.
+Scope: README.md, CONTRIBUTING.md, CHANGELOG.md, SECURITY.md, plus bounded
+updates to the publication taskboard, ExecPlan and docs/current.md.
+LICENSE, pyproject.toml, lockfile, CI, code/tests and immutable evidence remain
+protected. No public license, contact channel or release is invented.
+
+Implementation is complete; READY_FOR_REVIEW delivery is conditional on all
+required offline checks passing in the retained verification receipt. Canonical
+PUB-004 is IN_PROGRESS until independent review and human acceptance; AUD-05
+remains open. No independent review or acceptance is supplied by the author.
+
+### Progress
+
+- [x] Reconcile scope with private retention and no public license/reporting channel.
+- [x] Document actual internal services, deferred lifecycle work and health API.
+- [x] Add locked setup, contribution gates and Unreleased development history.
+- [ ] Independent review, separate recording, human acceptance and DONE.
+
+### Surprises & Discoveries
+
+The HTTP app exposes /health only; internal services are not lifecycle HTTP APIs.
+The health response reflects APP_ENV and does not establish database readiness.
+The existing README database safety guidance is retained byte-for-byte.
+
+### Decision Log
+
+2026-10-29: execute the explicit PUB-004 grant using the existing specification.
+No new WP mapping or architecture decision is needed. No LICENSE or package
+metadata change is applicable under PUB-D01; the CI identity guard stays intact.
+
+### Verification and Outcomes & Retrospective
+
+Documentation-only QA: both governance modes, both whitespace policy gates,
+raw Git checks, UTF-8/new-text whitespace/fences/links, exact replay, protected
+hashes and unchanged HEAD/index. Commands, outputs, exits, baseline and subject
+hashes are retained in
+[verification receipts](C:/Users/Nguyen/.codex/visualizations/2026/10/28/01a18393-989f-7d92-894a-f1fdccd8d45d/pub004/).
+results.json owns executed results; any required failure blocks delivery.
+Application/full runner/mypy/DB/CI/install/service execution is SKIPPED by scope;
+migration/recovery is not applicable. Next: independent documentary review of
+this seven-file delta against the retained pre-edit originals, then separate
+recording and human acceptance. PUB-D02/PUB-V01 and product gates are unchanged.
+
 This is the canonical task/state record for the bounded **publication remediation**
 workstream created on 2026-10-16 (Asia/Bangkok). It is separate from the canonical
 [4.2B taskboard](checkpoint-4.2b-tasks.md); it changes no product milestone,
@@ -9,6 +180,87 @@ Implementation detail and shared requirements are in the
 [audit publication-readiness-audit / 2026-10-16-r01](../reviews/publication-readiness-audit/2026-10-16-r01.md).
 
 ## Authorization ledger and current selection
+
+<a id="pub-004-human-acceptance-and-completion--2026-10-29"></a>
+### PUB-004 / AUD-05 human acceptance and completion — 2026-10-29 (Asia/Bangkok)
+
+Direct human instruction in this acceptance chat:
+
+> Tôi chấp nhận implementation PUB-004 / AUD-05
+> theo Independent Review aud05-pub004-2026-10-29-r01.
+>
+> Ghi nhận Human Acceptance, hoàn tất trạng thái canonical
+> theo repository governance và thực hiện verification.
+>
+> Chưa Git recording hoặc publication.
+> SECURITY HOLD ACTIVE.
+
+**PUB-004 DONE; AUD-05 CLOSED; human acceptance RECEIVED.**
+The accepted scope is the public onboarding and policy documentation specified in
+[PUB-004](#pub-004--complete-public-onboarding-and-policy-documentation) and independently reviewed in
+[`aud05-pub004-2026-10-29-r01`](../reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md), verdict
+**PASS**, with durable snapshot retained in
+[`aud05-pub004-2026-10-29-r01.json`](../review-snapshots/publication-PUB-004/aud05-pub004-2026-10-29-r01.json).
+
+Current selection: **none for execution**. Canonical `PUB-004` transition to **DONE** is complete.
+Finding **AUD-05** is **CLOSED** for this reviewed scope.
+
+All eight DoR and DoD elements are fully satisfied. The delivery provides an accurate, factual development
+entrypoint in `README.md`, contribution and review-loop gates in `CONTRIBUTING.md`, an unreleased development
+snapshot in `CHANGELOG.md`, and explicit vulnerability reporting boundaries in `SECURITY.md`. All policy
+statements strictly reflect the maintainer's recorded decision [PUB-D01](#pub-d01-human-decision--2026-10-29)
+(individual copyright ownership, private retention, no public reuse/distribution, no public license, no formal
+security reporting channel). Excluded scopes (`pyproject.toml`, `uv.lock`, `.github/workflows/ci.yml`, `src/`, `tests/`)
+remain untouched. Predecessor findings FIND-PUB004-01 and FIND-PUB004-02 are confirmed resolved and closed.
+
+Offline verification (governance checker, worktree and cached whitespace policy gates, raw Git checks, UTF-8/control-character QA) PASS.
+Git recording remains a separate grant; this acceptance authorizes no staging, commit, push, or publication.
+Other tasks (PUB-D02, PUB-V01) retain their independent gates. **SECURITY HOLD ACTIVE.**
+
+<a id="pub-d01-human-decision--2026-10-29"></a>
+### PUB-D01 human decision and authorized recording -- 2026-10-29 (Asia/Bangkok)
+
+> Tôi phê duyệt quyết định PUB-D01:
+>
+> Tôi sở hữu bản quyền ai-lifecycle-framework với tư cách cá nhân.
+> Dự án tiếp tục private, chưa cho phép phân phối hoặc tái sử dụng
+> công khai, chưa cấp public license và chưa hỗ trợ kênh báo cáo
+> bảo mật chính thức.
+>
+> Ghi nhận quyết định theo repository governance và hoàn tất
+> verification. Chưa triển khai PUB-004 hoặc Git recording.
+>
+> SECURITY HOLD ACTIVE.
+
+**PUB-D01 DONE: actual human decision received and recorded.** This is the
+maintainer's individual ownership statement, not an agent's legal determination
+or third-party ownership attestation. The repository remains private; public
+distribution/reuse is not permitted, no public license is granted, and no formal
+security reporting channel is supported. No license identifier, license text,
+contact address or organization attribution is invented; none is approved for
+publication by this decision. All required PUB-D01 policy inputs are answered.
+
+Downstream scope remains PUB-004's existing README.md, CONTRIBUTING.md,
+CHANGELOG.md and SECURITY.md documentation boundary, only under a separate grant
+consistent with this private/no-public-license/no-supported-channel decision.
+LICENSE creation and pyproject.toml license/associated metadata changes are not
+authorized; no exact license text or metadata value was approved. No README,
+policy file, package metadata or CI change occurs in this recording.
+
+PUB-003 is DONE and PUB-D01's decision prerequisite is now satisfied. PUB-004
+remains BLOCKED for execution: the human explicitly excludes implementation.
+Its earlier PUB-D01/PUB-003 blocker wording below describes the pre-decision
+baseline; a later implementation grant must reconcile scope with this decision.
+AUD-05 remains open pending applicable documentation, independent review and
+human acceptance; this decision closes only PUB-D01. PUB-D02, PUB-V01 and all
+product/resource gates remain unchanged. Current selection: none for execution.
+
+Authorized writes are this taskboard, the publication ExecPlan and current
+handoff only. Verification uses offline governance, whitespace and document/
+link/preservation checks; no application/full runner, mypy, DB, install/network,
+review record, snapshot, Git recording or publication operation is included.
+Verification receipts are linked from the active ExecPlan; a missing or failed
+required result prevents a verification-complete claim. SECURITY HOLD ACTIVE.
 
 <a id="pub-003-human-acceptance-and-completion--2026-10-28"></a>
 ### PUB-003 / AUD-04 human acceptance and completion — 2026-10-28 (Asia/Bangkok)
@@ -462,8 +714,8 @@ the linked shared requirements; unresolved decisions/permissions are named.
 | PUB-001 | Test-only Ruff remediation / AUD-02 | DONE | Independent review aud02-pub001-2026-10-18-r01 PASS WITH NON-BLOCKING NOTES; targeted and shared verification PASS; human acceptance/completion recorded 2026-10-18 including PUB001-N01. Final candidate verification remains PUB-V01. |
 | PUB-002 | Safe PRE_EXECUTION diagnostics / AUD-03 | DONE | Independent review wp-pub-01-2026-10-26-r01 PASS; PUB002-R01 confirmed closed; explicit human acceptance recorded 2026-10-26. WP-PUB-01 ACCEPTED / COMPLETED. Git recording separate. |
 | PUB-003 | Reconcile current summaries / AUD-04 | DONE | WP-PUB-04 ACCEPTED; independent review wp-pub-04-2026-10-28-r01 PASS WITH NON-BLOCKING NOTES; official human acceptance received 2026-10-28. AUD-04 CLOSED. Git recording separate. |
-| PUB-D01 | Human license/reporting decision / AUD-05 | BLOCKED | Exact license/ownership and approved security reporting policy/channel from maintainer. |
-| PUB-004 | Public onboarding and policy docs / AUD-05 | BLOCKED | PUB-003 complete, PUB-D01 actual decisions recorded and separate implementation grant. |
+| PUB-D01 | Human license/reporting decision / AUD-05 | DONE | Actual human decision recorded 2026-10-29 in the canonical ledger: individual ownership statement, private retention, no public distribution/reuse or public license, no formal reporting channel. |
+| PUB-004 | Public onboarding and policy docs / AUD-05 | DONE | Independent review aud05-pub004-2026-10-29-r01 PASS; official human acceptance received 2026-10-29. AUD-05 CLOSED. Git recording separate. |
 | PUB-D02 | Human exposure/delivery-scope decision / AUD-06 | BLOCKED | Actual maintainer choice about personal metadata/paths and permitted content/ref scope. |
 | PUB-V01 | Final snapshot verification / audit evidence gaps | BLOCKED | Remediation/reviews, stable candidate, renewed exact mypy verification authority and any exact DB/resource grants. |
 
@@ -641,7 +893,7 @@ channel disclosure. Reference the existing audit and README; no implementation.
 actual maintainer choice, distinguishes approved facts from unanswered inputs and
 names the exact downstream document/metadata scope. Verify the recording offline.
 No implied third-party ownership attestation or new contact account creation.
-**Dependencies:** actual human input; presently BLOCKED. This is a fully specified
+**Dependencies:** human input received and recorded in the [2026-10-29 decision](#pub-d01-human-decision--2026-10-29); PUB-D01 DONE. Previously BLOCKED. This is a fully specified
 decision gate, not agent implementation authority or an executable code task.
 **Completion:** actual human decision/authorized record; no independent agent
 may self-approve it. PUB-004 remains blocked until required inputs exist.
@@ -675,7 +927,7 @@ readiness, public release or CI PASS.
 source/config, byte-compare protected code/lock/workflow/records; both checker modes.
 No build/install, server/DB start, mypy/pytest or external message is needed.
 **Review/completion:** independent document/metadata review and shared human gates.
-Status: BLOCKED on PUB-D01/PUB-003, not granted/run; decisions are not guessed.
+Status: DONE under 2026-10-29 human acceptance; bound to independent review aud05-pub004-2026-10-29-r01 PASS; AUD-05 CLOSED. Git recording separate.
 
 ## PUB-D02 — Maintainer personal-information and delivery-scope decision
 
@@ -728,7 +980,7 @@ AUD-01: external hold/publication gate, unchanged.
 AUD-02: PUB-001 then candidate verification/re-review.
 AUD-03: PUB-002 then runtime verification/re-review.
 AUD-04: PUB-003.
-AUD-05: PUB-D01 and PUB-004.
+AUD-05: PUB-D01 and PUB-004 (both DONE; AUD-05 CLOSED).
 AUD-06: PUB-D02.
 Original audit assurance gaps: PUB-V01.
 

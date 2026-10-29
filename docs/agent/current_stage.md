@@ -1,19 +1,19 @@
 # Current stage — convenience pointer
 
 **DERIVED / NON-AUTHORITATIVE. The canonical taskboard and accepted project
-authorities always win.** Navigation reconciled 2026-10-28 under accepted
-WP-PUB-04 / PUB-003. Verify canonical evidence before resuming; this pointer
+authorities always win.** Navigation reconciled 2026-10-29 under accepted
+PUB-004. Verify canonical evidence before resuming; this pointer
 is neither a second taskboard nor an execution grant.
 
 ## Publication audit and remediation planning pointer
 
 The 2026-10-16 [publication audit](../reviews/publication-readiness-audit/2026-10-16-r01.md)
-retains its immutable FAIL. The [publication taskboard](../plans/publication-remediation-tasks.md#pub-003-human-acceptance-and-completion--2026-10-28)
-owns current selection and gates. PUB-001, PUB-002, and PUB-003 are DONE for their
-recorded scopes; AUD-02, AUD-03, and AUD-04 are closed. Consult the
-[current acceptance handoff](../current.md#pub-003-human-acceptance--2026-10-28)
-and [WP-PUB-04](../work-packages/publication/WP-PUB-04.md) for evidence. PUB-D01/PUB-D02,
-PUB-004 and PUB-V01 retain their independent gates. **SECURITY HOLD ACTIVE; no publication authorized.**
+retains its immutable FAIL. The [publication taskboard](../plans/publication-remediation-tasks.md#pub-004-human-acceptance-and-completion--2026-10-29)
+owns current selection and gates. PUB-001, PUB-002, PUB-003, PUB-D01, and PUB-004 are DONE for their
+recorded scopes; AUD-02, AUD-03, AUD-04, and AUD-05 are closed. Consult the
+[current acceptance handoff](../current.md#pub-004-human-acceptance-and-completion----2026-10-29-asiabangkok)
+and [aud05-pub004-2026-10-29-r01](../reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md) for evidence. PUB-D02
+and PUB-V01 retain their independent gates. **SECURITY HOLD ACTIVE; no publication authorized.**
 
 ## Product checkpoint
 

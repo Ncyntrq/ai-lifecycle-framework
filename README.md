@@ -1,5 +1,54 @@
 # AI Lifecycle Framework
 
+## Capabilities and development entrypoint
+
+Implemented Python services include Dataset registration/version lookup, Plugin
+Management registration and exact-version resolution, and Workflow creation,
+start and validation-result lookup. These are internal typed service boundaries;
+the current HTTP application exposes only the health endpoint. See
+[src/ai_lifecycle](src/ai_lifecycle) and the
+[canonical checkpoint state](docs/plans/checkpoint-4.2b-tasks.md).
+
+Optional source preprocessing is partially implemented under Checkpoint 4.2B.
+ArtifactStore completion, the complete preprocessing orchestration, training,
+evaluation execution, quality-gate execution, human review lifecycle and full
+lifecycle API/CLI remain deferred. Existing models or contracts do not establish
+an operational end-to-end pipeline. This is an Unreleased development snapshot,
+not a production-ready service or a published release.
+
+For an authorized local development setup, use Python 3.12 and the committed
+uv.lock. From the repository root, these are setup/run instructions, not commands
+executed by this documentation change:
+
+```powershell
+uv sync --locked --group dev
+uv run --no-sync uvicorn ai_lifecycle.api.main:app --host 127.0.0.1 --port 8000
+```
+
+`uv sync --locked` installs the locked environment and rejects a stale lockfile;
+obtain the necessary local installation/network authorization before running it.
+Configure privately as described below. Do not start or migrate a database as
+part of checking the HTTP entrypoint.
+
+`GET http://127.0.0.1:8000/health` returns HTTP 200 with
+`{"status":"ok","environment":"development"}` under default settings.
+The environment value follows APP_ENV; the handler does not query PostgreSQL or
+verify plugin availability, storage readiness or the complete lifecycle.
+The entrypoint is defined in [main.py](src/ai_lifecycle/api/main.py), with settings
+in [config.py](src/ai_lifecycle/infrastructure/config.py).
+
+## Access, contributions and security
+
+The maintainer has declared individual copyright ownership. The project remains
+private: public distribution or reuse is not permitted and no public license is
+granted. See the recorded
+[PUB-D01 decision](docs/plans/publication-remediation-tasks.md#pub-d01-human-decision--2026-10-29).
+
+Authorized collaborators should follow [CONTRIBUTING.md](CONTRIBUTING.md).
+[SECURITY.md](SECURITY.md) states the current reporting-support limits;
+[CHANGELOG.md](CHANGELOG.md) records the Unreleased development snapshot.
+SECURITY HOLD ACTIVE; no publication is authorized.
+
 ## Development snapshot and provenance
 
 This repository contains a development-stage snapshot of the AI Lifecycle
