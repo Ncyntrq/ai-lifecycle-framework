@@ -1,0 +1,180 @@
+{
+  "candidate_manifest_sha256": "62381a74757fe2430d60c5c4df521b8c77f94862809f6211a9d0b4a59fb70efe",
+  "canonical_mypy_full_runner_db": "NOT RUN",
+  "commands": [
+    {
+      "command_source": "candidate-checks.py executed orchestration; retained stdout/stderr",
+      "evidence": "preflight.stdout.bin",
+      "exit_code": 0,
+      "name": "preflight"
+    },
+    {
+      "command_source": "candidate-checks.py executed orchestration; retained stdout/stderr",
+      "evidence": "whitespace-worktree.stdout.bin",
+      "exit_code": 0,
+      "name": "whitespace-worktree"
+    },
+    {
+      "command_source": "candidate-checks.py executed orchestration; retained stdout/stderr",
+      "evidence": "whitespace-cached.stdout.bin",
+      "exit_code": 0,
+      "name": "whitespace-cached"
+    },
+    {
+      "command": [
+        "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "E:\\source\\repos\\ai-lifecycle-framework\\scripts\\prepare_exact_candidate.py",
+        "preflight",
+        "--root",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\govep003-20261023\\candidate-02\\repo",
+        "--manifest",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\govep003-20261023\\candidate-02\\manifest.json",
+        "--manifest-sha256",
+        "62381a74757fe2430d60c5c4df521b8c77f94862809f6211a9d0b4a59fb70efe",
+        "--report",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\govep003-20261023\\candidate-logs-03\\postflight.json"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit_code": 0,
+      "name": "postflight"
+    }
+  ],
+  "eligible_findings": 58,
+  "git_recording": "NOT AUTHORIZED",
+  "goviso_r02": "OPEN",
+  "human_acceptance": "PENDING",
+  "independent_review": "PENDING",
+  "ineligible_findings": 0,
+  "members": {
+    "commands.json": {
+      "sha256": "666d18c9231ddb10aa34da6e2df7792861c86b0724502bfa02d533f1908b3b4b",
+      "size": 1398
+    },
+    "comparison-diagnosis.json": {
+      "sha256": "cfbea0ef088c0c0d55119ebdd985d8f71dfa1b78d92e9b5bf86c931424a033cb",
+      "size": 408
+    },
+    "comparison.json": {
+      "sha256": "9d423e60f9ec4b5044c46ae678d76acbd118af4929f6416e5d9ed5c626b87f5f",
+      "size": 101469
+    },
+    "orchestration-candidate-checks.py": {
+      "sha256": "4002ec85b8bf3dee813ae01993ada6300ef2c391e64869e0c335c0b2dae5bb2b",
+      "size": 6850
+    },
+    "orchestration-candidate-finalize.py": {
+      "sha256": "ccb6990a0ffe8da4977c14ed74812a99bbb292265724ffe2f898841a8df0e148",
+      "size": 6405
+    },
+    "orchestration-candidate-qa.py": {
+      "sha256": "964c9fd224e7aa38092fc62055fb24c0d6e7664ffeb1afc57cc4a93cf7754b17",
+      "size": 8203
+    },
+    "orchestration-candidate-resume.py": {
+      "sha256": "bae80bdbe41e99998b25cb8b35d8a5327ab2403bdea79d3319bb284ac9ca8ddc",
+      "size": 7005
+    },
+    "orchestration-run.py": {
+      "sha256": "6e26eb1f603c67df69696693244b600c6bd644d096691d8d20a108171459b0d4",
+      "size": 845
+    },
+    "postflight.json": {
+      "sha256": "b45ff0eb7431adbff28ce83ddffdb81eb3e7d9f4250376b1a99220567b2a4aa8",
+      "size": 97241
+    },
+    "postflight.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "postflight.stdout.bin": {
+      "sha256": "dc1f9d054f19b3b82460af17d8a3737ac237c8bcc954270c80ff78831338454f",
+      "size": 99277
+    },
+    "preflight.json": {
+      "sha256": "16434c38d413a8bdbcb0efc1a8181a1ba5a161cafd195f78a2dbfd6a4be3d1b6",
+      "size": 97241
+    },
+    "preflight.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "preflight.stdout.bin": {
+      "sha256": "ac9d82508d85b901586edb91ad4ec543b63dec9e7b415a544197633eaed1af0f",
+      "size": 99277
+    },
+    "prepare-success.json": {
+      "sha256": "125a91507484e66fcc497bec510cd3d791b788f3a97c8fcc845602cac8b8b8f2",
+      "size": 272770
+    },
+    "preservation.json": {
+      "sha256": "410785b0d48ab5ba0625a416b44a2533417559d647cbd4b0e24ef0076441cf56",
+      "size": 1276
+    },
+    "prior-failed-first-preparation.json": {
+      "sha256": "3d942458dfe4302954352028a7d5c1714c82507591b823dc724884c9e70e25a7",
+      "size": 185475
+    },
+    "prior-failed-first-prepare.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "prior-failed-first-prepare.stdout.bin": {
+      "sha256": "e444c0df25d1fa2d3c92d781e1310f147e930d3787b88d9677724312e938512a",
+      "size": 189741
+    },
+    "prior-preflight.stderr.bin": {
+      "sha256": "5468897499e7e5dff9104d74e4c83babec93742dd24e982fc77f0b93624f24ff",
+      "size": 315
+    },
+    "prior-preflight.stdout.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "prior-prepare.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "prior-prepare.stdout.bin": {
+      "sha256": "4fa0b763a7372c67846df102122b4f799446130723d05a6f0946ca00c13ea657",
+      "size": 278860
+    },
+    "qa-inventory.json": {
+      "sha256": "a497da9ea51a0a9f6686a8943b2fd518c2eff95aab18a8ebd66da7c5abba12d6",
+      "size": 62716
+    },
+    "retention-comparison.json": {
+      "sha256": "138eea4a1762b231a98b32129f4d7fc5435eea1e4cbf783bafb84f3f9b4f2738",
+      "size": 5035
+    },
+    "whitespace-cached.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "whitespace-cached.stdout.bin": {
+      "sha256": "d018c34f0950bc7fc7b975943ab465d6d888d734e81e926b34ee670be3e804a7",
+      "size": 196241
+    },
+    "whitespace-worktree.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "whitespace-worktree.stdout.bin": {
+      "sha256": "ede37725830d6e228dd6a63fd3efd6f6f1267cefc80ebd08ddb2be6e52d7f91c",
+      "size": 130128
+    }
+  },
+  "old_paths": 442,
+  "preservation": "PASS",
+  "qa_coverage_paths": 454,
+  "raw_package": {
+    "path": "native-validation.tar.gz",
+    "sha256": "83fd17464d583b611eb755c14d601c27f225ef967209d24793da06a6eae13a9e",
+    "size": 468220
+  },
+  "representation_substitutions": 6,
+  "scope": "GOV-EP-003 bounded admission only; outside frozen subject",
+  "security_hold": "ACTIVE",
+  "selected_paths": 454,
+  "status": "PASS"
+}

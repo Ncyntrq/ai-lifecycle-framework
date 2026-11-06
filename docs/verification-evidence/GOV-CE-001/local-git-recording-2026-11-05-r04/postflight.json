@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "head": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "branch": "main",
+  "raw_index_sha256": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+  "staged_diff_exact": true,
+  "staged_paths": 0,
+  "new_commits": 0,
+  "pre_existing_files": 1884,
+  "whole_files_exact": 1881,
+  "authorized_changes": {
+    "EOF_PLAN": "Removed exactly one final LF; preceding bytes exact",
+    "canonical_plan": "additive handoff only",
+    "docs/current.md": "additive handoff only"
+  },
+  "locked_review_archive_and_patch_bytes": "EXACT",
+  "earlier_attempt_evidence": "EXACT",
+  "outside_work": "EXACT",
+  "unexpected_new_paths": [],
+  "handoff_whitespace_exit": 0,
+  "new_handoff_links_checked": 3,
+  "startup_governance": {
+    "exit": 0,
+    "result": "PASS",
+    "snapshots": 42,
+    "existing_warnings": 5,
+    "scope": "Invocation began before EOF edit; not a post-handoff rerun"
+  },
+  "issues": []
+}

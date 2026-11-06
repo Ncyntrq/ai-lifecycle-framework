@@ -1,0 +1,70 @@
+{
+  "cached": {
+    "eligible": 211,
+    "errors": [],
+    "ineligible": 0,
+    "policy_exit": 0,
+    "raw_exit": 2
+  },
+  "candidate": {
+    "canonical_entrypoints": "UNCHANGED",
+    "checks": {
+      "governance": 0,
+      "postflight": 0,
+      "preflight": 0,
+      "retention": 0,
+      "whitespace-cached": 0,
+      "whitespace-worktree": 0
+    },
+    "manifest": "E:\\grr01-20261105\\attempt-04\\exact\\manifest.json",
+    "manifest_sha256": "b107c438b96a3786a195222c6886ae4c04fa71cc5140f82190f21ab3c1725ce4",
+    "raw_index_sha256": "3c6ca756d817bdecf5fd0322b38f1c1cf307f58ff8320b32eaed0cf00dc275d0",
+    "status": "PASS",
+    "tree": "a494365e56f59e915d7abe49f151c5f2cc1d6f51"
+  },
+  "canonical_governance": {
+    "exit": 0,
+    "scope": "canonical implementation integrity; final handoff has separate preservation QA",
+    "snapshots": 45,
+    "status": "PASS",
+    "warnings": 5
+  },
+  "consumers": {
+    "errors": [],
+    "local_links": 736,
+    "originals": 629,
+    "selected": 959,
+    "status": "PASS"
+  },
+  "excluded": "M2/M3, staging/commit, canonical S1/DB/full runner/Gate 5/publication",
+  "failed_attempt": "attempt-03 retained with seven new receipt serialization findings; original bytes retained in execution/*.original.gz and LF views used in attempt-04",
+  "hold": "ACTIVE",
+  "limitations": "Two native filesystem symlink privilege skips; real junction/hardlink, simulated reparse and archive links covered. Historical outward identities retained, not rerun. GOV-EP-004 historical protected-doc full CLI limitation remains as recorded in base M1.",
+  "metadata_edges": 85,
+  "native_archive": {
+    "sha256": "e3d9bc5260492d92e31d88ed12e4f1dddcda6587928f1290febeb9d08570d923",
+    "size": 1997348
+  },
+  "original_bytes": 48941130,
+  "originals": 629,
+  "packages": 4,
+  "preservation": {
+    "HEAD_index_cached": "unchanged",
+    "all_other_originals_exact_except_additive_amendment_handoff": true,
+    "authorized_implementation_paths": [
+      "scripts/check_git_recording_retention.py",
+      "tests/unit/test_git_recording_retention.py"
+    ],
+    "baseline_files": 2014,
+    "status": "PASS"
+  },
+  "references": 15,
+  "regressions": {
+    "conditional_symlink_skips": 2,
+    "passed": 220
+  },
+  "restore": "PASS",
+  "scope": "Bounded M1 supplement, no canonical migration",
+  "static": "Ruff lint/format and strict scoped mypy PASS (3 files); module route after blocked console launcher",
+  "status": "READY_FOR_REVIEW"
+}

@@ -1,0 +1,35 @@
+{
+  "base_checksum_edges": 564,
+  "complete_journal_pairs": 15,
+  "consumer_audit": "rg prefix/path audit across scripts/tests/.github/.agent returned no active native reader; generic validators retain their pinned contracts",
+  "failures_preserved": "Initial 3 native junction/hardlink failures: sandbox Access denied; same 3 pass outside sandbox in fresh task-only synthetic namespace. Two native symlink privilege skips remain disclosed. Recipe lint required two bounded style/import corrections; no accepted helper/test/package changed.",
+  "gov_ce_metadata_edges": 85,
+  "historical_archive_originals": [
+    {
+      "archive": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+      "archive_sha256": "cf9b3a1fe04ba89a5dca519db1404bb99ab6a32afa4c65687266bc4caf4d604c",
+      "subjects": 1
+    },
+    {
+      "archive": "docs/review-snapshots/governance-GOV-ISO-001/gov-iso-001-2026-10-23-r01.json",
+      "archive_sha256": "e06b06ee3599e802ccb765ef62e5a647f0f35ac6c9c87fd190c184fc968c5221",
+      "subjects": 115
+    },
+    {
+      "archive": "docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json",
+      "archive_sha256": "3e1b5ec89e6a83737c9bfe7597e96a5a1fd5a2db685ec60e5d45156af972ae03",
+      "subjects": 10
+    },
+    {
+      "archive": "docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json",
+      "archive_sha256": "b152f127b8f96301fba1b9fe9dc420ff23a4fb33cca42dcf6bdb1f6f9a5f3c07",
+      "subjects": 10
+    }
+  ],
+  "outward_historical_assertions": "preserved, not rerun",
+  "restored_bytes": 48941130,
+  "restored_originals": 629,
+  "status": "PASS",
+  "temporary_outputs_remaining": 0,
+  "unchanged_live_originals": 614
+}

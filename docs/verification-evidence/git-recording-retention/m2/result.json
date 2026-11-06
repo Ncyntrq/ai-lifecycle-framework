@@ -1,0 +1,60 @@
+{
+  "blocker": "final-admission-blocker.json",
+  "external_evidence_root": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2",
+  "final_exact_admission": {
+    "governance": "NOT RUN: selected-seed live-link recipe blocked before materialization",
+    "postflight": "NOT RUN: selected-seed live-link recipe blocked before materialization",
+    "preflight": "NOT RUN: selected-seed live-link recipe blocked before materialization",
+    "retention": "NOT RUN: selected-seed live-link recipe blocked before materialization",
+    "whitespace_cached": "NOT RUN: selected-seed live-link recipe blocked before materialization",
+    "whitespace_worktree": "NOT RUN: selected-seed live-link recipe blocked before materialization"
+  },
+  "frozen_packages": 4,
+  "human_accepted": false,
+  "implementation": "EXACT FIFTEEN REFERENCES INSTALLED",
+  "journal_pairs": 15,
+  "limitations": "Existing GOV-EP-004 frozen protected-document CLI limitation preserved. Ignored tool caches are outside file inventory. No DB/full runner/canonical S1 or Gate5 authority.",
+  "mandatory_stop": "Two declared diagnosed selection-recipe corrections exhausted; attempt-03 still misclassifies immutable preserved/current.md historical namespace. No exact candidate or isolated seed Git index was created. No implicit retry.",
+  "milestone": "M2 Canonical Evidence Migration",
+  "next_safe_action": "Bounded final-selection recipe remediation/re-entry with explicit retry budget; audit all preserved/retained/recovery logical namespaces, recheck installed journal/packages/original/Git pins, fresh seed/candidate and all six final gates. Keep installed references; no reinstallation or canonical rollback.",
+  "non_permissions": "No M3, canonical staging/commit, branch/worktree change, DB, remote or publication",
+  "original_bytes": 48941130,
+  "originals": 629,
+  "ready_for_review": false,
+  "review_gate": "Independent migration review and human acceptance remain pending after complete required admission; no new review record authored",
+  "security_hold": "ACTIVE",
+  "status": "BLOCKED",
+  "unchanged_live_originals": 614,
+  "verification": {
+    "GOV_EP_001": "PASS/0",
+    "GOV_EP_003": "PASS/0",
+    "canonical_post_migration_governance": "PASS/0; 50 bindings, five existing warnings",
+    "checksum_edges": 564,
+    "final_handoff_governance": {
+      "bindings": 50,
+      "exit": 0,
+      "status": "PASS",
+      "warnings": 5
+    },
+    "full_canonical_retention_restore": "PASS/0",
+    "helper_and_recipe_ruff": "PASS/0",
+    "historical_archive_original_payloads": 136,
+    "preservation": "PASS: 2153 pre-existing files protected, 15 exact replacements, three additive handoffs, HEAD/branch/raw and logical index/cached patch unchanged",
+    "regressions": {
+      "aggregate": "220 passed; two platform skips disclosed; initial failures preserved",
+      "initial_sandbox": {
+        "exit": 1,
+        "failed_native_link_creation": 3,
+        "native_symlink_skips": 2,
+        "passed": 217
+      },
+      "same_three_tests_escalated_fresh_root": {
+        "exit": 0,
+        "passed": 3
+      }
+    },
+    "scoped_documentation": "PASS/0",
+    "scoped_helper_typing": "PASS/0, two source files",
+    "supplemental_metadata_edges": 85
+  }
+}

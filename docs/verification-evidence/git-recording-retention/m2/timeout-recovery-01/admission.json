@@ -1,0 +1,27 @@
+{
+  "authority": "Human M2 timeout-recovery re-entry grant, current session, 2026-11-05 Asia/Bangkok",
+  "budget": {
+    "previous_classification_budget": "old two spent plus re-entry one of two spent, one remaining classification-only; unchanged",
+    "timeout_recovery_retries_granted": 1,
+    "timeout_recovery_retries_spent": 0
+  },
+  "diagnosis": {
+    "contract_search": "No fixed 30-second mandate in .agent/PLANS.md, exact-candidate-isolation plan or continuous_execution protocol; bounded finite subprocess limit remains",
+    "process_scan": "Initial CIM denied in sandbox; escalated read-only Win32_Process filter for git.exe/git-index-pack.exe completed exit 0 with no matches; no process stopped",
+    "scratch": "Old exact/repo has 79,831,242-byte pack plus idx/rev; no manifest. Old seed index 7d77cf918637fc0f4f30b4b9e9669bbfa192350c32ba4e2e53e681653a4485a5 unchanged. Pack appearance is not PASS or proven timeout root cause.",
+    "source": "scripts/check_git_whitespace.py Git.run timeout=30, called by prepare_exact_candidate.prepare target.read(index-pack,--stdin)"
+  },
+  "dor": "Original eight M2 DoR elements reconfirmed; bounded technical timeout recovery, then six exact gates, preservation and READY_FOR_REVIEW/mandatory stop",
+  "exclusions": "No staging/commit, M3, Gate5, DB, remote/publication; SECURITY HOLD ACTIVE",
+  "execution_change": "Process-local adapter permits 180s only for the single index-pack --stdin command at the NEW materializer destination. Every other subprocess argument, timeout=30 and check remains unchanged. No helper file edits. Restore subprocess.run in finally.",
+  "gate_map": "Adapter tests -> one retry -> valid manifest -> preflight/retention/governance/cached/worktree/postflight -> preservation -> READY_FOR_REVIEW. Any timeout/helper/safety/integrity failure stops without retry.",
+  "scope": "New timeout-recovery-01 evidence/adapters/tests; fresh external envelope; old seed and failed candidate read-only; three additive handoffs",
+  "startup_governance": {
+    "bindings": 50,
+    "exit": 0,
+    "status": "PASS",
+    "warnings": 5
+  },
+  "startup_integrity": "629 originals, frozen 1151-file seed, 47 prior subject pins and canonical HEAD/index match",
+  "status": "PASS"
+}

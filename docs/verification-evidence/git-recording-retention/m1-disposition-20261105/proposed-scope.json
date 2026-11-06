@@ -1,0 +1,228 @@
+{
+  "aggregate_if_accepted": {
+    "reference_entrypoints": 15,
+    "retained_originals": 629,
+    "unchanged_canonical_original_entrypoints": 614
+  },
+  "base_analysis_sha256": "7b92fc491b4db7a7000cf0d9e4fe7ef1a086e9ae3379dc69a912a29844cbcc2c",
+  "base_provenance_sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+  "bindings": [
+    {
+      "archive": {
+        "path": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+        "sha256": "cf9b3a1fe04ba89a5dca519db1404bb99ab6a32afa4c65687266bc4caf4d604c",
+        "size": 518669
+      },
+      "direct_subjects": [
+        {
+          "path": "docs/verification-evidence/GOV-CE-001/README.md",
+          "sha256": "7d5dfa40c376735cc6aebb7f6e7dffa0447bf7d7685c53a935c07c7b12373b85",
+          "size": 5212,
+          "state": "untracked"
+        }
+      ],
+      "record": {
+        "path": "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+        "sha256": "b632f9598ffcb2c895ba0357df19ffbff35e18246427867c631112f528742901",
+        "size": 11345
+      },
+      "total_subjects": 12
+    }
+  ],
+  "canonical_migration": "M2 only after separate exact grant; current step writes no replacements",
+  "member_count": 31,
+  "original_bytes": 5274777,
+  "originals": [
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/baseline.json",
+      "sha256": "feb36a2aa075340ec669078b81c9ad767363e439ca323596472d6b8b3f9e6cb1",
+      "size": 556370
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/governance-final-result.json",
+      "sha256": "ecdfab0a645db9bfc42eeda5b4874d861bb10f27ff5140141227dd77612bd694",
+      "size": 1157
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/governance-final.log",
+      "sha256": "742c43788d935096a7e915d480b755364f6ee9de881b551dab5485715bf4c604",
+      "size": 7254
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/integration.patch",
+      "sha256": "1ca7d1b4a25ecfa33d4fd97c1fd04a4f201b68476958011aff99d5a226d6884b",
+      "size": 9710
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/isolation.json",
+      "sha256": "70f6738c91bed9d5d0cf91908dcd1d04013c7ddc73e21a3f1ca7598bfeb595ba",
+      "size": 5190
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/postflight.json",
+      "sha256": "51d874d8eccd4e02f7479af64762f8d3c956a73c5a64a3c0d2da5112a5acc1e3",
+      "size": 1153
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/preflight.json",
+      "sha256": "abde97c63bd126b4954ab84be34a62198bfcf817c2d94dbdcac343b3bbc9fd1f",
+      "size": 551790
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/README.md",
+      "sha256": "dbfdae4567bf7d40c588b5684c1b526957e98816864555374b7863b44d03e63b",
+      "size": 1816
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/dependency-admission.json",
+      "sha256": "567b94c97f3d1c8477e255a36d7c71d377f5fb613b3ae43676457a7751fad9fd",
+      "size": 7253
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/postflight.json",
+      "sha256": "27e9efb5900c0146ea7f76ff86aedb1691b0cf68d8a6e896645f540dba5cb861",
+      "size": 949
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/preflight.json",
+      "sha256": "50e31796cb8d305d4ff6344ad193fb5fd0e3a042f9065a2cf7ae91fde49da1ab",
+      "size": 552948
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/README.md",
+      "sha256": "a696d4833eb2c42c7ea3cc16435f9ff30b9915b1eb0817ebadf8b1c28aead403",
+      "size": 2576
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-admission.json",
+      "sha256": "6a733f490a6ab84210408f3eaa87ed18591b3ee7f1125cf7618b76ab5fb9e915",
+      "size": 1186
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-commit-message.txt",
+      "sha256": "11164114ddaeb41f5e370aaf7f8e00e260164c297503bb6e3ed663a0ccd0c7a9",
+      "size": 427
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-commit.json",
+      "sha256": "5085a6fc6a7f7473d4c81ef42534b88c47b89e28c4c4256ede237fa01b530806",
+      "size": 423
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-final-checks.json",
+      "sha256": "42e9140a259d2df09759f093e46e8800373547bca3195f134c468bce2a31f326",
+      "size": 382
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-precommit.json",
+      "sha256": "dad7f646a38d628ee2267855fd86afd1c1ea985eacbeeede2020c848bdf14cfc",
+      "size": 544
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json",
+      "sha256": "d0e70a850cd997adc801404e64c331aae5b5645c7878aff97d6e351dfc4ecae4",
+      "size": 146663
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json",
+      "sha256": "64f281f3a6431c0d4f54e8872906fe24be33a3b92d8facdd94d1f7096f6b0a64",
+      "size": 487786
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/postflight.json",
+      "sha256": "aba9963b99348eabf94700fe5ec2cf63182c6d960b795b5da277780a6e0a4edf",
+      "size": 824
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/preflight.json",
+      "sha256": "7d27d5c6c239935d64c5d248d8864a3bc66db0b285ac488b99a9c16005a99659",
+      "size": 554163
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/README.md",
+      "sha256": "716dd3cae06ee3ff1daa0de82db6367471f22ab2ddf8ed53fc2afc2dab70a30e",
+      "size": 3829
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/remaining-admission-stop.json",
+      "sha256": "fb0b43f2dda3ad3d48ad708a33485e791f9176458fbabe578719461c350f8d59",
+      "size": 1353
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/dependency-admission.json",
+      "sha256": "4762011ff0ea3450ce268563c2f7e861061133aaa15008efa3fbc59b3c06ad69",
+      "size": 1946283
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/eof-correction.json",
+      "sha256": "3466fb581ccfa8695c29b592b9fa7811d1febd181c8ef3c04d819beb9a11658f",
+      "size": 989
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/postflight.json",
+      "sha256": "a309a078bb4ad60319de4bae4eae1633fde6e584eef482e6b0749feb031438f8",
+      "size": 933
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/preflight.json",
+      "sha256": "64d3d3a5272f32201a89e4965b7f8ee71a1983996dd51a66cd7cb80aa6b1ae50",
+      "size": 412746
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md",
+      "sha256": "f31ac1918af1239d65e27ce93e1ca1ff75f0c5f878211c7bba41d193202d5672",
+      "size": 4107
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/qa-command.txt",
+      "sha256": "34da13313f3762d41f8aae2bd3347c730aeb5121d1f159bedfacc4f6cd20141b",
+      "size": 5810
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/qa.json",
+      "sha256": "296d10119f64fd0622b988be7e6560eb49d74fe04506f5812d38f0bc7832f294",
+      "size": 2951
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/README.md",
+      "sha256": "7d5dfa40c376735cc6aebb7f6e7dffa0447bf7d7685c53a935c07c7b12373b85",
+      "size": 5212
+    }
+  ],
+  "parent_plan": "docs/plans/git-recording-evidence-retention.md",
+  "proposed_references": [
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/README.md",
+      "sha256": "7d5dfa40c376735cc6aebb7f6e7dffa0447bf7d7685c53a935c07c7b12373b85",
+      "size": 5212
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/baseline.json",
+      "sha256": "feb36a2aa075340ec669078b81c9ad767363e439ca323596472d6b8b3f9e6cb1",
+      "size": 556370
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/governance-final.log",
+      "sha256": "742c43788d935096a7e915d480b755364f6ee9de881b551dab5485715bf4c604",
+      "size": 7254
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/integration.patch",
+      "sha256": "1ca7d1b4a25ecfa33d4fd97c1fd04a4f201b68476958011aff99d5a226d6884b",
+      "size": 9710
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json",
+      "sha256": "d0e70a850cd997adc801404e64c331aae5b5645c7878aff97d6e351dfc4ecae4",
+      "size": 146663
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json",
+      "sha256": "64f281f3a6431c0d4f54e8872906fe24be33a3b92d8facdd94d1f7096f6b0a64",
+      "size": 487786
+    }
+  ],
+  "schema": "gov-ce-retention-amendment-inventory-v1",
+  "source_prefix": "docs/verification-evidence/GOV-CE-001/",
+  "status": "PROPOSED_ONLY_NOT_AUTHORIZED"
+}

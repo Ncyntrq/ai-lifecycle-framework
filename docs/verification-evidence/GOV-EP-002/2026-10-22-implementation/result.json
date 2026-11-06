@@ -1,0 +1,53 @@
+{
+  "task_id": "GOV-EP-002",
+  "status": "PASS",
+  "scope": "bounded implementation verification; independent review pending",
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+  "subject": {
+    "path": "tests/unit/test_evidence_package.py",
+    "sha256": "643382b34e36dc8f58ad4e9ff4a6b5bee98779a9b26fde15e25ba52e1b32f90a",
+    "size": 8462
+  },
+  "tools": {
+    "uv": "0.12.23",
+    "ruff": "0.16.10",
+    "pytest": "9.1.1",
+    "mypy": "2.4.0"
+  },
+  "final_checks": [
+    {
+      "command": ["uv", "run", "--no-sync", "ruff", "check", "tests/unit/test_evidence_package.py"],
+      "native_exit_code": 0,
+      "stdout": "checks/10-ruff-lint-final.stdout.log",
+      "stderr": "checks/10-ruff-lint-final.stderr.log",
+      "result": "All checks passed!"
+    },
+    {
+      "command": ["uv", "run", "--no-sync", "ruff", "format", "--check", "tests/unit/test_evidence_package.py"],
+      "native_exit_code": 0,
+      "stdout": "checks/11-ruff-format-final.stdout.log",
+      "stderr": "checks/11-ruff-format-final.stderr.log",
+      "result": "1 file already formatted"
+    },
+    {
+      "command": ["uv", "run", "--no-sync", "pytest", "-q", "--tb=short", "tests/unit/test_evidence_package.py"],
+      "native_exit_code": 0,
+      "stdout": "checks/12-pytest-final.stdout.log",
+      "stderr": "checks/12-pytest-final.stderr.log",
+      "result": "39 passed in 11.05s"
+    },
+    {
+      "command": ["uv", "run", "--no-sync", "mypy", "src", "migrations", "tests"],
+      "native_exit_code": 0,
+      "stdout": "checks/13-canonical-mypy-final.stdout.log",
+      "stderr": "checks/13-canonical-mypy-final.stderr.log",
+      "result": "Success: no issues found in 95 source files"
+    }
+  ],
+  "not_run": [
+    "scripts/verify.ps1",
+    "database checks",
+    "exact-candidate rematerialization",
+    "independent review"
+  ]
+}

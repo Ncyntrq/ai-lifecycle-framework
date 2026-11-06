@@ -1,0 +1,20 @@
+{
+  "analysis_sha256": "7b92fc491b4db7a7000cf0d9e4fe7ef1a086e9ae3379dc69a912a29844cbcc2c",
+  "anchors_checked": 2,
+  "changed_originals_only_by_delimited_additions": [
+    "docs/current.md",
+    "docs/plans/continuous-execution-governance.md"
+  ],
+  "errors": [],
+  "git_preserved": true,
+  "links_checked": 25,
+  "new_scope_paths": [
+    "docs/plans/git-recording-evidence-retention.md",
+    "docs/verification-evidence/git-recording-retention-plan-20261105/README.md",
+    "docs/verification-evidence/git-recording-retention-plan-20261105/analysis.json",
+    "docs/verification-evidence/git-recording-retention-plan-20261105/baseline.json"
+  ],
+  "protected_original_files": 1889,
+  "scope": "offline documentation, pinned inventory and preservation; not independent review or migrated subject admission",
+  "status": "PASS"
+}

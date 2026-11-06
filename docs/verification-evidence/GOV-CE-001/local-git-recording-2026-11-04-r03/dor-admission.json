@@ -1,0 +1,24 @@
+{
+  "operation": "DoR specification local recording",
+  "authority": "Explicit human exception: record DoR PUB-V01 as preparation/pending; do not treat as reviewed or accepted. Then continue previously authorized prerequisite/PUB-V01/RT1/GOV-CE-001 chain.",
+  "selected_paths": [
+    "docs/plans/pub-v01-definition-of-ready.md"
+  ],
+  "selected_sha256": "88af4c28adbd5bf5d1e902757466d0e7e949f5b232e130e042d0eda1c1d377b4",
+  "selected_size": 13366,
+  "state": "preparation/pending; no review or acceptance implied",
+  "scope": "DoR specification only; no historic evidence payload or shared file included in this first commit.",
+  "scoped_UTF8_whitespace": "PASS",
+  "scoped_links_against_HEAD": {
+    "result": "PASS",
+    "links": 4
+  },
+  "startup_checker": {
+    "command": "python scripts/check_agent_state.py",
+    "exit": 0,
+    "snapshots": 42,
+    "existing_warnings": 5
+  },
+  "impact": "Local history only; no subject bytes, state transitions, product/source/schema/runtime or external resources changed. Subsequent commits require separate dependency/content admission.",
+  "excluded": "Unrelated work; full runner, DB, canonical S1, Gate 5, push, remote and publication."
+}

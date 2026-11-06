@@ -1,0 +1,53 @@
+{
+  "status": "BLOCKED",
+  "gate": "whole selected subject cached whitespace",
+  "candidate_manifest_sha256": "cce1a3538f599d323b74de329efe06e7fe1b8324035e65124af381e417358396",
+  "raw_exit": 2,
+  "policy_exit": 1,
+  "ineligible": 19348,
+  "eligible": 211,
+  "paths": [
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/baseline.json",
+      "sha256": "feb36a2aa075340ec669078b81c9ad767363e439ca323596472d6b8b3f9e6cb1",
+      "size": 556370,
+      "findings": 7423,
+      "approved_retention_member": false,
+      "approved_substitution": false
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/governance-final.log",
+      "sha256": "742c43788d935096a7e915d480b755364f6ee9de881b551dab5485715bf4c604",
+      "size": 7254,
+      "findings": 48,
+      "approved_retention_member": false,
+      "approved_substitution": false
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/integration.patch",
+      "sha256": "1ca7d1b4a25ecfa33d4fd97c1fd04a4f201b68476958011aff99d5a226d6884b",
+      "size": 9710,
+      "findings": 5,
+      "approved_retention_member": false,
+      "approved_substitution": false
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json",
+      "sha256": "d0e70a850cd997adc801404e64c331aae5b5645c7878aff97d6e351dfc4ecae4",
+      "size": 146663,
+      "findings": 3238,
+      "approved_retention_member": false,
+      "approved_substitution": false
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json",
+      "sha256": "64f281f3a6431c0d4f54e8872906fe24be33a3b92d8facdd94d1f7096f6b0a64",
+      "size": 487786,
+      "findings": 8634,
+      "approved_retention_member": false,
+      "approved_substitution": false
+    }
+  ],
+  "scope_conflict": "All five files are outside the approved 598 originals and nine substitutions. Do not normalize, omit, rebind or introduce an exemption. Requires an authorized dependency/representation disposition, not automatic M1 scope expansion.",
+  "requiredness": "GOV-CE-001 self-check README names baseline/incremental patch/raw governance evidence and a reproducer consuming its baseline; attempt README identifies original whitespace receipts. They are part of selected evidence closure, not independently exempt raw output."
+}

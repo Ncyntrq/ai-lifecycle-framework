@@ -1,0 +1,17 @@
+{
+  "archive_candidate_validation": "PASS: 10 subjects",
+  "exact_gates": "NOT RUN",
+  "external_root_absent": true,
+  "g3_two_views": "PASS",
+  "governance": "FAIL: exact known predecessor binding only; 50 successful bindings, 5 warnings",
+  "governance_native_exit": 1,
+  "head_index_config_records_archives_preserved": true,
+  "implementation_attempts_spent": 0,
+  "links": 17,
+  "original_bytes": 52877160,
+  "originals_bit_exact": 738,
+  "protected_files": 2296,
+  "recovery_effects": 0,
+  "scope": "planning QA only; operational recovery remains BLOCKED",
+  "status": "PASS"
+}

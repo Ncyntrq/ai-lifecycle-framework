@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-04 Asia/Bangkok",
+  "excluded": [
+    "full runner",
+    "canonical S1",
+    "DB",
+    "Git recording",
+    "publication"
+  ],
+  "grant": "Current human explicitly authorizes offline runtime provisioning and fixing uv/mypy interpreter selection, preserving candidate/manifest/evidence. This supersedes the earlier editable-pth-only provisioning limit for this new runtime only.",
+  "method": "Existing local pip vendored distlib ScriptMaker regenerates existing console launchers from unchanged entry_points metadata. No package installation, resolver, synchronization, download or version change. New subject only; update copied RECORD for changed launchers.",
+  "security_hold": "ACTIVE"
+}

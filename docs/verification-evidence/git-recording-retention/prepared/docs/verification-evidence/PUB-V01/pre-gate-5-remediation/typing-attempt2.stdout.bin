@@ -1,0 +1,17 @@
+# Historical evidence reference
+
+{
+  "exact_selection": "For a partial exact subject, additionally provide --exact-manifest <exact-manifest.json> --exact-manifest-sha256 <independently retained SHA-256>. All original package members are still validated and extracted.",
+  "kind": "historical-evidence-reference",
+  "meaning": "Reference only; not native output, an applicable patch, an original checksum inventory or a new test result. Historical claims use extracted originals.",
+  "member": "typing-attempt2.stdout.bin",
+  "original_logical_path": "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-attempt2.stdout.bin",
+  "original_sha256": "2f70bc8cb463f04255b69fb6e788eade4b489b48ef0ab1d22beac6e08bb1538e",
+  "original_size": 1083,
+  "package_path": "docs/verification-evidence/git-recording-retention/retained/bundle-02.tar.gz",
+  "package_sha256": "4df3f7235a3cbaa251d37ea15402fcfc58dcc3a2deafb0371b14578ff6ad5ebf",
+  "provenance_path": "docs/verification-evidence/git-recording-retention/provenance.json",
+  "provenance_sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+  "retrieve": "python -B scripts/check_git_recording_retention.py --manifest docs/verification-evidence/git-recording-retention/provenance.json --extract <fresh-root>",
+  "schema": "git-recording-reference-v1"
+}

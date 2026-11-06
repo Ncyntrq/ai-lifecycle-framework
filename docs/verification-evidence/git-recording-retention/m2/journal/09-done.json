@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "8baebcedb40927369cf9446c99cab9f67c055e2380092b7a3c6428c07f2ed390",
+    "size": 1270
+  },
+  "intent_sha256": "e6912dbd287848b2031c44d179bf9dee722d3034a00e165e009adf3e2e45f445",
+  "path": "docs/verification-evidence/PUB-V01/rt1-remediation/qa-summary.json",
+  "sequence": 9
+}

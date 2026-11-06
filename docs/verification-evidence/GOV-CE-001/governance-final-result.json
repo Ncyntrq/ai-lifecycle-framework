@@ -1,0 +1,17 @@
+{
+  "command": "python scripts/check_agent_state.py",
+  "started_utc": "2026-11-04T14:37:52.456364+00:00",
+  "ended_utc": "2026-11-04T14:41:16.925137+00:00",
+  "native_exit_code": 0,
+  "status": "PASS",
+  "output_sha256": "742c43788d935096a7e915d480b755364f6ee9de881b551dab5485715bf4c604",
+  "snapshot_pass_lines": 42,
+  "warning_lines": [
+    "WARNING LEGACY_FORMAT docs/reviews/governance-B2-03/2026-10-15-r01.md: legacy Markdown binding",
+    "WARNING SUPPLEMENTAL_PATCH docs/reviews/governance-B2-03/2026-10-15-r01.md: patch syntax checked only; raw-byte subject manifest is normative",
+    "WARNING SUPPLEMENTAL_PATCH docs/reviews/governance-B2-04/2026-10-16-r01.md: patch syntax checked only; raw-byte subject manifest is normative",
+    "WARNING SUPPLEMENTAL_PATCH docs/reviews/governance-B2-05/2026-10-16-r01.md: patch syntax checked only; raw-byte subject manifest is normative",
+    "WARNING SUPPLEMENTAL_PATCH docs/reviews/governance-task-readiness/2026-10-16-r01.md: patch syntax checked only; raw-byte subject manifest is normative"
+  ],
+  "scope": "final integrated governance; evidence integrity only, not permission or independent review"
+}

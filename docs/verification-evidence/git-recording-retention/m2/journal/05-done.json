@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "2a3f7048a1859db3325df3df57ceb8a82f653ba69ade77476dac92491257ef55",
+    "size": 1298
+  },
+  "intent_sha256": "b5d59c5b57c06852e071d4052c5b671ee2f2c66e2f0fe6cfaabb2ca481b4caa0",
+  "path": "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/README.md",
+  "sequence": 5
+}

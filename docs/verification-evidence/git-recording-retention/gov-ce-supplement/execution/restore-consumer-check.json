@@ -1,0 +1,16 @@
+{
+  "consumers": "new README reference explicitly prohibits historical qa-command execution in current tree; native baseline/patch/log available via validated extraction",
+  "historical_external_declarations": "preserved, not rerun",
+  "internal_metadata_edges": 85,
+  "packages": 4,
+  "reference_entrypoints": 15,
+  "regressions": {
+    "WP_dependency": 71,
+    "base_plus_new": 149,
+    "conditional_symlink_skips": 2
+  },
+  "restored_bytes": 48941130,
+  "restored_originals": 629,
+  "source_originals_unchanged": true,
+  "status": "PASS"
+}

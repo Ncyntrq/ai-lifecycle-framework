@@ -1,0 +1,1247 @@
+[
+  {
+    "actual": {
+      "sha256": "b3938ca33ef40a606f1c62db07330d3dda5b4385c4b61f4b557b661a8c8f8140",
+      "size": 2442
+    },
+    "declared": {
+      "sha256": "b3938ca33ef40a606f1c62db07330d3dda5b4385c4b61f4b557b661a8c8f8140",
+      "size": 2442
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/G3.json"
+  },
+  {
+    "actual": {
+      "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+      "size": 4665
+    },
+    "declared": {
+      "sha256": "9fbf82db20411b23ef2ad8637c9dce376d68c39eb371cbc24feb960eb09a061a",
+      "size": 4664
+    },
+    "disposition": "Pre-M2 historical revision discrepancy; preserve both original inventory and current original bytes. No repaired inventory or inferred actor.",
+    "in_memory_minus_one_LF_matches": true,
+    "kind": "internal retained-original declaration",
+    "matches": false,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md"
+  },
+  {
+    "actual": {
+      "sha256": "59dad30e7af04d2a8cbde9986dc6942ca250f461398e9512b74de465f64f13e1",
+      "size": 5992
+    },
+    "declared": {
+      "sha256": "59dad30e7af04d2a8cbde9986dc6942ca250f461398e9512b74de465f64f13e1",
+      "size": 5992
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/ac-map.json"
+  },
+  {
+    "actual": {
+      "sha256": "5537516e93aaf77f1f559ffdd2cdcd206eabd660969178483bddd2d3b05bd4f5",
+      "size": 1835
+    },
+    "declared": {
+      "sha256": "5537516e93aaf77f1f559ffdd2cdcd206eabd660969178483bddd2d3b05bd4f5",
+      "size": 1835
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/admission.json"
+  },
+  {
+    "actual": {
+      "sha256": "e4cad79efa3209bbd7566b3630822208bb7d601246ec0ed5572f893f91ae0be3",
+      "size": 2590
+    },
+    "declared": {
+      "sha256": "e4cad79efa3209bbd7566b3630822208bb7d601246ec0ed5572f893f91ae0be3",
+      "size": 2590
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/resume-admission.json"
+  },
+  {
+    "actual": {
+      "sha256": "01efd9d251d234981b8889e9f23483c4eacdb35895b062afcbfba622c043062c",
+      "size": 869
+    },
+    "declared": {
+      "sha256": "01efd9d251d234981b8889e9f23483c4eacdb35895b062afcbfba622c043062c",
+      "size": 869
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/resume-host.json"
+  },
+  {
+    "actual": {
+      "sha256": "3e13753d13a45a818e5eda70b4f1779ccf34c3ee96aef7088397663eba833a3d",
+      "size": 31217
+    },
+    "declared": {
+      "sha256": "3e13753d13a45a818e5eda70b4f1779ccf34c3ee96aef7088397663eba833a3d",
+      "size": 31217
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/review-manifest.json"
+  },
+  {
+    "actual": {
+      "sha256": "1f7de39a03b668f867159e02648125fb739b059e109d2624146a08b4c30249b3",
+      "size": 1230
+    },
+    "declared": {
+      "sha256": "1f7de39a03b668f867159e02648125fb739b059e109d2624146a08b4c30249b3",
+      "size": 1230
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/transport-notes.json"
+  },
+  {
+    "actual": {
+      "sha256": "7d364c9ed49c50cc9d0fb7d16c0a16def749e7525efc4591c593791ae7449066",
+      "size": 9826
+    },
+    "declared": {
+      "sha256": "7d364c9ed49c50cc9d0fb7d16c0a16def749e7525efc4591c593791ae7449066",
+      "size": 9826
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/verification.json"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/plans/continuous-execution-runtime-pilot.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/current.md"
+  },
+  {
+    "actual": {
+      "sha256": "1393c168b0d04b6d957f59f2f42e50fca1771391cd398611b4282d70d56cf4e0",
+      "size": 680227
+    },
+    "declared": {
+      "sha256": "1393c168b0d04b6d957f59f2f42e50fca1771391cd398611b4282d70d56cf4e0",
+      "size": 680227
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json"
+  },
+  {
+    "actual": {
+      "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+      "size": 509
+    },
+    "declared": {
+      "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+      "size": 509
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json"
+  },
+  {
+    "actual": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "declared": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stderr.txt"
+  },
+  {
+    "actual": {
+      "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+      "size": 16589
+    },
+    "declared": {
+      "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+      "size": 16589
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt"
+  },
+  {
+    "actual": {
+      "sha256": "601b4e9bb9f945f22fee3b3d53804ddff262c6a569140a008b1064af80acdf5a",
+      "size": 510
+    },
+    "declared": {
+      "sha256": "601b4e9bb9f945f22fee3b3d53804ddff262c6a569140a008b1064af80acdf5a",
+      "size": 510
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json"
+  },
+  {
+    "actual": {
+      "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+      "size": 509
+    },
+    "declared": {
+      "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+      "size": 509
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json"
+  },
+  {
+    "actual": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "declared": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stderr.txt"
+  },
+  {
+    "actual": {
+      "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+      "size": 16589
+    },
+    "declared": {
+      "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+      "size": 16589
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt"
+  },
+  {
+    "actual": {
+      "sha256": "f97ffaf17bd542dcc5b43ba72630806b0e115a4a5ab2d19a115e3053f29598f5",
+      "size": 2741
+    },
+    "declared": {
+      "sha256": "f97ffaf17bd542dcc5b43ba72630806b0e115a4a5ab2d19a115e3053f29598f5",
+      "size": 2741
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json"
+  },
+  {
+    "actual": {
+      "sha256": "d492e133896737cbcf17ed7468e8b0fc94b5f4f6022b2da6e3467cdc3da3def5",
+      "size": 3411
+    },
+    "declared": {
+      "sha256": "d492e133896737cbcf17ed7468e8b0fc94b5f4f6022b2da6e3467cdc3da3def5",
+      "size": 3411
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json"
+  },
+  {
+    "actual": {
+      "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+      "size": 3830
+    },
+    "declared": {
+      "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+      "size": 3830
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json"
+  },
+  {
+    "actual": {
+      "sha256": "ab0e91367af8f3c2744975a0ccf305ffbdad0be34c93a92264342bf1ef8e6b5a",
+      "size": 2410
+    },
+    "declared": {
+      "sha256": "ab0e91367af8f3c2744975a0ccf305ffbdad0be34c93a92264342bf1ef8e6b5a",
+      "size": 2410
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json"
+  },
+  {
+    "actual": {
+      "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+      "size": 3830
+    },
+    "declared": {
+      "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+      "size": 3830
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json"
+  },
+  {
+    "actual": {
+      "sha256": "d77e01858d1fb541d037b957f14ae5023976a9a925f52cad34405186c850f37c",
+      "size": 7824
+    },
+    "declared": {
+      "sha256": "d77e01858d1fb541d037b957f14ae5023976a9a925f52cad34405186c850f37c",
+      "size": 7824
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa.py"
+  },
+  {
+    "actual": {
+      "sha256": "25ee06dedf0de942aa53d791c5b8b6246913ae09e73bbd9bbe7c927f90cc83a5",
+      "size": 4226
+    },
+    "declared": {
+      "sha256": "25ee06dedf0de942aa53d791c5b8b6246913ae09e73bbd9bbe7c927f90cc83a5",
+      "size": 4226
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md"
+  },
+  {
+    "actual": {
+      "sha256": "37163aaa568787c14b413eb0fd2ab255a2ab914e3f6b65503f5c294b0f0346dd",
+      "size": 459
+    },
+    "declared": {
+      "sha256": "37163aaa568787c14b413eb0fd2ab255a2ab914e3f6b65503f5c294b0f0346dd",
+      "size": 459
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/agent/current_stage.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/current.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/plans/continuous-execution-governance.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/plans/gov-ce-001-work-package-amendment.md"
+  },
+  {
+    "actual": {
+      "sha256": "a61b62436e00723186d31e57626edc3c9a7065f3c2285d71456ae1b3d2143e55",
+      "size": 4721
+    },
+    "declared": {
+      "sha256": "a61b62436e00723186d31e57626edc3c9a7065f3c2285d71456ae1b3d2143e55",
+      "size": 4721
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md"
+  },
+  {
+    "actual": {
+      "sha256": "e9027d903997c1620d60028a9833853d9604de5187a65b1c637531112f82c768",
+      "size": 463345
+    },
+    "declared": {
+      "sha256": "e9027d903997c1620d60028a9833853d9604de5187a65b1c637531112f82c768",
+      "size": 463345
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json"
+  },
+  {
+    "actual": {
+      "sha256": "fcad0d708d9f017e2755486185cb0f6404e86e40d328eb620a183c70f4eb3f5c",
+      "size": 223265
+    },
+    "declared": {
+      "sha256": "fcad0d708d9f017e2755486185cb0f6404e86e40d328eb620a183c70f4eb3f5c",
+      "size": 223265
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/current.before.bin"
+  },
+  {
+    "actual": {
+      "sha256": "c673370caabddbfc1265657a9423e1454a48290b03e1f5173f8c22620daa5981",
+      "size": 75
+    },
+    "declared": {
+      "sha256": "c673370caabddbfc1265657a9423e1454a48290b03e1f5173f8c22620daa5981",
+      "size": 75
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json"
+  },
+  {
+    "actual": {
+      "sha256": "e18372be82c02400acdb68752060ea40096457fc5f0c7180a0d1d9ced249bf1b",
+      "size": 15823
+    },
+    "declared": {
+      "sha256": "e18372be82c02400acdb68752060ea40096457fc5f0c7180a0d1d9ced249bf1b",
+      "size": 15823
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json"
+  },
+  {
+    "actual": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "declared": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.stderr.txt"
+  },
+  {
+    "actual": {
+      "sha256": "e0c8e6edd29a7f3d52e7f278a60efe685d9b1f41b226e43377c99b9797288da0",
+      "size": 8062
+    },
+    "declared": {
+      "sha256": "e0c8e6edd29a7f3d52e7f278a60efe685d9b1f41b226e43377c99b9797288da0",
+      "size": 8062
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-startup.txt"
+  },
+  {
+    "actual": {
+      "sha256": "b982267090c75dad2cf6e6596fdb70670224b3b83bfd366cdbeec42b08ee70df",
+      "size": 25260
+    },
+    "declared": {
+      "sha256": "b982267090c75dad2cf6e6596fdb70670224b3b83bfd366cdbeec42b08ee70df",
+      "size": 25260
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/plan.before.bin"
+  },
+  {
+    "actual": {
+      "sha256": "acd4879440f266b220ac74748edf5c1093d0891f6c4d93c162d837abfa72b734",
+      "size": 4143
+    },
+    "declared": {
+      "sha256": "acd4879440f266b220ac74748edf5c1093d0891f6c4d93c162d837abfa72b734",
+      "size": 4143
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json"
+  },
+  {
+    "actual": {
+      "sha256": "6b7ff1fff1978115c3577edf78329d5cd09c584e139f3fb018fe3d9ba7c5c773",
+      "size": 7639
+    },
+    "declared": {
+      "sha256": "6b7ff1fff1978115c3577edf78329d5cd09c584e139f3fb018fe3d9ba7c5c773",
+      "size": 7639
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.py"
+  },
+  {
+    "actual": {
+      "sha256": "858317d7e6748657643725e5c458fcdd2d16dd3a0ed501ee31c4ff16aea575d3",
+      "size": 6505
+    },
+    "declared": {
+      "sha256": "858317d7e6748657643725e5c458fcdd2d16dd3a0ed501ee31c4ff16aea575d3",
+      "size": 6505
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/scenarios.json"
+  },
+  {
+    "actual": {
+      "sha256": "9696700ae13fd08d06b263185bfd56e5aaa01f8ed1b4c171038bd5f9f9a84439",
+      "size": 8530
+    },
+    "declared": {
+      "sha256": "9696700ae13fd08d06b263185bfd56e5aaa01f8ed1b4c171038bd5f9f9a84439",
+      "size": 8530
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/stage.before.bin"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": ".agent/PLANS.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "AGENTS.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/agent/continuous_execution.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/agent/current_stage.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/agent/project_context.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/agent/review_contract.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/agent/review_loop.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/agent/task_execution_contract.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/agent/task_routing.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/current.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/plans/continuous-execution-governance.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/plans/execution-workflow.md"
+  },
+  {
+    "kind": "outward historical subject/snapshot declaration; not checked against current bytes",
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/plans/gov-ce-001-work-package-amendment.md"
+  },
+  {
+    "actual": {
+      "sha256": "220fe12ee936a07c958345e03d4c86e566d1e11349d6b8554070e173acfe0533",
+      "size": 6218
+    },
+    "declared": {
+      "sha256": "220fe12ee936a07c958345e03d4c86e566d1e11349d6b8554070e173acfe0533",
+      "size": 6218
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md"
+  },
+  {
+    "actual": {
+      "sha256": "6894b7bf791811864802c48fe7f577ab3b492db11f946bb3038adcb463af0ecd",
+      "size": 468503
+    },
+    "declared": {
+      "sha256": "6894b7bf791811864802c48fe7f577ab3b492db11f946bb3038adcb463af0ecd",
+      "size": 468503
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json"
+  },
+  {
+    "actual": {
+      "sha256": "b9dcc333b69598d99b259554b9e6a3da0d0e0adb56301451a798d90ed92f0447",
+      "size": 8522
+    },
+    "declared": {
+      "sha256": "b9dcc333b69598d99b259554b9e6a3da0d0e0adb56301451a798d90ed92f0447",
+      "size": 8522
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/01.bin"
+  },
+  {
+    "actual": {
+      "sha256": "f33eeb60ce587d956ac9b3e361c90afed9525d589cfeb3a07c01c22d6b820206",
+      "size": 22190
+    },
+    "declared": {
+      "sha256": "f33eeb60ce587d956ac9b3e361c90afed9525d589cfeb3a07c01c22d6b820206",
+      "size": 22190
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/02.bin"
+  },
+  {
+    "actual": {
+      "sha256": "da36212dd1d0980289e787a3cba3c9c1c0e11228536691856b6ca2b25033c6c5",
+      "size": 13105
+    },
+    "declared": {
+      "sha256": "da36212dd1d0980289e787a3cba3c9c1c0e11228536691856b6ca2b25033c6c5",
+      "size": 13105
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/03.bin"
+  },
+  {
+    "actual": {
+      "sha256": "25a4f745d4601dc1989182dc77b1aed7e864cb6a72a6722b261877e2cffbf4d4",
+      "size": 19652
+    },
+    "declared": {
+      "sha256": "25a4f745d4601dc1989182dc77b1aed7e864cb6a72a6722b261877e2cffbf4d4",
+      "size": 19652
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/04.bin"
+  },
+  {
+    "actual": {
+      "sha256": "585e7e0456ca391390ffd962653b9f4850893dff4adc31034b8bc200e59c4d81",
+      "size": 46846
+    },
+    "declared": {
+      "sha256": "585e7e0456ca391390ffd962653b9f4850893dff4adc31034b8bc200e59c4d81",
+      "size": 46846
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/05.bin"
+  },
+  {
+    "actual": {
+      "sha256": "46d7eae8f015771205b6693247efcb742bc870a7586d83799ff148152935801d",
+      "size": 14149
+    },
+    "declared": {
+      "sha256": "46d7eae8f015771205b6693247efcb742bc870a7586d83799ff148152935801d",
+      "size": 14149
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/06.bin"
+  },
+  {
+    "actual": {
+      "sha256": "390b42cc4204d86a6aaf85ced78a00715b6c1eba4a5e0aa2f90a5fad33199ec3",
+      "size": 11454
+    },
+    "declared": {
+      "sha256": "390b42cc4204d86a6aaf85ced78a00715b6c1eba4a5e0aa2f90a5fad33199ec3",
+      "size": 11454
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/07.bin"
+  },
+  {
+    "actual": {
+      "sha256": "c4ed6d5a49bce92aaf0710ffb027a4b6e5e402347015480433b73f98b6cd9425",
+      "size": 18696
+    },
+    "declared": {
+      "sha256": "c4ed6d5a49bce92aaf0710ffb027a4b6e5e402347015480433b73f98b6cd9425",
+      "size": 18696
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/08.bin"
+  },
+  {
+    "actual": {
+      "sha256": "81f01c30e15d572cb755dbf12b8b66cdc7e5687d6e6c7adcef612083f9f13dd7",
+      "size": 7632
+    },
+    "declared": {
+      "sha256": "81f01c30e15d572cb755dbf12b8b66cdc7e5687d6e6c7adcef612083f9f13dd7",
+      "size": 7632
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/09.bin"
+  },
+  {
+    "actual": {
+      "sha256": "ba262a24ab9fbd92eddf39fe641414f3acf989fa4ab07674119b1749b0989a17",
+      "size": 26470
+    },
+    "declared": {
+      "sha256": "ba262a24ab9fbd92eddf39fe641414f3acf989fa4ab07674119b1749b0989a17",
+      "size": 26470
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/10.bin"
+  },
+  {
+    "actual": {
+      "sha256": "4d403b27057d69d8d0988fc36b1fe0fc3e89fb272746d1cc64efbe2bef851b01",
+      "size": 27288
+    },
+    "declared": {
+      "sha256": "4d403b27057d69d8d0988fc36b1fe0fc3e89fb272746d1cc64efbe2bef851b01",
+      "size": 27288
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/11.bin"
+  },
+  {
+    "actual": {
+      "sha256": "c312d21271a62d8f9a7ea31ec1398ff2040f3e01a535b7892e4e5c358925f67b",
+      "size": 225910
+    },
+    "declared": {
+      "sha256": "c312d21271a62d8f9a7ea31ec1398ff2040f3e01a535b7892e4e5c358925f67b",
+      "size": 225910
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/12.bin"
+  },
+  {
+    "actual": {
+      "sha256": "ac60e3675c2bf6e21671d5e181fb0f030522fe311920c3f2c18288c625d08a15",
+      "size": 9409
+    },
+    "declared": {
+      "sha256": "ac60e3675c2bf6e21671d5e181fb0f030522fe311920c3f2c18288c625d08a15",
+      "size": 9409
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/13.bin"
+  },
+  {
+    "actual": {
+      "sha256": "3873d8e016ad8ffd426fe1c522017030557eacb6214e6e1481816d4f8732fd23",
+      "size": 59719
+    },
+    "declared": {
+      "sha256": "3873d8e016ad8ffd426fe1c522017030557eacb6214e6e1481816d4f8732fd23",
+      "size": 59719
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json"
+  },
+  {
+    "actual": {
+      "sha256": "cccc2fd0bc39244a44262e07542e85dce686bbd02e778ad2db069f01db0c3614",
+      "size": 4075
+    },
+    "declared": {
+      "sha256": "cccc2fd0bc39244a44262e07542e85dce686bbd02e778ad2db069f01db0c3614",
+      "size": 4075
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/finalize.py"
+  },
+  {
+    "actual": {
+      "sha256": "cadeb6b2abfa74ddbd3059a4f186cc413c5220ba3932594fb8413defeac684e4",
+      "size": 646
+    },
+    "declared": {
+      "sha256": "cadeb6b2abfa74ddbd3059a4f186cc413c5220ba3932594fb8413defeac684e4",
+      "size": 646
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json"
+  },
+  {
+    "actual": {
+      "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+      "size": 16211
+    },
+    "declared": {
+      "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+      "size": 16211
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json"
+  },
+  {
+    "actual": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "declared": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.stderr.txt"
+  },
+  {
+    "actual": {
+      "sha256": "c6e4d028d286f22118088fef7704d2a11956a1d2a2be621a54171ca82f658f6c",
+      "size": 650
+    },
+    "declared": {
+      "sha256": "c6e4d028d286f22118088fef7704d2a11956a1d2a2be621a54171ca82f658f6c",
+      "size": 650
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json"
+  },
+  {
+    "actual": {
+      "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+      "size": 16211
+    },
+    "declared": {
+      "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+      "size": 16211
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json"
+  },
+  {
+    "actual": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "declared": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.stderr.txt"
+  },
+  {
+    "actual": {
+      "sha256": "8f31531c597f8ff7d9bfd1a2990ae302843d3cd58f7874b4b37cb201e5067bbd",
+      "size": 12627
+    },
+    "declared": {
+      "sha256": "8f31531c597f8ff7d9bfd1a2990ae302843d3cd58f7874b4b37cb201e5067bbd",
+      "size": 12627
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/handoff.py"
+  },
+  {
+    "actual": {
+      "sha256": "1f37f2b7d0bce65e58c294430ccfe6523dce7839f767fdbc3ee00af5384e212c",
+      "size": 16819
+    },
+    "declared": {
+      "sha256": "1f37f2b7d0bce65e58c294430ccfe6523dce7839f767fdbc3ee00af5384e212c",
+      "size": 16819
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/integrate.py"
+  },
+  {
+    "actual": {
+      "sha256": "874b5da49b04b52202dc6d2566209de14125ec4e47054bff4f1622a388a11294",
+      "size": 7961
+    },
+    "declared": {
+      "sha256": "874b5da49b04b52202dc6d2566209de14125ec4e47054bff4f1622a388a11294",
+      "size": 7961
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json"
+  },
+  {
+    "actual": {
+      "sha256": "3b82e821ee9609e3ff01d90215b2cb3a08fb1999aadcc9b3974c9c475d98664a",
+      "size": 9988
+    },
+    "declared": {
+      "sha256": "3b82e821ee9609e3ff01d90215b2cb3a08fb1999aadcc9b3974c9c475d98664a",
+      "size": 9988
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.py"
+  },
+  {
+    "actual": {
+      "sha256": "ab2852bdca60643adf63095640491ed340010aa3debfc22f6a249c42f0320321",
+      "size": 8367
+    },
+    "declared": {
+      "sha256": "ab2852bdca60643adf63095640491ed340010aa3debfc22f6a249c42f0320321",
+      "size": 8367
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json"
+  },
+  {
+    "actual": {
+      "sha256": "1843e1633ec315d693d8e3f2eb072d0c3fc2f1f7a00ebd381b7525601d76112e",
+      "size": 1654
+    },
+    "declared": {
+      "sha256": "1843e1633ec315d693d8e3f2eb072d0c3fc2f1f7a00ebd381b7525601d76112e",
+      "size": 1654
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/run_governance.py"
+  },
+  {
+    "actual": {
+      "sha256": "428e431a2edcf78b96809c38be2cf7d798fc4d4318032aa060dfa667ed27e363",
+      "size": 14865
+    },
+    "declared": {
+      "sha256": "428e431a2edcf78b96809c38be2cf7d798fc4d4318032aa060dfa667ed27e363",
+      "size": 14865
+    },
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/baseline.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/current-handoff-addition.txt"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/exact-candidate/manifest.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/exact-candidate/preparation.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/execution-summary.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/git-preflight.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/00-byte-preflight.command.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/00-byte-preflight.stderr.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/00-byte-preflight.stdout.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.command.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stderr.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stderr.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/handoff-whitespace.stderr.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/handoff-whitespace.stdout.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/postfailure-preflight.command.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/postfailure-preflight.stderr.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/postfailure-preflight.stdout.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/prepare.command.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/prepare.stderr.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/prepare.stdout.bin"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/manifest.sha256"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/plan-handoff-addition.txt"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/postfailure-preflight.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preflight.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preserved/current.md"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preserved/plan.md"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md"
+  },
+  {
+    "kind": "internal retained-original declaration",
+    "matches": true,
+    "source": "COMMIT-A package.json",
+    "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/SHA256SUMS.txt"
+  }
+]

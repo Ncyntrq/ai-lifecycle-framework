@@ -1,0 +1,61 @@
+{
+  "budget": {
+    "additional_attempts_spent": 1,
+    "additional_granted": 2,
+    "additional_remaining": 1,
+    "old_corrections_spent": 2,
+    "old_recipe_attempts": [
+      1,
+      2,
+      3
+    ],
+    "remaining_scope": "Historical classification remediation only; not authority to retry/alter a materializer timeout"
+  },
+  "classification_remediation": {
+    "format": "Initial signature-layout FAIL preserved; layout-only correction PASS/0",
+    "link_namespace_ledger_items": 2860,
+    "lint": "PASS/0",
+    "live_links": "All checked; no prefix exemption, historical links resolved in hash-proven original namespace",
+    "proven_copies": 9,
+    "regression_tests": "11 PASS/0",
+    "selected_files": 1151,
+    "status": "PASS",
+    "strict_typing": "PASS/0, one source file"
+  },
+  "excluded": "No canonical staging/commit, M3, Gate5, DB, remote or publication",
+  "final_exact_gates": {
+    "governance": "NOT RUN: valid exact manifest prerequisite absent after fail-closed preparation",
+    "postflight": "NOT RUN: valid exact manifest prerequisite absent after fail-closed preparation",
+    "preflight": "NOT RUN: valid exact manifest prerequisite absent after fail-closed preparation",
+    "retention": "NOT RUN: valid exact manifest prerequisite absent after fail-closed preparation",
+    "whitespace_cached": "NOT RUN: valid exact manifest prerequisite absent after fail-closed preparation",
+    "whitespace_worktree": "NOT RUN: valid exact manifest prerequisite absent after fail-closed preparation"
+  },
+  "independent_review": "NOT PERFORMED",
+  "mandatory_stop": "Fail-closed materializer timeout; no implicit retry, timeout change, policy relaxation or partial-candidate repair",
+  "materializer": {
+    "errors": [
+      "Command '['git', '--no-pager', '-c', 'protocol.allow=never', '-c', 'core.fsmonitor=false', '-C', 'C:\\\\Users\\\\Nguyen\\\\.codex\\\\visualizations\\\\2026\\\\11\\\\05\\\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\\\git-recording-retention-m2\\\\reentry-01\\\\attempt-04\\\\exact\\\\repo', 'index-pack', '--stdin']' timed out after 30 seconds"
+    ],
+    "manifest_exists": false,
+    "native_exit": 2,
+    "preparation_report": {
+      "external_path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\reentry-01\\attempt-04\\exact\\preparation.json",
+      "sha256": "dedaa076c024a04cf7912c240dbc8cb331166f0608f6188cce42cfc85cfc436f"
+    },
+    "root_cause": "Index-pack exceeded the unchanged 30-second subprocess guard; underlying delay cause not established",
+    "status": "FAIL",
+    "stdout_sha256": "ce467f0d61228de133f045f53d8c25d617ea23f47cf47499a086fdc4cf08b4dc"
+  },
+  "native_archive": {
+    "path": "attempt-04-native.tar.gz",
+    "sha256": "0a3b9ade8c179959a541f28652a5c5a0f6a0fbe43e9f3b1220d34a0fa82db8d6",
+    "size": 451269
+  },
+  "next_safe_action": "Read-only bounded diagnosis of preparation timeout and its observed side effects. Any preparation/environment remedy or fresh-envelope retry requires separate exact authority; retain the failed seed/partial candidate and unchanged helper/timeout. Do not spend the classification-only remaining attempt on this new failure.",
+  "preserved_attempt": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\reentry-01\\attempt-04",
+  "ready_for_review": false,
+  "recipe_admission": "FAIL: materializer safety timeout, not a classification failure",
+  "security_hold": "ACTIVE",
+  "status": "BLOCKED"
+}

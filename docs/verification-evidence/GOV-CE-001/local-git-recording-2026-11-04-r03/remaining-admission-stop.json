@@ -1,0 +1,27 @@
+{
+  "result": "BLOCKED BEFORE REMAINING STAGING",
+  "path": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+  "sha256": "bda67515660e3cadeb0bc1af38cb5fec8512bd1e3f5f658bd11b5bc8acc24fa7",
+  "trailing_LF_bytes": 2,
+  "line": 319,
+  "command": [
+    "git",
+    "--no-pager",
+    "diff",
+    "--no-index",
+    "--check",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-color",
+    "--",
+    "nul",
+    "docs/plans/pub-v01-pre-gate-5-remediation-plan.md"
+  ],
+  "native_exit": 3,
+  "native_exit_interpretation": "no-index difference plus whitespace rejection; retained native exit is 3, not relabeled as a policy CLI exit",
+  "stdout": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md:319: new blank line at EOF.\n",
+  "stderr": "",
+  "governing_policy": ".agent/PLANS.md GOV-WS-001: live docs/plans always fail admission for their own whitespace findings; immutable-evidence exemptions do not apply.",
+  "authority_boundary": "Local recording plus explicitly pending DoR is authorized; editing accepted PLAN bytes is not. No trimming, normalization, record rebinding or evidence rewrite was performed.",
+  "remaining_policy_scope": "Full selected prerequisite candidate has not been staged or given an aggregate policy verdict. Raw retained-evidence diagnostics may require exact immutable proofs; none is normalized or predeclared eligible."
+}

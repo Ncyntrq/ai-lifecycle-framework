@@ -1,0 +1,423 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "links": [
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../../AGENTS.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../../.agent/PLANS.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../agent/task_execution_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../agent/continuous_execution.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "continuous-execution-governance.md#authorized-eof-fix-immutable-payload-admission-stop--2026-11-05-asiabangkok",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "immutable-evidence-whitespace.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../agent/review_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../reviews/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "evidence-provenance-remediation.md#specified-representation-and-implementation-sequence",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "evidence-package-qa-gap.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "wp-pub-01-evidence-provenance-remediation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "pub-v01-successor-candidate-plan.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "pub-v01-pre-gate-5-remediation-plan.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "publication-remediation-tasks.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "pub-v01-definition-of-ready.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "exact-candidate-isolation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../verification-evidence/git-recording-retention-plan-20261105/baseline.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../verification-evidence/git-recording-retention-plan-20261105/analysis.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/git-recording-evidence-retention.md",
+      "target": "../verification-evidence/git-recording-retention-plan-20261105/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/verification-evidence/git-recording-retention/README.md",
+      "target": "../../plans/git-recording-evidence-retention.md",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "../plans/execution-workflow.md",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "task_execution_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "review_loop.md",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "review_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "../reviews/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "../plans/pub-v01-successor-candidate-plan.md#milestones-and-governance-gates-future-work-not-authorized-now",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "../plans/pub-v01-definition-of-ready.md",
+      "exists": true
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "../plans/continuous-execution-governance.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../../AGENTS.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../../.agent/PLANS.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "execution-workflow.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../agent/task_execution_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../agent/review_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../agent/review_loop.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../reviews/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../agent/continuous_execution.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "execution-workflow.md#execution-loop-within-one-authorized-milestone",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../agent/task_execution_contract.md#definition-of-ready",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "publication-remediation-tasks.md#human-acceptance-pub-v01-rt1-remediation-accepted--2026-11-04-asiabangkok",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../verification-evidence/GOV-CE-001/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "git-recording-evidence-retention.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../verification-evidence/git-recording-retention-plan-20261105/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "../review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../agent/task_execution_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../../.agent/PLANS.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "publication-remediation-tasks.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "publication-remediation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "pub-v01-successor-candidate-plan.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "pub-v01-definition-of-ready.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "commit-a-a3-stat-cache-amendment.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../current.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/diagnosis.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/stat-cache-proof.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/typing-attempt2-result.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/typing-attempt2.stdout.bin",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/typing-proposal.patch",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/proposal.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/final-qa.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "target": "../verification-evidence/PUB-V01/pre-gate-5-remediation/preservation.json",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "../reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "pub-v01-definition-of-ready.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "publication-remediation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "evidence-package-qa-gap.md#human-acceptance-and-completion---2026-10-23-asiabangkok",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "../reviews/governance-GOV-EP-003/gov-ep-003-2026-10-23-r01.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "evidence-provenance-remediation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "immutable-evidence-whitespace.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "exact-candidate-isolation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "../../.agent/PLANS.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "../agent/task_execution_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "../agent/review_contract.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "../reviews/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "commit-a-a3-stat-cache-amendment.md",
+      "exists": true
+    },
+    {
+      "source": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "target": "pub-v01-definition-of-ready.md",
+      "exists": true
+    }
+  ],
+  "dependency_floor": 181,
+  "selected": 866,
+  "live_originals_selected": 28,
+  "retained_originals": 598,
+  "unselected_baseline": 1103,
+  "limits": "Active root document links/anchors checked; historical payload/record links resolve through unchanged archives or retention rather than recursive import",
+  "raw_index_pins": "External exact gate receipts retain identity; canonical index untouched"
+}

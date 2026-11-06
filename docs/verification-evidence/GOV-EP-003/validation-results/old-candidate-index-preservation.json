@@ -1,0 +1,6 @@
+{
+  "meaning": "Original candidate raw/logical indexes still match protected manifest; 442 selected bytes checked separately.",
+  "old_candidate_entries_sha256": "dcf6a61c48859685cf3cfd86ad59e6a38e2d150fdcfe152d25a9b845e3dd5c18",
+  "old_candidate_index_sha256": "65d2264bf6fb7688a7a5414aa961ea0839e5c444764f8e705cac8ac5362d5d4a",
+  "status": "PASS"
+}

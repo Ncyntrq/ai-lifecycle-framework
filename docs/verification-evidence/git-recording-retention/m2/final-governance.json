@@ -1,0 +1,14 @@
+{
+  "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-final-handoff-governance",
+  "bytecode_writes_disabled": true,
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+  "exit": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "a4674e74bf7d3fb95d1f60be9928969fdd51639bd19414166516f8cf5d652489"
+}

@@ -1,0 +1,67 @@
+{
+  "bytes_used": 3357,
+  "existing_contents": [
+    "admission/resource.json"
+  ],
+  "historical_pins": [
+    {
+      "path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\long-path-recovery-01\\checks\\cached.stdout.gz",
+      "sha256": "e3f29218efd6e4ec87080e26330205b0718c2ee590c9c9fbe9fd9b7683018e9b",
+      "size": 1590289
+    },
+    {
+      "path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\timeout-recovery-01\\exact\\manifest.json",
+      "sha256": "9cbd6b707649121256086107e2799f2b08c7cece559b1b4330595d5b29e7f901",
+      "size": 785648
+    },
+    {
+      "path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\reentry-01\\attempt-04\\inclusion-map.json",
+      "sha256": "4bd354102dc5cebf9a5fed5ac3246fce93eed679fb6a2045bce3dd7360bbfc78",
+      "size": 1425382
+    },
+    {
+      "path": "E:\\grr01-20261105\\attempt-04\\exact\\manifest.json",
+      "sha256": "b107c438b96a3786a195222c6886ae4c04fa71cc5140f82190f21ab3c1725ce4",
+      "size": 657318
+    }
+  ],
+  "implementation_attempts_spent": 0,
+  "implementation_attempts_started": 0,
+  "new_external_writes": 0,
+  "prior_receipt": {
+    "sha256": "c98ed4dd801c1aba307ea273228caa65da17411621c16134cca6809b0fea508d",
+    "size": 3357
+  },
+  "root": "E:\\m2s-20261105",
+  "runtime_pins": {
+    "C:\\Program Files\\Git\\cmd\\git.exe": {
+      "sha256": "3cbd024d9d11ef08bd6a0cb5a973613c50825b4952bc6006f3f4222f436091e5",
+      "size": 46480
+    },
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe": {
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+      "size": 104952
+    },
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\mypy.exe": {
+      "sha256": "0d19e34f3592b3b058888240befd9c93bbf7e905cadc44d1d33cb19c9b46e4e1",
+      "size": 47104
+    },
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\pytest.exe": {
+      "sha256": "484763a22fa318af62ab98433d7b1466b5dbc798301bbf0e6277daf1e9b06c51",
+      "size": 47104
+    },
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe": {
+      "sha256": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14",
+      "size": 274424
+    },
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\ruff.exe": {
+      "sha256": "7663ebf1a11dfdad737f95a0952d9e893eb88bf0ab6a24e3c4e48d4c8b8156eb",
+      "size": 26332672
+    },
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\pyvenv.cfg": {
+      "sha256": "4a9a9bb7887c8b7006df946b55c0406f74ca862b44316934dfb42e25e9e60fa3",
+      "size": 193
+    }
+  },
+  "status": "PASS: existing owned root reconciled read-only; renewed grant conditional on this admission"
+}

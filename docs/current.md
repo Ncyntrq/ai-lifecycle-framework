@@ -1,3 +1,456 @@
+<!-- m2-supplement-r5-consolidated-plan-20261106:start -->
+## M2-SUPPLEMENT R5 consolidated recovery proposal — 2026-11-06
+
+Planning READY_FOR_REVIEW. M2 remains BLOCKED at R5.
+[Decision](plans/m2-supplement-r5-consolidated-recovery.md),
+[audit](verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/audit-results.json),
+[delivery pins](verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/delivery-manifest.json).
+Fresh governance FAIL/1 has one named archive binding mismatch and five
+historical warnings. The older recording PASS below is historical.
+
+Proposed scope: one guarded final-LF restoration, four exact archive-backed
+targets including the 218-CRLF source, and five proven historical handoff
+blocks using the existing overlay mechanism. Planning QA verified the
+one-byte identity in memory and the exact stored representations. Independent
+Review of this packet and separate Human Adoption are next. R5 closure,
+CP-T and E1–E7 remain pending. Budget M2-SUPPLEMENT-NEW 0/2. No record or
+archive edits, support activation, external writes, staging/commit, M3 or
+publication. SECURITY HOLD ACTIVE.
+<!-- m2-supplement-r5-consolidated-plan-20261106:end -->
+
+<!-- m2-supplement-r5-review-recording-20261106:start -->
+## M2 R5 lossless decision: review recording PASS — 2026-11-06
+
+[Canonical Decision](plans/m2-supplement-r5-lossless-decision.md),
+[Review Record](reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md),
+[Snapshot Archive](review-snapshots/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.json).
+Independent Review completed and recorded under direct human authorization: PASS WITH NON-BLOCKING NOTES.
+Draft whitespace QA PASS, atomic snapshot capture PASS, post-recording full governance PASS/0 (53 valid bindings, exactly 5 historical warnings).
+13 lossless support payloads verified bit-for-bit (1,347,163 raw / 278,978 compressed bytes); 207 CRLF preserved.
+738 originals / 52,877,160 bytes, both G3 views, HEAD/index and all baseline files preserved.
+M2 remains BLOCKED at R5 pending Human Adoption of the decision, r5-support activation and surviving resource grant.
+Budget M2-SUPPLEMENT-NEW remains 0/2; old recovery effect spent 1/1.
+S1-S3/E1-E7 NOT RUN; no implementation, staging/commit, M3, Gate 5, DB, remote or publication.
+SECURITY HOLD ACTIVE.
+<!-- m2-supplement-r5-review-recording-20261106:end -->
+
+<!-- m2-supplement-r5-lossless-decision-20261106:start -->
+## M2 R5 lossless support decision: review gate — 2026-11-06
+
+[Minimum proposed decision](plans/m2-supplement-r5-lossless-decision.md),
+[planning evidence/handoff](verification-evidence/git-recording-retention/m2-supplement/r5-lossless-decision-20261106/HANDOFF.md).
+The user authorized a bounded decision if new scope is needed and renewed the
+same external grant after admission. Readmission PASS: original receipt only,
+3,357 bytes; runtime/historical pins and prior delivery intact. No external writes.
+
+Proposal: retain the source's exact 207 CRLF and finalized record/archive; use
+one new source gzip, twelve existing gzip companions and a fixed thirteen-entry
+logical retrieval map. Zero main references added/replaced; 109/41/68 and main
+738/9/56 counts unchanged. All selected physical bytes still face unchanged gates.
+Future gzip-first capture and in-record review-source preservation prevent new
+standalone raw dependencies. This extends representation/selection scope and
+requires independent review plus explicit human adoption before activation.
+
+Fresh governance PASS/0: 52 bindings, exactly five historical warnings. Planning
+QA results/pins live in the new packet. M2 remains BLOCKED at R5; no full consumer
+closure or independent verdict claimed. Budget M2-SUPPLEMENT-NEW started/spent
+0/2; old one-byte effect spent 1/1. S1-S3/E1-E7 NOT RUN; no support activation,
+staging/commit, M3, Gate 5, DB, remote or publication. SECURITY HOLD ACTIVE.
+<!-- m2-supplement-r5-lossless-decision-20261106:end -->
+
+<!-- m2-supplement-s0-recovery-r5-stop-20261106:start -->
+## M2-SUPPLEMENT S0: recovery and recording PASS; mandatory R5 stop — 2026-11-06
+
+The human adopted the exact reviewed S0 Decision and finite resource decision,
+granted one recovery effect and E:\m2s-20261105 (10 GiB / 72h), and chose B.
+[Canonical Decision](plans/m2-supplement-s0-exception-resource-admission.md),
+[execution handoff](verification-evidence/git-recording-retention/m2-supplement/recovery-01/HANDOFF.md),
+[exact R5 blocker](verification-evidence/git-recording-retention/m2-supplement/recovery-01/R5-stop.json).
+Earlier DRAFT/not-granted and binding-failure entries below are historical.
+
+R0-R3 PASS: exactly one EOF 0x0A removed under Windows exclusive protection,
+archive unchanged, durable preimage/intent/done retained. R3 PASS/0: 51 bindings,
+five historical warnings. Recording B finalized the actual independent planning
+review with a new v2 record/archive; post-check PASS/0: 52 bindings, five warnings.
+R4 cached and worktree both PASS/0: raw Git 0, no findings/errors.
+
+R5 resource admission PASS: exact fresh external root with admission/resource.json
+only (3,357 bytes observed). Consumer/selection closure BLOCKED: the new recording
+links to its verbatim independent source (207 CRLF lines), outside the fixed
+109/41 boundary and the Decision's two-stream representation. No additional
+lossless selection/retrieval treatment or closure-preserving exclusion is adopted.
+No normalization, checker change, 42nd reference or finalized record rewrite.
+The mandatory stop ends the external execution window early; retain its receipt.
+
+738 originals / 52,877,160 bytes, both G3 views, old packages/references and source
+HEAD/index/configs preserved. Recovery effect 1/1; M2-SUPPLEMENT-NEW remains 0/2.
+S1-S3 and E1-E7 NOT STARTED; CP-M NOT REACHED. Next: bounded reviewed/adopted
+representation/selection disposition and renewed surviving resource authority,
+then complete R5. No automatic planning, retry, staging/commit, M3, Gate 5, DB,
+remote or publication. SECURITY HOLD ACTIVE.
+<!-- m2-supplement-s0-recovery-r5-stop-20261106:end -->
+
+<!-- m2-supplement-s0-exception-plan-20261105:start -->
+## M2-SUPPLEMENT S0 exception/resource decision: planning — 2026-11-05
+
+[Canonical draft](plans/m2-supplement-s0-exception-resource-admission.md) and
+[planning evidence/handoff](verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/HANDOFF.md).
+PLAN/SPECIFY only: proposed one-record exception, explicit review/adoption and
+recording order, finite E:\m2s-20261105 resource grant (10 GiB / 72 hours), recovery
+and S0-S3 continuation gates. No decision is self-adopted. Independent Review,
+Human Acceptance and exact execution/resource grants remain pending. Operational
+S0 remains blocked; known predecessor binding failure is preserved. Budget 0/2;
+no record/archive/checker/policy edit, external root, S1-S3/E1-E7 or Git recording.
+SECURITY HOLD ACTIVE.
+<!-- m2-supplement-s0-exception-plan-20261105:end -->
+
+<!-- git-recording-m2-supplement-recovery-policy-stop-20261105:start -->
+## M2-SUPPLEMENT S0 recovery: policy stop — 2026-11-05
+
+**BLOCKED before recovery; no Review Record or archive changed.**
+[Evidence, exact pins and proposed external resource grant](verification-evidence/git-recording-retention/m2-supplement/s0-binding-recovery-policy-stop-20261105/HANDOFF.md).
+The current request is conditional on governance permitting the restoration;
+review-storage recovery explicitly prohibits rewriting records. The in-memory
+one-EOF-LF candidate passes official archive validation, but no exception is
+inferred. Full governance/whitespace were NOT RUN after this mandatory stop;
+prior governance FAIL/1 persists. Resource grant remains PENDING. Budget 0/2;
+no S1-S3/E1-E7, staging/commit, M3, Gate 5, DB, remote or publication.
+**SECURITY HOLD ACTIVE.**
+<!-- git-recording-m2-supplement-recovery-policy-stop-20261105:end -->
+
+<!-- git-recording-m2-supplement-s0-stop-20261105:start -->
+## M2-SUPPLEMENT S0: mandatory integrity stop — 2026-11-05 (Asia/Bangkok)
+
+**BLOCKED at S0; conditional implementation grant NOT ACTIVATED.**
+[Evidence and durable handoff](verification-evidence/git-recording-retention/m2-supplement/s0-admission-stop-20261105/HANDOFF.md).
+The completed startup governance checker returned FAIL/1: amendment r01
+`archive record binding mismatch` (live record 15,468 bytes, archive pin 15,467;
+one final LF explains the hash difference in memory). Both files are untouched.
+Human acceptance remains recorded below; its governance-PASS condition is unmet.
+
+738 originals / 52,877,160 bytes verified bit-for-bit; four existing packages,
+fifteen references, both G3 identities, source pins, HEAD and index preserved.
+Budget `M2-SUPPLEMENT-NEW`: started 0, spent 0/2; older budgets unchanged.
+S1-S3 and E1-E7 NOT RUN; no CP-M READY_FOR_REVIEW. Consumer closure and exact
+fresh external resource admission are incomplete. Next: separate bounded human
+disposition/remediation of the failed binding, governance PASS, then complete S0
+before S1. No automatic archive recapture, record trimming, checker change or
+unchanged retry. No staging/commit, M3, Gate 5, DB, remote or publication.
+**SECURITY HOLD ACTIVE.**
+<!-- git-recording-m2-supplement-s0-stop-20261105:end -->
+
+<!-- git-recording-m2-supplement-amendment-accepted-20261105:start -->
+## Human acceptance: M2 Lossless Supplement Amendment accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical amendment](plans/git-recording-m2-supplement-amendment.md),
+[Planning evidence packet](verification-evidence/git-recording-m2-supplement-plan-20261105/README.md),
+[Independent review record](reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json).
+
+**AMENDMENT ACCEPTED: M2 Lossless Supplement Amendment.**
+
+The human explicitly stated:
+> Tôi chấp thuận M2 Lossless Supplement Amendment theo Independent Review PASS vừa hoàn tất.
+> Canonical Plan: `docs/plans/git-recording-m2-supplement-amendment.md`
+> 1. Human Scope Acceptance: 5 bundles, 109 members, 41 references, 68 live members. Preservation contract: 738 originals, 9 packages, 56 references sau supplement. Giữ nguyên 629 originals, 4 packages và 15 references hiện hữu. G3 README có hai identity views: historical archive 4.664 bytes và live original 4.665 bytes. Bảo toàn nguyên trạng cả hai, không sửa archive hoặc manifest lịch sử.
+> 2. Remediation Budget: Tôi cấp budget mới `M2-SUPPLEMENT-NEW`, tối đa 2 attempts theo định nghĩa trong Amendment Plan. Không chuyển đổi, reset hoặc sử dụng lại các budget cũ.
+> 3. Review Recording và Acceptance: Ủy quyền ghi Review Record, Durable Snapshot và Human Acceptance chính thức theo repository governance. Xác minh đầy đủ integrity, review bindings và cập nhật durable handoff.
+> 4. Implementation Grant có điều kiện: Sau khi review recording, Human Acceptance và governance integrity đều PASS, tôi ủy quyền riêng cho Codex thực hiện toàn bộ M2-SUPPLEMENT S0–S3 theo Amendment Plan đã được chấp thuận. Bao gồm tooling, deterministic packaging, cài đặt đúng 41 references, kiểm thử và chạy tuần tự 7 exact gates. Áp dụng Continuous Execution P1–P6, không xin lệnh sau từng task nhỏ. Dừng tại CP-M READY_FOR_REVIEW hoặc mandatory gate. Không tự thực hiện implementation trong phiên Antigravity này. Nếu recording, admission hoặc integrity FAIL, không kích hoạt implementation grant.
+> Không staging/commit, M3, Gate 5, DB, remote hoặc publication.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the M2 Lossless Supplement Amendment:
+- Scope: Retention of 109 original artifacts across five bundles (3,936,030 bytes) and installation of 41 canonical reference substitutions (37 diagnostic references + 4 clean retrieval READMEs), retaining 68 live members unchanged — **ACCEPTED**.
+- Global preservation contract: 738 total originals (52,877,160 bytes), 9 deterministic packages, 56 references, and 682 unchanged live originals. Zero overlap with existing 629 originals; base 4 packages and 15 references preserved byte-exact — **ACCEPTED**.
+- G3 README two-identity disposition: Historical 4,664-byte archive/manifest view (`9fbf82db...`) and live 4,665-byte original view (`a10ac9af...`, exactly +1 trailing LF) preserved separately; no archive/manifest repair or text trimming — **ACCEPTED**.
+- Remediation retry budget: `M2-SUPPLEMENT-NEW` authorized with a cap of at most TWO attempts, spent 0. All older budgets remain segregated and frozen (initial 2 spent, 1 of 2 classification spent with 1 remaining classification-only, timeout 1/1 spent, long-path 1/1 spent) — **AUTHORIZED**.
+- Canonical amendment plan: [docs/plans/git-recording-m2-supplement-amendment.md](plans/git-recording-m2-supplement-amendment.md) — **ACCEPTED**.
+- Independent review: [git-recording-m2-supplement-amendment-2026-11-05-r01](reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md)
+  - Verdict: **PASS** (0 blocking findings; 3 non-blocking notes on longpaths adapter isolation, E4 checker duration, and deterministic package reproducibility).
+- Durable snapshot: [docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json](review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json).
+- Conditional implementation grant to Codex: Authorized specifically for Codex session to execute Work Package `M2-SUPPLEMENT` (ordered steps S0–S3) under Continuous Execution P1–P6 without per-task prompting, stopping at CP-M `READY_FOR_REVIEW` or mandatory gate.
+- Non-permissions: This Antigravity session does **NOT** execute implementation. No staging/commit, no M3 local Git recording, no Gate 5 runner execution, no canonical S1, no database access, no remote push or publication.
+- Next operational step: Codex session startup, reconstructing baseline/pins/budget ledger, and commencing S0 admission.
+- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
+<!-- git-recording-m2-supplement-amendment-accepted-20261105:end -->
+
+<!-- git-recording-retention-m2-reentry-01:start -->
+## M2 re-entry — bounded final admission remediation, 2026-11-05
+
+Human explicitly authorizes M2 re-entry: at most TWO additional remediation
+attempts, solely to correct historical preserved/current.md classification, then
+complete remaining final exact gates. Old two spent corrections/three failed
+recipes remain unchanged; no budget reset. Re-entry DoR/admission and preservation
+are recorded in [new evidence namespace](verification-evidence/git-recording-retention/m2/reentry-01/README.md).
+
+Startup governance PASS/0: 50 bindings, five existing warnings. All 73 partial
+subject pins, 629 originals, fifteen installed journal pairs and source Git
+identities match. Installed references are read-only; no reinstall or rollback.
+Impact: replace the old physical-path/prefix logic with exact proven original
+logical namespaces. Historical copies and metadata must match pre-M2 pins;
+all their real links remain audited in that original namespace. Unknown copied
+names remain live; corruption/missing proof fails closed. Existing integrity,
+whitespace, fixed inventories and archive gates remain unchanged.
+
+Re-entry is IN_PROGRESS. One shared M2 review boundary remains READY_FOR_REVIEW
+after final admission, six exact checks, preservation and evidence. Any mandatory
+gate or exhausted additional budget stops. No independent review/acceptance,
+canonical staging/commit, M3, Gate5, DB/S1/full runner, remote or publication.
+SECURITY HOLD ACTIVE.
+<!-- git-recording-retention-m2-reentry-01:end -->
+
+<!-- git-recording-retention-m2-20261105:start -->
+## M2 Canonical Evidence Migration — mandatory verification stop, 2026-11-05
+
+**M2 IMPLEMENTED; final selected-subject verification BLOCKED. Not READY_FOR_REVIEW,
+not independently reviewed or human accepted.** The current human M2 grant covers
+the accepted parent PLAN, GOV-CE amendment and M1 ACCEPTED with GOV-CE-001 P1–P6.
+[Durable M2 handoff and executed evidence](verification-evidence/git-recording-retention/m2/README.md).
+
+DoR/admission resolved all eight elements, child order, shared review subject,
+operation/resource boundaries and a two-correction budget per task before subject
+replacement. Startup governance PASS/0: 50 bindings, five existing warnings.
+All 149 immutable M1 reviewed tooling/package/metadata/reference subjects match.
+Exactly fifteen M1 prepared references were atomically installed with thirty
+intent/done receipts and immediate original/package/prepared/installed pin checks.
+All 629 originals / 48,941,130 bytes restore exactly; 614 other live originals,
+old records/archives, packages/provenance, HEAD and canonical index stay exact.
+No locked evidence, accepted helper/test, policy or original package was changed.
+
+Executed post-install retention, GOV-EP-001/003, governance (50 bindings), 564
+checksum relationships, 85 metadata edges and complete journals PASS. Ruff and
+strict helper/test typing PASS. Regressions: 217 PASS in sandbox, three synthetic
+link-creation FAILs retained, then those exact three PASS in a fresh narrowly
+escalated namespace; two native symlink privilege skips remain disclosed. The
+pre-existing GOV-EP-004 protected-document CLI limitation remains unchanged.
+
+Final selected-seed link audit failed before materialization. Its generic recipe
+first parsed quoted code as live links, then misread immutable recovery/preserved
+copies under their physical storage paths. Two bounded recipe corrections were
+spent; attempt-03 still flags historical COMMIT-A preserved/current.md. No exact
+candidate or seed index was created. Preserve all three failed recipes/directories.
+This is a recipe/consumer-classification blocker, not original-byte corruption.
+Final exact preflight, selected retention/governance, both whitespace modes and
+postflight are NOT RUN; canonical PASS cannot substitute for those required gates.
+
+Next safe action: separate bounded final-selection recipe remediation/re-entry
+with an explicit retry budget; classify all historical payload namespaces without
+waiving live consumer checks. Recheck journals/Git/original pins, prepare a fresh
+selected seed/candidate and complete AC5 before READY_FOR_REVIEW. Do not reinstall,
+restore over canonical paths, clean old attempts, normalize evidence or claim a
+new independent verdict. Shared review remains the whole M2 representation and
+identified final subject, followed by separate human acceptance and M3 authority.
+
+GOV-CE-001 and M1 retain their historical ACCEPTED scopes; Git recording pending.
+No M3, canonical staging/commit, branch/worktree change, DB/S1/full runner/Gate 5,
+remote or publication. SECURITY HOLD ACTIVE.
+<!-- git-recording-retention-m2-20261105:end -->
+
+<!-- bounded-m1-supplement-ready-20261105:start -->
+## Human acceptance: Milestone 1 (Tooling & Rehearsal) accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical retention plan](plans/git-recording-evidence-retention.md#bounded-m1-supplement-ready-20261105),
+[Supplement handoff](verification-evidence/git-recording-retention/gov-ce-supplement/README.md),
+[Independent review record](reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json).
+
+**MILESTONE 1 ACCEPTED: Retention Tooling, Lossless Packages, Rehearsal, and GOV-CE Supplement.**
+
+The human explicitly stated:
+> Tôi chấp thuận toàn bộ M1 theo Independent Review git-recording-retention-m1-2026-11-05-r01.
+> Ghi nhận Human Acceptance và cập nhật handoff theo repository governance.
+> Chưa M2/M3 hoặc Git recording.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms Milestone 1 of the Git Recording Evidence Retention PLAN:
+- Scope: Retention helper tooling (`scripts/check_git_recording_retention.py`, `tests/unit/test_git_recording_retention.py`), lossless preservation of all 629 original evidence artifacts (48,941,130 bytes) across four deterministic packages (`bundle-01.tar.gz`, `bundle-02.tar.gz`, `bundle-03.tar.gz`, `GOV-CE-001-originals.tar.gz`), 15 prepared references, 85 internal metadata edges, 736 active links, and complete working tree preservation — **ACCEPTED**.
+- Rehearsal verification: External attempt-04 rehearsal completed with policy exit 0 on cached whitespace gate (211 eligible RT1 findings under `Integrity.proof`, 0 ineligible, 0 errors). All 19,348 previously failing findings on five GOV-CE artifacts resolved losslessly — **ACCEPTED**.
+- Independent review: [git-recording-retention-m1-2026-11-05-r01](reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 3 non-blocking notes: `NOTE-M1-REV-01`, `NOTE-M1-REV-02`, `NOTE-M1-REV-03`).
+- Durable snapshot: [docs/review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json](review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms completion and adoption of Milestone 1 only. It grants **NO** Milestone 2 (canonical migration), Milestone 3 (local Git recording), staging/commit, Gate 5 runner execution, canonical S1, database access, remote push, or publication.
+- Next step: Separate explicit human grant for Milestone 2 (Exact canonical migration).
+- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
+<!-- bounded-m1-supplement-ready-20261105:end -->
+
+<!-- gov-ce-wp-integration-20261105:start -->
+## Human acceptance: GOV-CE-001 P1–P6 Integration accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical amendment ExecPlan](plans/gov-ce-001-work-package-amendment.md),
+[Active protocol](agent/continuous_execution.md),
+[Author QA evidence packet](verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md),
+[Independent review record](reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json).
+
+**INTEGRATION ACCEPTED: Work Package GOV-CE-001 P1–P6 Integration.**
+
+The human explicitly stated:
+> Tôi chấp thuận toàn bộ GOV-CE-001 P1–P6 Integration theo Independent Review vừa hoàn tất.
+> Ủy quyền ghi Review Record, Durable Snapshot và Human Acceptance theo đúng thứ tự repository governance.
+> Tự hoàn tất verification, handoff và dừng tại gate tiếp theo. Nếu integrity hoặc quyền hạn không đáp ứng, dừng và báo cáo.
+> Chưa runtime pilot, M2/M3, Git recording hoặc Gate 5. SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the completion and integration of GOV-CE-001 Work Package P1–P6:
+- Scope: Integration of P1–P5 into active protocol (`docs/agent/continuous_execution.md`), active operational reference alignment to v2, P6 adoption map, and offline verification packet — **ACCEPTED**.
+- Canonical ExecPlan: [docs/plans/gov-ce-001-work-package-amendment.md](plans/gov-ce-001-work-package-amendment.md) — **ACCEPTED**.
+- Independent review: [gov-ce-001-p1-p6-integration-2026-11-05-r01](reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 3 non-blocking notes: `NOTE-WP-INT-01`, `NOTE-WP-INT-02`, `NOTE-WP-INT-03`).
+- Durable snapshot: [docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json](review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms completion and adoption of the P1–P6 integration package only. It grants **NO** runtime pilot, Milestone 2 (canonical migration), Milestone 3 (local Git recording), staging/commit, Gate 5 runner execution, canonical S1, database access, remote push, or publication.
+- Next step: Explicit human decision and grant for next operation (e.g., Local Git recording of accepted governance work or next canonical roadmap task).
+- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
+<!-- gov-ce-wp-integration-20261105:end -->
+
+<!-- git-recording-retention-m1-20261105:start -->
+## Git Recording Evidence Retention M1 — 2026-11-05 (Asia/Bangkok)
+
+[Canonical PLAN / current M1 disposition](plans/git-recording-evidence-retention.md#m1-implemented-work-and-scope-blocker--2026-11-05-asiabangkok)
+and [M1 evidence handoff](verification-evidence/git-recording-retention/m1/handoff.md).
+
+M1 tooling, three packages, nine prepared references and lossless restore are
+IMPLEMENTED; full selected-subject verification is **BLOCKED**, not VERIFIED or
+successfully READY_FOR_REVIEW. All 598 original artifacts / 564 checksum edges
+validate, and all 43,666,353 bytes restore exactly. Scoped regressions: 219 PASS,
+two actual-symlink privilege skips; real junction/hardlink tests PASS outside
+sandbox. Governance and strict scoped static checks PASS.
+
+Full cached rehearsal policy finds 19,348 ineligible findings in five unchanged
+GOV-CE-001 evidence artifacts outside the approved 598-member/nine-path scope.
+No original payload, locked record/archive, whitespace policy or canonical entry
+point is edited. A required FAIL prevents M1 closure; worktree PASS cannot override
+it. The blocker handoff identifies exact paths/pins and separately retained
+GOV-EP-004 historical protected-document drift. Failed attempts remain intact.
+
+Next: bounded authoritative dependency/representation disposition and applicable
+PLAN/review/human gates, before another affected rehearsal. No automatic scope
+extension, M2 migration or M3 Git recording. SECURITY HOLD ACTIVE; no Gate 5,
+canonical S1, DB, push or publication.
+<!-- git-recording-retention-m1-20261105:end -->
+
+<!-- git-recording-retention-plan-20261105:start -->
+## Human acceptance: lossless retention / canonical representation PLAN accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical PLAN](plans/git-recording-evidence-retention.md),
+[planning inventory / QA](verification-evidence/git-recording-retention-plan-20261105/README.md),
+[Independent review record](reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json).
+
+**PLAN ACCEPTED: Git Recording Evidence Retention.**
+
+The human explicitly stated:
+> Tôi chấp thuận PLAN Git Recording Evidence Retention theo Independent Review git-recording-retention-plan-2026-11-05-r01.
+> Ghi nhận Human Acceptance, cập nhật handoff và xác minh governance.
+> Chưa cấp quyền M1–M3, canonical migration hoặc Git recording.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the lossless retention and canonical representation plan:
+- Scope: Retention of 598 original artifacts in three bundles, nine labeled canonical reference substitutions, exact 181-path dependency floor, consumer compatibility, and recovery/journaling.
+- Canonical ExecPlan: [docs/plans/git-recording-evidence-retention.md](plans/git-recording-evidence-retention.md) — **ACCEPTED**.
+- Independent review: [git-recording-retention-plan-2026-11-05-r01](reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 2 non-blocking notes).
+  - Note `NOTE-RET-01`: Rehearsal root isolation in Milestone 1 (`E:\grr01-20261105`).
+  - Note `NOTE-RET-02`: Governance integrity checker execution profile (~2.5–3 min on Windows with 44 archives and 78+ MB snapshot data).
+- Durable snapshot: [docs/review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json](review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms completion and adoption of the PLAN only. It grants **NO** implementation of Milestone 1 (tooling/rehearsal), Milestone 2 (canonical migration), Milestone 3 (local Git recording), Gate 5 runner execution, canonical S1, database access, remote push, or publication.
+- Next step: Separate explicit human grant for Milestone 1 implementation and rehearsal.
+- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
+<!-- git-recording-retention-plan-20261105:end -->
+
+<!-- gov-ce-001:start -->
+
+<a id="gov-ce-001"></a>
+## Human acceptance: GOV-CE-001 Continuous Execution Governance accepted — 2026-11-04 (Asia/Bangkok)
+
+[Canonical setup task / ExecPlan](plans/continuous-execution-governance.md),
+[Continuous execution protocol](agent/continuous_execution.md),
+[Independent review record](reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md),
+[Durable snapshot](review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json),
+and [self-check evidence](verification-evidence/GOV-CE-001/README.md).
+
+**GOV-CE-001 Continuous Execution Governance ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp thuận GOV-CE-001 theo Independent Review gov-ce-001-2026-11-04-r01.
+> Ghi nhận Human Acceptance và cập nhật governance.
+> Chưa Git recording, Gate 5 hoặc publication.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the Repo-native Continuous Execution Governance setup:
+- Scope: Standalone Continuous Execution Governance integrating Phase/Milestone Continuous Execution, Impact & Conflict Analysis, Independent Review, Human Gates and Durable Handoff into repository governance — **ACCEPTED**.
+- Canonical ExecPlan: [docs/plans/continuous-execution-governance.md](plans/continuous-execution-governance.md) — **ACCEPTED**.
+- Independent review: [gov-ce-001-2026-11-04-r01](reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 2 non-blocking notes).
+  - Note `NOTE-CE-01`: Automatic runtime discovery unproven; explicit AGENTS bootstrap documented.
+  - Note `NOTE-CE-02`: Historical publication summary navigation clarified; RT1 candidate qualification acknowledged while PUB-V01 remains BLOCKED on DB/runner permissions.
+- Durable snapshot: [docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json](review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json).
+- Non-permissions: This acceptance confirms completion and adoption of GOV-CE-001 governance only. It grants **NO** Git recording (staging/commit), Gate 5 runner execution, canonical S1, database access, remote push, or publication.
+- Next step: Human decision on next task selection and explicit Git recording grant if staging/commit of accepted changes is desired.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+### Local Git recording attempt — 2026-11-04 (Asia/Bangkok)
+
+The human now authorizes Local Git Recording of ACCEPTED GOV-CE-001 only;
+earlier no-Git-grant statements above describe acceptance-time authority.
+**STOPPED BEFORE STAGING / COMMIT:** isolated content fails scoped link QA on
+four references to uncommitted, out-of-scope PUB-V01/RT1 sources. No publication
+contents were imported and no accepted protocol links were rewritten.
+See [canonical attempt handoff](plans/continuous-execution-governance.md#local-git-recording-grant-and-blocked-attempt--2026-11-04-asiabangkok)
+and [preflight/isolation/postflight evidence](verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/README.md).
+GOV-CE-001 stays ACCEPTED; Git recording is unexecuted pending separate dependency
+authority/order resolution. SECURITY HOLD ACTIVE; no push, Gate 5 or publication.
+All other work and the index remain protected.
+
+
+### Expanded local Git recording attempt — 2026-11-04 (Asia/Bangkok)
+
+The human extends local Git authority to reviewed and accepted PUB-V01/RT1
+prerequisites, then GOV-CE-001; all outside work remains protected. This supersedes
+the first attempt's missing grant for accepted publication scopes only.
+**STOPPED BEFORE STAGING / COMMIT:** the accepted successor PLAN and GOV-CE-001
+still depend on the uncommitted DoR preparation, whose review/acceptance is pending
+and absent from all 34 current v2 subject bindings. The five relevant historical
+review/archive bindings pass exact integrity checks; they do not accept DoR.
+See [canonical expanded-grant handoff](plans/continuous-execution-governance.md#expanded-local-git-grant-and-dependency-admission-stop--2026-11-04-asiabangkok)
+and [dependency/postflight evidence](verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/README.md).
+Next: resolve exact DoR approval evidence/gates or separate recording authority for
+that pending historical preparation. No automatic review, acceptance or retry.
+GOV-CE-001 remains ACCEPTED; SECURITY HOLD ACTIVE; no push, Gate 5 or publication.
+
+
+### DoR recorded pending; remaining Git chain stopped — 2026-11-04 (Asia/Bangkok)
+
+The human grants the explicit DoR preparation/pending recording exception, then
+previously authorized prerequisite/PUB-V01/RT1/GOV-CE-001 continuation. DoR alone
+is now committed at `d5f1df91570438b9b79e654d3ddabf8ff8c2637f`; exact unchanged bytes,
+review/acceptance still pending. Both whitespace policy modes and precommit
+preservation PASS; only one file is in the commit.
+**Remaining chain STOPPED BEFORE STAGING:** accepted Pre-Gate 5 PLAN has an
+ineligible blank EOF line at 319. Git recording does not authorize editing these
+accepted bytes. No normalization or review rebinding was performed.
+See [canonical continuation handoff](plans/continuous-execution-governance.md#dor-pending-state-recording-and-remaining-whitespace-stop--2026-11-04-asiabangkok)
+and [commit/admission/postflight evidence](verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/README.md).
+Next: bounded EOF-correction authority and applicable QA/content-review assessment,
+then remaining admission. GOV-CE-001 stays ACCEPTED with Git recording pending.
+SECURITY HOLD ACTIVE; no push, Gate 5 or publication. All other work preserved.
+
+
+### EOF corrected; reviewed payload blocks recording — 2026-11-05 (Asia/Bangkok)
+
+Authorized Pre-Gate 5 PLAN fix removed exactly one final LF byte; all preceding
+bytes and semantic contents remain intact. No new commit or staging.
+**Remaining chain STOPPED:** scoped admission finds 13 ineligible trailing-space
+findings in required `typing-proposal.patch`, whose bytes still match the locked
+review/archive pin. No patch, record or archive edit; no policy exemption.
+See [canonical admission handoff](plans/continuous-execution-governance.md#authorized-eof-fix-immutable-payload-admission-stop--2026-11-05-asiabangkok)
+and [correction/binding/postflight evidence](verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md).
+Next: separately bounded lossless retention/reference representation and applicable
+review/acceptance/canonical integration authority. Existing successor acceptance
+does not authorize automatic canonical evidence migration. DoR stays committed
+preparation/pending; GOV-CE-001 stays ACCEPTED with recording pending.
+SECURITY HOLD ACTIVE; no push, Gate 5 or publication. Other work preserved.
+
+<!-- gov-ce-001:end -->
+
 # Current project state
 
 ## PUB-D01 and PUB-004 Local Git Recording -- 2026-10-29 (Asia/Bangkok)

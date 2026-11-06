@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "exit": 0,
+  "status": "PASS",
+  "snapshots": 44,
+  "warnings": 5,
+  "stdout_sha256": "d2cbe723f6c26adb33599f8d3f4d72b360af699400ac690a8b3eccfa26adcff3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "canonical post-handoff integrity; not cached candidate admission"
+}

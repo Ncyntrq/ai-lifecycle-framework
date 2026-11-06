@@ -1,0 +1,54 @@
+{
+  "budget": {
+    "classification": "old two spent plus one of two additional spent; one classification-only remains unchanged",
+    "long_path_granted": 1,
+    "long_path_remaining": 0,
+    "long_path_spent": 1,
+    "timeout": "1/1 spent unchanged"
+  },
+  "cached": {
+    "eligible": 406,
+    "errors": [],
+    "ineligible": 26715,
+    "ineligible_paths": 37,
+    "integrity": "PASS",
+    "policy_exit": 1,
+    "raw_exit": 2,
+    "status": "FAIL"
+  },
+  "candidate_raw_index": "a3bd859accf4f20ddfc255fb1e278852e53157feb806f4498e709745d92c09af",
+  "canonical_raw_index": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+  "checks": {
+    "cached": 1,
+    "postflight": 0,
+    "preflight": 0
+  },
+  "diagnosis": "17 .gitattributes lookup paths in prior stderr; examples 271-287 absolute characters. core.longpaths unset. Raw-only -c core.longpaths=true enables access to the same proven absent attributes without changing whitespace semantics. Gate effective config/inventory guards unchanged; ambient system conversion settings remain excluded.",
+  "earlier_same_manifest_checks": "Preparation, retention/extraction (629 originals) and governance (50 bindings) PASS retained as bound prior receipts. Fresh preflight/postflight PASS/0 in this recovery.",
+  "excluded": "No staging/commit, M3, Gate5, DB/S1/full runner, global/system config, repo move, remote/publication",
+  "finding_ledger": "finding-summary.json",
+  "git_version": "2.52.0.windows.1",
+  "independent_review_human_acceptance": "PENDING; not performed",
+  "mandatory_stop": "Genuine ineligible whitespace evidence findings under unchanged policy; no normalization, omission, review rebind or waiver. Cached ERROR/2 historical record remains unchanged; new FAIL/1 is a distinct executed result.",
+  "manifest_sha256": "9cbd6b707649121256086107e2799f2b08c7cece559b1b4330595d5b29e7f901",
+  "native_archive": {
+    "path": "native-execution.tar.gz",
+    "sha256": "a49a3b4f1d15018b5d17554a8fde092701bb4b7b663ec1c784f1e577bbcf75fc",
+    "size": 1738553
+  },
+  "next_safe_action": "Separate bounded diagnosis/dependency and scope disposition for the 37 ineligible artifact paths; any lossless retention/reference scope amendment, migration or retry requires its own applicable review/acceptance/authority. Do not modify historical evidence under this exhausted long-path grant.",
+  "operation": "M2 invocation-scoped long-path recovery",
+  "ready_for_review": false,
+  "scope_limit": "This adapter/receipts and later canonical handoffs are outside the frozen 1151-file subject, separately identified; future selection needs successor admission",
+  "security_hold": "ACTIVE",
+  "semantics_evidence": {
+    "actual_argv": "cached-invocation.json inside native archive",
+    "adapter_tests": "6 PASS",
+    "all_221_attribute_paths_remain_checked": true,
+    "persistent_config_and_on_disk_helpers": "UNCHANGED; no write config command; invocation adapter restored",
+    "raw_stderr_bytes": 0,
+    "raw_stdout_byte_identical_to_prior_error": true
+  },
+  "status": "BLOCKED",
+  "worktree": "NOT RUN: cached gate not PASS; mandatory stop respected"
+}

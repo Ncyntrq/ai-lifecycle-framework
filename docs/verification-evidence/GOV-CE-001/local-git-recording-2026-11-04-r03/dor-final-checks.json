@@ -1,0 +1,22 @@
+{
+  "selected_bytes_exact": true,
+  "pre_existing_files_preserved": 1873,
+  "gates": [
+    {
+      "mode": "cached",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_exit": 0,
+      "findings": 0,
+      "errors": []
+    },
+    {
+      "mode": "worktree",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_exit": 0,
+      "findings": 0,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/check_wp_pub_evidence_package.py",
+    "--manifest",
+    "docs/verification-evidence/GOV-EP-004/provenance.json"
+  ],
+  "exit": 1,
+  "stdout_sha256": "caf2f8e0aaafe946fc222be6c090475afc736500b4be2bfaa79ed02754757622",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

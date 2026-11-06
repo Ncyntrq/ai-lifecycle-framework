@@ -1,0 +1,26 @@
+[
+  {
+    "envelope": "E:/pv01-20261029",
+    "observed_raw_sha256": "6422ac0fd15117c5e6d0c45285a99790ed69c3a8f4f602186b72a28f89fe22d3",
+    "manifest_raw_pin": "78ae037babf0200c31a94b08d021f44bc47682c70390a893715a0fa354416ba0",
+    "in_memory_zero_stat_sha256": "78ae037babf0200c31a94b08d021f44bc47682c70390a893715a0fa354416ba0",
+    "pin_match": true,
+    "entries": 1806,
+    "changed_stat_entries": 1806,
+    "preserved_fields": "header, modes, OIDs, paths, flags, padding, all extension bytes",
+    "changed_fields": "ctime/mtime, dev/ino, uid/gid/size and trailing index checksum only",
+    "claim": "Content-level stat-only reconstruction against independent pin; no causal attribution, on-disk restore or exact preflight PASS."
+  },
+  {
+    "envelope": "E:/pvs01-20261029",
+    "observed_raw_sha256": "3ac523cbf35251a3d240f09933a66b29c4874787aa938cfd4efa13cf3fec28c6",
+    "manifest_raw_pin": "7363a382392b495b895873758df32c837ec17217b1e9d11fbcd395f60c30d6d2",
+    "in_memory_zero_stat_sha256": "7363a382392b495b895873758df32c837ec17217b1e9d11fbcd395f60c30d6d2",
+    "pin_match": true,
+    "entries": 1830,
+    "changed_stat_entries": 1830,
+    "preserved_fields": "header, modes, OIDs, paths, flags, padding, all extension bytes",
+    "changed_fields": "ctime/mtime, dev/ino, uid/gid/size and trailing index checksum only",
+    "claim": "Content-level stat-only reconstruction against independent pin; no causal attribution, on-disk restore or exact preflight PASS."
+  }
+]

@@ -1,5 +1,52 @@
 # Current stage — convenience pointer
 
+<!-- gov-ce-runtime-pilot-spec-20261105:start -->
+## Human acceptance: GOV-CE-001 Runtime Pilot SPEC accepted — 2026-11-05 (Asia/Bangkok)
+
+DERIVED NAVIGATION: [canonical SPEC](../plans/continuous-execution-runtime-pilot.md)
+is ACCEPTED under independent review [gov-ce-001-runtime-pilot-spec-2026-11-05-r01](../reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md)
+(PASS WITH NON-BLOCKING NOTES) and human acceptance. Scope: synthetic C0–C7 package, DoR,
+budgets, fresh-session interruption at G2, and G0–G3 gate map. Runtime workspace creation
+and execution G0 remain unauthorized pending separate grant. No Git recording, M2/M3,
+Gate 5, DB or publication. SECURITY HOLD ACTIVE.
+<!-- gov-ce-runtime-pilot-spec-20261105:end -->
+
+<!-- gov-ce-wp-integration-20261105:start -->
+## Human acceptance: GOV-CE-001 P1–P6 Integration accepted — 2026-11-05 (Asia/Bangkok)
+
+DERIVED NAVIGATION: [canonical amendment plan](../plans/gov-ce-001-work-package-amendment.md)
+and [active protocol](continuous_execution.md) are ACCEPTED under independent review
+[gov-ce-001-p1-p6-integration-2026-11-05-r01](../reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md)
+(PASS WITH NON-BLOCKING NOTES) and human acceptance. Scope: full integration of P1–P5
+into repository continuous execution protocol, active operational reference alignment to schema v2,
+P6 canonical adoption sequence, and offline verification packet.
+Accepted setup/amendment and retention M1 remain ACCEPTED. Next operation: explicit human
+decision on next task selection and Git recording grant. No runtime pilot, M2/M3, canonical
+migration, Git recording, Gate 5, S1/DB or publication. SECURITY HOLD ACTIVE.
+<!-- gov-ce-wp-integration-20261105:end -->
+
+<!-- gov-ce-wp-amendment-20261105:start -->
+## Human acceptance: GOV-CE-001 Work Package amendment accepted — 2026-11-05 (Asia/Bangkok)
+
+DERIVED NAVIGATION: [canonical amendment plan](../plans/gov-ce-001-work-package-amendment.md)
+is ACCEPTED under independent review [gov-ce-001-work-package-amendment-2026-11-05-r01](../reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md)
+(PASS WITH NON-BLOCKING NOTES) and human acceptance. Scope: package admission,
+continuous work/failures/dependencies, valid shared review checkpoints, short-prompt resume
+and orchestration limits (P1–P6). P1–P6 text is inactive pending a separate integration grant.
+Accepted GOV-CE-001 setup and retention M1 remain ACCEPTED. No M2/M3, canonical
+migration, Git recording, Gate 5, S1/DB or publication. SECURITY HOLD ACTIVE.
+<!-- gov-ce-wp-amendment-20261105:end -->
+
+
+<!-- gov-ce-001:start -->
+## Continuous execution setup pointer — 2026-11-04
+
+DERIVED / NON-AUTHORITATIVE: [GOV-CE-001 canonical plan](../plans/continuous-execution-governance.md) is ACCEPTED under independent review [gov-ce-001-2026-11-04-r01](../reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md) and human acceptance; see [protocol](continuous_execution.md) and [latest handoff](../current.md#gov-ce-001). Setup complete; no Git recording, Gate 5 or publication authorized; SECURITY HOLD ACTIVE; no publication authorized.
+
+Publication navigation correction: the older publication summary below is historical where it lists materialization/runtime qualification as unresolved. The [canonical RT1 acceptance dated 2026-11-04](../plans/publication-remediation-tasks.md#human-acceptance-pub-v01-rt1-remediation-accepted--2026-11-04-asiabangkok) records those candidate prerequisites satisfied, while PUB-V01 remains BLOCKED on exact DB/full-runner/canonical S1 authority. Do not use the older summary as current permission or re-execute remediation. Product source binding and product status remain unchanged.
+<!-- gov-ce-001:end -->
+
+
 **DERIVED / NON-AUTHORITATIVE. The canonical taskboard and accepted project
 authorities always win.** Navigation reconciled 2026-10-29 under accepted
 PUB-004. Verify canonical evidence before resuming; this pointer
@@ -12,8 +59,8 @@ retains its immutable FAIL. The [publication taskboard](../plans/publication-rem
 owns current selection and gates. PUB-001, PUB-002, PUB-003, PUB-D01, and PUB-004 are DONE for their
 recorded scopes; AUD-02, AUD-03, AUD-04, and AUD-05 are closed. Consult the
 [current acceptance handoff](../current.md#pub-004-human-acceptance-and-completion----2026-10-29-asiabangkok)
-and [aud05-pub004-2026-10-29-r01](../reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md) for evidence. PUB-D02
-and PUB-V01 retain their independent gates. **SECURITY HOLD ACTIVE; no publication authorized.**
+and [aud05-pub004-2026-10-29-r01](../reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md) for evidence. PUB-D02 is DONE by the
+[private-retention decision](../plans/publication-remediation-tasks.md#pub-d02-human-decision-and-pub-v01-readiness----2026-10-29-asiabangkok); AUD-06 decision is resolved for that scope. PUB-V01 successor candidate PLAN and Milestone 2–3 implementation are ACCEPTED under [pub-v01-plan-2026-10-29-r01](../reviews/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.md) and [pub-v01-m2-m3-2026-10-30-r01](../reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md); Pre-Gate 5 Remediation PLAN is ACCEPTED under [pub-v01-pre-gate5-plan-2026-10-30-r01](../reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md); execution remains BLOCKED on pre-Gate 5 blockers (materialization grant, runtime qualification, DB grant, runner authority); no remediation, Git recording or Gate 5 execution authorized. **SECURITY HOLD ACTIVE; no publication authorized.**
 
 ## Product checkpoint
 

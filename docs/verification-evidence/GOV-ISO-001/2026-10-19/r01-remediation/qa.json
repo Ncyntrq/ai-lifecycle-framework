@@ -1,0 +1,8 @@
+{
+  "links_checked": 103,
+  "missing_links": [],
+  "new_text_whitespace": "PASS",
+  "no_staging_commit_publication": true,
+  "scoped_git_diff_check_exit": 0,
+  "status": "PASS"
+}

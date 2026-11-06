@@ -1,0 +1,344 @@
+{
+  "attempts": [
+    {
+      "cached_policy_exit": 1,
+      "cached_raw_exit": 2,
+      "canonical_entrypoints": "UNCHANGED",
+      "checks": {
+        "governance": 0,
+        "postflight": 0,
+        "preflight": 0,
+        "retention": 0,
+        "whitespace-cached": 1,
+        "whitespace-worktree": 0
+      },
+      "eligible": 211,
+      "failed_paths": [
+        "docs/verification-evidence/GOV-CE-001/baseline.json",
+        "docs/verification-evidence/GOV-CE-001/governance-final.log",
+        "docs/verification-evidence/GOV-CE-001/integration.patch",
+        "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json",
+        "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json"
+      ],
+      "ineligible": 19348,
+      "manifest": "E:\\grr01-20261105\\attempt-01\\exact\\manifest.json",
+      "manifest_sha256": "cce1a3538f599d323b74de329efe06e7fe1b8324035e65124af381e417358396",
+      "policy_errors": [],
+      "raw_index_sha256": "f87a7f141a8a51bbd9b340538374f3c85458477d1c8d1debf07b5b7becba07ed",
+      "selected_files": 866,
+      "status": "FAIL",
+      "tree": "40e1578924662378f2d269baa48296634fdceb7b"
+    },
+    {
+      "cached_policy_exit": 1,
+      "cached_raw_exit": 2,
+      "canonical_entrypoints": "UNCHANGED",
+      "checks": {
+        "governance": 0,
+        "postflight": 0,
+        "preflight": 0,
+        "retention": 0,
+        "whitespace-cached": 1,
+        "whitespace-worktree": 0
+      },
+      "eligible": 211,
+      "failed_paths": [
+        "docs/verification-evidence/GOV-CE-001/baseline.json",
+        "docs/verification-evidence/GOV-CE-001/governance-final.log",
+        "docs/verification-evidence/GOV-CE-001/integration.patch",
+        "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json",
+        "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json"
+      ],
+      "ineligible": 19348,
+      "manifest": "E:\\grr01-20261105\\attempt-02\\exact\\manifest.json",
+      "manifest_sha256": "f925c67cfc25dcc7631ebc8c4f6d02585a0fffdb2abb5f74b40473299c3a38a0",
+      "policy_errors": [],
+      "raw_index_sha256": "9b76c3867b6a6f5a1583390d7a4cef58234ca4fc5e8db85559545c8923b9c03f",
+      "selected_files": 881,
+      "status": "FAIL",
+      "tree": "4479660a3e8ecd7cace819b83e109e7e62ea24ba"
+    }
+  ],
+  "canonical_governance": {
+    "command": [
+      "python",
+      "-B",
+      "scripts/check_agent_state.py",
+      "--json"
+    ],
+    "exit": 0,
+    "scope": "canonical post-handoff integrity; not cached candidate admission",
+    "snapshots": 44,
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d2cbe723f6c26adb33599f8d3f4d72b360af699400ac690a8b3eccfa26adcff3",
+    "warnings": 5
+  },
+  "dependency_qa": {
+    "active_documents": 22,
+    "candidate_manifest_sha256": "f925c67cfc25dcc7631ebc8c4f6d02585a0fffdb2abb5f74b40473299c3a38a0",
+    "errors": [],
+    "local_targets": 713,
+    "native_originals_selected": 29,
+    "original_members": 598,
+    "scope": "explicit active documentation overlays and delivered-tooling equality; no acceptance/whitespace waiver",
+    "selected_files": 881,
+    "status": "PASS"
+  },
+  "excluded_operations": [
+    "M2 canonical migration",
+    "M3 staging/commit",
+    "Gate 5/full runner",
+    "canonical S1 typing",
+    "DB",
+    "remote/publication"
+  ],
+  "historical_fixed_validator": "GOV-EP-004 full frozen CLI retains pre-existing FAIL on protected docs/current.md; independent unchanged package/298 representations/346 checksum relationships PASS; no pins changed",
+  "implementation": "IMPLEMENTED tooling/retention/restore and complete rehearsal",
+  "milestone": "M1",
+  "native_evidence_package": {
+    "member_identities": {
+      "attempt-01/checks/governance.json": {
+        "sha256": "dcfd5348d962ec3be8b622a94ffe8aa292b4f000cf0d21a218f90c2ddca37905",
+        "size": 577
+      },
+      "attempt-01/checks/governance.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-01/checks/governance.stdout.gz": {
+        "sha256": "bb416fafa1eb6778ba6d21631d2132c42a1eccbe1968b0595e87ddfa96b371ac",
+        "size": 2718
+      },
+      "attempt-01/checks/materialize.json": {
+        "sha256": "fd9ab265f45bcdd89856e85aed3194a340d3c1dcae581d8aa9255a8731806149",
+        "size": 707
+      },
+      "attempt-01/checks/materialize.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-01/checks/materialize.stdout.gz": {
+        "sha256": "d54498293bc2cd04f5aab1e6a311187c1a16d9be56d7129806e9aad3e17d59bb",
+        "size": 151182
+      },
+      "attempt-01/checks/postflight-report.json": {
+        "sha256": "8e666e33d46612d20b744d80f4865f65f1045ff88b57d57d07066503674e5e26",
+        "size": 203448
+      },
+      "attempt-01/checks/postflight.json": {
+        "sha256": "f0df9e0e7cda698d3115b11c6411d84aca5a10394c35637f63f2c16d9ea761b9",
+        "size": 912
+      },
+      "attempt-01/checks/postflight.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-01/checks/postflight.stdout.gz": {
+        "sha256": "3e4db03fd7aa6e80f95c1b9a487cf6ef6b058fcee8127fa9a691dd01a5b8b5d7",
+        "size": 44024
+      },
+      "attempt-01/checks/preflight-report.json": {
+        "sha256": "d852d56bf4e4fe40f776308051a184860aa1bfbf784c7497986e07fcc343e60f",
+        "size": 203447
+      },
+      "attempt-01/checks/preflight.json": {
+        "sha256": "9a85c829d22fc0768515a9160974eb332114dae4c1206d78d8c76f8ebad3c270",
+        "size": 910
+      },
+      "attempt-01/checks/preflight.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-01/checks/preflight.stdout.gz": {
+        "sha256": "aa3f7481379f4ffdb56af87ccadea7c248773170bda2e60b427abdbc5c58849f",
+        "size": 44023
+      },
+      "attempt-01/checks/retention.json": {
+        "sha256": "7c14dce6d8f511a42044a6fe4b5e7f547b7a63965eb70fa90f3a8ef64b8d825e",
+        "size": 901
+      },
+      "attempt-01/checks/retention.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-01/checks/retention.stdout.gz": {
+        "sha256": "30958dd93676d78d26ebc25ce1710f53311f6b166c91851f82a4b23fd5d23362",
+        "size": 151
+      },
+      "attempt-01/checks/whitespace-cached.json": {
+        "sha256": "43d6c993cec64788874fb397d4f62b1b80e973e4065bf019992de96affab1370",
+        "size": 603
+      },
+      "attempt-01/checks/whitespace-cached.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-01/checks/whitespace-cached.stdout.gz": {
+        "sha256": "61d6f077c1f50877f5b940f1e0b72fe232da52dce28dfecd86acf575a46a6456",
+        "size": 929904
+      },
+      "attempt-01/checks/whitespace-worktree.json": {
+        "sha256": "94ce6e2ce4677fc973071fb0e5d3389ee2a4a6d0ca02d3c35b3baa8ba0e05dc6",
+        "size": 607
+      },
+      "attempt-01/checks/whitespace-worktree.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-01/checks/whitespace-worktree.stdout.gz": {
+        "sha256": "0d8688c8d94622a11321a8ccf55afa96815e7254711b8bf75b9a45deccc542c0",
+        "size": 54985
+      },
+      "attempt-01/exact/manifest.json": {
+        "sha256": "cce1a3538f599d323b74de329efe06e7fe1b8324035e65124af381e417358396",
+        "size": 593890
+      },
+      "attempt-01/exact/preparation.json": {
+        "sha256": "9c9cb62dbc47100e9a44bf221ee73216a55e86d9fe144c8e0b4a03fc2f725ce6",
+        "size": 549789
+      },
+      "attempt-01/inclusion-map.json": {
+        "sha256": "fa06212b5d96ef59485775ba00e611645a95a9da7f2382a330f84c64316d05b2",
+        "size": 844094
+      },
+      "attempt-01/result.json": {
+        "sha256": "3f15aae5a5fde7c4a7645a9cef4376fbcf10fd1a445007913ab7456350ef6a21",
+        "size": 524
+      },
+      "attempt-02/checks/governance.json": {
+        "sha256": "6734bbaf9164e40c2bc7a934b2f833b978a00b3b909218637edd7ec5f9ecc024",
+        "size": 577
+      },
+      "attempt-02/checks/governance.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-02/checks/governance.stdout.gz": {
+        "sha256": "bb416fafa1eb6778ba6d21631d2132c42a1eccbe1968b0595e87ddfa96b371ac",
+        "size": 2718
+      },
+      "attempt-02/checks/materialize.json": {
+        "sha256": "4cea9e4790b1f3439c353671e544e4fe823e50774b89d451caf0a55fc43ab3d5",
+        "size": 707
+      },
+      "attempt-02/checks/materialize.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-02/checks/materialize.stdout.gz": {
+        "sha256": "506de75c5efef4fe71fdf7733d628c6cd235e7f443d954742806c07d3a0e3b21",
+        "size": 153211
+      },
+      "attempt-02/checks/postflight-report.json": {
+        "sha256": "a90b7abdaa14084ce390359e311856a257b65263b842385f9df6ea53f3845cb2",
+        "size": 206532
+      },
+      "attempt-02/checks/postflight.json": {
+        "sha256": "684b5084416637d81c142a1677835dbb5cf556187474265d786eb3691edafd6f",
+        "size": 912
+      },
+      "attempt-02/checks/postflight.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-02/checks/postflight.stdout.gz": {
+        "sha256": "dd2cf43b782f6d4030d9c6d652571554a7af583428fe2b64c249eb7bbda3466e",
+        "size": 44537
+      },
+      "attempt-02/checks/preflight-report.json": {
+        "sha256": "822bc5d4e193d6d37d9e0bd41e0288d3cab41babd02e6bebdb3e811069d4356a",
+        "size": 206531
+      },
+      "attempt-02/checks/preflight.json": {
+        "sha256": "4ae78047f627faf0d12ab36419e8abe51c3e3024ff8e43e53c5c3d372819a80a",
+        "size": 910
+      },
+      "attempt-02/checks/preflight.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-02/checks/preflight.stdout.gz": {
+        "sha256": "ba393bfb95701ac6e59d1d3a7f27ec2b9d43782ea8d1e7c4cd58c11b3dcfbc80",
+        "size": 44536
+      },
+      "attempt-02/checks/retention.json": {
+        "sha256": "72b922ceeb65d72cf5435974f6efeb18f2e8d8f3d5a7a1f60379cc0d80bd65dc",
+        "size": 901
+      },
+      "attempt-02/checks/retention.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-02/checks/retention.stdout.gz": {
+        "sha256": "30958dd93676d78d26ebc25ce1710f53311f6b166c91851f82a4b23fd5d23362",
+        "size": 151
+      },
+      "attempt-02/checks/whitespace-cached.json": {
+        "sha256": "23a67f545c37cc42230f9010626428952edf4b910924b068c0af88f0745d0cfd",
+        "size": 603
+      },
+      "attempt-02/checks/whitespace-cached.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-02/checks/whitespace-cached.stdout.gz": {
+        "sha256": "6a77390e6623f034ebe17a9396625bdd64a541b0cfa31a32376a593bc15274cf",
+        "size": 930635
+      },
+      "attempt-02/checks/whitespace-worktree.json": {
+        "sha256": "ecd48c1c0a0d207d9c3871160a9249eb2574bbbad25c8ef916acdb7a473d75cf",
+        "size": 607
+      },
+      "attempt-02/checks/whitespace-worktree.stderr.gz": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "attempt-02/checks/whitespace-worktree.stdout.gz": {
+        "sha256": "9c68a17dbaab9818dc3b18097346a73a80164f864bd44100acdbe8b8b2bceb49",
+        "size": 55490
+      },
+      "attempt-02/exact/manifest.json": {
+        "sha256": "f925c67cfc25dcc7631ebc8c4f6d02585a0fffdb2abb5f74b40473299c3a38a0",
+        "size": 602677
+      },
+      "attempt-02/exact/preparation.json": {
+        "sha256": "0ef99f9fb9f5a61172feab7de678852e52bf4b6602a6ab619a49c5d8c7199c20",
+        "size": 558576
+      },
+      "attempt-02/inclusion-map.json": {
+        "sha256": "0f8c5d9efedcc507beaee41c98ac3094fae5b76db9402316b9f579a24ec298f3",
+        "size": 849408
+      },
+      "attempt-02/result.json": {
+        "sha256": "c873b049c2f12adcf4fd125fc265b1a853d98fa37a29e51679689efcd40ec168",
+        "size": 524
+      }
+    },
+    "members": 54,
+    "path": "docs/verification-evidence/git-recording-retention/m1/rehearsal-native-evidence.tar.gz",
+    "sha256": "8f356e53041ed63e41144e2f3ecc3eaa5f2daee33c251f907ca181ec760b0a06",
+    "size": 3415546
+  },
+  "next": "Authoritative bounded dependency/representation disposition and applicable PLAN/review/human gates; no automatic scope expansion",
+  "observed_at": "2026-11-04T19:16:08.723609+00:00",
+  "preservation": "PASS; 1900 originals reproducible, all original evidence/records/archives and HEAD/raw+logical index/cached diff preserved",
+  "ready_for_review": false,
+  "reason": "Required whole-subject cached whitespace policy fails on five unchanged GOV-CE-001 artifacts outside approved 598 originals/nine replacements; scope disposition/amendment needed",
+  "retention": {
+    "canonical_replacements": 0,
+    "checksum_relationships": 564,
+    "original_bytes": 43666353,
+    "originals": 598,
+    "prepared_references": 9,
+    "provenance_sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+    "restore": "PASS; every byte/hash matches pinned original"
+  },
+  "static_checks": "Ruff lint/format and strict scoped mypy PASS on 3 files",
+  "tests": {
+    "passed": 219,
+    "skip_reason": "Windows native symlink privilege unavailable; real junction/hardlink and simulated reparse/archive link coverage PASS",
+    "skipped": 2
+  },
+  "verification": "BLOCKED"
+}

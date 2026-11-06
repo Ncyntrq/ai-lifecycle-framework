@@ -1,0 +1,491 @@
+{
+  "artifacts": [
+    {
+      "path": "baseline.json.gz",
+      "raw_sha256": "b490b4e558c7dc38a1f0e399740e4d050ccdc58caad8e679ec5535b64943c4d8",
+      "raw_size": 36088,
+      "stored_sha256": "304ac6cfbf2226a7d78a26f1217cf44b46753a87cfa1350a781837aa2131a056"
+    },
+    {
+      "path": "cached-gate.json.gz",
+      "raw_sha256": "1bc0fe2c91483d257c95322de7b9617afd2a5ae81324bf41b40058d8341a5102",
+      "raw_size": 8710,
+      "stored_sha256": "e303958bbadbea73d83df5e112a3dba702f90f39be1d87adc8f4bd8958e2fa5a"
+    },
+    {
+      "path": "cached-gate.log.gz",
+      "raw_sha256": "6b277631c0086dc44ab4af58e93cbc47792b52c59c977f2efe3d30e231ec1ff5",
+      "raw_size": 156658,
+      "stored_sha256": "49e18cdbda60bf1f790ecac797a6ccdeddea37f2c02f03f1499edcc1849863aa"
+    },
+    {
+      "path": "crlf-suite.json.gz",
+      "raw_sha256": "8fa4af129a5af0add7bf2524dc14fd905f2ad007c87e8880c101fb105e2013d3",
+      "raw_size": 3220,
+      "stored_sha256": "38e0f1c4995cd5fb8d412bcddd48469f723d6f721b376651409bfc4d331dc8b2"
+    },
+    {
+      "path": "crlf-suite.log.gz",
+      "raw_sha256": "0265f9c3e7d89ff516e4c050a2a629572328556f7e6a31096ddbc65f8b4909b8",
+      "raw_size": 498,
+      "stored_sha256": "a23d847e208727f9f8374b2d962dbdcb85f82a557682b78ccb2f6a3cd2c34dc7"
+    },
+    {
+      "path": "final-cached-gate.json.gz",
+      "raw_sha256": "4522dc3586572d3f4c4ea596c9d04ff910589a6bfaa01314d0feaef9d5f94add",
+      "raw_size": 8712,
+      "stored_sha256": "b35e40cace360381664849cd51e4420d57d02c4e5931692481d8fb3011b4bb13"
+    },
+    {
+      "path": "final-cached-gate.log.gz",
+      "raw_sha256": "601bb1310e1ee1f3c10d2e347e94d623c6b0a01a1e84ca7b5f65bba2f77206ba",
+      "raw_size": 156748,
+      "stored_sha256": "9492a924b7b3928c438b78943f936067d73bcdf6435f894803c0313a292aaba0"
+    },
+    {
+      "path": "final-governance.json.gz",
+      "raw_sha256": "2606ea8e10906f85f45b7bfee53c3c7c4a4623dd5f8aa2cce6bd2e373ff34e9c",
+      "raw_size": 8666,
+      "stored_sha256": "9ed810372e1ca5b217bc68e6243d3f3761b06b6dd8420489ce82ce714880e950"
+    },
+    {
+      "path": "final-governance.log.gz",
+      "raw_sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+      "raw_size": 3190,
+      "stored_sha256": "27958dc4b5caecc6e51e6ccb1b9cb3ed3d2156596845bc428305d77a6dac6561"
+    },
+    {
+      "path": "final-ruff-check.json.gz",
+      "raw_sha256": "e5b7ddbba080a8e5c8ecd40e9786a500659a384f65914cd0e8e476c22e1d6b4e",
+      "raw_size": 8717,
+      "stored_sha256": "69fe4d904891af79109c19c3b695938995800fd4f9b3ffb5ce4bc838efcf59bf"
+    },
+    {
+      "path": "final-ruff-check.log.gz",
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "raw_size": 19,
+      "stored_sha256": "84931ab9ec9e1526cb7bec3ccb46f05bfc2bdd164d156ef72c5d02f319baf464"
+    },
+    {
+      "path": "final-ruff-format.json.gz",
+      "raw_sha256": "06c17682ad11760c8dd5f6e7504cc432d770296c74873094312f2f687753fe8c",
+      "raw_size": 8734,
+      "stored_sha256": "ec944ca1ed676985123e7da9377e86c60e92019cb803f5d2f59006b161b3cbc6"
+    },
+    {
+      "path": "final-ruff-format.log.gz",
+      "raw_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "raw_size": 27,
+      "stored_sha256": "6e503351e274b8640c78cd60a565e23c05c4d18e88503d238feb6c37c024f3bc"
+    },
+    {
+      "path": "final-targeted.json.gz",
+      "raw_sha256": "47f6a0adf4b96c53b33e0247d321f1ef1eaa6e4eb515d5792860329be3c607f8",
+      "raw_size": 8866,
+      "stored_sha256": "cf6d1bc1ca8ef4a9676871dd6c44098c0f95793f7a383f95297c8989440917ee"
+    },
+    {
+      "path": "final-targeted.log.gz",
+      "raw_sha256": "c276f4b52ad4f747a05230424a5dca6a3cb4f5afcbbe4865d01d9c6895449c54",
+      "raw_size": 129,
+      "stored_sha256": "23318d70ff923c8c44d32f4c04c798fe1a0371ff8c9ac7822406a6c04c63fd4a"
+    },
+    {
+      "path": "final-worktree-gate.json.gz",
+      "raw_sha256": "6039d2972d8f92d236499cc70e6d328edbcd8daee6df1a57c52fdfa091b6cf34",
+      "raw_size": 8714,
+      "stored_sha256": "8b0ab487e1acf232df22e43a7a83b9dab17fc35e054f35483b6b7996cbd35440"
+    },
+    {
+      "path": "final-worktree-gate.log.gz",
+      "raw_sha256": "1533eb2f9d9942861db2fedc4e9c35f2b2459b3d3a802624765380784cb5d906",
+      "raw_size": 76430,
+      "stored_sha256": "a5c6c4bd97191d84cbf49e9502fc4552aeef65e742ed9ac40bbe00c0e51798f8"
+    },
+    {
+      "path": "governance.json.gz",
+      "raw_sha256": "be0acae30b5984cf23306def57ee4d58b7f427b48fb8b3a2100700f6c892d1d8",
+      "raw_size": 8664,
+      "stored_sha256": "9a6a1aa6e23a2db7ed1cbe8f53cd40543c0c662f6ce19b2625b1b3794c07d7d5"
+    },
+    {
+      "path": "governance.log.gz",
+      "raw_sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+      "raw_size": 3190,
+      "stored_sha256": "27958dc4b5caecc6e51e6ccb1b9cb3ed3d2156596845bc428305d77a6dac6561"
+    },
+    {
+      "path": "matrix-repair.log.gz",
+      "raw_sha256": "25d130339c007616821ddd18728da8c3abb67abf70e68112ece11ca5a9cbb981",
+      "raw_size": 13690,
+      "stored_sha256": "f93cbb6604e200845091b97db09dd9ba2a7fbb9094992448653066f0aa7a89ab"
+    },
+    {
+      "path": "matrix-smoke.log.gz",
+      "raw_sha256": "0620fec59495c5db6f99d6e1c65328cacdd73785721d5838fa76aee6c25d0281",
+      "raw_size": 22999,
+      "stored_sha256": "9e41ac91e973cde9506c661b0d3d3464c691a79d766dd7bdc3cbafef18075374"
+    },
+    {
+      "path": "retain_evidence.py.gz",
+      "raw_sha256": "c2dbc751c2072d4d6fd4ddc494431552466b7a3671bf72a45d7d0cbe7efaabd3",
+      "raw_size": 6106,
+      "stored_sha256": "2255486e2743cfb689c46b33fb29bd95a13c2b2edbb4093e54635c1e2ab6a7eb"
+    },
+    {
+      "path": "ruff-check.json.gz",
+      "raw_sha256": "b8fe5f3c387e6fd1fdeee4d40a16d67553a80829bcb6cb76e376d2f8676eb403",
+      "raw_size": 8715,
+      "stored_sha256": "1fb238e8ea96cbf1048c525818aa6c08e46f7f9f5f18847df55a82c6d2ac19e0"
+    },
+    {
+      "path": "ruff-check.log.gz",
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "raw_size": 19,
+      "stored_sha256": "84931ab9ec9e1526cb7bec3ccb46f05bfc2bdd164d156ef72c5d02f319baf464"
+    },
+    {
+      "path": "ruff-format.json.gz",
+      "raw_sha256": "1c55d8fd12f033557a39eb5a7fcca5261f8dbf7a5075000668a5f1d8abd51796",
+      "raw_size": 8732,
+      "stored_sha256": "5da9d138ae21da6f3fec6cd9bb26ae8048972be5026990d61473252c0a7949c3"
+    },
+    {
+      "path": "ruff-format.log.gz",
+      "raw_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "raw_size": 27,
+      "stored_sha256": "6e503351e274b8640c78cd60a565e23c05c4d18e88503d238feb6c37c024f3bc"
+    },
+    {
+      "path": "run_checks.py.gz",
+      "raw_sha256": "c776f137147000dff469e40fc1fca628f1be10c9f9d20ff09df484587db280f9",
+      "raw_size": 2270,
+      "stored_sha256": "12ca798f89c7b417309b21a3a9609235a037301f6a9f73a5b7dacf8106028b53"
+    },
+    {
+      "path": "run_crlf.py.gz",
+      "raw_sha256": "edf5ca282f12c99262e924e29375704c1935806ba4388ea5b3a58627cef80f56",
+      "raw_size": 2299,
+      "stored_sha256": "0706bbd0f8e294aa928e908213234f868b6a88c55aca4801c2974ded0636a760"
+    },
+    {
+      "path": "run_final.py.gz",
+      "raw_sha256": "833d69bacc20c68d5c8ba0f8bc2593e686e7863f54011476ed0169cf93df2b1d",
+      "raw_size": 2032,
+      "stored_sha256": "df3ada194a390b43adbd8e968d9212a2c222f3bc65c155419b49240aafd25ec6"
+    },
+    {
+      "path": "run_post_handoff.py.gz",
+      "raw_sha256": "4f0d299ba01a959e0aa66369863986af5d768af01421314eced10d596336b5dc",
+      "raw_size": 1888,
+      "stored_sha256": "08066ef8baf601157891ddb38b2435f033c852045f663ad76d4f965dbe83003c"
+    },
+    {
+      "path": "runner-stat.log.gz",
+      "raw_sha256": "4c2f3047cce3ddf5b9b85535e8f0328f1785367eda7e3c363eae9b00a20fbf56",
+      "raw_size": 1032,
+      "stored_sha256": "1622b59ed2dd0755477f5789fcbfa1ce0feffbc99a0e79856f2f70db608efd07"
+    },
+    {
+      "path": "runtime.json.gz",
+      "raw_sha256": "e634468475e29e0f88df590244229574f20ae09415006ffee20641c114824c1d",
+      "raw_size": 406,
+      "stored_sha256": "614f12f771df25e7cb52812e70734fbeb4cb992dffddcec5634572e8524741c7"
+    },
+    {
+      "path": "smoke.log.gz",
+      "raw_sha256": "3b3872a2c2c262e336de7fbb74a685fc86ac34a7804e2ea728977ee0e732b045",
+      "raw_size": 127,
+      "stored_sha256": "61c34574132a060925bbdf913642da878280b367eecd61d13cbbc43ce2b587de"
+    },
+    {
+      "path": "stat-repair.log.gz",
+      "raw_sha256": "6e9cc60d9c80b216281c5d463127c7bffee22bcc4f1fb05d73328284d8890137",
+      "raw_size": 128,
+      "stored_sha256": "c32682dd092a4a1bd6348d6e4bbe44a4b0c320e01ca086dc612a68dc8b72642b"
+    },
+    {
+      "path": "targeted.json.gz",
+      "raw_sha256": "af620608ed3a2d615cbf60f135c54a6484e3a31f28c623bf0855addd092a3080",
+      "raw_size": 8865,
+      "stored_sha256": "23d192e0abe255dd067788b39207b4bab26172169c3342372b25ad917ea134b9"
+    },
+    {
+      "path": "targeted.log.gz",
+      "raw_sha256": "e851707661d78a3d2018504a4ee67c9eed42ba7cf35dd2abe9d7ebf1c9cc79a0",
+      "raw_size": 2590,
+      "stored_sha256": "81533fe792de71fe48b7a200af0fedff3e765e35c358d1e2792160511a846994"
+    },
+    {
+      "path": "worktree-gate.json.gz",
+      "raw_sha256": "2b068142a3a9a6c9198d795bdabc320c6eae8c69bd848526aa845291ccbd6977",
+      "raw_size": 8712,
+      "stored_sha256": "391da4d68a3ad023da233351159bd6ce4ce6d5fdb595d5e1daa8639ccaad8e67"
+    },
+    {
+      "path": "worktree-gate.log.gz",
+      "raw_sha256": "d0735593bc94a847206d30533b2e04bcd1b33103a46e67990b97cecc4d6405cc",
+      "raw_size": 76133,
+      "stored_sha256": "d93b3ecd49d947a8f3b7cc50c941f7d7d70da4c917a5218e3e73bbe4afeb0395"
+    }
+  ],
+  "blocked": [
+    "standard verify.ps1/full suite",
+    "canonical mypy",
+    "DB/Alembic",
+    "independent review",
+    "human acceptance"
+  ],
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/check_git_whitespace.py",
+        "--cached",
+        "--json"
+      ],
+      "completed_at": "2026-10-19T08:47:07.041467+00:00",
+      "exit_code": 0,
+      "findings": 58,
+      "inputs_unchanged": true,
+      "log": "cached-gate.log.gz",
+      "log_sha256": "6b277631c0086dc44ab4af58e93cbc47792b52c59c977f2efe3d30e231ec1ff5",
+      "manifest": "cached-gate.json.gz",
+      "name": "cached-gate",
+      "policy_exit": 0,
+      "raw_exit": 2,
+      "started_at": "2026-10-19T08:46:42.770809+00:00"
+    },
+    {
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_git_whitespace.py",
+        "-q",
+        "--tb=short"
+      ],
+      "completed_at": "2026-10-19T08:44:56.964005+00:00",
+      "exit_code": 0,
+      "log": "crlf-suite.log.gz",
+      "log_sha256": "0265f9c3e7d89ff516e4c050a2a629572328556f7e6a31096ddbc65f8b4909b8",
+      "manifest": "crlf-suite.json.gz",
+      "name": "crlf-suite",
+      "source_unchanged": true,
+      "started_at": "2026-10-19T08:35:02.772254+00:00",
+      "variant_unchanged": true
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/check_git_whitespace.py",
+        "--cached",
+        "--json"
+      ],
+      "completed_at": "2026-10-19T13:26:28.675889+00:00",
+      "exit_code": 0,
+      "findings": 58,
+      "inputs_unchanged": true,
+      "log": "final-cached-gate.log.gz",
+      "log_sha256": "601bb1310e1ee1f3c10d2e347e94d623c6b0a01a1e84ca7b5f65bba2f77206ba",
+      "manifest": "final-cached-gate.json.gz",
+      "name": "final-cached-gate",
+      "policy_exit": 0,
+      "raw_exit": 2,
+      "started_at": "2026-10-19T13:26:09.007121+00:00"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/check_agent_state.py"
+      ],
+      "completed_at": "2026-10-19T13:25:00.489667+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "log": "final-governance.log.gz",
+      "log_sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+      "manifest": "final-governance.json.gz",
+      "name": "final-governance",
+      "started_at": "2026-10-19T13:23:55.410647+00:00"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "check",
+        "scripts",
+        "tests/unit"
+      ],
+      "completed_at": "2026-10-19T13:21:25.658105+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "log": "final-ruff-check.log.gz",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "manifest": "final-ruff-check.json.gz",
+      "name": "final-ruff-check",
+      "started_at": "2026-10-19T13:21:23.009429+00:00"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "tests/unit"
+      ],
+      "completed_at": "2026-10-19T13:21:25.854092+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "log": "final-ruff-format.log.gz",
+      "log_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "manifest": "final-ruff-format.json.gz",
+      "name": "final-ruff-format",
+      "started_at": "2026-10-19T13:21:25.660117+00:00"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "pytest",
+        "tests/unit/test_exact_candidate.py",
+        "tests/unit/test_git_whitespace.py",
+        "-q",
+        "--tb=short",
+        "-k",
+        "exact_candidate or generic_58 or cached_stat or cli_and_modes"
+      ],
+      "completed_at": "2026-10-19T13:21:23.006889+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "log": "final-targeted.log.gz",
+      "log_sha256": "c276f4b52ad4f747a05230424a5dca6a3cb4f5afcbbe4865d01d9c6895449c54",
+      "manifest": "final-targeted.json.gz",
+      "name": "final-targeted",
+      "started_at": "2026-10-19T13:17:59.260190+00:00"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/check_git_whitespace.py",
+        "--worktree",
+        "--json"
+      ],
+      "completed_at": "2026-10-19T13:26:09.005119+00:00",
+      "exit_code": 0,
+      "findings": 0,
+      "inputs_unchanged": true,
+      "log": "final-worktree-gate.log.gz",
+      "log_sha256": "1533eb2f9d9942861db2fedc4e9c35f2b2459b3d3a802624765380784cb5d906",
+      "manifest": "final-worktree-gate.json.gz",
+      "name": "final-worktree-gate",
+      "policy_exit": 0,
+      "raw_exit": 0,
+      "started_at": "2026-10-19T13:25:00.491667+00:00"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/check_agent_state.py"
+      ],
+      "completed_at": "2026-10-19T08:45:30.423412+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "log": "governance.log.gz",
+      "log_sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+      "manifest": "governance.json.gz",
+      "name": "governance",
+      "started_at": "2026-10-19T08:44:24.108474+00:00"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "check",
+        "scripts",
+        "tests/unit"
+      ],
+      "completed_at": "2026-10-19T08:44:23.885843+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "log": "ruff-check.log.gz",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "manifest": "ruff-check.json.gz",
+      "name": "ruff-check",
+      "started_at": "2026-10-19T08:44:20.877230+00:00"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "tests/unit"
+      ],
+      "completed_at": "2026-10-19T08:44:24.106469+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "log": "ruff-format.log.gz",
+      "log_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "manifest": "ruff-format.json.gz",
+      "name": "ruff-format",
+      "started_at": "2026-10-19T08:44:23.887844+00:00"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "pytest",
+        "tests/unit/test_git_whitespace.py",
+        "tests/unit/test_agent_state.py",
+        "tests/unit/test_review_snapshot.py",
+        "tests/unit/test_exact_candidate.py",
+        "-q",
+        "--tb=short"
+      ],
+      "completed_at": "2026-10-19T08:44:20.874232+00:00",
+      "exit_code": 1,
+      "inputs_unchanged": true,
+      "log": "targeted.log.gz",
+      "log_sha256": "e851707661d78a3d2018504a4ee67c9eed42ba7cf35dd2abe9d7ebf1c9cc79a0",
+      "manifest": "targeted.json.gz",
+      "name": "targeted",
+      "started_at": "2026-10-19T08:30:13.221293+00:00"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/check_git_whitespace.py",
+        "--worktree",
+        "--json"
+      ],
+      "completed_at": "2026-10-19T08:46:42.768791+00:00",
+      "exit_code": 0,
+      "findings": 0,
+      "inputs_unchanged": true,
+      "log": "worktree-gate.log.gz",
+      "log_sha256": "d0735593bc94a847206d30533b2e04bcd1b33103a46e67990b97cecc4d6405cc",
+      "manifest": "worktree-gate.json.gz",
+      "name": "worktree-gate",
+      "policy_exit": 0,
+      "raw_exit": 0,
+      "started_at": "2026-10-19T08:45:30.425428+00:00"
+    }
+  ],
+  "kind": "targeted implementation evidence; not a final-candidate full run or approval"
+}

@@ -1,0 +1,45 @@
+{
+  "files": {
+    "README.md": {
+      "sha256": "d89537ec408eb2bcc172870e32d4ca93016fb8213bac1c1817957ae5403f580e",
+      "size": 9707
+    },
+    "SHA256SUMS.txt": {
+      "sha256": "51f15027cfc09a0334add0f49c8c0b8149bcd46cf0db41c682c6baa455d61f30",
+      "size": 794
+    },
+    "byte-audit.json": {
+      "sha256": "64c8fe8f7eca551d172a844285e871dd704eb271e2c83cf3d1316bc3d64e40f8",
+      "size": 269161
+    },
+    "cached-diagnostic-summary.json": {
+      "sha256": "2a9d16fbb19be9fe93bbe24a5082942ad475259c1a2d01b667c89827a2f8b613",
+      "size": 656
+    },
+    "candidate-manifest.txt.gz": {
+      "sha256": "62539145a13637924865f28ad60366bb8b7566bb3f40643782cc818f3743aa03",
+      "size": 1167
+    },
+    "fixture-diagnostic.json": {
+      "sha256": "380016e07df60492282c1543a6e0ff071094698c5feaf32279d90abed8ac09f2",
+      "size": 1275
+    },
+    "git-diagnostic-comparison.json": {
+      "sha256": "770c5e5e889286dd0ed65b01b29fa3c6205a3f3121caf213470e0a46120a66fb",
+      "size": 7116
+    },
+    "qa-results.json": {
+      "sha256": "5e45409376b802616edb2a31e8b8a57d71c89f6470ed3fb1159f589cbf87d48e",
+      "size": 3216
+    },
+    "tree-diff-check.txt.gz": {
+      "sha256": "8297752b4e51cff64ea5acc8b702620508d57579eaf25d83c663fe56cfdb9347",
+      "size": 2495
+    },
+    "verify.log.gz": {
+      "sha256": "dc097712b0c19f60d121f9b3b44cc63f431a327c97ea0c47c1ff7fa6809640c3",
+      "size": 3058
+    }
+  },
+  "status": "PASS"
+}

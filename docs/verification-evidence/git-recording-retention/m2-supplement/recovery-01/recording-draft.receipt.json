@@ -1,0 +1,58 @@
+{
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_git_whitespace.py",
+    "--worktree",
+    "--draft-record",
+    "docs/reviews/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.md",
+    "--json"
+  ],
+  "completed_at": "2026-11-05T17:09:03.500415+00:00",
+  "elapsed_seconds": 152.29699999999866,
+  "native_exit": 0,
+  "policy_exit": 0,
+  "report_keys": [
+    "candidate_mode",
+    "errors",
+    "exit_code",
+    "findings",
+    "fingerprints",
+    "policy",
+    "purpose",
+    "raw",
+    "schema_version",
+    "status"
+  ],
+  "scope": "canonical recovery check; neither exact candidate E gates nor full runner",
+  "started_at": "2026-11-05T17:06:31.201184+00:00",
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "stdout": {
+      "gzip": {
+        "sha256": "add49bdd46d519b2b9a29d9be81b576a48ba50a2df1c5bb53805c0da01c89d00",
+        "size": 100800
+      },
+      "raw": {
+        "sha256": "2f1c4b0274cdc7c2a7b81240ff1dcdf6852cf002c36d94f0f5725738b04899e7",
+        "size": 535963
+      }
+    }
+  },
+  "tool": {
+    "scripts/check_git_whitespace.py": {
+      "sha256": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+      "size": 40735
+    }
+  }
+}

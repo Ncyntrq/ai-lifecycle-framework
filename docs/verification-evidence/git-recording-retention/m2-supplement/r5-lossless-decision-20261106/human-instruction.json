@@ -1,0 +1,24 @@
+{
+  "thread": "01a1aca0-6dc4-7a01-8942-ad32fb77803e",
+  "turn": "01a1acdb-3001-71e3-a964-1118b325f88e",
+  "grant_start_utc": "2026-11-05T17:56:48.000Z",
+  "nominal_expiry_utc": "2026-11-08T17:56:48.000Z",
+  "source": {
+    "type": "userMessage",
+    "id": "01a1acdb-316a-7fe1-bab7-d5eecc04f164",
+    "content": [
+      {
+        "type": "text",
+        "text": "Ưu tiên hoàn tất M2 từ R5 theo durable handoff.\n\nXử lý 207 CRLF bằng phương án lossless, bảo đảm dependency closure và historical integrity. Tự thực hiện liên tục mọi phần đã được cấp quyền.\n\nTôi cấp lại external grant `E:\\m2s-20261105` (10 GiB/72h), đúng phạm vi đã duyệt, sau khi xác minh admission. Giữ budget M2-SUPPLEMENT-NEW 0/2.\n\nNếu cần phê duyệt phạm vi mới, chuẩn bị quyết định tối thiểu và dừng tại mandatory gate; không tự phê duyệt.\n\nKhi đủ quyền, hoàn tất S1–S3, E1–E7 và dừng tại CP-M READY_FOR_REVIEW.\n\nKhông bypass, staging/commit, M3 hay publication. SECURITY HOLD ACTIVE.\n"
+      }
+    ]
+  },
+  "authorization": "Re-admit existing exact root read-only; prepare minimum new-scope decision if necessary and stop for independent review/human adoption; S1-S3 remain conditional",
+  "external_cap_bytes": 10737418240,
+  "budget": {
+    "id": "M2-SUPPLEMENT-NEW",
+    "started": 0,
+    "spent": 0,
+    "maximum": 2
+  }
+}

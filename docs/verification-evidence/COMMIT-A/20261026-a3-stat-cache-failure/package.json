@@ -1,0 +1,188 @@
+{
+  "copied_on": "2026-10-26 Asia/Bangkok",
+  "files": [
+    {
+      "path": "baseline.json",
+      "sha256": "89aca39e8ecf5644495457296d4bee0c8cd8d7fc86a0dc8254158dd7a5462886",
+      "size": 480467
+    },
+    {
+      "path": "candidate-index-stat-diagnosis.json",
+      "sha256": "09ae4de0f90b3cd6068b359caff5a2e5de6d707bc04ca09917532379c4e43f7c",
+      "size": 46101
+    },
+    {
+      "path": "current-handoff-addition.txt",
+      "sha256": "b6fd1915c4ff7fa186435a72674c66987c192a992469c96e984c3b94e6e2ca86",
+      "size": 1516
+    },
+    {
+      "path": "exact-candidate/manifest.json",
+      "sha256": "cba2d3b4b26cefb5f93634e61e29d6e05ccac7130124f62805b17ba7c3f257a0",
+      "size": 141111
+    },
+    {
+      "path": "exact-candidate/preparation.json",
+      "sha256": "dcf12831065e96bb66d1b1311449bdae265f7f8ef52035e50a1cf04dfd7c2676",
+      "size": 112582
+    },
+    {
+      "path": "execution-summary.json",
+      "sha256": "132f285a2cd62103facbe064a59685debe38c5f15915bc5d2aa818da26fa8737",
+      "size": 1669
+    },
+    {
+      "path": "final-preservation.json",
+      "sha256": "42cb03bd5ede7be653e46f5ee41689cc63c6b7efa027f404f5a51c3a46eb745a",
+      "size": 495
+    },
+    {
+      "path": "git-preflight.json",
+      "sha256": "eb1e9535b2226ada1662754e43c93679ebfa16b51b875970f3b3c42d21d07f18",
+      "size": 413
+    },
+    {
+      "path": "logs/00-byte-preflight.command.json",
+      "sha256": "683c56ab2a264ac0df3e4d6acaccc548e3202b21086e73611902739af070b892",
+      "size": 1063
+    },
+    {
+      "path": "logs/00-byte-preflight.stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/00-byte-preflight.stdout.bin",
+      "sha256": "5f469e0e9008d6f9e8196903bd8d8da8eb95d14ad70994f779727f9f55865716",
+      "size": 42574
+    },
+    {
+      "path": "logs/01-governance.command.json",
+      "sha256": "de35ebcf2df29038edf9da30b42535b6ee2b76564d5d449e753bafbe58785d8a",
+      "size": 411
+    },
+    {
+      "path": "logs/01-governance.stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/01-governance.stdout.bin",
+      "sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+      "size": 3190
+    },
+    {
+      "path": "logs/02-whitespace-worktree.command.json",
+      "sha256": "84ed4ce622bb20bb04e5026ead47ca382de1357948287dcb7595f8f02029b2e0",
+      "size": 448
+    },
+    {
+      "path": "logs/02-whitespace-worktree.stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/02-whitespace-worktree.stdout.bin",
+      "sha256": "720fb716400d8b587e3583e2115ce450ee058cc4331d2eb98e3ced8059e5fcf0",
+      "size": 73291
+    },
+    {
+      "path": "logs/final-governance.tool-output.txt",
+      "sha256": "0f89d04b884a30fe3700f6e60a3c722803c473221db550388d4826dce2f241bb",
+      "size": 4808
+    },
+    {
+      "path": "logs/handoff-whitespace.stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/handoff-whitespace.stdout.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/postfailure-preflight.command.json",
+      "sha256": "0a309715f836beefbb09672558ca980021a72ec0535ec99b5aaef74b61108830",
+      "size": 793
+    },
+    {
+      "path": "logs/postfailure-preflight.stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/postfailure-preflight.stdout.bin",
+      "sha256": "d024e7d43b808ea15b68a1c84daf8a2cbc6f7a4b36f0b6a3217a8a61e0dfb4c3",
+      "size": 342
+    },
+    {
+      "path": "logs/prepare.command.json",
+      "sha256": "5a2dfd89ac995139ba917f42bcb3bc32d07091c5e6d3339af7833a8f1891f480",
+      "size": 422
+    },
+    {
+      "path": "logs/prepare.stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "logs/prepare.stdout.bin",
+      "sha256": "87e03379741ce3788286e40555e19e8053b126b26459eef8d8a90e61383c86a6",
+      "size": 115248
+    },
+    {
+      "path": "manifest.sha256",
+      "sha256": "4034e3048a491b190d1181b8537a33dd23f2fca93b4446180321c2be70162fc3",
+      "size": 66
+    },
+    {
+      "path": "plan-handoff-addition.txt",
+      "sha256": "e02501dcc42a9b848533f50028138fda0d8ca206b59bdc433281899940669d18",
+      "size": 2908
+    },
+    {
+      "path": "postfailure-preflight.json",
+      "sha256": "330ad9212efdbd5f8b4ef6b8432dc6917c203e9bedc52e64a3c6728850903a03",
+      "size": 330
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "2504e175fbfb0ed4fdb19362f1e10bd3c58f51e5c78dcff45cf33b1ab8795d5e",
+      "size": 41620
+    },
+    {
+      "path": "preservation-after-a3-fail.json",
+      "sha256": "0a0452b6bc69cb992971b53c4292e8b3cd015220623890c5db6127a2b8e3dffd",
+      "size": 4882
+    },
+    {
+      "path": "preserved/current.md",
+      "sha256": "ff508de475cf68b952efbeb5cc476ce28c91764f7c8229834708ab299f791d42",
+      "size": 124239
+    },
+    {
+      "path": "preserved/plan.md",
+      "sha256": "6c4a8f1ef0b9f23c3a5e73816c4db0d73ae704dc38605d11293046a5e001bc2e",
+      "size": 28083
+    },
+    {
+      "path": "README.md",
+      "sha256": "0cb9491b2016c3f6220adebd3956025fb09488c04030b3377d50671bbd6eedeb",
+      "size": 4025
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "sha256": "7aec39a2ee2b8c4f30a0f30cfb5a4bb1ccaeca0477f466561aa20d06523435cc",
+      "size": 3230
+    }
+  ],
+  "historical_verdict": "BLOCKED at A3; FAIL retained",
+  "kind": "byte-copy-of-retained-failed-execution-evidence",
+  "missing_original_raw_index_before": true,
+  "original_checksums_sha256": "7aec39a2ee2b8c4f30a0f30cfb5a4bb1ccaeca0477f466561aa20d06523435cc",
+  "reexecuted": false,
+  "schema_version": 1,
+  "source_envelope": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\10\\26\\01a177ba-0aa1-7af0-a0e2-7ca03a6fb38a\\COMMIT-A-20261026",
+  "source_repo_or_runtime_copied": false
+}

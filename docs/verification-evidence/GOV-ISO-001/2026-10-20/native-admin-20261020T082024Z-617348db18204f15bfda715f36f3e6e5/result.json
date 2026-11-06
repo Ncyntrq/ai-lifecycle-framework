@@ -1,0 +1,17 @@
+{
+  "scope": "exactly five native tests; no full verification or DB",
+  "selectors": [
+    "tests/unit/test_agent_state.py::test_symlink_escape",
+    "tests/unit/test_git_whitespace.py::test_worktree_symlink_and_directory_rejected",
+    "tests/unit/test_git_whitespace.py::test_actual_worktree_junction_rejected",
+    "tests/unit/test_review_snapshot.py::test_actual_archive_junction_rejected",
+    "tests/unit/test_review_snapshot.py::test_actual_archive_symlink_rejected"
+  ],
+  "preflight_exit": 0,
+  "pytest_exit": 0,
+  "postflight_exit": 0,
+  "five_native_pass": true,
+  "preservation_pass": true,
+  "test_case_count": 5,
+  "status": "PASS"
+}

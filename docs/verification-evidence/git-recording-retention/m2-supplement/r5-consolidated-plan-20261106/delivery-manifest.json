@@ -1,0 +1,31 @@
+{
+  "base_head": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "files": {
+    "docs/current.md": {
+      "sha256": "9e2f1d28ac26ac579d6cacc49ac11647d5fccea10d67aea4ead0fd7bddd2d93c",
+      "size": 259931
+    },
+    "docs/plans/m2-supplement-r5-consolidated-recovery.md": {
+      "sha256": "c9b20757ab343986f1ef9d6446248ceeacf8bd8f3ab56103622337d71a6d9f99",
+      "size": 17817
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/archive-projection.json": {
+      "sha256": "28f6137558e979796484bf872bae2442ad499fd14661c33c532fbbe8cdaaf815",
+      "size": 6094
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/audit-results.json": {
+      "sha256": "d323cbdfb681f5f5bf490f746caa6b1797eabba3ecdecea122b1dba6b9790220",
+      "size": 271616
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/audit.py": {
+      "sha256": "76f7ab7b5fe56276ea16b140c157fea2c44c8472a36ee9651dba9b5899a25683",
+      "size": 17407
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/final-qa.json": {
+      "sha256": "8a0469bd29607b7d554375d7eb9995cd24543d95c0f7ef00ab042d5903e9f547",
+      "size": 11611
+    }
+  },
+  "self_excluded": "docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/delivery-manifest.json",
+  "status": "Planning READY_FOR_REVIEW. M2 BLOCKED at R5. Independent Review and Human Adoption pending."
+}

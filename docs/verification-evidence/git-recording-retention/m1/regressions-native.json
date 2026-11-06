@@ -1,0 +1,23 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "pytest",
+    "tests/unit/test_git_recording_retention.py",
+    "tests/unit/test_evidence_package.py",
+    "tests/unit/test_ep002_evidence_package.py",
+    "tests/unit/test_wp_pub_evidence_package.py",
+    "-q",
+    "--tb=short",
+    "--basetemp",
+    "E:/grr01-20261105/pytest-regressions-01"
+  ],
+  "exit": 0,
+  "passed": 219,
+  "skipped": 2,
+  "duration_seconds": 27.22,
+  "provenance": "Observed exec/write_stdin output summary; not a reconstructed raw native transcript",
+  "limits": "actual filesystem symlink privilege unavailable; real junction/hardlink regressions PASS outside sandbox; simulated reparse and archive symlink/hardlink tests PASS",
+  "earlier_sandbox_result": "3 failed (Access denied creating scratch junction/hardlinks), 216 passed, 2 skipped; retained in third-regressions.*"
+}

@@ -1,0 +1,1669 @@
+[
+  {
+    "CRLF": 2335,
+    "LF": 2335,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m1/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 2335
+    },
+    "findings": 2335,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical copied COMMIT-A failure evidence",
+    "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md; no representation expansion",
+    "sha256": "09ae4de0f90b3cd6068b359caff5a2e5de6d707bc04ca09917532379c4e43f7c",
+    "size": 46101
+  },
+  {
+    "CRLF": 16,
+    "LF": 16,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m1/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 16
+    },
+    "findings": 16,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical copied COMMIT-A failure evidence",
+    "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md; no representation expansion",
+    "sha256": "42cb03bd5ede7be653e46f5ee41689cc63c6b7efa027f404f5a51c3a46eb745a",
+    "size": 495
+  },
+  {
+    "CRLF": 23,
+    "LF": 23,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m1/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 23
+    },
+    "findings": 23,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical copied COMMIT-A failure evidence",
+    "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md; no representation expansion",
+    "sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+    "size": 3190
+  },
+  {
+    "CRLF": 11,
+    "LF": 11,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m1/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 11
+    },
+    "findings": 11,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical copied COMMIT-A failure evidence",
+    "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md; no representation expansion",
+    "sha256": "84ed4ce622bb20bb04e5026ead47ca382de1357948287dcb7595f8f02029b2e0",
+    "size": 448
+  },
+  {
+    "CRLF": 1655,
+    "LF": 1655,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m1/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 1655
+    },
+    "findings": 1655,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical copied COMMIT-A failure evidence",
+    "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md; no representation expansion",
+    "sha256": "720fb716400d8b587e3583e2115ce450ee058cc4331d2eb98e3ced8059e5fcf0",
+    "size": 73291
+  },
+  {
+    "CRLF": 33,
+    "LF": 33,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m1/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 33
+    },
+    "findings": 33,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical copied COMMIT-A failure evidence",
+    "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md; no representation expansion",
+    "sha256": "0f89d04b884a30fe3700f6e60a3c722803c473221db550388d4826dce2f241bb",
+    "size": 4808
+  },
+  {
+    "CRLF": 12,
+    "LF": 12,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m1/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 12
+    },
+    "findings": 12,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "source": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "target": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical copied COMMIT-A failure evidence",
+    "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md; no representation expansion",
+    "sha256": "0a0452b6bc69cb992971b53c4292e8b3cd015220623890c5db6127a2b8e3dffd",
+    "size": 4882
+  },
+  {
+    "CRLF": 0,
+    "LF": 65,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/",
+    "causes": {
+      "extra EOF LF; type eligible, README category excluded": 1
+    },
+    "findings": 1,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/plans/continuous-execution-runtime-pilot.md",
+        "source": "docs/plans/continuous-execution-runtime-pilot.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/plans/continuous-execution-runtime-pilot.md",
+        "source": "docs/plans/continuous-execution-runtime-pilot.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md; no representation expansion",
+    "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+    "size": 4665
+  },
+  {
+    "CRLF": 43,
+    "LF": 43,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 43
+    },
+    "findings": 43,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md; no representation expansion",
+    "sha256": "8afb1e30f2ca377c4791fe3ca0db0384aa0134fa35007c477f92e41eed71a1fe",
+    "size": 1392
+  },
+  {
+    "CRLF": 2132,
+    "LF": 2132,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 2132
+    },
+    "findings": 2132,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json"
+      }
+    ],
+    "is_baseline_artifact": true,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "1393c168b0d04b6d957f59f2f42e50fca1771391cd398611b4282d70d56cf4e0",
+    "size": 680227
+  },
+  {
+    "CRLF": 14,
+    "LF": 14,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 14
+    },
+    "findings": 14,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+    "size": 509
+  },
+  {
+    "CRLF": 358,
+    "LF": 358,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 358
+    },
+    "findings": 358,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+    "size": 16589
+  },
+  {
+    "CRLF": 14,
+    "LF": 14,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 14
+    },
+    "findings": 14,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "601b4e9bb9f945f22fee3b3d53804ddff262c6a569140a008b1064af80acdf5a",
+    "size": 510
+  },
+  {
+    "CRLF": 14,
+    "LF": 14,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 14
+    },
+    "findings": 14,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+    "size": 509
+  },
+  {
+    "CRLF": 358,
+    "LF": 358,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 358
+    },
+    "findings": 358,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+    "size": 16589
+  },
+  {
+    "CRLF": 84,
+    "LF": 84,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 84
+    },
+    "findings": 84,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "cb2d1082806202ba5284707171bc13132018ab3d57de3bae510d370a48eba8e4",
+    "size": 4279
+  },
+  {
+    "CRLF": 94,
+    "LF": 94,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 94
+    },
+    "findings": 94,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "f97ffaf17bd542dcc5b43ba72630806b0e115a4a5ab2d19a115e3053f29598f5",
+    "size": 2741
+  },
+  {
+    "CRLF": 114,
+    "LF": 114,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 114
+    },
+    "findings": 114,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "d492e133896737cbcf17ed7468e8b0fc94b5f4f6022b2da6e3467cdc3da3def5",
+    "size": 3411
+  },
+  {
+    "CRLF": 118,
+    "LF": 118,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 118
+    },
+    "findings": 118,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+    "size": 3830
+  },
+  {
+    "CRLF": 92,
+    "LF": 92,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 92
+    },
+    "findings": 92,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "ab0e91367af8f3c2744975a0ccf305ffbdad0be34c93a92264342bf1ef8e6b5a",
+    "size": 2410
+  },
+  {
+    "CRLF": 118,
+    "LF": 118,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 118
+    },
+    "findings": 118,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+    "size": 3830
+  },
+  {
+    "CRLF": 19,
+    "LF": 19,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 19
+    },
+    "findings": 19,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md; no representation expansion",
+    "sha256": "37163aaa568787c14b413eb0fd2ab255a2ab914e3f6b65503f5c294b0f0346dd",
+    "size": 459
+  },
+  {
+    "CRLF": 8296,
+    "LF": 8296,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 8296
+    },
+    "findings": 8296,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json"
+      }
+    ],
+    "is_baseline_artifact": true,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md; no representation expansion",
+    "sha256": "e9027d903997c1620d60028a9833853d9604de5187a65b1c637531112f82c768",
+    "size": 463345
+  },
+  {
+    "CRLF": 1,
+    "LF": 1,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 1
+    },
+    "findings": 1,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md; no representation expansion",
+    "sha256": "c673370caabddbfc1265657a9423e1454a48290b03e1f5173f8c22620daa5981",
+    "size": 75
+  },
+  {
+    "CRLF": 344,
+    "LF": 344,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 344
+    },
+    "findings": 344,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md; no representation expansion",
+    "sha256": "e18372be82c02400acdb68752060ea40096457fc5f0c7180a0d1d9ced249bf1b",
+    "size": 15823
+  },
+  {
+    "CRLF": 113,
+    "LF": 113,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 113
+    },
+    "findings": 113,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md; no representation expansion",
+    "sha256": "acd4879440f266b220ac74748edf5c1093d0891f6c4d93c162d837abfa72b734",
+    "size": 4143
+  },
+  {
+    "CRLF": 106,
+    "LF": 106,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 106
+    },
+    "findings": 106,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md; no representation expansion",
+    "sha256": "2b0528ffef6d91123b842047eac5dcb5254fe087f792f9ac8dbb26d2ad578115",
+    "size": 4092
+  },
+  {
+    "CRLF": 8380,
+    "LF": 8380,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 8380
+    },
+    "findings": 8380,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/plans/gov-ce-001-work-package-amendment.md",
+        "source": "docs/plans/gov-ce-001-work-package-amendment.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json"
+      }
+    ],
+    "is_baseline_artifact": true,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "6894b7bf791811864802c48fe7f577ab3b492db11f946bb3038adcb463af0ecd",
+    "size": 468503
+  },
+  {
+    "CRLF": 152,
+    "LF": 152,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 152
+    },
+    "findings": 152,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "3873d8e016ad8ffd426fe1c522017030557eacb6214e6e1481816d4f8732fd23",
+    "size": 59719
+  },
+  {
+    "CRLF": 22,
+    "LF": 22,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 22
+    },
+    "findings": 22,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "cadeb6b2abfa74ddbd3059a4f186cc413c5220ba3932594fb8413defeac684e4",
+    "size": 646
+  },
+  {
+    "CRLF": 351,
+    "LF": 351,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 351
+    },
+    "findings": 351,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+    "size": 16211
+  },
+  {
+    "CRLF": 22,
+    "LF": 22,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 22
+    },
+    "findings": 22,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "c6e4d028d286f22118088fef7704d2a11956a1d2a2be621a54171ca82f658f6c",
+    "size": 650
+  },
+  {
+    "CRLF": 351,
+    "LF": 351,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 351
+    },
+    "findings": 351,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+    "size": 16211
+  },
+  {
+    "CRLF": 246,
+    "LF": 246,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 246
+    },
+    "findings": 246,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "4022bb0871278a0ec9076cac09baf798268a1f7a83a77f3e6cdba8fd9dd6b21a",
+    "size": 10045
+  },
+  {
+    "CRLF": 204,
+    "LF": 204,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 204
+    },
+    "findings": 204,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "874b5da49b04b52202dc6d2566209de14125ec4e47054bff4f1622a388a11294",
+    "size": 7961
+  },
+  {
+    "CRLF": 212,
+    "LF": 212,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 212
+    },
+    "findings": 212,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "ab2852bdca60643adf63095640491ed340010aa3debfc22f6a249c42f0320321",
+    "size": 8367
+  },
+  {
+    "CRLF": 257,
+    "LF": 257,
+    "baselines": {
+      "gov-ce-supplement/execution/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m1/baseline.json": {
+        "present": false,
+        "sha256_matches": false
+      },
+      "m2/baseline.json": {
+        "present": true,
+        "sha256_matches": true
+      }
+    },
+    "bundle": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/",
+    "causes": {
+      "CRLF-only; type eligible, category proof absent": 257
+    },
+    "findings": 257,
+    "generated_by_m2": false,
+    "in_629_originals": false,
+    "in_m1_selected_floor": false,
+    "incoming_links": [
+      {
+        "kind": "file",
+        "logical_origin": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "source": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json"
+      },
+      {
+        "kind": "file",
+        "logical_origin": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "source": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "target": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json"
+      }
+    ],
+    "is_baseline_artifact": false,
+    "logical_role": "historical governance QA/acceptance evidence",
+    "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json",
+    "physical_role": "canonical live evidence pathname",
+    "selection_reason": "local Markdown dependency from docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md; no representation expansion",
+    "sha256": "428e431a2edcf78b96809c38be2cf7d798fc4d4318032aa060dfa667ed27e363",
+    "size": 14865
+  }
+]

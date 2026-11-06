@@ -1,0 +1,11 @@
+{
+  "commit": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "parent": "245c9ed702f9680789c4d9d1a6e13c4a630080d7",
+  "subject": "docs(publication): record PUB-V01 DoR preparation (review pending)",
+  "paths": [
+    "docs/plans/pub-v01-definition-of-ready.md"
+  ],
+  "raw_sha256": "88af4c28adbd5bf5d1e902757466d0e7e949f5b232e130e042d0eda1c1d377b4",
+  "review_acceptance": "PENDING; unchanged",
+  "git_staged_diff": "empty"
+}

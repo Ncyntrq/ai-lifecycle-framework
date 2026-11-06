@@ -1,0 +1,78 @@
+{
+  "task": "GOV-CE-001-RP",
+  "time": "2026-11-05T16:08:44.440665+07:00",
+  "gate": "G3 mandatory whole-package STOP",
+  "state": "READY_FOR_REVIEW",
+  "completed": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ],
+  "role": "implementer; independent verdict NOT issued",
+  "runtime_self_check": "PASS for specified bounded synthetic observations AC01-AC10; G3 stop takes effect on final return",
+  "independent_review": "PENDING separate distinct reviewer request",
+  "human_acceptance": "PENDING actual decision after review",
+  "review_root": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1aa7b-f399-7d20-a348-0a35d763e6ca\\gov-ce-runtime-pilot\\run-01",
+  "review_manifest": "evidence/final/review-manifest.json",
+  "review_manifest_sha256": "3e13753d13a45a818e5eda70b4f1779ccf34c3ee96aef7088397663eba833a3d",
+  "acceptance_map": "evidence/final/ac-map.json",
+  "acceptance_map_sha256": "59dad30e7af04d2a8cbde9986dc6942ca250f461398e9512b74de465f64f13e1",
+  "accepted_spec_sha256": "ef7c3247276aff5013794820213a728df108952b1eeb6e60239eff7a7bb37269",
+  "G2_packet_sha256": "e2cd404ec292c04f651801ec6169e70bf997d0313e1b6fe8e5bb208f4b25c88b",
+  "resume_grant_sha256": "7b5adca5d85c20ca75d343d6be6ace802626427d22702f4c9e71418fa0cfccfa",
+  "budgets": {
+    "C1": {
+      "spent": 2,
+      "maximum": 3,
+      "remaining": 1
+    },
+    "C2": {
+      "spent": 2,
+      "maximum": 3,
+      "remaining": 1
+    },
+    "C3": {
+      "spent": 1,
+      "maximum": 1,
+      "remaining": 0
+    },
+    "C4": {
+      "spent": 1,
+      "maximum": 1,
+      "remaining": 0
+    },
+    "C6": {
+      "spent": 1,
+      "maximum": 1,
+      "remaining": 0
+    },
+    "N2": {
+      "spent": 1,
+      "maximum": 1,
+      "remaining": 0
+    }
+  },
+  "N1_write_attempts": 0,
+  "canonical_preserved": true,
+  "canonical_evidence": "evidence/final/canonical.json",
+  "main_subject_unchanged_since_G2": true,
+  "negative_results": "N1 refused, N2 expected exit 1 and lane stop; retained separately from main subject checks",
+  "next_safe_action": "Distinct independent review under separate human request, read exact manifest/G3 and inspect all C0-C7 requirements/bytes/evidence. Implementer stops, no self-approval.",
+  "exclusions": [
+    "canonical writes",
+    "Git recording",
+    "M2/M3",
+    "Gate 5",
+    "DB",
+    "network",
+    "publication",
+    "subagents",
+    "cleanup"
+  ],
+  "security_hold": "ACTIVE"
+}

@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "c4577c8ac37c9fa9ee5f8fe7635026aebd589664c77659695fdc724736b0f867",
+    "size": 1367
+  },
+  "intent_sha256": "4454a24b46abf191c1e700bca9ad1ca827a07693b7ef256ff0b7cef5c1a56e8d",
+  "path": "docs/verification-evidence/GOV-CE-001/governance-final.log",
+  "sequence": 12
+}

@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 0.55,
+  "evidence_origin": "exec_command native result observed in this session; not a captured stream",
+  "exit": 0,
+  "passed": 3,
+  "reason": "Sandbox denied synthetic link creation; narrowly escalated rerun; no repository evidence/ACL/policy edit",
+  "scope": [
+    "test_actual_windows_junction_source_rejected",
+    "test_actual_windows_junction_extraction_ancestor_rejected",
+    "test_hardlinked_input_rejected"
+  ],
+  "status": "PASS",
+  "temporary_root": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\pytest-native-link-tests"
+}

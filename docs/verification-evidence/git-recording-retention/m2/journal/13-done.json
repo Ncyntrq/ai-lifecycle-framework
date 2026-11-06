@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "da1f91c4ccea6c9021e88c165b70feee13733e616aeb510e235ae6cc16260619",
+    "size": 1361
+  },
+  "intent_sha256": "8b9aa015355f4cc827df0c5a45f38930b400a18308faa534abef8f10d5dd5c6f",
+  "path": "docs/verification-evidence/GOV-CE-001/integration.patch",
+  "sequence": 13
+}

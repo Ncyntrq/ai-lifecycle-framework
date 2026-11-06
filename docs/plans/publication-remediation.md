@@ -1,5 +1,364 @@
 # Publication remediation ExecPlan
 
+<a id="human-acceptance-pub-v01-rt1-remediation-accepted--2026-11-04-asiabangkok"></a>
+## Human acceptance: PUB-V01 Pre-Gate 5 Runtime Remediation (RT1) accepted — 2026-11-04 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](../reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md),
+[Durable snapshot](../review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json),
+and [rt1-remediation evidence](../verification-evidence/PUB-V01/rt1-remediation/README.md).
+
+**PUB-V01 Pre-Gate 5 Runtime Remediation (RT1) ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp thuận PUB-V01 Runtime Remediation RT1
+> theo Independent Review pub-v01-pre-gate5-rt1-2026-11-04-r01.
+>
+> Ghi nhận Human Acceptance, xác minh governance
+> và cập nhật handoff cho bước tiếp theo.
+>
+> Chưa Gate 5, DB, canonical S1, Git recording
+> hoặc publication. SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms:
+- Scope: Pre-Gate 5 Runtime Remediation (RT1) resolving NOTE-02 (console route interpreter isolation) under [pub-v01-pre-gate-5-remediation-plan.md](pub-v01-pre-gate-5-remediation-plan.md) — **ACCEPTED**.
+- Candidate qualified: `E:\pvg5r01-20261030\r2\rt1\f\repo` at tree `98ddd3908df65dc35dd98175f4e17f15c94fc6ca`, exact manifest SHA-256 `5e08af8e1276ef3cfbea5f2f2169523cdaaf3e398656f410840fa1423aaeab2b`.
+- Canonical task: [PUB-V01](publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-pre-gate5-rt1-2026-11-04-r01](../reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 4 non-blocking notes).
+  - Note `NOTE-RT1-01`: Bounded orchestration interruption & continuation acknowledged and verified.
+  - Note `NOTE-RT1-02`: Offline launcher generation (19 console executables, distlib) and RECORD synchronization boundary confirmed.
+  - Note `NOTE-RT1-03`: Independent manifest hash delta (`root` and timestamp metadata only; 1,830 source files and tree OID identical) confirmed.
+  - Note `NOTE-RT1-04`: Scope exclusions and security invariants strictly upheld.
+- Pre-Gate 5 Missing Conditions Checklist Status:
+  1. Human Acceptance of Pre-Gate 5 PLAN: SATISFIED (2026-10-30).
+  2. Bounded Implementation & Materialization: SATISFIED (`E:\pvg5r01-20261030\r2\rt1\f\repo`).
+  3. Git Index Stat Cache Disposition (NOTE-01): SATISFIED on `rt1` candidate (`3cc67a04...` invariant across all gates).
+  4. Scoped Helper Typing Patch (NOTE-03): SATISFIED on `rt1` candidate (strict mypy 0 errors in 65 modules; 40 retention tests pass).
+  5. Runtime Isolation Resolution (NOTE-02): SATISFIED on `rt1` candidate (`uv run --no-sync mypy` executes candidate interpreter `E:\pvg5r01-20261030\r2\rt1\f\repo\.venv\Scripts\python.exe`; direct/uv probes clean).
+  6. Database Target Authorization: UNAUTHORIZED / BLOCKED (`localhost:55432/ai_lifecycle_m2_test` requires separate human grant).
+  7. Full Runner & Canonical S1 Authority: UNAUTHORIZED / BLOCKED (requires separate human grant).
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json](../review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json).
+- Preservation: Canonical repository (`e51a8c16...`), canonical runtime, predecessor envelopes (`pv01-20261029`, `pvs01-20261029`), and historical r2 evidence remain 100% byte-preserved.
+- Non-permissions: This acceptance confirms completion and acceptance of RT1 runtime remediation only. It grants **NO** Gate 5 runner execution, canonical S1, database access, Git recording (staging/commit), remote push, or publication.
+- Next operational step: Resolution of Gate 5 execution prerequisites (explicit database target authorization and full runner execution grant for candidate `E:\pvg5r01-20261030\r2\rt1\f\repo`).
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+<a id="independent-review-pub-v01-rt1-remediation--2026-11-04-asiabangkok"></a>
+## Independent review: PUB-V01 Pre-Gate 5 Runtime Remediation (RT1) — 2026-11-04 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](../reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md),
+[Durable snapshot](../review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json),
+and [rt1-remediation evidence](../verification-evidence/PUB-V01/rt1-remediation/README.md).
+
+**PUB-V01 Pre-Gate 5 Runtime Remediation (RT1): READY_FOR_HUMAN_ACCEPTANCE.**
+Verdict: **PASS WITH NON-BLOCKING NOTES** ([pub-v01-pre-gate5-rt1-2026-11-04-r01](../reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md)).
+
+- Qualified scope: Offline runtime remediation RT1 resolving NOTE-02 (console route interpreter isolation).
+- Candidate materialized: `E:\pvg5r01-20261030\r2\rt1\f\repo` at tree `98ddd3908df65dc35dd98175f4e17f15c94fc6ca`, exact manifest SHA-256 `5e08af8e1276ef3cfbea5f2f2169523cdaaf3e398656f410840fa1423aaeab2b`.
+- Runtime qualification: Offline distlib generation of 19 console launchers; `uv run --no-sync mypy` executes candidate interpreter `E:\pvg5r01-20261030\r2\rt1\f\repo\.venv\Scripts\python.exe` (native exit 0, 0 errors across 65 modules); direct and uv Python probes confirm clean executable/prefix and project namespace origins.
+- Exact admission & retention: Preflight, governance (39 snapshots), cached and worktree whitespace, postflight, and last-postflight all PASS with zero findings; candidate raw index remains preserved at `3cc67a0420b915ae1fea74bcbd2a74378f0e4886dd58949d4298ba99fb4be446`. Retention suite (40 tests) and full retention audit pass.
+- Preservation: Canonical repository (`e51a8c16...`), canonical runtime, predecessor envelopes (`pv01-20261029`, `pvs01-20261029`), and prior r2 evidence 100% byte-preserved.
+- Exclusions & Invariants: Full runner, canonical S1, database targets, Git recording, and publication were excluded.
+- Canonical task [PUB-V01](publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**; **SECURITY HOLD ACTIVE**.
+
+<a id="human-acceptance-pub-v01-pre-gate5-plan-accepted--2026-10-30-asiabangkok"></a>
+## Human acceptance: PUB-V01 Pre-Gate 5 Remediation PLAN accepted — 2026-10-30 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](../reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md),
+and [Durable snapshot](../review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json).
+
+**PUB-V01 Pre-Gate 5 Remediation PLAN ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp thuận PLAN PUB-V01 Pre-Gate 5 Remediation
+> theo Independent Review pub-v01-pre-gate5-plan-2026-10-30-r01.
+>
+> Ghi nhận Human Acceptance và xác minh governance.
+> Giữ nguyên toàn bộ evidence và các điều kiện Gate 5.
+>
+> Chưa implementation, Git recording, full runner,
+> canonical S1 hoặc DB.
+>
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms:
+- Scope: [docs/plans/pub-v01-pre-gate-5-remediation-plan.md](pub-v01-pre-gate-5-remediation-plan.md) — **ACCEPTED**.
+- Canonical task: [PUB-V01](publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-pre-gate5-plan-2026-10-30-r01](../reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings for plan scope; 3 non-blocking notes).
+  - Note `NOTE-01`: Rehearsal and procedural hygiene for stat cache on future candidate admission accepted.
+  - Note `NOTE-02`: Windows Python runtime copying script wrapper caution acknowledged.
+  - Note `NOTE-03`: Separation between plan acceptance and candidate execution authority reaffirmed.
+- Pre-Gate 5 Missing Conditions Checklist (All 6 prerequisites strictly preserved):
+  1. Human Acceptance of Pre-Gate 5 PLAN: SATISFIED by this acceptance.
+  2. Bounded Implementation Grant: PENDING / UNAUTHORIZED (creation of fresh root `E:\pvg5r01-20261030`, patch application, isolated `.venv` provisioning).
+  3. Git Index Stat Cache Disposition: REHEARSAL / PENDING on new candidate.
+  4. Runtime Isolation Resolution: PENDING qualification on new candidate `.venv`.
+  5. Database Target Authorization: UNAUTHORIZED / BLOCKED (`localhost:55432/ai_lifecycle_m2_test`).
+  6. Full Runner & Canonical S1 Authority: UNAUTHORIZED / BLOCKED.
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json](../review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json).
+- Preservation: Canonical repository, predecessor candidate `E:\pv01-20261029`, and accepted candidate `E:\pvs01-20261029` remain 100% byte-preserved.
+- Non-permissions: This acceptance adopts the PLAN only. It grants **NO** implementation, candidate materialization, patch application, staging, commit, full runner execution, canonical S1, database access, remote push, or publication.
+- Next operational step: Separate explicit implementation and materialization grant for fresh candidate root `E:\pvg5r01-20261030`, applying `typing-proposal.patch`, provisioning isolated `.venv`, and executing admission gates.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+<a id="independent-review-pub-v01-pre-gate5-plan--2026-10-30-asiabangkok"></a>
+## Independent review: PUB-V01 Pre-Gate 5 Remediation PLAN — 2026-10-30 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](../reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md),
+and [Durable snapshot](../review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json).
+
+**PUB-V01 Pre-Gate 5 Remediation PLAN: READY_FOR_HUMAN_ACCEPTANCE.**
+Verdict: **PASS WITH NON-BLOCKING NOTES** ([pub-v01-pre-gate5-plan-2026-10-30-r01](../reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md)).
+
+Evaluates the bounded work package addressing NOTE-01 (stat cache), NOTE-02 (runtime isolation), and NOTE-03 (helper typing errors).
+Predecessor candidate `E:\pv01-20261029` and accepted candidate `E:\pvs01-20261029` remain untouched.
+No candidate created, no patch applied, no Gate 5 execution.
+Canonical PUB-V01 remains BLOCKED; AUD-01 remains OPEN; SECURITY HOLD ACTIVE.
+
+<a id="human-acceptance-pub-v01-successor-candidate-milestone-23-accepted--2026-10-30-asiabangkok"></a>
+## Human acceptance: PUB-V01 successor candidate Milestone 2–3 accepted — 2026-10-30 (Asia/Bangkok)
+
+[PUB-V01 successor candidate PLAN](pub-v01-successor-candidate-plan.md),
+[Independent review record](../reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md),
+and [Durable snapshot](../review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json).
+
+**PUB-V01 successor candidate selection remediation Milestone 2–3 ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp thuận implementation PUB-V01 Milestone 2–3
+> theo Independent Review pub-v01-m2-m3-2026-10-30-r01.
+>
+> Ghi nhận Human Acceptance và xác minh governance.
+> Giữ nguyên các blockers trước Gate 5.
+>
+> Chưa remediation, Git recording hoặc Gate 5.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms:
+- Scope: Milestone 2 & Milestone 3 implementation of [docs/plans/pub-v01-successor-candidate-plan.md](pub-v01-successor-candidate-plan.md) — **ACCEPTED**.
+- Successor candidate materialized: `E:\pvs01-20261029\final\repo` at tree `7c84f6f55fb3c53bf51974449a0984c3e05f8757`, exact manifest SHA-256 `fc21f90652065887c740e15e111101b859796c7eb9e653c78367db9252623109`, selection manifest `2b93280bd6c305d035a77bd138aef40efaea7ddcaebeb6836450cd7113ae541d`.
+- Canonical task: [PUB-V01](publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-m2-m3-2026-10-30-r01](../reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings for M2–M3 scope; 4 findings with explicit separation between M2–M3 acceptance and Gate 5 blockers).
+  - Note `NOTE-01`: Raw Git index stat-cache mutation identified as Gate 5 blocker; M2–M3 acceptance confirms candidate materialization and postflight integrity.
+  - Note `NOTE-02`: Runtime isolation and editable `.pth` dependency identified as Gate 5 blocker.
+  - Note `NOTE-03`: Scoped typing errors in `scripts/check_pub_v01_retention.py` identified as Gate 5 blocker.
+  - Note `NOTE-04`: Candidate governance interruption/clean resume verified.
+- Pre-Gate 5 Missing Conditions Checklist (All 6 prerequisites strictly preserved):
+  1. Human Acceptance for M2–M3: SATISFIED by this acceptance.
+  2. Git Index Stat Cache Disposition: UNRESOLVED / BLOCKED.
+  3. Runtime Isolation Resolution: DEFECTIVE / BLOCKED (`.pth`).
+  4. Scoped Typing Remediation: UNRESOLVED / BLOCKED (8 errors).
+  5. Database Target Authorization: UNAUTHORIZED / BLOCKED (`localhost:55432/ai_lifecycle_m2_test`).
+  6. Full Runner & Canonical S1 Authority: UNAUTHORIZED / BLOCKED.
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json](../review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json).
+- Non-permissions: This acceptance adopts M2–M3 implementation only. It grants **NO** remediation, Git recording (no staging/commit), Gate 5 execution, full runner, database access, remote push, or publication.
+- Next operational step: Separate remediation grants for pre-Gate 5 blockers (typing fix for helper, stat-cache index disposition, runtime isolation resolution) and resource/execution authorizations.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+<a id="human-acceptance-pub-v01-successor-candidate-plan-accepted--2026-10-29-asiabangkok"></a>
+## Human acceptance: PUB-V01 successor candidate PLAN accepted — 2026-10-29 (Asia/Bangkok)
+
+[PUB-V01 successor candidate PLAN](pub-v01-successor-candidate-plan.md),
+[Independent review record](../reviews/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.md),
+and [Durable snapshot](../review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json).
+
+**PUB-V01 successor candidate selection remediation PLAN ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp nhận PLAN PUB-V01 Successor Candidate
+> theo Independent Review pub-v01-plan-2026-10-29-r01.
+>
+> Ghi nhận Human Acceptance và xác minh theo
+> repository governance.
+>
+> Chưa implementation, materialization hoặc Git recording.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms:
+- Scope: [docs/plans/pub-v01-successor-candidate-plan.md](pub-v01-successor-candidate-plan.md) — **ACCEPTED**.
+- Canonical task: [PUB-V01](publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-plan-2026-10-29-r01](../reviews/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings, 4 non-blocking notes).
+  - Note `NOTE-01`: Raw Git index discrepancy confirmed as stat-cache update (zero blob, mode, flag or tree change across 1,806 entries); disposition accepted: preserve predecessor candidate untouched as immutable evidence and enforce process-local `GIT_OPTIONAL_LOCKS=0` on successor candidate (`E:\pvs01-20261029`).
+  - Note `NOTE-02`: Runtime isolation and editable `.pth` resolution acknowledged as Gate 5 prerequisite.
+  - Note `NOTE-03`: Active consumer boundary verified; retention helper extraction required for historical raw bytes.
+  - Note `NOTE-04`: Governance integrity verified via `check_agent_state.py` PASS / exit 0 (39 review snapshots).
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json](../review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json).
+- Non-permissions: This acceptance adopts the PLAN and disposition only. It grants **NO** implementation, package creation, notice generation, candidate materialization (`E:\pvs01-20261029`), staging, commit, push, or publication.
+- Next operational step: Separate explicit implementation and materialization grant for Milestone 2 (Retention & Bounded Tooling) and Milestone 3 (Successor Selection & Admission).
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+
+## PUB-V01 successor candidate PLAN -- 2026-10-29 (Asia/Bangkok)
+
+**Planning deliverable: READY_FOR_REVIEW. PUB-V01 remains BLOCKED.** The human
+explicitly authorized PLAN using GOV-EP-003 lossless retention/reference notices,
+delegated baseline/manifest/verification/governance design, and required stopping
+before implementation. The [successor specification](pub-v01-successor-candidate-plan.md) proposes
+295 successor-only notice substitutions, seven complete retained evidence bundles,
+a complete predecessor/new-file inclusion map and fresh GOV-ISO admission.
+Original canonical evidence and predecessor source bytes remain protected.
+
+Read-only inventory matched all 1,806 predecessor source hashes and logical index;
+287,992 raw diagnostics on 295 paths match the historical object-diff receipt.
+These counts are not an aggregate policy verdict. After a planning Git status
+read, raw candidate index differs from its manifest pin; no immediate before-copy
+exists to prove cause or stat-only drift. The plan discloses this preservation
+limitation and requires independent disposition before materialization. No old
+manifest was rebound and no index restore was attempted.
+
+Next: independent PLAN review, then human acceptance and a separate exact
+implementation/materialization grant. No packages/notices/successor created;
+no full runner, mypy, DB, install, CI, stage, commit or push. Review/acceptance and
+PUB-V01 execution/resource gates remain open. SECURITY HOLD ACTIVE; delivery
+refs remain empty. This additive entry supersedes earlier planning-next wording
+only; historical evidence, product state and publication hold are unchanged.
+
+
+## PUB-V01 exact materialization; preflight BLOCKED -- 2026-10-29 (Asia/Bangkok)
+
+The human authorized materializing the locked PUB-V01 at the absent/new
+`E:\pv01-20261029`, integrity/isolation preflight, preservation and stopping before
+execution. Accepted GOV-ISO preparation produced the independent 1,806-file
+`E:\pv01-20261029\final\repo`, HEAD `245c9ed702f9680789c4d9d1a6e13c4a630080d7`,
+tree `eedd31533364becf22dda328ce3e9e21faf1a7c4`. Exact manifest SHA-256:
+`015fc48f3097144f3268b091686ef094e5a6f1b99a06ea6ed06b4d217941a5a9`. Source/archive/blob/mode/tree matching,
+canonical/candidate governance (38 records, five historical warnings), exact
+preflight/postflight and worktree whitespace policy PASS. Before this additive
+handoff, canonical file bytes/index/HEAD/refs/remotes were unchanged. No existing
+destination, evidence or candidate bytes were overwritten or normalized.
+
+Preflight BLOCKED: raw cached diff exit 2 has 287,992 diagnostics. The full cached
+policy scan was stopped on a confirmed blocker and has no aggregate verdict.
+The selected helper's actual integrity validation PASS and proof lookup None for
+`docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json`,
+with raw object diff exit 2 (line 1 is hex 7b0d, CR before LF). This path is outside
+the gate's review-record/archive/recovery admission; byte retention supplies no
+exception. No repair, new selection or policy expansion is authorized/performed.
+
+[Execution gate and durable receipts](E:/pv01-20261029/execution-gate.md) retain the
+witness, commands, native exits, hashes and original failed/interrupted attempts.
+The operator started duplicate initial checker invocations while diagnosing
+latency; only completed logged checks supply PASS evidence. Static PowerShell 5.1
+parser/JUnit quoting PASS after native process-local module discovery; original
+failure retained. Runtime inventory is 4,055 files; editable .pth still points to
+canonical src, so future runtime isolation/trust remains separate.
+
+Next: obtain a separately bounded governance resolution for this locked candidate's
+whitespace-admission blocker, then a successor manifest/preflight if appropriate.
+Execution grant alone cannot bypass it. Full runner, mypy, tests/native links, DB,
+external security/advisory/license/build checks, installs and CI NOT RUN. Existing
+DB/runtime/renewed mypy/S1 grants, independent review and human acceptance remain
+pending. PUB-V01 remains BLOCKED; no VERIFIED/DONE, stage, commit, push, publication
+or hold release. SECURITY HOLD ACTIVE. This handoff postdates the frozen subject.
+
+
+## PUB-V01 Definition of Ready preparation -- 2026-10-29 (Asia/Bangkok)
+
+The human requested bounded DoR preparation and delegated candidate, manifest and
+test-condition discovery; full runner, mypy and DB still require separate grants.
+The [preparation specification](pub-v01-definition-of-ready.md) resolves all eight elements,
+selects current raw source plus accepted governance overlays/evidence, and defines
+the exact DB fixture effects and remaining resource/execution grants. Initial
+governance check PASS / exit 0 (38 records, five historical warnings). Final
+selection manifest and offline QA receipts are retained under
+`docs/verification-evidence/PUB-V01/dor-20261029/`; these new outputs are excluded
+from their own candidate. A frozen selection is not a GOV-ISO runnable envelope.
+
+PUB-V01 remains BLOCKED for execution. Exact executable materialization, trusted
+runtime, renewed full-run/mypy, existing dedicated DB and specialized assurance
+permissions remain gates; native host/admin authority is conditional on capability.
+No code repair, application tests, mypy, DB, install/sync, CI, stage, commit, push
+or publication is performed. Independent review/human acceptance remain pending.
+This preparation supersedes the earlier assessment-only next step, not historical
+results or task states. SECURITY HOLD ACTIVE; delivery refs remain empty.
+
+
+## PUB-D02 human decision and PUB-V01 readiness -- 2026-10-29 (Asia/Bangkok)
+
+### Progress
+
+- [x] Record the actual PUB-D02 choice and private-only delivery boundary.
+- [x] Assess PUB-V01 readiness without implementation or execution.
+- [x] Complete offline governance/document/Git/preservation verification; final
+  receipt validation is retained alongside the checked subject fingerprints.
+
+### Decision Log
+
+**PUB-D02 DONE; AUD-06 exposure/delivery decision RESOLVED for private retention only.**
+No personal information may be made public; no distribution or release is allowed.
+Existing author/committer metadata and development-path text remain internal in
+this private repository. No content redaction or history rewrite was requested
+or performed. Delivery scope is empty: no branch, tag, history or internal Codex
+ref is approved for delivery. Any future exposure/delivery change needs a new
+explicit decision and separately bounded remediation/verification if applicable.
+The immutable 2026-10-16 audit retains FAIL and its original AUD-06 observation.
+This is authorized recording of the human choice, not independent agent approval.
+
+**PUB-V01 readiness: BLOCKED for execution; specification is sufficient.**
+PUB-001/002/003/004 and PUB-D01/D02 are DONE for their recorded scopes. Accepted
+GOV-ISO-001 provides a historical isolation mechanism, not a current candidate.
+Remaining gates are (1) an exact stable final candidate and revision/diff/history/
+ref manifest incorporating intended changes while excluding unrelated dirty work;
+(2) a separate PUB-V01 execution grant, including renewed exact mypy/standard-runner
+authority covering the formerly exhausted S1 check; (3) exact existing dedicated
+development/test DB identity and permitted operations, with fixture effects checked
+before DB access; destructive migration tests need separate disposable-target
+proofs and authority; (4) identified trusted tools/sources and allowed read-only
+scope for specialized secret/advisory/license/build assurance, with unavailable
+coverage reported explicitly. Linux CI requires separate dispatch authority.
+Independent candidate readiness review and separate human acceptance remain the
+completion gates after execution. Historical runner PASS does not verify current
+bytes. This request authorizes readiness assessment only: no PUB-V01 execution,
+new candidate capture, application tests, mypy, DB, install/sync or CI dispatch.
+
+SECURITY HOLD ACTIVE. No staging, commit, push, publication, remote, branch/worktree,
+history or security-setting mutation. Product state and gates are unchanged.
+
+### Surprises & Discoveries
+
+Baseline: main at 245c9ed702f9680789c4d9d1a6e13c4a630080d7; empty staged delta,
+six modified tracked files and existing untracked governance work. Preserve all
+pre-existing bytes except the bounded decision/readiness handoffs and derived
+navigation. Offline inventory observes personal email-domain metadata in history
+and Windows path text in 21 tracked Markdown files (160 broad drive-path matches,
+including documentation examples). The audit's four occurrences describe its
+historical snapshot; these counts are not a fresh privacy or secret-scan clearance.
+No personal values are copied into new evidence. Local receipts retain only
+counts, repository-relative paths and fingerprints.
+
+### Verification results
+
+Executed offline results: governance text and JSON PASS / exit 0 (38 review
+records, five historical compatibility warnings); both whitespace policy modes
+PASS with raw Git exit 0; both raw Git whitespace checks PASS / exit 0; document
+and preservation QA PASS / exit 0, protecting 1,801 other files plus HEAD, branch
+and raw index/cached delta. Initial whitespace policy invocations reported ERROR
+on sandbox temporary-object access (WinError 5); their combined shell exited 0
+after subsequent raw Git commands, so it was not a passing policy result.
+A process-local writable TEMP/TMP recovered both gates; no tool or repository
+configuration was changed. Final result receipts identify the administrative
+closure bytes separately and retain exact commands, exits and limitations.
+Scope is documentation-only: both governance modes,
+worktree/cached whitespace policy, raw Git checks, UTF-8/control-byte/new-text/
+EOF/fences/local-link QA, exact edit replay and protected-file/index preservation.
+Application/full runner, pytest, mypy, DB, migrations and CI are SKIPPED by scope;
+PUB-V01's required execution remains BLOCKED, not verified by these checks.
+[Local QA receipts](C:/Users/Nguyen/.codex/visualizations/2026/10/29/01a186c8-cb75-7812-a90b-3fde0f0be204/pub-d02/).
+
+### Outcomes & Retrospective
+
+The missing human decision is resolved. PUB-V01 remains specified but blocked
+at exact candidate/resource/verification grants. Next action is to report final
+offline results and readiness gaps, then stop; no implementation or Git recording.
+
+
 ## PUB-D01 and PUB-004 Local Git Recording -- 2026-10-29 (Asia/Bangkok)
 
 The human explicitly authorizes Local Git Recording for accepted PUB-D01 and

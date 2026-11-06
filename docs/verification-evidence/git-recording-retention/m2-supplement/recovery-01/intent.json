@@ -1,0 +1,43 @@
+{
+  "archive": {
+    "sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+    "size": 818677
+  },
+  "backup": {
+    "sha256": "a546c7a5beb23357c0c2b22218ebdcad05ef2913949d839e36f29636e580a869",
+    "size": 4624
+  },
+  "competing_writer_error": 32,
+  "decision": {
+    "docs/plans/m2-supplement-s0-exception-resource-admission.md": {
+      "sha256": "659ef07b29a3a38d7c4bbb05dbf33d5eef3b35bb217190086836ef70671b3d4b",
+      "size": 14770
+    }
+  },
+  "default_rollback": "NONE",
+  "exclusive_share_mode": 0,
+  "grant": {
+    "sha256": "79edf8829da23b0be6a6d9ffcc0fa9657988a9702dfb8f42945396627a818aa7",
+    "size": 2250
+  },
+  "maximum_effects": 1,
+  "observed_at": "2026-11-05T16:58:47.895093+00:00",
+  "operation": "truncate exactly final 0x0A using the same protected handle",
+  "postimage": {
+    "sha256": "d1ccb3228efb7f849836f4e4be0e6e0493408d4450ff95da67aa272bba5efb03",
+    "size": 15467
+  },
+  "preimage": {
+    "sha256": "b1c88665909e7a2073c8d67a49f1d24d733c655c0a8aa2e4c438021279b547f7",
+    "size": 15468
+  },
+  "recipe": {
+    "sha256": "d18ba518ceed0d14134fdf1ccfae69482f662423d99d14ad7c5a6ef98737b364",
+    "size": 7503
+  },
+  "record": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+  "review_source": {
+    "sha256": "cc707f815c9d1b8ef35031fc2f990b707b908c8c9d1808047c7e758c51ecd8f3",
+    "size": 19249
+  }
+}

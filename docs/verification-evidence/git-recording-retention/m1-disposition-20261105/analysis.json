@@ -1,0 +1,250 @@
+{
+  "CRLF_only": 19343,
+  "artifacts": [
+    {
+      "CRLF": 7423,
+      "LF": 7423,
+      "disposition": "retain original bytes; proposed reference only after new grants",
+      "distinct_finding_lines": 7423,
+      "eligible_type": 7423,
+      "findings": 7423,
+      "path": "docs/verification-evidence/GOV-CE-001/baseline.json",
+      "sha256": "feb36a2aa075340ec669078b81c9ad767363e439ca323596472d6b8b3f9e6cb1",
+      "size": 556370,
+      "types": {
+        "trailing whitespace": 7423
+      },
+      "utf8_bom": false
+    },
+    {
+      "CRLF": 48,
+      "LF": 48,
+      "disposition": "retain original bytes; proposed reference only after new grants",
+      "distinct_finding_lines": 48,
+      "eligible_type": 48,
+      "findings": 48,
+      "path": "docs/verification-evidence/GOV-CE-001/governance-final.log",
+      "sha256": "742c43788d935096a7e915d480b755364f6ee9de881b551dab5485715bf4c604",
+      "size": 7254,
+      "types": {
+        "trailing whitespace": 48
+      },
+      "utf8_bom": false
+    },
+    {
+      "CRLF": 0,
+      "LF": 120,
+      "disposition": "retain original bytes; proposed reference only after new grants",
+      "distinct_finding_lines": 4,
+      "eligible_type": 0,
+      "findings": 5,
+      "path": "docs/verification-evidence/GOV-CE-001/integration.patch",
+      "sha256": "1ca7d1b4a25ecfa33d4fd97c1fd04a4f201b68476958011aff99d5a226d6884b",
+      "size": 9710,
+      "types": {
+        "new blank line at EOF": 1,
+        "trailing whitespace": 4
+      },
+      "utf8_bom": false
+    },
+    {
+      "CRLF": 3238,
+      "LF": 3238,
+      "disposition": "retain original bytes; proposed reference only after new grants",
+      "distinct_finding_lines": 3238,
+      "eligible_type": 3238,
+      "findings": 3238,
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json",
+      "sha256": "d0e70a850cd997adc801404e64c331aae5b5645c7878aff97d6e351dfc4ecae4",
+      "size": 146663,
+      "types": {
+        "trailing whitespace": 3238
+      },
+      "utf8_bom": false
+    },
+    {
+      "CRLF": 8634,
+      "LF": 8634,
+      "disposition": "retain original bytes; proposed reference only after new grants",
+      "distinct_finding_lines": 8634,
+      "eligible_type": 8634,
+      "findings": 8634,
+      "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json",
+      "sha256": "64f281f3a6431c0d4f54e8872906fe24be33a3b92d8facdd94d1f7096f6b0a64",
+      "size": 487786,
+      "types": {
+        "trailing whitespace": 8634
+      },
+      "utf8_bom": false
+    }
+  ],
+  "bundle_members": 31,
+  "bundle_original_bytes": 5274777,
+  "direct_review_bindings": [
+    {
+      "archive": {
+        "path": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+        "sha256": "cf9b3a1fe04ba89a5dca519db1404bb99ab6a32afa4c65687266bc4caf4d604c",
+        "size": 518669
+      },
+      "direct_subjects": [
+        {
+          "path": "docs/verification-evidence/GOV-CE-001/README.md",
+          "sha256": "7d5dfa40c376735cc6aebb7f6e7dffa0447bf7d7685c53a935c07c7b12373b85",
+          "size": 5212,
+          "state": "untracked"
+        }
+      ],
+      "record": {
+        "path": "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+        "sha256": "b632f9598ffcb2c895ba0357df19ffbff35e18246427867c631112f528742901",
+        "size": 11345
+      },
+      "total_subjects": 12
+    }
+  ],
+  "historical_dor_checks": [
+    {
+      "findings": 0,
+      "path": "dor-whitespace-cached.json",
+      "policy_exit": 0,
+      "raw_exit": 0,
+      "status": "PASS",
+      "subject_semantics": "historical DoR selected/index versus worktree, not M1 selection"
+    },
+    {
+      "findings": 0,
+      "path": "dor-whitespace-worktree.json",
+      "policy_exit": 0,
+      "raw_exit": 0,
+      "status": "PASS",
+      "subject_semantics": "historical DoR selected/index versus worktree, not M1 selection"
+    }
+  ],
+  "ledger": {
+    "path": "finding-ledger.jsonl.gz",
+    "raw_sha256": "c874ccf50def291485f15788d8b70c10467391f69fb676145c034c4f11cf2ad7",
+    "rows": 19348,
+    "stored_sha256": "4e2b9417f96103c62b2fe1ad124bcdc158d4934647e033f358b05dfb9a70447c",
+    "stored_size": 609515
+  },
+  "metadata_edges": {
+    "internal": 85,
+    "internal_match": 85,
+    "internal_mismatch": [],
+    "outward_historical_identities": 11286,
+    "path": "metadata-edges.jsonl.gz",
+    "raw_sha256": "071595e8b6c441f1490cc3f78352a839a13ddba32f36261a11f9785e2c0ed8bb",
+    "rows": 11371,
+    "stored_sha256": "fb49d30486ed470886a92e7c62ef9952e9c4c92634868b7f67ad47327137b3d2",
+    "stored_size": 531051
+  },
+  "native_package": {
+    "path": "docs/verification-evidence/git-recording-retention/m1/rehearsal-native-evidence.tar.gz",
+    "sha256": "8f356e53041ed63e41144e2f3ecc3eaa5f2daee33c251f907ca181ec760b0a06",
+    "size": 3415546
+  },
+  "origin_limit": "Exact writer/transport of CRLF not established; observed representation and scoped QA coverage gap proven. Historical recipes not executed.",
+  "original_qa": {
+    "limits": [
+      "Ignored files/runtimes and external candidates not inventoried or modified.",
+      "Link checks cover additions and new docs, not inherited historical links.",
+      "16 semantic scenarios are separately documented implementer assessments.",
+      "No runtime pilot, independent review, full runner, DB, canonical S1 or Gate 5.",
+      "Report/baseline/patch/log artifacts excluded from subject manifest to avoid circular identities."
+    ],
+    "relative_links_and_anchors_checked": 38,
+    "scoped_documents": 12,
+    "status": "PASS",
+    "subject_manifest_count": 12
+  },
+  "other_existing_eligible_findings": 211,
+  "parser_replay": "PASS: both complete recorded raw streams, exact path/line/type sets; no fresh cached gate run",
+  "patch_EOF_on_context_space": 1,
+  "patch_hunks": [
+    {
+      "header_line": 3,
+      "new_count": 9,
+      "new_seen": 9,
+      "old_count": 3,
+      "old_seen": 3,
+      "path": "AGENTS.md"
+    },
+    {
+      "header_line": 15,
+      "new_count": 9,
+      "new_seen": 9,
+      "old_count": 3,
+      "old_seen": 3,
+      "path": ".agent/PLANS.md"
+    },
+    {
+      "header_line": 27,
+      "new_count": 9,
+      "new_seen": 9,
+      "old_count": 3,
+      "old_seen": 3,
+      "path": "docs/agent/project_context.md"
+    },
+    {
+      "header_line": 39,
+      "new_count": 9,
+      "new_seen": 9,
+      "old_count": 3,
+      "old_seen": 3,
+      "path": "docs/agent/task_routing.md"
+    },
+    {
+      "header_line": 51,
+      "new_count": 9,
+      "new_seen": 9,
+      "old_count": 3,
+      "old_seen": 3,
+      "path": "docs/agent/task_execution_contract.md"
+    },
+    {
+      "header_line": 63,
+      "new_count": 9,
+      "new_seen": 9,
+      "old_count": 3,
+      "old_seen": 3,
+      "path": "docs/plans/execution-workflow.md"
+    },
+    {
+      "header_line": 75,
+      "new_count": 9,
+      "new_seen": 9,
+      "old_count": 3,
+      "old_seen": 3,
+      "path": "docs/agent/review_loop.md"
+    },
+    {
+      "header_line": 87,
+      "new_count": 13,
+      "new_seen": 13,
+      "old_count": 4,
+      "old_seen": 4,
+      "path": "docs/agent/current_stage.md"
+    },
+    {
+      "header_line": 103,
+      "new_count": 17,
+      "new_seen": 17,
+      "old_count": 4,
+      "old_seen": 4,
+      "path": "docs/current.md"
+    }
+  ],
+  "patch_trailing_space": 4,
+  "policy_parser": {
+    "path": "scripts/check_git_whitespace.py",
+    "sha256": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+    "size": 40735
+  },
+  "recorded_reports": [
+    "cce1a3538f599d323b74de329efe06e7fe1b8324035e65124af381e417358396",
+    "f925c67cfc25dcc7631ebc8c4f6d02585a0fffdb2abb5f74b40473299c3a38a0"
+  ],
+  "status": "ANALYZED_M1_STILL_BLOCKED",
+  "total_findings": 19348
+}

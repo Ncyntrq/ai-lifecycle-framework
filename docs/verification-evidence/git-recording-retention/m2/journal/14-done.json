@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "81fda0940fb2b671c9ceaf3b2204b2c68b83d7b566331168c8e5d508b979b2da",
+    "size": 1418
+  },
+  "intent_sha256": "156a03c9bb5ae81f2612eec5c4f61f4e31134390b76334189a68080bf157416c",
+  "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json",
+  "sequence": 14
+}

@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "e786244d6848c98071f11569a5232d027dfbca1de2b45183fbcaee21cdbd0e08",
+    "size": 1526
+  },
+  "intent_sha256": "bcb1723fa29fe830f44c0e3cadcb1f5ee4fd4edca618bc9e6d70f7b8d5137089",
+  "path": "docs/verification-evidence/GOV-CE-001/README.md",
+  "sequence": 10
+}

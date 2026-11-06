@@ -1,0 +1,24 @@
+[
+  {
+    "compressed_identity": {
+      "sha256": "c84af0d0fd83c92ee3cc874855f24a6b2aa2c2f993059b98c4b2e4e72017813f",
+      "size": 3136
+    },
+    "compressed_path": "governance.stdout.raw.gz",
+    "raw_path": "governance.stdout.raw",
+    "retrieval": "gzip decompression restores exact raw bytes; raw remains retained; future duplicate exclusion requires explicit selection closure",
+    "sha256": "b7f9cdf6de1e67f487f007668fbdb3008ec69d6fec80bb4624febb583c6ca3d6",
+    "size": 17594
+  },
+  {
+    "compressed_identity": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "size": 20
+    },
+    "compressed_path": "governance.stderr.raw.gz",
+    "raw_path": "governance.stderr.raw",
+    "retrieval": "gzip decompression restores exact raw bytes; raw remains retained; future duplicate exclusion requires explicit selection closure",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  }
+]

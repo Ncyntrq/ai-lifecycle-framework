@@ -1,0 +1,36 @@
+{
+  "status": "FAIL",
+  "active_documents": [
+    ".agent/PLANS.md",
+    "AGENTS.md",
+    "docs/agent/continuous_execution.md",
+    "docs/agent/current_stage.md",
+    "docs/agent/project_context.md",
+    "docs/agent/review_loop.md",
+    "docs/agent/task_execution_contract.md",
+    "docs/agent/task_routing.md",
+    "docs/current.md",
+    "docs/plans/commit-a-a3-stat-cache-amendment.md",
+    "docs/plans/commit-a-accepted-foundation.md",
+    "docs/plans/continuous-execution-governance.md",
+    "docs/plans/evidence-package-qa-gap.md",
+    "docs/plans/evidence-package-test-typing.md",
+    "docs/plans/evidence-provenance-remediation.md",
+    "docs/plans/exact-candidate-isolation.md",
+    "docs/plans/execution-workflow.md",
+    "docs/plans/git-recording-evidence-retention.md",
+    "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+    "docs/plans/pub-v01-successor-candidate-plan.md",
+    "docs/plans/publication-remediation-tasks.md",
+    "docs/plans/publication-remediation.md"
+  ],
+  "local_targets": 713,
+  "errors": [
+    {
+      "source": "docs/plans/publication-remediation.md",
+      "target": "../verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261023T032645Z-944b943bf665/exact-manifest.json",
+      "reason": "missing file"
+    }
+  ],
+  "scope": "All explicit non-historical documentation overlays of the selected M1 subject"
+}

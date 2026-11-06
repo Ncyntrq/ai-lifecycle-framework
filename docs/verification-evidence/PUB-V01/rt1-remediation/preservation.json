@@ -1,0 +1,12 @@
+{
+  "all_preexisting_r2_bytes_equal": true,
+  "canonical_and_old_envelopes_equal": true,
+  "canonical_runtime_equal": true,
+  "new_manifest_sha256": "5e08af8e1276ef3cfbea5f2f2169523cdaaf3e398656f410840fa1423aaeab2b",
+  "new_runtime_equal_to_provisioning_receipt": true,
+  "r2_manifest_sha256": "dd2d7089190ee6e437d11a0f899fa1cb84d7ba439753d94b9940d780003f56a9",
+  "scope": "Raw byte hashes; no timestamp claim. New rt1 artifacts excluded from prior r2 inventory.",
+  "source_tree": "98ddd3908df65dc35dd98175f4e17f15c94fc6ca",
+  "status": "PASS",
+  "validated_script_RECORD_entries": 20
+}

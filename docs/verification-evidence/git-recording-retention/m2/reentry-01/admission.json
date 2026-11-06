@@ -1,0 +1,43 @@
+{
+  "authority": "Human M2 re-entry grant in current session, 2026-11-05 Asia/Bangkok; maximum two additional remediation attempts solely for historical preserved/current.md classification, then final missing exact gates; retain all previous budget history.",
+  "budget": {
+    "additional_remediation_attempts_granted": 2,
+    "additional_spent_at_admission": 0,
+    "previous_corrections_granted": 2,
+    "previous_corrections_spent": 2,
+    "previous_recipe_attempts": [
+      1,
+      2,
+      3
+    ],
+    "scope": "Historical payload origin classification only; no budget reset. Tests include expected negative cases and do not constitute recipe admission retries. Each corrected admission build is one additional attempt."
+  },
+  "change_boundary": "new m2/reentry-01 evidence/recipe/tests plus additive parent/current/GOV-CE handoffs; no old evidence or helper/policy changes",
+  "classification": "EXECUTABLE",
+  "dor": "All eight original admission elements reconfirmed against accepted PLAN/amendment/M1 and current durable handoff; only final recipe remediation/re-entry and final M2 verification authorized.",
+  "exclusions": "No reinstall/rollback, canonical staging/commit, M3, Gate5, DB/S1/full runner, remote/publication; SECURITY HOLD ACTIVE",
+  "impact_conflict": "Old recipe wrongly resolves retained copies by physical storage path. Exact preserved-file origins are evidenced by original baseline/checksums; recovery mappings by inventory/copy hashes. Resolve all their links in original logical namespace after exact proof, not by prefix exclusion. Preserve source and targets and execute unchanged integrity gates.",
+  "order": [
+    "prove and implement exact historical logical-origin mapping",
+    "test live and historical resolution including fail-closed corruption cases",
+    "fresh final recipe admission",
+    "exact preflight, retention, governance, cached/worktree whitespace, postflight",
+    "preservation and durable READY_FOR_REVIEW/mandatory-stop handoff"
+  ],
+  "resources": "Fresh reentry-01 under current task external root; prior attempts and canonical installed notices read-only; trusted existing runtime, no install/sync",
+  "startup_governance": {
+    "bindings": 50,
+    "command": "python -B scripts/check_agent_state.py --json",
+    "exit": 0,
+    "status": "PASS",
+    "warnings": 5
+  },
+  "startup_integrity": {
+    "HEAD_branch_raw_logical_index_cached_patch": "UNCHANGED",
+    "journal_pairs": 15,
+    "originals": 629,
+    "partial_subject_pins": 73
+  },
+  "status": "PASS",
+  "stop": "READY_FOR_REVIEW or any mandatory integrity/authority gate or exhausted additional budget"
+}

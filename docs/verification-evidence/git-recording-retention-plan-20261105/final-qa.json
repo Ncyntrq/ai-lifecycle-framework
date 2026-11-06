@@ -1,0 +1,94 @@
+{
+  "anchors_checked": 2,
+  "baseline_originals_preserved": 1889,
+  "completion": "READY_FOR_REVIEW; review/acceptance pending",
+  "errors": [],
+  "git_fingerprints": {
+    "branch": "main",
+    "cached_diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "head": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+    "logical_index": {
+      "sha256": "8e34c9d4e8f4fc501d2d3bca33b263239be0835ba346a7220c5d69ded678bfe7",
+      "size": 78038
+    },
+    "raw_index": {
+      "sha256": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+      "size": 91358
+    }
+  },
+  "governance": "PASS/0; 43 snapshots; 5 existing warnings",
+  "limits": [
+    "Documentation/inventory/preservation QA, not independent review",
+    "No retention package or representation migration implemented",
+    "No candidate admission, implementation tests, full runner, mypy/S1, DB, Gate 5 or Git recording",
+    "Ignored runtime/external Git metadata not reinventoried; no write access to those targets",
+    "This final receipt excludes itself from its file-hash inventory to avoid a self-hash cycle"
+  ],
+  "local_targets_checked": 25,
+  "locked_review_records_same_set": 43,
+  "native_exit": 0,
+  "new_files": {
+    "docs/plans/git-recording-evidence-retention.md": {
+      "sha256": "6a268aa424d18a8184b45f0a38b4f3421df15fb7b3a4a6ce34d2dd7de56f7324",
+      "size": 32919
+    },
+    "docs/verification-evidence/git-recording-retention-plan-20261105/README.md": {
+      "sha256": "ea1010d20a1b9eb15924f9aaeb6d67f0af095d08264b31f514d0a50861d9510e",
+      "size": 3509
+    },
+    "docs/verification-evidence/git-recording-retention-plan-20261105/analysis.json": {
+      "sha256": "7b92fc491b4db7a7000cf0d9e4fe7ef1a086e9ae3379dc69a912a29844cbcc2c",
+      "size": 312539
+    },
+    "docs/verification-evidence/git-recording-retention-plan-20261105/baseline.json": {
+      "sha256": "94c8ff7f09bb704d1a870d6487b80092779c80c58c3197ac3ddcdd690841bd35",
+      "size": 414160
+    },
+    "docs/verification-evidence/git-recording-retention-plan-20261105/governance-result.json": {
+      "sha256": "499c6345c1cbd277cf474b3623ca7db91a828e3db83c44dcbdf5c6f28270bf36",
+      "size": 500
+    },
+    "docs/verification-evidence/git-recording-retention-plan-20261105/governance.stderr.gz": {
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "size": 20
+    },
+    "docs/verification-evidence/git-recording-retention-plan-20261105/governance.stdout.gz": {
+      "sha256": "03b320229ec5dad60b1a8694e70290d936d6e0e5af21cdde587486a6af09d276",
+      "size": 2646
+    },
+    "docs/verification-evidence/git-recording-retention-plan-20261105/planning-qa.json": {
+      "sha256": "360b3c231b999b623024df4b2df99b99d3b3714ba90968c6d2a8bfd46a77d846",
+      "size": 829
+    }
+  },
+  "observed_at": "2026-11-04T17:34:40.394204+00:00",
+  "planned_replacement_entrypoints_unchanged": 9,
+  "retention_originals_unchanged": 598,
+  "shared_file_additions_only": [
+    "docs/current.md",
+    "docs/plans/continuous-execution-governance.md"
+  ],
+  "status": "PASS",
+  "tracked_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "docs/current.md",
+      "docs/plans/continuous-execution-governance.md"
+    ],
+    "exit": 0,
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  }
+}

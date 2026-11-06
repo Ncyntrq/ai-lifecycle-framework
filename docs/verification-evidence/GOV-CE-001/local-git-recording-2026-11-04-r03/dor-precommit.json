@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "parent": "245c9ed702f9680789c4d9d1a6e13c4a630080d7",
+  "paths": [
+    "docs/plans/pub-v01-definition-of-ready.md"
+  ],
+  "index_blob_sha256": "88af4c28adbd5bf5d1e902757466d0e7e949f5b232e130e042d0eda1c1d377b4",
+  "pre_existing_files_exact": 1873,
+  "active_hooks": [],
+  "hooksPath": "unset",
+  "cached_whitespace_exit": 0,
+  "author_identity_sha256": "2dfa80b3f136134e5ac3e3edb936ba8fab217abb06951488e7be7460777882f6",
+  "committer_identity_sha256": "2dfa80b3f136134e5ac3e3edb936ba8fab217abb06951488e7be7460777882f6"
+}

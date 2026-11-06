@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "links_checked": 23,
+  "files": {
+    "after.json": {
+      "sha256": "ec25eef76ed12ccd815bc2cdd304b4cdebeb17fecf13622706752736881e5ff6",
+      "size": 2896249
+    },
+    "before.json": {
+      "sha256": "ec25eef76ed12ccd815bc2cdd304b4cdebeb17fecf13622706752736881e5ff6",
+      "size": 2896249
+    },
+    "current.md": {
+      "sha256": "5ca7f9f1b8333a3bce3da341c2758b534161c39a9d68a89b10c7f189d0b1cfd4",
+      "size": 1349
+    },
+    "diagnose_typing.py": {
+      "sha256": "178bc89abb6e19df170128fbfa3256d30b118f4abc44a07d87cc6f7ada758983",
+      "size": 2070
+    },
+    "diagnosis.json": {
+      "sha256": "9b609b24cf79689ec927246566256ec3839c82fa5064049c207b10d2986c102c",
+      "size": 1817943
+    },
+    "ExecPlan.md": {
+      "sha256": "1633c899455ed6939c1f60d69b9002c085af1d8b0c95e2a3e39c36c45f178353",
+      "size": 18741
+    },
+    "inspect.py": {
+      "sha256": "d682f1b9448d5524c63518c253fcc4c942cead35f1f9ba9f96c2006f21de70e4",
+      "size": 6257
+    },
+    "prepare_proposal.py": {
+      "sha256": "21cf35b08d78e02c3f51d7d5a9bc55a4d900662197c28495aa87150cdf9953b6",
+      "size": 3510
+    },
+    "preservation.json": {
+      "sha256": "17be4fef98864c8da90aa2ca15877e7d0c28a7ba20dfa8edf81ec4c5d0b4935d",
+      "size": 205
+    },
+    "proposal.json": {
+      "sha256": "b718dab24f1c54f8ec085d1a33c2ff75ab3e9b084be45d1f3e577493c11a1336",
+      "size": 628
+    },
+    "prove_stat_delta.py": {
+      "sha256": "3a75c181924a9c10a541847a0bb8af72ff67153e5591552e3a21af8c37200d89",
+      "size": 2112
+    },
+    "scoped-mypy.ini": {
+      "sha256": "20946b83304e684282393ede95d9dab78adc534df90b510167a7345678104689",
+      "size": 43
+    },
+    "stat-cache-proof.json": {
+      "sha256": "779e4cf2a2c07582c0460343c5ce389027dc8ad78faf37776fd358ae2b166087",
+      "size": 1482
+    },
+    "typing-attempt2-result.json": {
+      "sha256": "9a6d552a3c7b34e31e493c1cf5cc3a4766071990b4262d0604c763ff5fb0ec1e",
+      "size": 1562
+    },
+    "typing-attempt2.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "typing-attempt2.stdout.bin": {
+      "sha256": "2f70bc8cb463f04255b69fb6e788eade4b489b48ef0ab1d22beac6e08bb1538e",
+      "size": 1083
+    },
+    "typing-baseline/check_pub_v01_retention.py": {
+      "sha256": "8713ce6c96071dd14a261cd861c43626352f702dc5759538946ef289ec3de29b",
+      "size": 15703
+    },
+    "typing-proposal.patch": {
+      "sha256": "8c4e04514285159993d567f43fb9daffc81c3c196964253718c66cc262286173",
+      "size": 3619
+    },
+    "typing-result.json": {
+      "sha256": "294747055abdee95617489929717c352f6f51f5fdaa7935a950b11a8a61e31c4",
+      "size": 1543
+    },
+    "typing.stderr.bin": {
+      "sha256": "8c0f1462881c751ca4dec1bacfc47937bc26d58908d43b333802adc4ba032269",
+      "size": 26
+    },
+    "typing.stdout.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "verify_package.py": {
+      "sha256": "18f3db80351664362a0d72aa22b69aaefb415823312ea1f55cc6c1ed7509f61c",
+      "size": 4595
+    }
+  },
+  "checks": [
+    "UTF-8/LF/whitespace/links",
+    "protected original/copy/patch pins",
+    "in-memory patch application and AST syntax only",
+    "8-error diagnostic receipt",
+    "preservation receipt",
+    "accepted selection pin",
+    "candidate identity/static index proof"
+  ],
+  "limits": "No proposed-code execution, no typing PASS, no exact preflight, no independent review."
+}

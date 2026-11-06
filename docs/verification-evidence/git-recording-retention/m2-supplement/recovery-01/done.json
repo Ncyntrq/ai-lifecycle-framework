@@ -1,0 +1,16 @@
+{
+  "M2-SUPPLEMENT-NEW_spent": 0,
+  "archive_unchanged": {
+    "sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+    "size": 818677
+  },
+  "archived_subjects_validated": 10,
+  "effects": 1,
+  "observed_at": "2026-11-05T16:58:57.535625+00:00",
+  "postimage": {
+    "sha256": "d1ccb3228efb7f849836f4e4be0e6e0493408d4450ff95da67aa272bba5efb03",
+    "size": 15467
+  },
+  "same_handle_readback_and_flush": true,
+  "status": "PASS"
+}

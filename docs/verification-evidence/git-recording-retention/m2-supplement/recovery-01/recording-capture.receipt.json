@@ -1,0 +1,43 @@
+{
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/capture_review_snapshot.py",
+    "--record",
+    "docs/reviews/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.md"
+  ],
+  "completed_at": "2026-11-05T17:09:49.653620+00:00",
+  "elapsed_seconds": 4.405999999995402,
+  "native_exit": 0,
+  "scope": "canonical recovery check; neither exact candidate E gates nor full runner",
+  "started_at": "2026-11-05T17:09:45.246081+00:00",
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "stdout": {
+      "gzip": {
+        "sha256": "d653f68e15e08c897425e6383e428db0c4aca2b5cb6d080dceae432049834847",
+        "size": 148
+      },
+      "raw": {
+        "sha256": "bc52e825df8377e7e3ab2d023bf87f14849ce7a2a87bccc9583544300434155d",
+        "size": 155
+      }
+    }
+  },
+  "tool": {
+    "scripts/capture_review_snapshot.py": {
+      "sha256": "c2372f25aa1fd96b61d4d020d8522e1c97123721b8bee69ac7da907cdab02508",
+      "size": 7972
+    }
+  }
+}

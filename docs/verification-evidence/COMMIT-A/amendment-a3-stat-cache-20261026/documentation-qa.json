@@ -1,0 +1,23 @@
+{
+  "canonical_pins_preserved": {
+    "head": true,
+    "logical_index": true,
+    "raw_index": true,
+    "staged_patch": true
+  },
+  "complete_index_entries": 194,
+  "delta_manifest_rows": 65,
+  "existing_changed_paths": [
+    "docs/current.md",
+    "docs/plans/commit-a-accepted-foundation.md"
+  ],
+  "historical_copies_verified": 35,
+  "limitations": "No adapter implementation, synthetic tests, candidate commands or DB operation; proposed route not executed.",
+  "local_links_and_anchors": 28,
+  "new_path_count": 43,
+  "operation": "documentation/evidence QA only; no COMMIT-A retry",
+  "original_document_bytes_recovered": true,
+  "original_files_preserved": 1677,
+  "scoped_git_diff_check_exit": 0,
+  "status": "PASS"
+}

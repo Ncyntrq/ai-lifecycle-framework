@@ -1,0 +1,29 @@
+{
+  "bytecode_empty": true,
+  "bytecode_prefix": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation-4\\bytecode-5729e4a5e46e43359d227246fe1c365c",
+  "command": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/check_git_whitespace.py",
+    "--worktree",
+    "--json"
+  ],
+  "completed_at": "2026-10-22T00:04:47.068282+00:00",
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation-4\\candidate\\repo",
+  "native_exit_code": 0,
+  "raw_streams": {
+    "stderr": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "path": "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-worktree.stderr.gz",
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    "stdout": {
+      "original_sha256": "71d7516ff7a6946245f9e3c3b7b6c5efaf979249fb3ef4e9d65ab94afa9f748e",
+      "original_size": 114401,
+      "path": "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-worktree.stdout.gz",
+      "stored_sha256": "20c02d2893660fce41c92c745547444c79cbccc4a626faed2b8cd2247e79051d"
+    }
+  },
+  "started_at": "2026-10-22T00:03:31.753680+00:00"
+}

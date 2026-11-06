@@ -1,0 +1,81 @@
+{
+  "files": {
+    "docs/current.md": {
+      "sha256": "6bf4fd3afe829ecefd77351d123aaad43b2f9e07cbb2592cfdbea05894585c5a",
+      "size": 253732
+    },
+    "docs/plans/m2-supplement-s0-exception-resource-admission.md": {
+      "sha256": "659ef07b29a3a38d7c4bbb05dbf33d5eef3b35bb217190086836ef70671b3d4b",
+      "size": 14770
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/HANDOFF.md": {
+      "sha256": "c35db268e6d840454d01e7aba46d8db5fa5647795f891e594227dd81461245aa",
+      "size": 3673
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/RESOURCE-DECISION.md": {
+      "sha256": "1ffdca6ad3672997c1c2639543e0f9ed6f2aa311dd955c1ec66bf0a9c8689fd4",
+      "size": 9291
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/baseline.json": {
+      "sha256": "8ec07af2f40cfe5ac5dd4265d5e42e82acef3ea994dcd0bb347b444012248b56",
+      "size": 498941
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/current-handoff-addition.txt": {
+      "sha256": "4ef67e119b07b84fac16a18a06d00fc02663f191ad73558a2eb6fd71e5b3f24c",
+      "size": 901
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/delivery-manifest.json": {
+      "sha256": "96db73e6ff95cc8ea37282e6fd74b3fff63217f1d20a3bb313af4ca639419641",
+      "size": 4088
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/final-document-qa.json": {
+      "sha256": "de7465e6eae5858215d6321d6b33809f19bba49b79c2dbab2eb79466ec6549ed",
+      "size": 460
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/governance-receipt.json": {
+      "sha256": "5bdd0398923f85d782e565b77fcf6c81905c47af311b2bb73c595edf5c48fe3d",
+      "size": 345
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/governance.stderr.raw": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/governance.stderr.raw.gz": {
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "size": 20
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/governance.stdout.raw": {
+      "sha256": "b7f9cdf6de1e67f487f007668fbdb3008ec69d6fec80bb4624febb583c6ca3d6",
+      "size": 17594
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/governance.stdout.raw.gz": {
+      "sha256": "c84af0d0fd83c92ee3cc874855f24a6b2aa2c2f993059b98c4b2e4e72017813f",
+      "size": 3136
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/planning-qa.py": {
+      "sha256": "ae791bcf2777e0afa8ff837ca9791f2f3949cd27d3a8274e5690386a3375bc20",
+      "size": 6904
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/qa-attempt-01.json": {
+      "sha256": "c08669280db7f53ede9b2e480782d537fa87531d55481371e47010f703fb30fe",
+      "size": 396
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/qa-results.json": {
+      "sha256": "8823b0bed93277e580cccc6a8bff05eae893e9f0af4521104f31085c4f350e44",
+      "size": 583
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/source-pins.json": {
+      "sha256": "3873ac504fe3c7a766c47b58a323dd83aad024cdc2f8fb67f226856f72d205f4",
+      "size": 1420
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/stream-ledger.json": {
+      "sha256": "83064dbffa6e9de1936c5d40a28049c78dbd9582fb20bd40678dc453df567f70",
+      "size": 977
+    }
+  },
+  "package": {
+    "sha256": "39194074a705d412e3e3b2113c0723a84aae6f517a1513725a62de150eb4f5dc",
+    "size": 194497
+  },
+  "purpose": "Complete pre-handoff adopted planning source snapshot; preservation only, not a review binding or new acceptance"
+}

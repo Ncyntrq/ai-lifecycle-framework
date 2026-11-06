@@ -44,7 +44,7 @@ These examples illustrate intent, not executable commands or authorization grant
 | IMPLEMENT / MODIFY | “Làm X.”, “Implement X.”, “Làm task M3-003-S2.” | Resolve X, evaluate all eight readiness elements and gates, then implement only if EXECUTABLE and authorized. Otherwise zero subject edits, precise gap/blocker report, stop; no automatic PLAN / DECOMPOSE. |
 | VERIFY / TEST | “Chạy lại test cho phần vừa làm.”, “Rerun the tests.” | Identify the affected contents and required checks; inspect fixture/resource effects and surviving verification authority. No automatic fixes or exhausted-retry bypass. |
 | REVIEW | “Review task này.”, “Review độc lập task này.”, “Review B2-05.”, “Review this change.” | Apply the review contract and operational loop; independently find requirements and inspect the actual revision/diff. Remain read-only; no implicit record write. |
-| REVIEW RECORDING | “Ghi nhận review.”, “Lưu review vừa rồi.”, “Record this review.” | Create only the separately authorized new v1 evidence record for the exact completed review; preserve its verdict/findings and validate with the checker. No subject edits. |
+| REVIEW RECORDING | “Ghi nhận review.”, “Lưu review vừa rồi.”, “Record this review.” | Create only the separately authorized new v2 evidence record and durable archive for the exact completed review; preserve its verdict/findings and validate with the checker. No subject edits. |
 | REMEDIATE REVIEW FINDINGS | “Sửa theo review.”, “Fix those findings.” | Resolve the review/task, fix only identified in-scope findings, re-verify and stop at re-review pending. This does not authorize independent re-review or unrelated cleanup. |
 | RE-REVIEW | “Review lại.”, “Re-review this task.” | Independently review the current subject, closure evidence and affected regressions; preserve old verdicts. Read-only unless new record creation is separately requested. |
 | CONTINUE / RESUME | “Tiếp tục phần đang làm.”, “Continue the previous task.” | Reconstruct the interrupted operation and surviving grant using the resume procedure below. |
@@ -215,3 +215,9 @@ REVIEW pilot for B2-03; preserved B2-03/B2-04 records identify fresh Antigravity
 review sessions. Those scoped observations do not establish every tool/operation's
 discovery behavior or automatic handoff. B2-05 statically connects the operational
 review loop; B2-06 remains the separate fresh-session end-to-end pilot.
+
+<!-- gov-ce-001:start -->
+## Work Package, Phase and milestone continuation
+
+Named “Tiếp tục Work Package X.” / “Continue Work Package X.” and phase resume use [P1 admission](continuous_execution.md#p1--work-package--phase-admission-and-stop-boundary) and [P4 durable resume](continuous_execution.md#p4--compact-package-resume) after canonical operation/target resolution. Reconstruct the surviving grant, child order, gate map, partial effects, content identity, spent retries and exact next safe action. Apply per-child readiness and P2 failure/dependency limits; continue only eligible covered work. Default remains one authorized milestone unless broader transitions are expressly granted. At READY_FOR_REVIEW report the independent-review gate; do not restart authoring, self-review or acceptance. Tool changes and short prompts add no authority. For P1–P6 integration resolve the [canonical amendment plan](../plans/gov-ce-001-work-package-amendment.md); historical [setup](../plans/continuous-execution-governance.md) remains accepted for its own scope.
+<!-- gov-ce-001:end -->

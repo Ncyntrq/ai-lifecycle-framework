@@ -1,0 +1,28 @@
+{
+  "candidate_manifest_sha256": "62381a74757fe2430d60c5c4df521b8c77f94862809f6211a9d0b4a59fb70efe",
+  "canonical_branch": "main",
+  "canonical_index": "frozen pin unchanged",
+  "final_metadata": "UTF-8/LF; native streams remain in lossless binary archive",
+  "note": "Earlier temp denial, missing --report and worktree-vs-cached comparison expectation errors retained in native package/source snapshots; final required checks PASS.",
+  "raw_member_inventory": "exact inventory, all sizes and hashes verified",
+  "results": {
+    "candidate-manifest.json": {
+      "sha256": "62381a74757fe2430d60c5c4df521b8c77f94862809f6211a9d0b4a59fb70efe",
+      "size": 297013
+    },
+    "native-validation.tar.gz": {
+      "sha256": "83fd17464d583b611eb755c14d601c27f225ef967209d24793da06a6eae13a9e",
+      "size": 468220
+    },
+    "old-candidate-index-preservation.json": {
+      "sha256": "0b803df8d98449bfc5be4334bb1c111c557ef62813acea480692e0cb146c9b1c",
+      "size": 351
+    },
+    "result.json": {
+      "sha256": "da08642d9528f2c019f93e91ac2ba285002613c29853486b3901a2189b445e27",
+      "size": 6455
+    }
+  },
+  "scope": "External results only; no addition to frozen candidate subject",
+  "status": "PASS"
+}

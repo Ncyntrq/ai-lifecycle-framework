@@ -1,0 +1,96 @@
+{
+  "ancillary_operations": "pytest tmpdir current-link attempts are retained separately in native-details.json; not evidence for junction outcomes",
+  "canonical_mypy": "not rerun; previous PASS retained",
+  "database_preflight": "BLOCKED/2",
+  "full_verification": "NOT RUN: native and DB prerequisites failed",
+  "implementation_defect": "none newly observed; no remediation performed",
+  "native_pass": 0,
+  "native_skipped": 5,
+  "postgres_revision": null,
+  "process_scoped_bypass": "authorized conditionally; not invoked",
+  "pytest_exit": 0,
+  "status": "BLOCKED",
+  "subject_operations": [
+    {
+      "case": "tests/unit/test_agent_state.py::test_symlink_escape",
+      "event_index": 1,
+      "exception": {
+        "errno": 22,
+        "message": "[WinError 1314] A required privilege is not held by the client: 'E:\\\\source\\\\repos\\\\ai-lifecycle-framework\\\\.tmp\\\\goviso-environment-20261020\\\\native-fixtures\\\\test_symlink_escape0\\\\target' -> 'E:\\\\source\\\\repos\\\\ai-lifecycle-framework\\\\.tmp\\\\goviso-environment-20261020\\\\native-fixtures\\\\test_symlink_escape0\\\\link'",
+        "repr": "OSError(22, 'A required privilege is not held by the client')",
+        "type": "builtins.OSError",
+        "winerror": 1314
+      },
+      "link": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_symlink_escape0\\link",
+      "operation": "Path.symlink_to",
+      "target": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_symlink_escape0\\target",
+      "target_is_directory": true
+    },
+    {
+      "case": "tests/unit/test_git_whitespace.py::test_worktree_symlink_and_directory_rejected",
+      "event_index": 3,
+      "exception": {
+        "errno": 22,
+        "message": "[WinError 1314] A required privilege is not held by the client: 'E:\\\\source\\\\repos\\\\ai-lifecycle-framework\\\\.tmp\\\\goviso-environment-20261020\\\\native-fixtures\\\\test_worktree_symlink_and_dire0\\\\notes\\\\example.md' -> 'E:\\\\source\\\\repos\\\\ai-lifecycle-framework\\\\.tmp\\\\goviso-environment-20261020\\\\native-fixtures\\\\test_worktree_symlink_and_dire0\\\\docs\\\\reviews\\\\task-example\\\\review-example.md'",
+        "repr": "OSError(22, 'A required privilege is not held by the client')",
+        "type": "builtins.OSError",
+        "winerror": 1314
+      },
+      "link": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_worktree_symlink_and_dire0\\docs\\reviews\\task-example\\review-example.md",
+      "operation": "Path.symlink_to",
+      "target": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_worktree_symlink_and_dire0\\notes\\example.md",
+      "target_is_directory": false
+    },
+    {
+      "case": "tests/unit/test_git_whitespace.py::test_actual_worktree_junction_rejected",
+      "command": [
+        "cmd",
+        "/c",
+        "mklink",
+        "/J",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_actual_worktree_junction_0\\docs\\linked",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_actual_worktree_junction_0\\junction-target"
+      ],
+      "event_index": 5,
+      "exit_code": 1,
+      "operation": "mklink /J",
+      "stderr_base64": "QWNjZXNzIGlzIGRlbmllZC4NCg==",
+      "stderr_text": "Access is denied.\r\n",
+      "stdout_base64": "",
+      "stdout_text": ""
+    },
+    {
+      "case": "tests/unit/test_review_snapshot.py::test_actual_archive_junction_rejected",
+      "command": [
+        "cmd",
+        "/c",
+        "mklink",
+        "/J",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_actual_archive_junction_r0\\docs\\review-snapshots",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_actual_archive_junction_r0\\junction-target"
+      ],
+      "event_index": 7,
+      "exit_code": 1,
+      "operation": "mklink /J",
+      "stderr_base64": "QWNjZXNzIGlzIGRlbmllZC4NCg==",
+      "stderr_text": "Access is denied.\r\n",
+      "stdout_base64": "",
+      "stdout_text": ""
+    },
+    {
+      "case": "tests/unit/test_review_snapshot.py::test_actual_archive_symlink_rejected",
+      "event_index": 9,
+      "exception": {
+        "errno": 22,
+        "message": "[WinError 1314] A required privilege is not held by the client: 'E:\\\\source\\\\repos\\\\ai-lifecycle-framework\\\\.tmp\\\\goviso-environment-20261020\\\\native-fixtures\\\\test_actual_archive_symlink_re0\\\\symlink-target' -> 'E:\\\\source\\\\repos\\\\ai-lifecycle-framework\\\\.tmp\\\\goviso-environment-20261020\\\\native-fixtures\\\\test_actual_archive_symlink_re0\\\\docs\\\\review-snapshots'",
+        "repr": "OSError(22, 'A required privilege is not held by the client')",
+        "type": "builtins.OSError",
+        "winerror": 1314
+      },
+      "link": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_actual_archive_symlink_re0\\docs\\review-snapshots",
+      "operation": "Path.symlink_to",
+      "target": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native-fixtures\\test_actual_archive_symlink_re0\\symlink-target",
+      "target_is_directory": true
+    }
+  ]
+}

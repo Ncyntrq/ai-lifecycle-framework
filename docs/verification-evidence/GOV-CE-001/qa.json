@@ -1,0 +1,76 @@
+{
+  "task": "GOV-CE-001",
+  "role": "implementer self-check, not independent review",
+  "command": "Get-Content -Raw -Encoding UTF8 docs/verification-evidence/GOV-CE-001/qa-command.txt | python -",
+  "status": "PASS",
+  "exit_code": 0,
+  "head": "245c9ed702f9680789c4d9d1a6e13c4a630080d7",
+  "branch": "main",
+  "raw_index_sha256": "e51a8c16a6f2383fd091a355a1aa70d91d06365b7e38b9ab8c7caa0d732d5084",
+  "baseline_files": 1854,
+  "preserved_original_files": 1854,
+  "unchanged_whole_files": 1845,
+  "shared_files_with_additions_only": 9,
+  "scoped_documents": 12,
+  "relative_links_and_anchors_checked": 38,
+  "unexpected_new_paths": [],
+  "git_whitespace": "PASS",
+  "subject_manifest": {
+    "AGENTS.md": {
+      "sha256": "b9dcc333b69598d99b259554b9e6a3da0d0e0adb56301451a798d90ed92f0447",
+      "size": 8522
+    },
+    ".agent/PLANS.md": {
+      "sha256": "f33eeb60ce587d956ac9b3e361c90afed9525d589cfeb3a07c01c22d6b820206",
+      "size": 22190
+    },
+    "docs/agent/project_context.md": {
+      "sha256": "81f01c30e15d572cb755dbf12b8b66cdc7e5687d6e6c7adcef612083f9f13dd7",
+      "size": 7632
+    },
+    "docs/agent/task_routing.md": {
+      "sha256": "c4ed6d5a49bce92aaf0710ffb027a4b6e5e402347015480433b73f98b6cd9425",
+      "size": 18696
+    },
+    "docs/agent/task_execution_contract.md": {
+      "sha256": "25a4f745d4601dc1989182dc77b1aed7e864cb6a72a6722b261877e2cffbf4d4",
+      "size": 19652
+    },
+    "docs/plans/execution-workflow.md": {
+      "sha256": "585e7e0456ca391390ffd962653b9f4850893dff4adc31034b8bc200e59c4d81",
+      "size": 46846
+    },
+    "docs/agent/review_loop.md": {
+      "sha256": "46d7eae8f015771205b6693247efcb742bc870a7586d83799ff148152935801d",
+      "size": 14149
+    },
+    "docs/agent/current_stage.md": {
+      "sha256": "bad4a5d3a17fcc5f49be4548a22a3921069b3a71b9cf4637056eadd5656abd6a",
+      "size": 8491
+    },
+    "docs/current.md": {
+      "sha256": "1030f54c1b15c73480a9f88579ee2ba2f864f8f280bfcd5d0267cfa9a6065a18",
+      "size": 207275
+    },
+    "docs/agent/continuous_execution.md": {
+      "sha256": "da36212dd1d0980289e787a3cba3c9c1c0e11228536691856b6ca2b25033c6c5",
+      "size": 13105
+    },
+    "docs/plans/continuous-execution-governance.md": {
+      "sha256": "b6d6746375ff61c3c06a17338e65f607c6f6c8f1ad7af400ef332b6717de9888",
+      "size": 14836
+    },
+    "docs/verification-evidence/GOV-CE-001/README.md": {
+      "sha256": "7d5dfa40c376735cc6aebb7f6e7dffa0447bf7d7685c53a935c07c7b12373b85",
+      "size": 5212
+    }
+  },
+  "issues": [],
+  "limits": [
+    "Ignored files/runtimes and external candidates not inventoried or modified.",
+    "Link checks cover additions and new docs, not inherited historical links.",
+    "16 semantic scenarios are separately documented implementer assessments.",
+    "No runtime pilot, independent review, full runner, DB, canonical S1 or Gate 5.",
+    "Report/baseline/patch/log artifacts excluded from subject manifest to avoid circular identities."
+  ]
+}

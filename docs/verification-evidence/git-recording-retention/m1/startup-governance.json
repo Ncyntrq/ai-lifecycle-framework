@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "exit": 0,
+  "status": "PASS",
+  "snapshots": 44,
+  "warnings": 5
+}

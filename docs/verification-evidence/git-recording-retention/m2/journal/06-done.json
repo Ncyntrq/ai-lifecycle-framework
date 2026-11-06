@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "72678203c57334c527cab7d004ce62aa2eb1d277691681fc813e59ec8910e202",
+    "size": 1332
+  },
+  "intent_sha256": "944a86faf914450eda492a2cb2911f25f67131cc0dad1bec2fad6cc205ef1e6a",
+  "path": "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-attempt2.stdout.bin",
+  "sequence": 6
+}

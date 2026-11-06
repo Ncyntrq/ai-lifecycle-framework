@@ -213,3 +213,9 @@ project context or renewed permission already granted.
 
 These are human-readable contracts only. No resolver, Vietnamese parser, checker,
 permission engine, automatic handoff/state refresh or CI integration is introduced.
+
+<!-- gov-ce-001:start -->
+## Continuous execution interpretation
+
+For an explicitly granted Work Package / Phase, apply [package admission (P1)](continuous_execution.md#p1--work-package--phase-admission-and-stop-boundary), [failure/dependency boundaries (P2)](continuous_execution.md#p2--execution-ordinary-failures-and-dependencies) and [shared review criteria (P3)](continuous_execution.md#p3--consolidated-review-checkpoints) within this contract. Each child still needs all eight readiness elements, actual operations/resources and satisfied gates; an unready IMPLEMENT request retains zero subject edits and no automatic planning. Supporting edits must pass P2's boundary tests. Continue eligible work to the granted shared boundary without pausing for every small task; a blocked child permits only already allowed independent lanes. Default remains one authorized milestone without broader transition coverage. Impact & Conflict Analysis and durable evidence remain in existing canonical task/ExecPlan locations. No new states, acceptance or permission authority; READY_FOR_REVIEW ends the implementer operation.
+<!-- gov-ce-001:end -->

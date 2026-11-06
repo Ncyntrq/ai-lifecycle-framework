@@ -1,0 +1,51 @@
+{
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_git_whitespace.py",
+    "--cached",
+    "--json"
+  ],
+  "completed_at": "2026-11-05T20:24:19.535774+00:00",
+  "criteria_pass": true,
+  "elapsed_seconds": 31.297,
+  "errors": [],
+  "findings": [],
+  "native_exit": 0,
+  "policy_exit": 0,
+  "raw_exit": 0,
+  "runtime": {
+    "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "size": 104952
+  },
+  "started_at": "2026-11-05T20:23:48.230723+00:00",
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "storage": "R4-cached.stderr.raw.gz"
+    },
+    "stdout": {
+      "gzip": {
+        "sha256": "26f93104b74bd41c9cea012e3bae0c1bff1ca321fc480c6effa5fe3a52099e4f",
+        "size": 49112
+      },
+      "raw": {
+        "sha256": "14e44a978d4aea40510fb35f3ebf66ff81c55a2e84dcf633532b9f8c8fea198f",
+        "size": 153535
+      },
+      "storage": "R4-cached.stdout.raw.gz"
+    }
+  },
+  "tool": {
+    "sha256": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+    "size": 40735
+  }
+}

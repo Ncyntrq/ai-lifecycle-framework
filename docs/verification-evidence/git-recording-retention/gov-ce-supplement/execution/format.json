@@ -1,0 +1,19 @@
+{
+  "kind": "execution-receipt-view",
+  "original_raw_path": "format.original.gz",
+  "original_raw_sha256": "bd2f8f6f60af210d768291bf1cc08619c15031bb7aa6752839cdb3ec2469c816",
+  "record": {
+    "command": [
+      "uv",
+      "run",
+      "--no-sync",
+      "ruff",
+      "format",
+      "scripts/check_git_recording_retention.py",
+      "tests/unit/test_git_recording_retention.py",
+      "docs\\verification-evidence\\git-recording-retention\\gov-ce-supplement\\execution\\rehearse-supplement.py"
+    ],
+    "exit": 0
+  },
+  "meaning": "LF view of newly generated receipt; original raw bytes retained losslessly"
+}

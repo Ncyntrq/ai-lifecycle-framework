@@ -1,0 +1,142 @@
+{
+  "approved_gzip_ledgers_preserved": {
+    "R5": {
+      "pin": {
+        "sha256": "9928aa5cb222aaa77503e008103c70d799e396699cb030e44ff14eee599a52db",
+        "size": 11827
+      },
+      "roundtrips": 13
+    },
+    "S0": {
+      "pin": {
+        "sha256": "83064dbffa6e9de1936c5d40a28049c78dbd9582fb20bd40678dc453df567f70",
+        "size": 977
+      },
+      "roundtrips": 2
+    }
+  },
+  "archive_raw_bytes": 523213,
+  "archive_targets": [
+    {
+      "logical_path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/baseline.json",
+      "raw": {
+        "sha256": "4a017702876d0b147ef7013734674eaed15bb68ec6138f6a0fae7832517bba4a",
+        "size": 500399
+      },
+      "record": {
+        "sha256": "d1ccb3228efb7f849836f4e4be0e6e0493408d4450ff95da67aa272bba5efb03",
+        "size": 15467
+      },
+      "review_base": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+      "snapshot": "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "snapshot_pin": {
+        "sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+        "size": 818677
+      },
+      "source_record": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md"
+    },
+    {
+      "logical_path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/delivery-manifest.json",
+      "raw": {
+        "sha256": "1489ff8fbc0938b3b23f4bce21eacd73e347b60905118c7a8b5f10ce0576f304",
+        "size": 2145
+      },
+      "record": {
+        "sha256": "d1ccb3228efb7f849836f4e4be0e6e0493408d4450ff95da67aa272bba5efb03",
+        "size": 15467
+      },
+      "review_base": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+      "snapshot": "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "snapshot_pin": {
+        "sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+        "size": 818677
+      },
+      "source_record": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md"
+    },
+    {
+      "logical_path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/independent-review-source.txt",
+      "raw": {
+        "sha256": "c07fecbebb9889a218633ece6ab7fff252cc756c801b58cbf7151565904d3ffa",
+        "size": 20324
+      },
+      "record": {
+        "sha256": "d1ccb3228efb7f849836f4e4be0e6e0493408d4450ff95da67aa272bba5efb03",
+        "size": 15467
+      },
+      "review_base": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+      "snapshot": "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "snapshot_pin": {
+        "sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+        "size": 818677
+      },
+      "source_record": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md"
+    },
+    {
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/governance-receipt.json",
+      "raw": {
+        "sha256": "5bdd0398923f85d782e565b77fcf6c81905c47af311b2bb73c595edf5c48fe3d",
+        "size": 345
+      },
+      "record": {
+        "sha256": "890bb0e2819c2985ee3d619fe5e9cc6d36b8b31b798a03964149ff78145b4727",
+        "size": 11464
+      },
+      "review_base": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+      "snapshot": "docs/review-snapshots/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.json",
+      "snapshot_pin": {
+        "sha256": "2f4a9bf9fa9e4196dbcd374b771d3c2653d5cd93c3060e81319e56a1953cb3fd",
+        "size": 1310609
+      },
+      "source_record": "docs/reviews/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.md"
+    }
+  ],
+  "historical_handoff_overlays": [
+    {
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/r5-lossless-decision-20261106/current-handoff-addition.txt",
+      "marker": "m2-supplement-r5-lossless-decision-20261106",
+      "raw": {
+        "sha256": "4981c8de13e2cab423df7c5f3f1a8d8bd6975f1aa76a446b1cd96703376a899f",
+        "size": 1581
+      },
+      "store": "docs/current.md"
+    },
+    {
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/current-handoff-addition.txt",
+      "marker": "m2-supplement-s0-recovery-r5-stop-20261106",
+      "raw": {
+        "sha256": "4998195ac592d630ad0ee6e3de3da25da0cb1842efd7a0ad14e9d6dd1f51e5a7",
+        "size": 2122
+      },
+      "store": "docs/current.md"
+    },
+    {
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-admission-stop-20261105/current-handoff-addition.txt",
+      "marker": "git-recording-m2-supplement-s0-stop-20261105",
+      "raw": {
+        "sha256": "9e9a2dfcf48ee4cc433e9ab6fb0f3d0bfee7717b9219d1bbfb0cfc02cabfe396",
+        "size": 1359
+      },
+      "store": "docs/current.md"
+    },
+    {
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-binding-recovery-policy-stop-20261105/current-handoff-addition.txt",
+      "marker": "git-recording-m2-supplement-recovery-policy-stop-20261105",
+      "raw": {
+        "sha256": "1bb58c0ffc9693f461104b71c21f68e60e5c4db96a6ad922ccb24f052006398a",
+        "size": 927
+      },
+      "store": "docs/current.md"
+    },
+    {
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/current-handoff-addition.txt",
+      "marker": "m2-supplement-s0-exception-plan-20261105",
+      "raw": {
+        "sha256": "4ef67e119b07b84fac16a18a06d00fc02663f191ad73558a2eb6fd71e5b3f24c",
+        "size": 901
+      },
+      "store": "docs/current.md"
+    }
+  ],
+  "schema": "m2-r5-archive-and-handoff-projection-proposal-v1",
+  "status": "PROPOSED. Independently review and adopt the exact delivery pins before selection."
+}

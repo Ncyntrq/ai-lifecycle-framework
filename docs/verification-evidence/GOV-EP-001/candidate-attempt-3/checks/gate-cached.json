@@ -1,0 +1,29 @@
+{
+  "bytecode_empty": true,
+  "bytecode_prefix": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation-3\\bytecode-b6f68c0e7866463e91cdf14c0543b452",
+  "command": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/check_git_whitespace.py",
+    "--cached",
+    "--json"
+  ],
+  "completed_at": "2026-10-21T23:58:56.194738+00:00",
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation-3\\candidate\\repo",
+  "native_exit_code": 1,
+  "raw_streams": {
+    "stderr": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "path": "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-cached.stderr.gz",
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    "stdout": {
+      "original_sha256": "6f37682016a9a764831908b55d4eb1e06f2b5b1eb643172d9da38f449bc6c101",
+      "original_size": 183924,
+      "path": "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-cached.stdout.gz",
+      "stored_sha256": "1f5a9b293299ca43f6714fe9da44840eb5eebddbe0676f2a613c4006855d415d"
+    }
+  },
+  "started_at": "2026-10-21T23:58:37.949187+00:00"
+}

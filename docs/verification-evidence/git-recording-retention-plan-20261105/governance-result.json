@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "native_exit": 0,
+  "observed_at": "2026-11-04T17:32:59.155809+00:00",
+  "scope": "post-write canonical governance integrity; not implementation or Git admission",
+  "snapshots": 43,
+  "status": "PASS",
+  "stderr_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_raw_sha256": "b9db44477880930cb797c6ca28210ff853d54098a595da8815beb061aff1af66",
+  "warnings": 5
+}

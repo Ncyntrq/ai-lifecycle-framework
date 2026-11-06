@@ -1,0 +1,213 @@
+{
+  "entries": [
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R3.receipt.json",
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R3.stderr.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R3.stderr.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R3.receipt.json",
+      "gzip": {
+        "sha256": "5b68f10e36a8aab40e67980f8eb78738348077e12a10c1a6fee39c593b8f71ff",
+        "size": 3143
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R3.stdout.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "1b33b0783a5e32c61444cbca8a718cd1f2f14850cf6784189753c72c27d02c74",
+        "size": 17767
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R3.stdout.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-cached.receipt.json",
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-cached.stderr.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-cached.stderr.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-cached.receipt.json",
+      "gzip": {
+        "sha256": "34f20d56824122559eb6b06e07db5d7e429892b28a3733807d4335b8238bc0a1",
+        "size": 49079
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-cached.stdout.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "d23be044ec9801c6da57a5f5202825ba31356b1c727db2a637911f42e6b26abe",
+        "size": 153182
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-cached.stdout.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-worktree.receipt.json",
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-worktree.stderr.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-worktree.stderr.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-worktree.receipt.json",
+      "gzip": {
+        "sha256": "11b21614067e42c14ad6c3476eb09286fba2ad431981e70dd9f45d4affbdb25c",
+        "size": 115428
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-worktree.stdout.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "33890bb5e85f639572563fa17d07b4675e05e8df44fda4910f2481e0017b7143",
+        "size": 602893
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R4-worktree.stdout.raw.gz"
+    },
+    {
+      "gzip": {
+        "sha256": "da0b9aa2d75c6ebca3cc921291c24f2e524d0a1e1c4e68a866f840f9b0a970a3",
+        "size": 7082
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/independent-review-source.txt",
+      "operation": "PROPOSED create-only copy of this planning gzip candidate after independent review/adoption; raw source and finalized record/archive unchanged",
+      "planning_candidate": "docs/verification-evidence/git-recording-retention/m2-supplement/r5-lossless-decision-20261106/review-source.candidate.raw.gz",
+      "raw": {
+        "sha256": "cc707f815c9d1b8ef35031fc2f990b707b908c8c9d1808047c7e758c51ecd8f3",
+        "size": 19249
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/independent-review-source.txt.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-capture.receipt.json",
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-capture.stderr.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-capture.stderr.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-capture.receipt.json",
+      "gzip": {
+        "sha256": "d653f68e15e08c897425e6383e428db0c4aca2b5cb6d080dceae432049834847",
+        "size": 148
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-capture.stdout.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "bc52e825df8377e7e3ab2d023bf87f14849ce7a2a87bccc9583544300434155d",
+        "size": 155
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-capture.stdout.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-draft.receipt.json",
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-draft.stderr.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-draft.stderr.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-draft.receipt.json",
+      "gzip": {
+        "sha256": "add49bdd46d519b2b9a29d9be81b576a48ba50a2df1c5bb53805c0da01c89d00",
+        "size": 100800
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-draft.stdout.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "2f1c4b0274cdc7c2a7b81240ff1dcdf6852cf002c36d94f0f5725738b04899e7",
+        "size": 535963
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-draft.stdout.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-post.receipt.json",
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-post.stderr.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-post.stderr.raw.gz"
+    },
+    {
+      "existing_receipt": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-post.receipt.json",
+      "gzip": {
+        "sha256": "b4c89bc9bb905d988e7125393d231f5350160d99a199fc216b208458249be3ce",
+        "size": 3178
+      },
+      "logical_path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-post.stdout.raw",
+      "operation": "retain both canonical files unchanged; verified exact raw duplicate excluded only in future selected candidate",
+      "raw": {
+        "sha256": "391289b727601f8fcff80cf79a37bbb4b527b052a7cacc9c1f2e10bb6a8304fe",
+        "size": 17954
+      },
+      "selected_storage": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/recording-post.stdout.raw.gz"
+    }
+  ],
+  "main_retention_counts_unchanged": {
+    "new_main_bundles": 5,
+    "new_main_members": 109,
+    "new_main_references": 41,
+    "original_bytes": 52877160,
+    "originals": 738,
+    "packages": 9,
+    "references": 56,
+    "unchanged_new_live_members": 68
+  },
+  "new_canonical_effects_after_adoption": [
+    "docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/independent-review-source.txt.gz",
+    "docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/representations.json"
+  ],
+  "prior_two_planning_streams": "Separate already-adopted mapping: s0-exception-plan-20261105/stream-ledger.json; do not repin or recount in these thirteen",
+  "purpose": "Thirteen exact support representations and a verified logical retrieval map; independent whitespace/provenance rules unchanged",
+  "schema": "m2-r5-support-proposal-v1",
+  "selection_rule": "Every exclusion needs pinned raw/storage/ledger equality and verified retrieval in original logical namespace. A missing edge or unapproved alias fails closed; no omission by directory or CRLF pattern.",
+  "status": "PROPOSED; NOT ADOPTED; NOT AN ACTIVE CHECKER ALLOWLIST",
+  "support_separate_counts": {
+    "canonical_reference_replacements": 0,
+    "compressed_bytes": 278978,
+    "logical_originals": 13,
+    "new_gzip_files": 1,
+    "preexisting_gzip_files": 12,
+    "raw_bytes": 1347163
+  }
+}

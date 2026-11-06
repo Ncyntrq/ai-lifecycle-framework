@@ -1,0 +1,13 @@
+{
+  "kind": "historical-evidence-reference",
+  "member": "cached-diagnostic-summary.json",
+  "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/cached-diagnostic-summary.json",
+  "original_sha256": "2a9d16fbb19be9fe93bbe24a5082942ad475259c1a2d01b667c89827a2f8b613",
+  "original_size": 656,
+  "package_path": "docs/verification-evidence/GOV-EP-001/retained/GOV-ISO-001-2026-10-19.tar.gz",
+  "package_sha256": "9a17667a16868f2dae8b3d8d5a1e0f140f15e6b665f702859c61a1c1c7f4bd5d",
+  "provenance_manifest_path": "docs/verification-evidence/GOV-EP-001/provenance.json",
+  "provenance_manifest_sha256": "502e8431bfe6f2c380fe16eca60ab87a697fa8533989cf9265bbb09cd888a2a5",
+  "schema": "evidence-reference-v1",
+  "task_id": "GOV-EP-001"
+}

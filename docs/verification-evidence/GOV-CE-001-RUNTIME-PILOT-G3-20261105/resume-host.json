@@ -1,0 +1,23 @@
+{
+  "host_version": "26.1029.7803.0",
+  "session_id": "01a1aae5-210c-7b23-b8d7-50a19a6810d7",
+  "old_session_id": "01a1aac9-4e57-7af2-b2cd-25495e3f0921",
+  "old_turn_status": "completed",
+  "old_turn_id": "01a1aad3-67f2-7250-84b5-642d7ef6caae",
+  "old_turn_completedAt": 1793867974,
+  "active_thread_ids": [
+    "01a1aae5-210c-7b23-b8d7-50a19a6810d7"
+  ],
+  "host_thread_evidence": "codex-app list_threads 50 results, only Session B active; no unavailable host; Session A read_thread completed final G2, idle.",
+  "process_evidence": {
+    "source": "native Get-Process before governance checker",
+    "entries": [
+      {
+        "Id": 23620,
+        "ProcessName": "pwsh",
+        "StartTime": "2026-11-05T16:00:23.3109725+07:00"
+      }
+    ],
+    "interpretation": "Only calling shell observed; no Python/background worker. No global OS enforcement claimed."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "operation": "Local Git Recording GOV-CE-001",
+  "result": "STOPPED BEFORE STAGING / COMMIT",
+  "method": "Read-only in-memory projection of HEAD plus nine delimited integrations and task-owned new documents/evidence/review/archive; link resolution uses projected bytes or HEAD only, never dirty worktree fallback. No candidate materialization or Git object/index/ref writes.",
+  "head": "245c9ed702f9680789c4d9d1a6e13c4a630080d7",
+  "branch": "main",
+  "index_sha256": "e51a8c16a6f2383fd091a355a1aa70d91d06365b7e38b9ab8c7caa0d732d5084",
+  "selected_paths": [
+    ".agent/PLANS.md",
+    "AGENTS.md",
+    "docs/agent/continuous_execution.md",
+    "docs/agent/current_stage.md",
+    "docs/agent/project_context.md",
+    "docs/agent/review_loop.md",
+    "docs/agent/task_execution_contract.md",
+    "docs/agent/task_routing.md",
+    "docs/current.md",
+    "docs/plans/continuous-execution-governance.md",
+    "docs/plans/execution-workflow.md",
+    "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+    "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+    "docs/verification-evidence/GOV-CE-001/README.md",
+    "docs/verification-evidence/GOV-CE-001/baseline.json",
+    "docs/verification-evidence/GOV-CE-001/governance-final-result.json",
+    "docs/verification-evidence/GOV-CE-001/governance-final.log",
+    "docs/verification-evidence/GOV-CE-001/integration.patch",
+    "docs/verification-evidence/GOV-CE-001/qa-command.txt",
+    "docs/verification-evidence/GOV-CE-001/qa.json"
+  ],
+  "selected_sha256": {
+    "AGENTS.md": "b9dcc333b69598d99b259554b9e6a3da0d0e0adb56301451a798d90ed92f0447",
+    ".agent/PLANS.md": "2deb5994c6325adcb53322d5b6702aa1796c200798531f307bc7157ba9819c8f",
+    "docs/agent/project_context.md": "81f01c30e15d572cb755dbf12b8b66cdc7e5687d6e6c7adcef612083f9f13dd7",
+    "docs/agent/task_routing.md": "c4ed6d5a49bce92aaf0710ffb027a4b6e5e402347015480433b73f98b6cd9425",
+    "docs/agent/task_execution_contract.md": "25a4f745d4601dc1989182dc77b1aed7e864cb6a72a6722b261877e2cffbf4d4",
+    "docs/plans/execution-workflow.md": "585e7e0456ca391390ffd962653b9f4850893dff4adc31034b8bc200e59c4d81",
+    "docs/agent/review_loop.md": "46d7eae8f015771205b6693247efcb742bc870a7586d83799ff148152935801d",
+    "docs/agent/current_stage.md": "4a1b2d77d9438f725ac7bffe959b3af4aeb890ba7d242107b88c1b6f6a174e93",
+    "docs/current.md": "1a86b7c5c2ad9e412acac6c23f09b2e87fe46229c219a10a08194fd3b9ece4a9",
+    "docs/agent/continuous_execution.md": "da36212dd1d0980289e787a3cba3c9c1c0e11228536691856b6ca2b25033c6c5",
+    "docs/plans/continuous-execution-governance.md": "74f867fa95fb60e618ce321318ad18576529ee0d2bca6dd0801e379a5cbcb457",
+    "docs/verification-evidence/GOV-CE-001/baseline.json": "feb36a2aa075340ec669078b81c9ad767363e439ca323596472d6b8b3f9e6cb1",
+    "docs/verification-evidence/GOV-CE-001/governance-final-result.json": "ecdfab0a645db9bfc42eeda5b4874d861bb10f27ff5140141227dd77612bd694",
+    "docs/verification-evidence/GOV-CE-001/governance-final.log": "742c43788d935096a7e915d480b755364f6ee9de881b551dab5485715bf4c604",
+    "docs/verification-evidence/GOV-CE-001/integration.patch": "1ca7d1b4a25ecfa33d4fd97c1fd04a4f201b68476958011aff99d5a226d6884b",
+    "docs/verification-evidence/GOV-CE-001/qa-command.txt": "34da13313f3762d41f8aae2bd3347c730aeb5121d1f159bedfacc4f6cd20141b",
+    "docs/verification-evidence/GOV-CE-001/qa.json": "296d10119f64fd0622b988be7e6560eb49d74fe04506f5812d38f0bc7832f294",
+    "docs/verification-evidence/GOV-CE-001/README.md": "7d5dfa40c376735cc6aebb7f6e7dffa0447bf7d7685c53a935c07c7b12373b85",
+    "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md": "b632f9598ffcb2c895ba0357df19ffbff35e18246427867c631112f528742901",
+    "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json": "cf9b3a1fe04ba89a5dca519db1404bb99ab6a32afa4c65687266bc4caf4d604c"
+  },
+  "relative_links_checked": 71,
+  "isolation_result": "FAIL",
+  "issues": [
+    {
+      "source": "docs/agent/current_stage.md",
+      "target": "../plans/publication-remediation-tasks.md#human-acceptance-pub-v01-rt1-remediation-accepted--2026-11-04-asiabangkok",
+      "resolved": "docs/plans/publication-remediation-tasks.md",
+      "issue": "anchor absent from authorized isolated tree"
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "../plans/pub-v01-successor-candidate-plan.md#milestones-and-governance-gates-future-work-not-authorized-now",
+      "resolved": "docs/plans/pub-v01-successor-candidate-plan.md",
+      "issue": "target absent from authorized isolated tree"
+    },
+    {
+      "source": "docs/agent/continuous_execution.md",
+      "target": "../plans/pub-v01-definition-of-ready.md",
+      "resolved": "docs/plans/pub-v01-definition-of-ready.md",
+      "issue": "target absent from authorized isolated tree"
+    },
+    {
+      "source": "docs/plans/continuous-execution-governance.md",
+      "target": "publication-remediation-tasks.md#human-acceptance-pub-v01-rt1-remediation-accepted--2026-11-04-asiabangkok",
+      "resolved": "docs/plans/publication-remediation-tasks.md",
+      "issue": "anchor absent from authorized isolated tree"
+    }
+  ]
+}

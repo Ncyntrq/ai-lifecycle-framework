@@ -1,0 +1,8 @@
+{
+  "fresh_extracted_bytes": 48941130,
+  "fresh_extracted_originals": 629,
+  "old_attempt_not_repaired": true,
+  "old_failed_envelope_files_byte_exact": 1678,
+  "original_budgets": "Unchanged; classification-only one remains; timeout retry 1/1 spent",
+  "status": "PASS"
+}

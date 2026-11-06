@@ -1,0 +1,96 @@
+{
+  "files": {
+    "docs/current.md": {
+      "sha256": "fd52f518c410f0b9a25220f5b843ac9e7620175840b57ad77710542eef18be38",
+      "size": 218586
+    },
+    "docs/plans/continuous-execution-governance.md": {
+      "sha256": "b982267090c75dad2cf6e6596fdb70670224b3b83bfd366cdbeec42b08ee70df",
+      "size": 25260
+    },
+    "docs/plans/git-recording-evidence-retention.md": {
+      "sha256": "841db8910fea5e467a23f4b2f397141775b52b8e5f57a5066a962f9211abfd08",
+      "size": 40289
+    },
+    "docs/plans/git-recording-gov-ce-evidence-amendment.md": {
+      "sha256": "f1682fb915ce95096560112f031e9f89eca10952c43773d445b410fcc0caa3a7",
+      "size": 22365
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/README.md": {
+      "sha256": "ab567a40713111af106d2ec6490a91009badce2b63b94b4bfec03ace5d46784e",
+      "size": 6781
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/analysis-command.txt": {
+      "sha256": "a7f947cdc284900afa5bb0e7aed4acda9092da604875e1c2a63cd615f1d05fef",
+      "size": 12392
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/analysis.json": {
+      "sha256": "28f52b9e1a4f51529ac590337d4b007e61dab4cacb0a4eddb83621c823fcaf68",
+      "size": 7821
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/baseline.json": {
+      "sha256": "739b8e9dc5bde04ee5d743fd38fbab4718bdabea14812a16018f52e6629ed736",
+      "size": 435073
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/complete-dependencies.json": {
+      "sha256": "f19cbfc674f342f916b1d30ae7bffee89c14578aff1d07bdc65d718373c02ea6",
+      "size": 1144
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/complete-dependency-ledger.jsonl.gz": {
+      "sha256": "a1faf675abd374d9a1f16602c4f1f6966738531d8cc94bd8f1cac6b7782d76bc",
+      "size": 587778
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/finding-ledger.jsonl.gz": {
+      "sha256": "4e2b9417f96103c62b2fe1ad124bcdc158d4934647e033f358b05dfb9a70447c",
+      "size": 609515
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/governance-result.json": {
+      "sha256": "6addd5fb845e315bd15054f381fd52b5b142e22a70ea5971607b89251a93ed45",
+      "size": 439
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/governance.stderr.gz": {
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "size": 20
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/governance.stdout.gz": {
+      "sha256": "bb416fafa1eb6778ba6d21631d2132c42a1eccbe1968b0595e87ddfa96b371ac",
+      "size": 2718
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/hash-namespace-coverage.json": {
+      "sha256": "54cfaa51724856fcb62c924edcd541d58a9f4ac263beaa3a563f6529110a701f",
+      "size": 2043
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/hash-namespace-ledger.jsonl.gz": {
+      "sha256": "1ab79d81c2b5d5f48e0a32652398e533735db9b1859c1cdbe9ac1678f3471d65",
+      "size": 517520
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/metadata-edges.jsonl.gz": {
+      "sha256": "fb49d30486ed470886a92e7c62ef9952e9c4c92634868b7f67ad47327137b3d2",
+      "size": 531051
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/parser-input-check.json": {
+      "sha256": "c0a89cfd8df3fe7d9a0305028c058084f3cb8df2813df1869354ed06e69aa903",
+      "size": 519
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/proposed-scope.json": {
+      "sha256": "1ee1a5b047674e0aa75c7c682dcd12473dbde7abd2d9e1cc02e5baf604a4d9ab",
+      "size": 9456
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/qa.json": {
+      "sha256": "7f7eed1eece73c78af1083e559c468a0424301aac9a573546ed39b72d10e0a7a",
+      "size": 2310
+    },
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/result.json": {
+      "sha256": "9e8d643686116d7ae269bd05ddfe52f02976091192beb860ed97288db3546bc2",
+      "size": 2579
+    }
+  },
+  "head": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "index": {
+    "sha256": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+    "size": 91358
+  },
+  "preservation": "1993 baseline files reproduce exactly after removing only three delimited handoff additions; existing M1 code/tests/results/packages and old GOV-CE originals exact",
+  "role": "proposed Independent Review subject manifest; not a recorded review or acceptance",
+  "self_excluded": "packet.json and any future independent review record/archive"
+}

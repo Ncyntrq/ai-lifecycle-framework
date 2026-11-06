@@ -1,0 +1,26 @@
+{
+  "HEAD_raw_logical_index_configs_preserved": true,
+  "M2-SUPPLEMENT-NEW_spent": 0,
+  "archive_pin": {
+    "sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+    "size": 818677
+  },
+  "external_root_exists": false,
+  "g3_historical": {
+    "sha256": "9fbf82db20411b23ef2ad8637c9dce376d68c39eb371cbc24feb960eb09a061a",
+    "size": 4664
+  },
+  "g3_live": {
+    "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+    "size": 4665
+  },
+  "old_originals": 629,
+  "only_preexisting_file_changed": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+  "original_bytes": 52877160,
+  "preimage_lossless": true,
+  "protected_files": 2313,
+  "restored_record_direct_raw_whitespace": "PASS: UTF-8/LF, one final LF, no trailing spaces/tabs/CR",
+  "status": "PASS",
+  "supplement_originals": 109,
+  "total_originals": 738
+}

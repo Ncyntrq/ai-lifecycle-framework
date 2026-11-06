@@ -1,0 +1,9 @@
+{
+  "source": "E:\\pvs01-20261029\\final\\repo\\scripts\\check_pub_v01_retention.py",
+  "source_sha256": "8713ce6c96071dd14a261cd861c43626352f702dc5759538946ef289ec3de29b",
+  "patch_sha256": "8c4e04514285159993d567f43fb9daffc81c3c196964253718c66cc262286173",
+  "proposed_source_sha256": "55b2c59b756d7237111269aeb4cdae6aef7a0531dc5459bdddc73542c8a2542b",
+  "status": "PROPOSED ONLY; not applied; no typing PASS claimed",
+  "syntax": "ast.parse PASS; not execution or behavioral verification",
+  "note": "Explicit Any is limited to existing heterogeneous JSON boundaries; casts add no validation and preserve existing guards."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED",
+  "mode": "verify",
+  "full_runner": "NOT RUN",
+  "security_hold": "ACTIVE",
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "stop": {
+    "type": "Stop",
+    "code": "PRE_CREDENTIAL_WHITESPACE_REFERENCE_FAILED:cached"
+  },
+  "runner_directories": [],
+  "preservation": "PASS",
+  "raw_evidence_complete": true
+}

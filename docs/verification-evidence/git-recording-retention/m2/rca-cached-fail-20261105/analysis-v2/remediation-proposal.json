@@ -1,0 +1,289 @@
+{
+  "additional_original_bytes": 3936030,
+  "aggregates_if_approved": {
+    "originals": 738,
+    "packages_if_one_per_bundle": 9,
+    "references": 56,
+    "unchanged_live_originals": 682
+  },
+  "bundles": [
+    {
+      "bytes": 1248687,
+      "count": 38,
+      "prefix": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/"
+    },
+    {
+      "bytes": 62058,
+      "count": 10,
+      "prefix": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/"
+    },
+    {
+      "bytes": 747943,
+      "count": 17,
+      "prefix": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/"
+    },
+    {
+      "bytes": 771460,
+      "count": 13,
+      "prefix": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/"
+    },
+    {
+      "bytes": 1105882,
+      "count": 31,
+      "prefix": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/"
+    }
+  ],
+  "proposed_references": [
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+      "role": "coverage/retrieval README reference",
+      "sha256": "436d25d812655475039c0fe1bd7f7e659843cb3a814d4d508f3dec0fd753b5bd",
+      "size": 2461
+    },
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+      "role": "diagnostic reference",
+      "sha256": "09ae4de0f90b3cd6068b359caff5a2e5de6d707bc04ca09917532379c4e43f7c",
+      "size": 46101
+    },
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+      "role": "diagnostic reference",
+      "sha256": "42cb03bd5ede7be653e46f5ee41689cc63c6b7efa027f404f5a51c3a46eb745a",
+      "size": 495
+    },
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+      "role": "diagnostic reference",
+      "sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+      "size": 3190
+    },
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+      "role": "diagnostic reference",
+      "sha256": "84ed4ce622bb20bb04e5026ead47ca382de1357948287dcb7595f8f02029b2e0",
+      "size": 448
+    },
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+      "role": "diagnostic reference",
+      "sha256": "720fb716400d8b587e3583e2115ce450ee058cc4331d2eb98e3ced8059e5fcf0",
+      "size": 73291
+    },
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+      "role": "diagnostic reference",
+      "sha256": "0f89d04b884a30fe3700f6e60a3c722803c473221db550388d4826dce2f241bb",
+      "size": 4808
+    },
+    {
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+      "role": "diagnostic reference",
+      "sha256": "0a0452b6bc69cb992971b53c4292e8b3cd015220623890c5db6127a2b8e3dffd",
+      "size": 4882
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+      "role": "diagnostic reference",
+      "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+      "size": 4665
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+      "role": "diagnostic reference",
+      "sha256": "8afb1e30f2ca377c4791fe3ca0db0384aa0134fa35007c477f92e41eed71a1fe",
+      "size": 1392
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+      "role": "coverage/retrieval README reference",
+      "sha256": "25ee06dedf0de942aa53d791c5b8b6246913ae09e73bbd9bbe7c927f90cc83a5",
+      "size": 4226
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+      "role": "diagnostic reference",
+      "sha256": "1393c168b0d04b6d957f59f2f42e50fca1771391cd398611b4282d70d56cf4e0",
+      "size": 680227
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+      "role": "diagnostic reference",
+      "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+      "size": 509
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+      "role": "diagnostic reference",
+      "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+      "size": 16589
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+      "role": "diagnostic reference",
+      "sha256": "601b4e9bb9f945f22fee3b3d53804ddff262c6a569140a008b1064af80acdf5a",
+      "size": 510
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+      "role": "diagnostic reference",
+      "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+      "size": 509
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+      "role": "diagnostic reference",
+      "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+      "size": 16589
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+      "role": "diagnostic reference",
+      "sha256": "cb2d1082806202ba5284707171bc13132018ab3d57de3bae510d370a48eba8e4",
+      "size": 4279
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+      "role": "diagnostic reference",
+      "sha256": "f97ffaf17bd542dcc5b43ba72630806b0e115a4a5ab2d19a115e3053f29598f5",
+      "size": 2741
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+      "role": "diagnostic reference",
+      "sha256": "d492e133896737cbcf17ed7468e8b0fc94b5f4f6022b2da6e3467cdc3da3def5",
+      "size": 3411
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+      "role": "diagnostic reference",
+      "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+      "size": 3830
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+      "role": "diagnostic reference",
+      "sha256": "ab0e91367af8f3c2744975a0ccf305ffbdad0be34c93a92264342bf1ef8e6b5a",
+      "size": 2410
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+      "role": "diagnostic reference",
+      "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+      "size": 3830
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+      "role": "diagnostic reference",
+      "sha256": "37163aaa568787c14b413eb0fd2ab255a2ab914e3f6b65503f5c294b0f0346dd",
+      "size": 459
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+      "role": "coverage/retrieval README reference",
+      "sha256": "a61b62436e00723186d31e57626edc3c9a7065f3c2285d71456ae1b3d2143e55",
+      "size": 4721
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+      "role": "diagnostic reference",
+      "sha256": "e9027d903997c1620d60028a9833853d9604de5187a65b1c637531112f82c768",
+      "size": 463345
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+      "role": "diagnostic reference",
+      "sha256": "c673370caabddbfc1265657a9423e1454a48290b03e1f5173f8c22620daa5981",
+      "size": 75
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+      "role": "diagnostic reference",
+      "sha256": "e18372be82c02400acdb68752060ea40096457fc5f0c7180a0d1d9ced249bf1b",
+      "size": 15823
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+      "role": "diagnostic reference",
+      "sha256": "acd4879440f266b220ac74748edf5c1093d0891f6c4d93c162d837abfa72b734",
+      "size": 4143
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+      "role": "diagnostic reference",
+      "sha256": "2b0528ffef6d91123b842047eac5dcb5254fe087f792f9ac8dbb26d2ad578115",
+      "size": 4092
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+      "role": "coverage/retrieval README reference",
+      "sha256": "220fe12ee936a07c958345e03d4c86e566d1e11349d6b8554070e173acfe0533",
+      "size": 6218
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+      "role": "diagnostic reference",
+      "sha256": "6894b7bf791811864802c48fe7f577ab3b492db11f946bb3038adcb463af0ecd",
+      "size": 468503
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+      "role": "diagnostic reference",
+      "sha256": "3873d8e016ad8ffd426fe1c522017030557eacb6214e6e1481816d4f8732fd23",
+      "size": 59719
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+      "role": "diagnostic reference",
+      "sha256": "cadeb6b2abfa74ddbd3059a4f186cc413c5220ba3932594fb8413defeac684e4",
+      "size": 646
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+      "role": "diagnostic reference",
+      "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+      "size": 16211
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+      "role": "diagnostic reference",
+      "sha256": "c6e4d028d286f22118088fef7704d2a11956a1d2a2be621a54171ca82f658f6c",
+      "size": 650
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+      "role": "diagnostic reference",
+      "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+      "size": 16211
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+      "role": "diagnostic reference",
+      "sha256": "4022bb0871278a0ec9076cac09baf798268a1f7a83a77f3e6cdba8fd9dd6b21a",
+      "size": 10045
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+      "role": "diagnostic reference",
+      "sha256": "874b5da49b04b52202dc6d2566209de14125ec4e47054bff4f1622a388a11294",
+      "size": 7961
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+      "role": "diagnostic reference",
+      "sha256": "ab2852bdca60643adf63095640491ed340010aa3debfc22f6a249c42f0320321",
+      "size": 8367
+    },
+    {
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json",
+      "role": "diagnostic reference",
+      "sha256": "428e431a2edcf78b96809c38be2cf7d798fc4d4318032aa060dfa667ed27e363",
+      "size": 14865
+    }
+  ],
+  "recommended_method": "Separate additive fixed-contract lossless supplement; preserve all existing four packages/629-member contracts. Retain all five whole bundles; use 37 flagged entry-point references plus four clean coverage README references.",
+  "required_decision": "Accept exact supplement scope, consumer inventory/review bindings and pre-existing G3 inventory revision discrepancy; then separately authorize tooling/rehearsal and migration. No old manifest rewrite.",
+  "retained_additional_members": 109,
+  "selection_alternative": "A smaller new subject is conditional on reviewed dependency/consumer closure proving omitted artifact families are outside actual scope. No automatic deletion or dropping of findings for PASS.",
+  "status": "PROPOSAL ONLY; no implementation/migration/retry authority"
+}

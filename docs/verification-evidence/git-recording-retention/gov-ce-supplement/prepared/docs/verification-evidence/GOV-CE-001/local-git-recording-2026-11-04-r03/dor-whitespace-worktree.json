@@ -1,0 +1,15 @@
+{
+  "exact_selection": "For a partial exact subject, additionally provide --exact-manifest <exact-manifest.json> --exact-manifest-sha256 <independently retained SHA-256>. All original package members are still validated and extracted.",
+  "kind": "historical-evidence-reference",
+  "meaning": "Reference only; not native output, an applicable patch, an original checksum inventory or a new test result. Historical claims use extracted originals.",
+  "member": "local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json",
+  "original_logical_path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json",
+  "original_sha256": "64f281f3a6431c0d4f54e8872906fe24be33a3b92d8facdd94d1f7096f6b0a64",
+  "original_size": 487786,
+  "package_path": "docs/verification-evidence/git-recording-retention/gov-ce-supplement/retained/GOV-CE-001-originals.tar.gz",
+  "package_sha256": "9ea60367bb9cc16fd75d9406cd025f3f245ff72a2df615372b99c2a493fecdb8",
+  "provenance_path": "docs/verification-evidence/git-recording-retention/gov-ce-supplement/provenance.json",
+  "provenance_sha256": "901d6a016766818fc2ae86faa39203d92a188d5b3b586a971c9b65c5cde8c4bc",
+  "retrieve": "python -B scripts/check_git_recording_retention.py --manifest docs/verification-evidence/git-recording-retention/provenance.json --gov-ce-supplement --extract <fresh-root>",
+  "schema": "git-recording-reference-v1"
+}

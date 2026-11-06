@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "unchanged GOV-EP-004 package/provenance/298 live representations/346 relationships; separate from historical protected-document assertion",
+  "originals": 298,
+  "checksum_relationships": 346,
+  "protected": [
+    {
+      "path": "docs/current.md",
+      "frozen_pin": "c776e252f30930758b0fa6640bf2eded606aafc0b906b159c7fe10b026db22c1",
+      "current_sha256": "bcf120d0c5dc966bd5f492d6606d39301abc693b7296db73d4873eab98f1182d",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": false
+    },
+    {
+      "path": "docs/plans/publication-remediation-tasks.md",
+      "frozen_pin": "dc4f5458a33af2baf026d0d6127667a6414a4c9ae6e9c97d8a957d26df6e7700",
+      "current_sha256": "672d1fe17c6e2206f33856bf99148f426b52997df4bec377ee6a498bce87d00e",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": false
+    },
+    {
+      "path": "docs/plans/publication-remediation.md",
+      "frozen_pin": "bc11db0877bf409d56484193f7baa8d8aadd4f8fbd89331c9d1f8798e8890cdb",
+      "current_sha256": "d8d46efbe01f0e3746242bfa5b1ec005b4c82578f9f93201274462a0f8eccc09",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": false
+    },
+    {
+      "path": "docs/review-snapshots/WP-PUB-01/wp-pub-01-2026-10-26-r01.json",
+      "frozen_pin": "3ab1cdffdd67fa64905b86db5b93aa3aa07d524d084697424a04539b71670558",
+      "current_sha256": "3ab1cdffdd67fa64905b86db5b93aa3aa07d524d084697424a04539b71670558",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": true
+    },
+    {
+      "path": "docs/reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md",
+      "frozen_pin": "af7d895593d6455606ac4e151dd4d5c2351e16a254c8b6ebd0a5bfc269943ce3",
+      "current_sha256": "af7d895593d6455606ac4e151dd4d5c2351e16a254c8b6ebd0a5bfc269943ce3",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": true
+    },
+    {
+      "path": "docs/work-packages/publication/WP-PUB-01.md",
+      "frozen_pin": "67ed9d56de64f7150418137502f1f6837269d701b657a1b6db6446ab7b6c9c79",
+      "current_sha256": "67ed9d56de64f7150418137502f1f6837269d701b657a1b6db6446ab7b6c9c79",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": true
+    },
+    {
+      "path": "src/ai_lifecycle/workflow/service.py",
+      "frozen_pin": "dc039e2cfe67d2e3fe607c5d05890a57d18e5dd58c41c55025340fdc9d557e8d",
+      "current_sha256": "dc039e2cfe67d2e3fe607c5d05890a57d18e5dd58c41c55025340fdc9d557e8d",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": true
+    },
+    {
+      "path": "tests/unit/test_preexecution_diagnostics.py",
+      "frozen_pin": "5049a47e1dbe5d0082c5d4e015eeaece8cc6e2eafd53862dd6e04058afab0e6f",
+      "current_sha256": "5049a47e1dbe5d0082c5d4e015eeaece8cc6e2eafd53862dd6e04058afab0e6f",
+      "matches_m1_baseline": true,
+      "matches_historical_frozen_pin": true
+    }
+  ],
+  "full_frozen_validator": "FAIL on pre-existing protected docs/current.md drift; retained, not relabeled PASS",
+  "historical_view_attempt": "No matching old docs/current.md bytes in reachable history/archives or named prior proof roots; no reconstruction invented"
+}

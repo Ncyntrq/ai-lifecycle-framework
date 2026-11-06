@@ -1,0 +1,46 @@
+{
+  "actual_revision": null,
+  "docker": {
+    "command": [
+      "docker",
+      "version",
+      "--format",
+      "{{.Server.Version}}"
+    ],
+    "exit_code": 1,
+    "stderr": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n",
+    "stderr_base64": "ZmFpbGVkIHRvIGNvbm5lY3QgdG8gdGhlIGRvY2tlciBBUEkgYXQgbnBpcGU6Ly8vLy4vcGlwZS9kb2NrZXJEZXNrdG9wTGludXhFbmdpbmU7IGNoZWNrIGlmIHRoZSBwYXRoIGlzIGNvcnJlY3QgYW5kIGlmIHRoZSBkYWVtb24gaXMgcnVubmluZzogb3BlbiAvLy4vcGlwZS9kb2NrZXJEZXNrdG9wTGludXhFbmdpbmU6IFRoZSBzeXN0ZW0gY2Fubm90IGZpbmQgdGhlIGZpbGUgc3BlY2lmaWVkLgo=",
+    "stdout": "\n",
+    "stdout_base64": "Cg=="
+  },
+  "environment_present": {
+    "AI_LIFECYCLE_M2_MIGRATION_OPT_IN": false,
+    "AI_LIFECYCLE_M2_SERVER_ADDRESS": false,
+    "AI_LIFECYCLE_TEST_DATABASE_TARGET": false,
+    "APP_ENV": false,
+    "DATABASE_URL": false
+  },
+  "postgres_connection_attempted": false,
+  "revision_status": "NOT RUN: configuration or availability prerequisites failed",
+  "safety": {
+    "exact_target_variable": false,
+    "expected_address_valid": false,
+    "explicit_test_env": false,
+    "settings_match": false,
+    "url_identity_matches": false
+  },
+  "settings": {
+    "app_env": "development",
+    "app_env_explicit": false,
+    "database_url_present": false
+  },
+  "status": "BLOCKED",
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "tcp": {
+    "errno": 13,
+    "exception_type": "PermissionError",
+    "message": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions",
+    "reachable": false,
+    "winerror": 10013
+  }
+}

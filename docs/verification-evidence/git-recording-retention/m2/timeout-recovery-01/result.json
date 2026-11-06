@@ -1,0 +1,66 @@
+{
+  "adapter_tests": {
+    "cases": 6,
+    "status": "PASS"
+  },
+  "budget": {
+    "classification": "Old two corrections spent, re-entry one of two spent and one classification-only remaining; unchanged",
+    "timeout_retry_granted": 1,
+    "timeout_retry_remaining": 0,
+    "timeout_retry_spent": 1
+  },
+  "cached": {
+    "diagnostic": "Git .gitattributes lookup warnings: Filename too long under current candidate path; raw streams preserved, not suppressed",
+    "errors": [
+      "Git whitespace command failed or emitted unexpected stderr"
+    ],
+    "finding_count_note": "Parser returned before classifying raw findings because stderr is an error; do not infer zero whitespace findings",
+    "native_exit": 2,
+    "policy_exit": 2,
+    "status": "ERROR",
+    "stderr_bytes": 10203
+  },
+  "checks": {
+    "governance": 0,
+    "postflight": 0,
+    "preflight": 0,
+    "retention": 0,
+    "whitespace-cached": 2
+  },
+  "diagnosis": "30s is the technical subprocess timeout in Git.run; no fixed 30s governance invariant found in governing sources. Prior delay cause remains unproven. Successful read-only process scan found no leftover Git processes.",
+  "excluded": "No staging/commit, M3, Gate5, DB/S1/full runner, remote or publication",
+  "frozen_subject_limit": "Later timeout adapter, receipts and canonical handoffs are separately identified outside the frozen 1151-file subject; later inclusion needs successor admission",
+  "governance": {
+    "bindings": 50,
+    "status": "PASS",
+    "warnings": 5
+  },
+  "independent_review_acceptance": "Pending; no self-review or review record",
+  "mandatory_stop": "Cached whitespace environment ERROR/2; postflight PASS/0. No Git config/helper/policy changes, stderr suppression, candidate repair or second timeout retry.",
+  "manifest": {
+    "external_path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\timeout-recovery-01\\exact\\manifest.json",
+    "selected_files": 1151,
+    "sha256": "9cbd6b707649121256086107e2799f2b08c7cece559b1b4330595d5b29e7f901",
+    "tree": "c76f85a951e6c357d5a3c739813061b3017c562e"
+  },
+  "native_archive": {
+    "path": "native-execution.tar.gz",
+    "sha256": "8b4966528287ade59cc42ea565a3a9514902cc8a414180742443c624ac3e3902",
+    "size": 2127309
+  },
+  "next_safe_action": "Read-only Windows path-length/environment diagnosis. Any fresh shorter-root candidate or environment/config/helper remedy and rerun needs separate exact authority; preserve both old failed and new valid-but-not-admitted candidate. Do not rerun automatically.",
+  "operation": "M2 technical timeout recovery, separately authorized",
+  "preparation": {
+    "effective_timeout_seconds": 180,
+    "exit": 0,
+    "index_pack_seconds": 2.125,
+    "restored": true,
+    "scope": "one index-pack at fresh destination only; no helper file edits; all other calls unchanged",
+    "status": "PASS"
+  },
+  "ready_for_review": false,
+  "recovery": "629 originals / 48,941,130 bytes freshly extracted exactly; 1678 old failed-envelope files byte-exact",
+  "security_hold": "ACTIVE",
+  "status": "BLOCKED",
+  "worktree_whitespace": "NOT RUN after mandatory cached gate ERROR; no dependent gate bypass"
+}

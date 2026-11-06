@@ -1,0 +1,136 @@
+{
+  "authority": {
+    "adoption": {
+      "message": "01a1ad58-d9df-76f1-bb03-0ef3a80f25ed",
+      "source": "Tôi phê duyệt Human Adoption M2 R5 Consolidated Recovery theo Independent Review PASS và đúng delivery pins.\n\nCấp ngoại lệ phục hồi 1 byte LF cho đúng Review Record, chấp thuận 4 archive projections và 5 handoff overlays. Tái kích hoạt external grant trong giới hạn còn hiệu lực.\n\nTự hoàn tất R5 → CP-T → S1–S3 → E1–E7 khi đủ authority và mọi gate PASS. Giữ budget 0/2.\n\nDừng tại CP-M hoặc mandatory gate. Không staging/commit, M3 hay publication. SECURITY HOLD ACTIVE.\n",
+      "turn": "01a1ad58-d909-7d72-8917-821c6f4e9516"
+    },
+    "chat": "01a1ad06-3583-7fd3-85da-35d6464aa0dd",
+    "review_evidence": {
+      "message": "01a1ad5c-ba6f-7d52-9981-9ae39d90d70f",
+      "provenance": "Human-delivered Independent Review verdict and exact subject pins from Antigravity; no repository review recording",
+      "source": "Independent Review M2-SUPPLEMENT R5 Consolidated Recovery: PASS WITH NON-BLOCKING NOTES, 0 blocking findings.\nReviewer đã xác minh cả 6 artifacts theo:\ndocs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/delivery-manifest.json\nCanonical Plan SHA-256:\nc9b20757ab343986f1ef9d6446248ceeacf8bd8f3ab56103622337d71a6d9f99\nBáo cáo review nằm trong transcript Antigravity, chưa ghi thành Review Record riêng.\nHuman Adoption đã được tôi cấp ở prompt trước. Tự đối chiếu delivery pins và tiếp tục đúng governance nếu đủ điều kiện; không suy diễn quyền thiếu.\nSECURITY HOLD ACTIVE.",
+      "turn": "01a1ad5c-b91b-7b43-9b38-4b050973540e"
+    }
+  },
+  "backup": {
+    "sha256": "88141283cd4ae85cc20734678db29f855bf8555180dc6838d790ba9107e2e1f5",
+    "size": 4252
+  },
+  "baseline": {
+    "branch": "main",
+    "cached_patch": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "config": {
+      "sha256": "104ebfce51c385208d3d0a2d3341bd28529ea2c99ee65d06674e773c0c28d701",
+      "size": 1330
+    },
+    "content_inventory": {
+      "sha256": "5b86a9b2e094f37a6d59712174ba7e37719b595403a2e6cd5a5256ae6438ba88",
+      "size": 454256
+    },
+    "count": 2387,
+    "current_handoff": {
+      "sha256": "14f428f5881e631420f599c0d004064519eaf6538fc9a56b987d7850c3f792a3",
+      "size": 258688
+    },
+    "head": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+    "logical_index": {
+      "sha256": "8e34c9d4e8f4fc501d2d3bca33b263239be0835ba346a7220c5d69ded678bfe7",
+      "size": 78038
+    },
+    "raw_index": {
+      "sha256": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+      "size": 91358
+    }
+  },
+  "binding": {
+    "archive": "docs/review-snapshots/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.json",
+    "archive_pin": {
+      "sha256": "d6fc7192f76546a3587ac949fa7f05605ee472391b64b87779a5b63ed71f6de1",
+      "size": 1422769
+    },
+    "negative_binding_cases": 3,
+    "path": "docs/reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md",
+    "postimage": {
+      "sha256": "df43c8fc53c2da933193a588c988d0db10bfd54effbb125b53eeaccb90ca87ac",
+      "size": 11996
+    },
+    "preimage": {
+      "sha256": "c2b4bcc35a2189ae5217b6ab3f7fd4f151356124c9ed1c4b318d0d9a0039ad86",
+      "size": 11997
+    },
+    "removed_byte_if_adopted": "0x0A",
+    "subjects": 28
+  },
+  "competing_writer_and_delete_open_error": 32,
+  "delivery_manifest": {
+    "sha256": "774e8ef9a2fd64e5f8ca894112fe1c64c93b0d39429123c6d77b797e038a620c",
+    "size": 1562
+  },
+  "implementation_budget_spent": 0,
+  "implementation_budget_started": 0,
+  "maximum_effects": 1,
+  "observed_at": "2026-11-05T20:19:59.375880+00:00",
+  "operation": "one final 0x0A truncation through same protected handle",
+  "plan": {
+    "sha256": "c9b20757ab343986f1ef9d6446248ceeacf8bd8f3ab56103622337d71a6d9f99",
+    "size": 17817
+  },
+  "precheck": {
+    "bindings": 52,
+    "command": [
+      "python",
+      "-B",
+      "scripts/check_agent_state.py",
+      "--json"
+    ],
+    "exit": 1,
+    "findings": [
+      {
+        "code": "LEGACY_FORMAT",
+        "message": "legacy Markdown binding",
+        "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+        "severity": "WARNING"
+      },
+      {
+        "code": "SUPPLEMENTAL_PATCH",
+        "message": "patch syntax checked only; raw-byte subject manifest is normative",
+        "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+        "severity": "WARNING"
+      },
+      {
+        "code": "SUPPLEMENTAL_PATCH",
+        "message": "patch syntax checked only; raw-byte subject manifest is normative",
+        "path": "docs/reviews/governance-B2-04/2026-10-16-r01.md",
+        "severity": "WARNING"
+      },
+      {
+        "code": "SUPPLEMENTAL_PATCH",
+        "message": "patch syntax checked only; raw-byte subject manifest is normative",
+        "path": "docs/reviews/governance-B2-05/2026-10-16-r01.md",
+        "severity": "WARNING"
+      },
+      {
+        "code": "REVIEW_BINDING",
+        "message": "archive record binding mismatch",
+        "path": "docs/reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md",
+        "severity": "FAIL"
+      },
+      {
+        "code": "SUPPLEMENTAL_PATCH",
+        "message": "patch syntax checked only; raw-byte subject manifest is normative",
+        "path": "docs/reviews/governance-task-readiness/2026-10-16-r01.md",
+        "severity": "WARNING"
+      }
+    ],
+    "status": "FAIL"
+  },
+  "projection": {
+    "sha256": "28f6137558e979796484bf872bae2442ad499fd14661c33c532fbbe8cdaaf815",
+    "size": 6094
+  },
+  "share_mode": 0
+}

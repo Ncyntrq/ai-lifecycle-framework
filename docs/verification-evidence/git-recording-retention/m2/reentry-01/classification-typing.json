@@ -1,0 +1,22 @@
+{
+  "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\reentry-01\\tests\\python-cache-classification-typing",
+  "bytecode_writes_disabled": true,
+  "command": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "mypy",
+    "--config-file",
+    "docs/verification-evidence/git-recording-retention/m1/scoped-mypy.ini",
+    "--no-incremental",
+    "--cache-dir",
+    "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\reentry-01\\mypy-cache",
+    "docs/verification-evidence/git-recording-retention/m2/reentry-01/historical_origins.py"
+  ],
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+  "exit": 0,
+  "status": "PASS",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "Success: no issues found in 1 source file",
+  "stdout_sha256": "8e63ae22e8213e327a5e9cbd584067681681bd8ef7f25c869877887ccdcfc4ff"
+}

@@ -1,0 +1,225 @@
+"""Read-only forensic analysis; writes only fresh disposition receipts, never sources."""
+from pathlib import Path
+from collections import Counter
+import base64
+import gzip
+import hashlib
+import io
+import json
+import re
+import sys
+import tarfile
+
+root = Path.cwd()
+out = root / "docs/verification-evidence/git-recording-retention/m1-disposition-20261105"
+prefix = "docs/verification-evidence/GOV-CE-001/"
+prior = root / "docs/verification-evidence/git-recording-retention/m1"
+baseline = json.loads((out / "baseline.json").read_bytes())
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def pin(path):
+    raw = path.read_bytes()
+    return {"path": path.relative_to(root).as_posix(), "sha256": digest(raw), "size": len(raw)}
+
+def save(name, value):
+    with (out / name).open("xb") as stream:
+        stream.write((json.dumps(value, ensure_ascii=True, sort_keys=True, indent=2) + "\n").encode())
+
+def save_ledger(name, rows):
+    raw = b"".join((json.dumps(v, ensure_ascii=True, sort_keys=True) + "\n").encode() for v in rows)
+    packed = gzip.compress(raw, mtime=0)
+    with (out / name).open("xb") as stream:
+        stream.write(packed)
+    return {"path": name, "rows": len(rows), "raw_sha256": digest(raw),
+            "stored_sha256": digest(packed), "stored_size": len(packed)}
+
+result = json.loads((prior / "result.json").read_bytes())
+native_path = prior / "rehearsal-native-evidence.tar.gz"
+native_raw = native_path.read_bytes()
+assert digest(native_raw) == result["native_evidence_package"]["sha256"]
+with tarfile.open(fileobj=io.BytesIO(native_raw), mode="r:gz") as archive:
+    reports = []
+    manifests = []
+    for attempt in ("attempt-01", "attempt-02"):
+        member = attempt + "/checks/whitespace-cached.stdout.gz"
+        stream = archive.extractfile(member)
+        assert stream is not None
+        packed = stream.read()
+        assert digest(packed) == result["native_evidence_package"]["member_identities"][member]["sha256"]
+        reports.append(json.loads(gzip.decompress(packed)))
+        stream = archive.extractfile(attempt + "/exact/manifest.json")
+        assert stream is not None
+        manifests.append(json.loads(stream.read()))
+
+sys.path.insert(0, str(root / "scripts"))
+import check_git_whitespace as policy
+import check_agent_state as checker
+
+class Replay:
+    def __init__(self, names):
+        self.root = root
+        self.names = names
+
+    def path(self, folder, name):
+        return checker.safe_path(folder, name)
+
+    def required(self, name):
+        return checker.safe_path(root, name).read_bytes()
+
+coverage = []
+for report, manifest in zip(reports, manifests):
+    assert report["status"] == "FAIL" and report["exit_code"] == 1 and report["raw"]["exit_code"] == 2
+    assert report["errors"] == []
+    raw_diagnostics = base64.b64decode(report["raw"]["stdout_base64"], validate=True)
+    parsed = policy.parse_diagnostics(Replay(set(manifest["files"])), raw_diagnostics)
+    captured = {(v["path"], v["line"], v["type"]): v for v in report["findings"]}
+    assert len(captured) == len(report["findings"]) == len(parsed)
+    assert {(v["path"], v["line"], v["type"]) for v in parsed} == set(captured)
+    bad = [v for v in parsed if captured[v["path"], v["line"], v["type"]]["classification"] == "ineligible"]
+    assert len(bad) == 19348
+    coverage.append((parsed, captured, bad))
+assert coverage[0][2] == coverage[1][2]
+
+paths = sorted({v["path"] for v in coverage[1][2]})
+ledger = []
+path_reports = []
+for index, name in enumerate(paths):
+    path = checker.safe_path(root, name)
+    raw = path.read_bytes()
+    assert digest(raw) == baseline["files"][name]["sha256"]
+    assert all(digest(raw) == m["files"][name]["sha256"] for m in manifests)
+    lines = raw.split(b"\n")
+    findings = [v for v in coverage[1][2] if v["path"] == name]
+    for item in findings:
+        source = lines[item["line"] - 1]
+        category = "CRLF-only; eligible type but ordinary artifact has no proof" if item["eligible_type"] else (
+            "unified-diff context space" if item["type"] == "trailing whitespace" else
+            "EOF diagnostic on space-prefixed context line")
+        original = coverage[1][1][name, item["line"], item["type"]]
+        assert original["proof"] is None
+        ledger.append({"artifact": index, "line": item["line"], "type": item["type"],
+                       "eligible_type": item["eligible_type"], "classification": "ineligible",
+                       "source_line_sha256": digest(source), "category": category})
+    path_reports.append({**pin(path), "findings": len(findings),
+                         "distinct_finding_lines": len({v["line"] for v in findings}),
+                         "types": dict(Counter(v["type"] for v in findings)),
+                         "eligible_type": sum(v["eligible_type"] for v in findings),
+                         "LF": raw.count(b"\n"), "CRLF": raw.count(b"\r\n"),
+                         "utf8_bom": raw.startswith(b"\xef\xbb\xbf"),
+                         "disposition": "retain original bytes; proposed reference only after new grants"})
+ledger_pin = save_ledger("finding-ledger.jsonl.gz", ledger)
+
+# Verify all nine unified diff hunks structurally, without applying the patch.
+patch = (root / prefix / "integration.patch").read_bytes().splitlines()
+hunks = []
+for number, line in enumerate(patch, 1):
+    if line.startswith(b"+++ "):
+        target = line[6:].decode()
+    match = re.fullmatch(rb"@@ -(\d+),(\d+) \+(\d+),(\d+) @@.*", line)
+    if match:
+        hunks.append({"path": target, "header_line": number,
+                      "old_count": int(match[2]), "new_count": int(match[4]),
+                      "old_seen": 0, "new_seen": 0})
+    elif hunks and not line.startswith((b"--- ", b"+++ ")) and line[:1] in (b" ", b"+", b"-"):
+        hunks[-1]["old_seen"] += int(line[:1] in (b" ", b"-"))
+        hunks[-1]["new_seen"] += int(line[:1] in (b" ", b"+"))
+assert len(hunks) == 9 and all(v["old_seen"] == v["old_count"] and v["new_seen"] == v["new_count"] for v in hunks)
+
+members = [pin(p) for p in sorted((root / prefix).rglob("*")) if p.is_file()]
+assert len(members) == 31
+member_pins = {v["path"]: v for v in members}
+for entry in members:
+    assert entry["sha256"] == baseline["files"][entry["path"]]["sha256"]
+replacements = sorted(paths + [prefix + "README.md"])
+
+# All existing normative archived subject bindings, not nested inventory references.
+bindings = []
+for path in sorted((root / "docs/review-snapshots").rglob("*.json")):
+    archive = json.loads(path.read_bytes())
+    hits = [v for v in archive["subjects"] if v["path"] in member_pins]
+    if hits:
+        for item in hits:
+            payload = base64.b64decode(item["content_base64"], validate=True)
+            assert digest(payload) == item["sha256"]
+        bindings.append({"archive": pin(path), "record": archive["record"],
+                         "total_subjects": len(archive["subjects"]),
+                         "direct_subjects": [{k: v for k, v in item.items() if k != "content_base64"} for item in hits]})
+
+# Inventory-shaped digest declarations retain their historical snapshot namespace.
+edges = []
+def edge(source, pointer, target, expected):
+    if not re.fullmatch(r"[0-9a-f]{64}", str(expected)):
+        return
+    internal = target in member_pins
+    edges.append({"source": source, "json_pointer": pointer, "target": target, "sha256": expected,
+                  "namespace": "retained GOV-CE member" if internal else "historical captured repository identity",
+                  "matches_current_retained_member": member_pins[target]["sha256"] == expected if internal else None})
+def walk(source, value, pointer=""):
+    if isinstance(value, dict):
+        if isinstance(value.get("path"), str):
+            for key in ("sha256", "raw_sha256"):
+                if key in value:
+                    edge(source, pointer + "/" + key, value["path"], value[key])
+        for key, item in value.items():
+            child = pointer + "/" + key.replace("~", "~0").replace("/", "~1")
+            if isinstance(item, dict) and "/" in key and "sha256" in item:
+                edge(source, child, key, item["sha256"])
+            elif isinstance(item, str) and "/" in key:
+                edge(source, child, key, item)
+            walk(source, item, child)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            walk(source, item, pointer + "/" + str(index))
+for entry in members:
+    path = root / entry["path"]
+    if path.suffix == ".json":
+        walk(entry["path"], json.loads(path.read_bytes()))
+output_receipt = json.loads((root / prefix / "governance-final-result.json").read_bytes())
+edge(prefix + "governance-final-result.json", "/output_sha256", prefix + "governance-final.log", output_receipt["output_sha256"])
+edge_pin = save_ledger("metadata-edges.jsonl.gz", edges)
+internal = [v for v in edges if v["namespace"] == "retained GOV-CE member"]
+
+qa = json.loads((root / prefix / "qa.json").read_bytes())
+dor = []
+for name in ("dor-whitespace-cached.json", "dor-whitespace-worktree.json"):
+    data = json.loads((root / prefix / "local-git-recording-2026-11-04-r03" / name).read_bytes())
+    dor.append({"path": name, "status": data["status"], "policy_exit": data["exit_code"],
+                "raw_exit": data["raw"]["exit_code"], "findings": len(data["findings"]),
+                "subject_semantics": "historical DoR selected/index versus worktree, not M1 selection"})
+scope = {"schema": "gov-ce-retention-amendment-inventory-v1", "status": "PROPOSED_ONLY_NOT_AUTHORIZED",
+         "parent_plan": "docs/plans/git-recording-evidence-retention.md",
+         "base_analysis_sha256": "7b92fc491b4db7a7000cf0d9e4fe7ef1a086e9ae3379dc69a912a29844cbcc2c",
+         "base_provenance_sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+         "source_prefix": prefix, "originals": members, "member_count": 31,
+         "original_bytes": sum(v["size"] for v in members),
+         "proposed_references": [member_pins[p] for p in replacements],
+         "aggregate_if_accepted": {"retained_originals": 629, "reference_entrypoints": 15,
+                                    "unchanged_canonical_original_entrypoints": 614},
+         "bindings": bindings,
+         "canonical_migration": "M2 only after separate exact grant; current step writes no replacements"}
+save("proposed-scope.json", scope)
+summary = {"status": "ANALYZED_M1_STILL_BLOCKED", "native_package": pin(native_path),
+           "recorded_reports": [v["manifest_sha256"] for v in result["attempts"]],
+           "policy_parser": pin(root / "scripts/check_git_whitespace.py"),
+           "parser_replay": "PASS: both complete recorded raw streams, exact path/line/type sets; no fresh cached gate run",
+           "total_findings": 19348, "CRLF_only": 19343,
+           "patch_trailing_space": 4, "patch_EOF_on_context_space": 1,
+           "other_existing_eligible_findings": 211, "artifacts": path_reports,
+           "ledger": ledger_pin, "patch_hunks": hunks,
+           "bundle_members": 31, "bundle_original_bytes": scope["original_bytes"],
+           "direct_review_bindings": bindings,
+           "metadata_edges": {**edge_pin, "internal": len(internal),
+                              "internal_match": sum(v["matches_current_retained_member"] for v in internal),
+                              "internal_mismatch": [v for v in internal if not v["matches_current_retained_member"]],
+                              "outward_historical_identities": len(edges) - len(internal)},
+           "original_qa": {"status": qa["status"], "scoped_documents": qa["scoped_documents"],
+                           "relative_links_and_anchors_checked": qa["relative_links_and_anchors_checked"],
+                           "limits": qa["limits"], "subject_manifest_count": len(qa["subject_manifest"])},
+           "historical_dor_checks": dor,
+           "origin_limit": "Exact writer/transport of CRLF not established; observed representation and scoped QA coverage gap proven. Historical recipes not executed."}
+save("analysis.json", summary)
+print(json.dumps({"findings": 19348, "CRLF_only": 19343, "patch_space": 4, "patch_EOF": 1,
+                  "members": 31, "member_bytes": scope["original_bytes"],
+                  "direct_archive_bindings": len(bindings), "metadata_edges": summary["metadata_edges"]}, default=str))

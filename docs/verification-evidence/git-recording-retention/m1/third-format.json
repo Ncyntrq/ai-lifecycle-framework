@@ -1,0 +1,15 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "ruff",
+    "format",
+    "scripts/check_git_recording_retention.py",
+    "tests/unit/test_git_recording_retention.py",
+    "docs\\verification-evidence\\git-recording-retention\\m1\\rehearse.py"
+  ],
+  "exit": 0,
+  "stdout_sha256": "44b7183e1f210a4817679f52d6f965f5de6331fb1c9174e863b4b0fc479a3e24",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

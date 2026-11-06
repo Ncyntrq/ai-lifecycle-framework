@@ -1,0 +1,6 @@
+{
+  "completed": "All direct/scoped and uv routes completed PASS",
+  "next": "Admission not attempted; operator expected f-manifest-pin.json but original pin was named manifest-pin.json",
+  "remediation": "Create alias receipt with identical pin bytes, resume only admission and subsequent checks. Preserve failed operator and completed receipts. No source/runtime changes.",
+  "status": "ORCHESTRATION_ERROR"
+}

@@ -1,0 +1,85 @@
+{
+  "authorization_reference": "Human instruction 2026-10-22: L\u00e0m GOV-EP-001. Exact migration as specified in docs/plans/evidence-provenance-remediation.md",
+  "created_at": "2026-10-21T23:51:08.646797+00:00",
+  "original_checksum_file": {
+    "member": "SHA256SUMS.txt",
+    "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/SHA256SUMS.txt",
+    "original_sha256": "51f15027cfc09a0334add0f49c8c0b8149bcd46cf0db41c682c6baa455d61f30",
+    "original_size": 794
+  },
+  "originals": [
+    {
+      "member": "README.md",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/README.md",
+      "original_sha256": "d89537ec408eb2bcc172870e32d4ca93016fb8213bac1c1817957ae5403f580e",
+      "original_size": 9707
+    },
+    {
+      "member": "SHA256SUMS.txt",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/SHA256SUMS.txt",
+      "original_sha256": "51f15027cfc09a0334add0f49c8c0b8149bcd46cf0db41c682c6baa455d61f30",
+      "original_size": 794
+    },
+    {
+      "member": "byte-audit.json",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/byte-audit.json",
+      "original_sha256": "64c8fe8f7eca551d172a844285e871dd704eb271e2c83cf3d1316bc3d64e40f8",
+      "original_size": 269161
+    },
+    {
+      "member": "cached-diagnostic-summary.json",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/cached-diagnostic-summary.json",
+      "original_sha256": "2a9d16fbb19be9fe93bbe24a5082942ad475259c1a2d01b667c89827a2f8b613",
+      "original_size": 656
+    },
+    {
+      "member": "candidate-manifest.txt.gz",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/candidate-manifest.txt.gz",
+      "original_sha256": "62539145a13637924865f28ad60366bb8b7566bb3f40643782cc818f3743aa03",
+      "original_size": 1167
+    },
+    {
+      "member": "fixture-diagnostic.json",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/fixture-diagnostic.json",
+      "original_sha256": "380016e07df60492282c1543a6e0ff071094698c5feaf32279d90abed8ac09f2",
+      "original_size": 1275
+    },
+    {
+      "member": "git-diagnostic-comparison.json",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/git-diagnostic-comparison.json",
+      "original_sha256": "770c5e5e889286dd0ed65b01b29fa3c6205a3f3121caf213470e0a46120a66fb",
+      "original_size": 7116
+    },
+    {
+      "member": "qa-results.json",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/qa-results.json",
+      "original_sha256": "5e45409376b802616edb2a31e8b8a57d71c89f6470ed3fb1159f589cbf87d48e",
+      "original_size": 3216
+    },
+    {
+      "member": "tree-diff-check.txt.gz",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/tree-diff-check.txt.gz",
+      "original_sha256": "8297752b4e51cff64ea5acc8b702620508d57579eaf25d83c663fe56cfdb9347",
+      "original_size": 2495
+    },
+    {
+      "member": "verify.log.gz",
+      "original_logical_path": "docs/verification-evidence/GOV-ISO-001/2026-10-19/verify.log.gz",
+      "original_sha256": "dc097712b0c19f60d121f9b3b44cc63f431a327c97ea0c47c1ff7fa6809640c3",
+      "original_size": 3058
+    }
+  ],
+  "package": {
+    "path": "docs/verification-evidence/GOV-EP-001/retained/GOV-ISO-001-2026-10-19.tar.gz",
+    "stored_sha256": "9a17667a16868f2dae8b3d8d5a1e0f140f15e6b665f702859c61a1c1c7f4bd5d",
+    "stored_size": 53741
+  },
+  "schema": "evidence-package-v1",
+  "source_candidate": {
+    "manifest_sha256": "6021ed9eb7156992fcddbcd10856b6c9e992aa11725e032bbd36a2871e9dbd20",
+    "tree": "f75d8b39bd58eefca02357397a186a78ed44b0eb"
+  },
+  "source_directory": "docs/verification-evidence/GOV-ISO-001/2026-10-19",
+  "supersession_role": "storage-reference-only; historical claims unchanged",
+  "task_id": "GOV-EP-001"
+}

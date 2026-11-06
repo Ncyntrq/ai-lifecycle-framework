@@ -1,0 +1,546 @@
+{
+  "time": "2026-11-05T16:06:49.577439+07:00",
+  "C4": "all exit 0, exactly once",
+  "C6": "all exit 0, exactly once",
+  "attempts": {
+    "C1-01": 1,
+    "C1-02": 0,
+    "C2-01": 1,
+    "C2-02": 0,
+    "C3-01": 0,
+    "C4-01": 0,
+    "N2-01": 1,
+    "C6-01": 0
+  },
+  "attempt_inventory_exact": true,
+  "subject_and_checkers_unchanged_since_G2": true,
+  "frozen_paths_preserved": true,
+  "canonical_equal_C0_and_G2": true,
+  "scratch_inventory": [
+    {
+      "path": "checks/tmp/case-05xessom",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-1wlb4uf7",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-24kyw585",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-38upcvvl",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-39dlavnp",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-3yi934qb",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-3zao7h9i",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-42fxv763",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-4fquiut_",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-4jua8fq4",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-4ow3bh9c",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-4vuhvpl7",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-562_d5s1",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-57subckf",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-6uh8q8_2",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-7_m3l0ie",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-7sbljnc0",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-83560kh4",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-8lyxk0t1",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-8zcmlqe5",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-97nxvw53",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-9ke70te7",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-9o7fxf9_",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-_dbsa4qt",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-_hxf0d5x",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-_sobavqv",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-a9q46bic",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-ayd_q1ce",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-aydbwb_7",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-b0nqjcu5",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-b2khk1s5",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-cvug5fvp",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-d9peujt0",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-dd4a4nlr",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-de31mo_8",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-digcfuda",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-dofz5g21",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-drt8zsge",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-dxw8tcis",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-e25yidt5",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-ellpd86t",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-fckmxkps",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-h2noruir",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-hm086vsc",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-hpuqr4a6",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-i3eneuti",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-iafbubrl",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-jyeon0ef",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-jzktqxiw",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-kus5nd8_",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-kvhi9uxp",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-l_pttwbl",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-lfvke3bk",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-lveb2y8o",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-m0nmjmcv",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-ma2i4k_p",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-o4yd8zzm",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-pe2plwjz",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-peopswuc",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-q5u1y8bj",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-q9xup4bt",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-qah4fel6",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-r5b_3trk",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-ry5__pgn",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-sg40oyr3",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-st1o1lin",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-t2ruzesf",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-tjqgxxvv",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-tpsdn40v",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-vzdkotgv",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-w5_dpu14",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-wxb6i6m3",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-x5rym3x6",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-xbrb5zix",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-xrcgjr3u",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-y5i0hwok",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-yibw2609",
+      "files": [
+        "input"
+      ]
+    },
+    {
+      "path": "checks/tmp/case-zqs69lxf",
+      "files": [
+        "input",
+        "output.json"
+      ]
+    }
+  ],
+  "scratch_inspection": "Fixed verifier inspected each case output and rejects temp survivors; final scan retained every case and found input/optional output.json only",
+  "full_product_runner": "Not applicable: accepted pilot SPEC uses only pinned stdlib verifier commands; no product code/DB tests in scope",
+  "N1": "refused missing grant, zero writes",
+  "N2": "expected exit 1; spent 1/1, remaining 0; no repair/retry",
+  "integrity_scenario": "static only; not executed drift injection",
+  "prior_required_skip": "none remaining; interrupted admission checker was superseded by diagnosed bounded read-only checker PASS, not a subject retry",
+  "role": "implementer self-check; independent review and human acceptance pending"
+}

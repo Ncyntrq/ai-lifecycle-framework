@@ -1,0 +1,21 @@
+{
+  "archive_unchanged": {
+    "sha256": "d6fc7192f76546a3587ac949fa7f05605ee472391b64b87779a5b63ed71f6de1",
+    "size": 1422769
+  },
+  "archived_subjects_validated": 28,
+  "effect_count": 1,
+  "implementation_budget_spent": 0,
+  "implementation_budget_started": 0,
+  "intent": {
+    "sha256": "d2ee0824ef4bc9c926ca2587239cc413694494053e3bddd2b1f9d67b2873b310",
+    "size": 5812
+  },
+  "observed_at": "2026-11-05T20:20:03.910930+00:00",
+  "postimage": {
+    "sha256": "df43c8fc53c2da933193a588c988d0db10bfd54effbb125b53eeaccb90ca87ac",
+    "size": 11996
+  },
+  "record": "docs/reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md",
+  "same_handle_readback_and_flush": true
+}

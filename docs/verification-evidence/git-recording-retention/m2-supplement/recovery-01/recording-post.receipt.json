@@ -1,0 +1,76 @@
+{
+  "bindings": 52,
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "completed_at": "2026-11-05T17:14:47.167856+00:00",
+  "criteria_pass": true,
+  "elapsed_seconds": 290.9850000000006,
+  "findings": [
+    {
+      "code": "LEGACY_FORMAT",
+      "message": "legacy Markdown binding",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-04/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-05/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-task-readiness/2026-10-16-r01.md",
+      "severity": "WARNING"
+    }
+  ],
+  "native_exit": 0,
+  "scope": "canonical recovery check; neither exact candidate E gates nor full runner",
+  "started_at": "2026-11-05T17:09:56.187266+00:00",
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "stdout": {
+      "gzip": {
+        "sha256": "b4c89bc9bb905d988e7125393d231f5350160d99a199fc216b208458249be3ce",
+        "size": 3178
+      },
+      "raw": {
+        "sha256": "391289b727601f8fcff80cf79a37bbb4b527b052a7cacc9c1f2e10bb6a8304fe",
+        "size": 17954
+      }
+    }
+  },
+  "tool": {
+    "scripts/check_agent_state.py": {
+      "sha256": "17dcf6b53e78a3db31cfb05468727a373e83ed8766b8b775f8b4be54f42346d5",
+      "size": 30594
+    }
+  }
+}

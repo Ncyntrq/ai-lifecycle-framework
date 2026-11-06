@@ -1,0 +1,1 @@
+{"status": "PASS", "baseline_files": 2014, "authorized_implementation_paths": ["scripts/check_git_recording_retention.py", "tests/unit/test_git_recording_retention.py"], "all_other_originals_exact_except_additive_amendment_handoff": true, "HEAD_index_cached": "unchanged"}

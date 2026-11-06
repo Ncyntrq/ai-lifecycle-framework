@@ -1,0 +1,8 @@
+{
+  "operation": "Transcribe the existing independent planning review after R3",
+  "status": "FAILED before record creation",
+  "error": "TypeError: tzinfo argument must be None or of a tzinfo subclass, not type datetime.timedelta",
+  "effects": 0,
+  "disposition": "Correct timezone construction in the recording author only; same unchanged reviewed subjects and verdict",
+  "M2-SUPPLEMENT-NEW_spent": 0
+}

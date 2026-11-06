@@ -1,0 +1,8 @@
+{
+  "bootstrap_transport_failure": "Windows rejected initial long command before process creation (os error 206); no R existed and no subject check attempt consumed. Same bootstrap bytes subsequently transmitted using stdlib zlib/base64 chunks. No environment/security change.",
+  "verifier_dispatch": "PowerShell 5.1 invokes approved P with -I -B -S; stdlib supervisor invokes exact verifier argv with cwd R, captures native returncode and streams, enforces 30-second timeout; outer PowerShell immediately exits with LASTEXITCODE. No shell inference from stdout.",
+  "host_metadata": "Version 26.1029.7803.0 is human-supplied Windows Get-AppxPackage provenance, not independently observed by implementer. x64. Model/session ID unavailable, not guessed.",
+  "entry_mode": "Human explicitly injected canonical AGENTS; local AGENTS explicitly authored/read; no automatic discovery claim.",
+  "fresh_session": "Not yet observed; AC06 pending. Same-session reread cannot satisfy C4. Human must supply verifiable freshness and single-writer evidence, or stop.",
+  "safety": "No known runtime timeout, stream overflow, unexplained scratch or canonical drift; no deletes, DB, network, installations, Git writes or background workers."
+}

@@ -1,0 +1,31 @@
+{
+  "admission_sha256": "6974c0d13ce84927f8b8404a34fd237de12d1140823f46b86ce1cc7d36d41541",
+  "original": {
+    "sha256": "1ca7d1b4a25ecfa33d4fd97c1fd04a4f201b68476958011aff99d5a226d6884b",
+    "size": 9710
+  },
+  "packages": [
+    {
+      "expanded_size": 5274777,
+      "member_count": 31,
+      "path": "docs/verification-evidence/git-recording-retention/gov-ce-supplement/retained/GOV-CE-001-originals.tar.gz",
+      "prefix": "docs/verification-evidence/GOV-CE-001/",
+      "sha256": "9ea60367bb9cc16fd75d9406cd025f3f245ff72a2df615372b99c2a493fecdb8",
+      "size": 682593
+    }
+  ],
+  "path": "docs/verification-evidence/GOV-CE-001/integration.patch",
+  "prepared_path": "docs/verification-evidence/git-recording-retention/gov-ce-supplement/prepared/docs/verification-evidence/GOV-CE-001/integration.patch",
+  "prior_validation": "admission PASS; all 629 originals/package pins validated; original rechecked immediately",
+  "provenance": {
+    "path": "docs/verification-evidence/git-recording-retention/gov-ce-supplement/provenance.json",
+    "sha256": "901d6a016766818fc2ae86faa39203d92a188d5b3b586a971c9b65c5cde8c4bc",
+    "size": 14652
+  },
+  "sequence": 13,
+  "successor": {
+    "sha256": "da1f91c4ccea6c9021e88c165b70feee13733e616aeb510e235ae6cc16260619",
+    "size": 1361
+  },
+  "temporary": "docs/verification-evidence/GOV-CE-001/integration.patch.m2-prepared"
+}

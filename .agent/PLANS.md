@@ -160,6 +160,72 @@ rejection, 127 for missing tool/environment). Native stderr may contain harmless
 diagnostics; native exit codes determine success. Overall PASS requires every
 required step to pass. It restores the calling directory even on failure.
 
+### Byte-exact selected candidate (GOV-ISO-001)
+
+Ordinary `verify.ps1` verifies the working tree and labels that scope. It does not
+certify index equality. When separately authorized to prepare an exact candidate,
+use `scripts/prepare_exact_candidate.py prepare --source <repository> --destination
+<new-envelope>` with the existing Python environment. The destination must not
+exist and must be outside the source repository. This helper creates an independent
+`repo/`, `manifest.json` and `preparation.json`; it never checks out files, stages
+the source, creates a linked worktree, copies unstaged/untracked files or removes
+failed output. It materializes the current index and records its selected tree,
+HEAD, raw/logical index hashes, object patch hash, conversion-policy origins and
+per-path blob/mode/raw SHA-256/size. Unsupported attributes/filters/modes/paths,
+unmerged inputs and concurrent drift fail closed. Existing evidence keeps its bytes.
+
+Preparation is not verification or approval. Preserve the returned manifest
+SHA-256 separately. Once the candidate contains the selected tooling and a separately
+authorized existing dependency runtime is available, the full-run route is:
+
+```powershell
+# Only after the exact-candidate/full-run, typing and exact DB grants are present.
+& '<new-envelope>\repo\scripts\verify.ps1' `
+    -ExactCandidateManifest '<new-envelope>\manifest.json' `
+    -ExactCandidateManifestSha256 '<SHA-256 returned by preparation>' `
+    -DevelopmentTestDatabaseTarget '<explicitly authorized host:port/database>'
+```
+
+Both exact-candidate parameters are mandatory together. Preflight rejects raw
+byte, mode/index, HEAD, binding or inventory mismatches **before** lint, typing,
+tests or DB work. It does not trust Git cleanliness or ignore rules: additional
+`pytest.ini`, `.env`, injected source and other unexplained files fail. Postflight
+repeats the checks even after a failed run. Each run retains before/after reports,
+command/exit records and UTF-8 output logs with SHA-256 under a fresh sibling
+`run-<id>/`; exact-mode whitespace logs use JSON, including original raw diagnostic
+bytes in base64 and native versus policy exits. Preparation/report destinations
+are never overwritten. Keep the envelope on failure; retry into a new destination.
+
+Explicit non-source runtime directories are root `.venv`, `.pytest_cache`,
+`.mypy_cache`, `.ruff_cache` and `__pycache__` directories. Links/junctions are
+rejected; selected source may not overlap these exclusions. A dependency runtime
+must be separately provisioned/trusted: this manifest certifies repository source,
+not installed packages or interpreter provenance. On Windows, executable Git modes
+are preserved/checked in the index; POSIX also checks filesystem executable bits.
+The helper neither creates a venv nor installs dependencies or supplies DB grants.
+
+Exact execution additionally isolates Python bytecode reads (GOVISO-R01).
+Before **each** native check, including preflight and postflight, the runner creates
+a new empty external `run-<id>/python-cache-<id>/` namespace and sets process-local
+`PYTHONPYCACHEPREFIX` and `PYTHONDONTWRITEBYTECODE=1`. Children inherit both settings;
+the previous environment is restored even on failure. Existing adjacent and ambient
+cache files are preserved but cannot supply bytecode to these checks. `-B` alone is
+insufficient because it still permits cache reads. Preflight requires the effective
+interpreter prefix to match the inherited setting, writes disabled, and an empty,
+unlinked external namespace; a bare preflight without this isolation fails closed.
+The runner checks that each namespace remains empty after execution and retains it
+with the command's native exit and policy exit. A changed namespace fails the check.
+This execution policy is mandatory for exact-mode claims; preparation or a byte
+inventory report does not certify arbitrary Python commands run outside this route.
+
+Cached whitespace diagnostics compare HEAD to an isolated selected tree. Worktree
+diagnostics compare the index tree to raw snapshots of tracked working files;
+untracked evidence still undergoes integrity validation. Both routes avoid Git's
+stat reuse after conversion-policy changes. Temporary indexes/objects are owned
+by the tool; the source index, file bytes and timestamps stay untouched. Text output
+escapes characters unsupported by its stream encoding; JSON uses ASCII transport.
+Neither conversion nor escaping changes immutable admission or policy exits.
+
 ### Explicit database target permission
 
 Fixtures use application Settings/DATABASE_URL and can commit/delete fixture
@@ -267,3 +333,9 @@ without durable proof retains integrity compatibility but has no exception.
 Integrity is checked even when raw Git is clean. No path/hash allowlist, persistent
 Git config change, evidence normalization or policy expansion is permitted.
 Record/archive hashes prove consistency, not authorship or human acceptance.
+
+<!-- gov-ce-001:start -->
+## Continuous execution and durable handoff
+
+For explicitly authorized Work Package / Phase execution, use [P1–P5 Continuous Execution Governance](../docs/agent/continuous_execution.md) within existing task/workflow contracts. Record package outcome, child order, actual transition/resource grants, exclusions, gate map/shared review subject, per-child readiness and exact stop in the active canonical plan. Default remains one authorized milestone without broader coverage. Use concise impact deltas, affected verification and bounded ordinary-failure correction; no missing gate, retry or permission is implied. At interruption preserve full Git/subject identity, partial effects, spent retries and next safe operation before updating pointers. Shared review requires P3 coverage and independence. This adds no state store, runtime service or permission and does not open PUB-V01 Gate 5.
+<!-- gov-ce-001:end -->

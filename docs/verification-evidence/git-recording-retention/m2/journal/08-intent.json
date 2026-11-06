@@ -1,0 +1,47 @@
+{
+  "admission_sha256": "6974c0d13ce84927f8b8404a34fd237de12d1140823f46b86ce1cc7d36d41541",
+  "original": {
+    "sha256": "301634e68e0d5f3bca7ace8d12c877917476c707beebe0e9cf77a6a8c8ffcb51",
+    "size": 2602
+  },
+  "packages": [
+    {
+      "expanded_size": 41108994,
+      "member_count": 578,
+      "path": "docs/verification-evidence/git-recording-retention/retained/bundle-01.tar.gz",
+      "prefix": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/",
+      "sha256": "8d00603b7ef912d543ddce1a4eabc288186f5f56f09e82c73a0398d0be51d0c4",
+      "size": 6837072
+    },
+    {
+      "expanded_size": 1832223,
+      "member_count": 10,
+      "path": "docs/verification-evidence/git-recording-retention/retained/bundle-02.tar.gz",
+      "prefix": "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/",
+      "sha256": "4df3f7235a3cbaa251d37ea15402fcfc58dcc3a2deafb0371b14578ff6ad5ebf",
+      "size": 188401
+    },
+    {
+      "expanded_size": 725136,
+      "member_count": 10,
+      "path": "docs/verification-evidence/git-recording-retention/retained/bundle-03.tar.gz",
+      "prefix": "docs/verification-evidence/PUB-V01/rt1-remediation/",
+      "sha256": "5e3f9ad6d95785b47477ba7d4e906e0323974f46aa92367dc89144471b09b657",
+      "size": 204027
+    }
+  ],
+  "path": "docs/verification-evidence/PUB-V01/rt1-remediation/README.md",
+  "prepared_path": "docs/verification-evidence/git-recording-retention/prepared/docs/verification-evidence/PUB-V01/rt1-remediation/README.md",
+  "prior_validation": "admission PASS; all 629 originals/package pins validated; original rechecked immediately",
+  "provenance": {
+    "path": "docs/verification-evidence/git-recording-retention/provenance.json",
+    "sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+    "size": 603122
+  },
+  "sequence": 8,
+  "successor": {
+    "sha256": "d7455ba21f45fdf422736d9bdfee49d2d4ce039c5e853728850b32fccd8628f5",
+    "size": 1291
+  },
+  "temporary": "docs/verification-evidence/PUB-V01/rt1-remediation/README.md.m2-prepared"
+}

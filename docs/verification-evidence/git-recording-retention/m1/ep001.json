@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/check_evidence_package.py",
+    "--manifest",
+    "docs/verification-evidence/GOV-EP-001/provenance.json"
+  ],
+  "exit": 0,
+  "stdout_sha256": "74d94acd67ac51a003f2dfc6f366c43939b27f5f2a9021c2d996764d4987674b",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

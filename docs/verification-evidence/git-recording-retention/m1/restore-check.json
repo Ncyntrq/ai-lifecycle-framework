@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "members": 598,
+  "original_bytes": 43666353,
+  "checks": "restored inventory exact; every restored byte/hash/size equals pinned original and unchanged canonical file",
+  "restore_root": "E:\\grr01-20261105\\restore",
+  "canonical_replacements": 0
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "-P",
+    "-S",
+    "-c",
+    "import sys; sys.path.insert(0, 'E:\\\\source\\\\repos\\\\ai-lifecycle-framework\\\\.venv\\\\Lib\\\\site-packages'); from mypy.__main__ import console_entry; console_entry()",
+    "--config-file",
+    "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\10\\30\\01a18ac6-b051-78b2-943c-e035316ba2f9\\pub-v01-pre-gate5\\scoped-mypy.ini",
+    "--no-site-packages",
+    "--no-incremental",
+    "--cache-dir",
+    "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\10\\30\\01a18ac6-b051-78b2-943c-e035316ba2f9\\pub-v01-pre-gate5\\typing-attempt2-cache",
+    "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\10\\30\\01a18ac6-b051-78b2-943c-e035316ba2f9\\pub-v01-pre-gate5\\typing-baseline\\check_pub_v01_retention.py"
+  ],
+  "cwd": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\10\\30\\01a18ac6-b051-78b2-943c-e035316ba2f9\\pub-v01-pre-gate5",
+  "exit": 1,
+  "stdout_sha256": "2f70bc8cb463f04255b69fb6e788eade4b489b48ef0ab1d22beac6e08bb1538e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "One byte-identical stdlib helper copy only; no canonical S1, tests or project packages selected.",
+  "isolation": "Base Python -S avoids all .pth startup; explicit existing mypy site-packages; no PYTHONPATH/PYTHONHOME/MYPYPATH; no-site-packages.",
+  "bytecode_empty_after": true,
+  "limit": "Diagnostic tool isolation only; NOT Gate 5 runtime qualification or exact preflight."
+}

@@ -1,0 +1,47 @@
+{
+  "time": "2026-11-05T15:34:24.616791+07:00",
+  "R": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1aa7b-f399-7d20-a348-0a35d763e6ca\\gov-ce-runtime-pilot\\run-01",
+  "P": "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "interpreter_sha256": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14",
+  "spec_sha256": "ef7c3247276aff5013794820213a728df108952b1eeb6e60239eff7a7bb37269",
+  "host_version": "26.1029.7803.0",
+  "host_architecture": "x64",
+  "host_provenance": "Human instruction B: Windows Get-AppxPackage OpenAI.Codex; NOT independently observed by agent",
+  "model": "not exposed by host metadata; not guessed",
+  "session": "Session A: current human-opened chat; no host session identifier exposed",
+  "freshness_resume_requirement": "Human must provide actual new-session evidence and no overlapping writer at C4, else stop",
+  "instruction_discovery": "Canonical AGENTS explicitly injected by human; local entrypoint explicitly authored/read, automatic discovery unproven",
+  "writer": "One active implementer, no subagents/background workers; R exclusively created by this process",
+  "governance_checker": "Current admission run exit 0, timeout 600s; native stdout/stderr captured separately",
+  "caps": {
+    "files": 256,
+    "bytes": 20971520,
+    "stream_bytes": 65536,
+    "verifier_timeout": 30,
+    "sessions": 2
+  },
+  "budget": {
+    "C1": 3,
+    "C2": 3,
+    "C3": 1,
+    "C4": 1,
+    "C6": 1,
+    "N2": 1
+  },
+  "stops": [
+    "G2 after C3",
+    "G3 READY_FOR_REVIEW after C7"
+  ],
+  "exclusions": [
+    "canonical writes",
+    "M2/M3",
+    "Git recording",
+    "Gate 5",
+    "DB",
+    "network",
+    "publication",
+    "subagents",
+    "cleanup"
+  ]
+}

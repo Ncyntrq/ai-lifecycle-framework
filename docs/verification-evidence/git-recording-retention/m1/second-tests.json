@@ -1,0 +1,14 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "pytest",
+    "tests/unit/test_git_recording_retention.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit": 0,
+  "stdout_sha256": "94921aee85156532271cd61fe0318014fd1a3c2c631c554c9e2df26e1f320bf8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

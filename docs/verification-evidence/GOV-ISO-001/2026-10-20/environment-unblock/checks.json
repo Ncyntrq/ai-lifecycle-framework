@@ -1,0 +1,139 @@
+{
+  "artifacts": [
+    {
+      "path": "governance.stdout.gz",
+      "raw_sha256": "526bf9fd33c460a2bf9e15e5eaeee9f6cda6123973508292b3ab4bd74bab48ae",
+      "raw_size": 3526,
+      "stored_sha256": "df0f03974dff8dd12c794caf8013c701e745e61de8343d479e8af3f457c6a67b"
+    },
+    {
+      "path": "governance.stderr.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_size": 0,
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "path": "native.stdout.gz",
+      "raw_sha256": "7a6437ad986bf83d87b2ba6e975581661a58a72baed9cbb5feed9344f9235641",
+      "raw_size": 671,
+      "stored_sha256": "e6963471eb72d8c493adf9c8636fd9be4f52667e00bebdadeddf582abd9e4f4e"
+    },
+    {
+      "path": "native.stderr.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_size": 0,
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "path": "database.stdout.gz",
+      "raw_sha256": "5643d75c2fe4b2956b51ca8ebe23bf1b18675667f5568c3aee854c75c2e59b14",
+      "raw_size": 1797,
+      "stored_sha256": "d7483b614ca50be22058e36937fe039192249815155a44c77196534e291fe197"
+    },
+    {
+      "path": "database.stderr.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_size": 0,
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "path": "final-governance.stdout.gz",
+      "raw_sha256": "526bf9fd33c460a2bf9e15e5eaeee9f6cda6123973508292b3ab4bd74bab48ae",
+      "raw_size": 3526,
+      "stored_sha256": "df0f03974dff8dd12c794caf8013c701e745e61de8343d479e8af3f457c6a67b"
+    },
+    {
+      "path": "final-governance.stderr.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_size": 0,
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "path": "baseline.json.gz",
+      "raw_sha256": "4adf3193521e2b028a99869394f3dfc92e8e08c0f99aaeceeb60295cbcfd212c",
+      "raw_size": 67843,
+      "stored_sha256": "ef2789c5ae21c26230509bb5f9a11418ec9de078a07bca3335f8fab5a29f79db"
+    },
+    {
+      "path": "run_probe.py.gz",
+      "raw_sha256": "f66d4c593508b1ed4ac312e5e8aaf37aed00632270a0c2ed4b11201725321b10",
+      "raw_size": 2137,
+      "stored_sha256": "16665edc6c0ed7a65b4e0622bd941a63f38032cc6e47b0b53bc1f750474d4adb"
+    },
+    {
+      "path": "native_probe.py.gz",
+      "raw_sha256": "9ce0ded19eaa2edb2e0fbb470b1ac023231ef27cb508457315508530c6b735a7",
+      "raw_size": 3407,
+      "stored_sha256": "61e28a3268b5c38fe39857b8330ceab724d435cc2cc6fd84bc7c0d15e0c38d47"
+    },
+    {
+      "path": "database_probe.py.gz",
+      "raw_sha256": "d24592320aedaae3199c8974704ac9d8b2711c177dcee70b3e59ced74694ce79",
+      "raw_size": 4361,
+      "stored_sha256": "c0eb3dbe5137c18b210b77a485a3bddbe960c3ad44bcff1e44aad96f98e2e8cf"
+    },
+    {
+      "path": "retain_evidence.py.gz",
+      "raw_sha256": "a15e52681dc4f1a5b60ced12f146d03914cc443cdbbcaecc9a24c0eb3a5651c5",
+      "raw_size": 5746,
+      "stored_sha256": "6e1a671c6ec3ccded63054ebc2aacd63cc68e7813f01d0070bc9ff089181c91c"
+    },
+    {
+      "path": "exact-manifest.json.gz",
+      "raw_sha256": "659e2ce8ce19293050cc4b26825d128c3ef1641aeb3313faea83dcd517e0b740",
+      "raw_size": 211972,
+      "stored_sha256": "7658b21ab0d4cd068b08dc78b9cb06f8a3d2757c96e8e2a1f4a14a3cb5c3c1bf"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/check_agent_state.py"
+      ],
+      "exit_code": 0,
+      "name": "governance",
+      "record": "governance.json",
+      "stderr": "governance.stderr.gz",
+      "stdout": "governance.stdout.gz"
+    },
+    {
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\iso-typing-20261020\\exact-candidate\\repo\\.venv\\Scripts\\python.exe",
+        "-B",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\native_probe.py"
+      ],
+      "exit_code": 0,
+      "name": "native",
+      "record": "native.json",
+      "stderr": "native.stderr.gz",
+      "stdout": "native.stdout.gz"
+    },
+    {
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\iso-typing-20261020\\exact-candidate\\repo\\.venv\\Scripts\\python.exe",
+        "-B",
+        "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-environment-20261020\\database_probe.py"
+      ],
+      "exit_code": 2,
+      "name": "database",
+      "record": "database.json",
+      "stderr": "database.stderr.gz",
+      "stdout": "database.stdout.gz"
+    },
+    {
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/check_agent_state.py"
+      ],
+      "exit_code": 0,
+      "name": "final-governance",
+      "record": "final-governance.json",
+      "stderr": "final-governance.stderr.gz",
+      "stdout": "final-governance.stdout.gz"
+    }
+  ],
+  "scope": "native and database environment gates; no full runner invoked"
+}

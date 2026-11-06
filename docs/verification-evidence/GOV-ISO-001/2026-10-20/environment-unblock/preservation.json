@@ -1,0 +1,19 @@
+{
+  "candidate_index_unchanged": true,
+  "candidate_manifest_unchanged": true,
+  "candidate_selected_files_unchanged": 315,
+  "changed_original_files": [
+    "docs/current.md",
+    "docs/plans/exact-candidate-isolation.md"
+  ],
+  "git_unchanged": {
+    "head": "d6733f42456e218a2ef92ae0b1a8d8aa12e0d395",
+    "index": "304e40328549ddb7c22d970ce38e3c6f4e4ebafa649d105c60d1b5caedfdbc6a",
+    "semantic_index": "eb77640f91e9ab46a29d9b1999a6729939e1b5cbe675adec6d16192025ccf6d0",
+    "staged_patch": "46db2f3a735580a85005932de3ecface1d8a21780820ffa035cde4ef2c84bbf3"
+  },
+  "observed_at": "2026-10-20T07:39:29.358579+00:00",
+  "original_file_count": 355,
+  "status": "PASS",
+  "unchanged_original_files": 353
+}

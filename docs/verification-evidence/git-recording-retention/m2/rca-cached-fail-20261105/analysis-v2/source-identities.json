@@ -1,0 +1,22 @@
+[
+  {
+    "path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\long-path-recovery-01\\checks\\cached.stdout.gz",
+    "sha256": "e3f29218efd6e4ec87080e26330205b0718c2ee590c9c9fbe9fd9b7683018e9b",
+    "size": 1590289
+  },
+  {
+    "path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\timeout-recovery-01\\exact\\manifest.json",
+    "sha256": "9cbd6b707649121256086107e2799f2b08c7cece559b1b4330595d5b29e7f901",
+    "size": 785648
+  },
+  {
+    "path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\reentry-01\\attempt-04\\inclusion-map.json",
+    "sha256": "4bd354102dc5cebf9a5fed5ac3246fce93eed679fb6a2045bce3dd7360bbfc78",
+    "size": 1425382
+  },
+  {
+    "path": "E:\\grr01-20261105\\attempt-04\\exact\\manifest.json",
+    "sha256": "b107c438b96a3786a195222c6886ae4c04fa71cc5140f82190f21ab3c1725ce4",
+    "size": 657318
+  }
+]

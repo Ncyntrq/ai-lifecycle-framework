@@ -1,0 +1,79 @@
+{
+  "CP_M": "NOT REACHED",
+  "E1_E7": "NOT RUN; no candidate manifest",
+  "M2-SUPPLEMENT-NEW": {
+    "maximum": 2,
+    "spent": 0,
+    "started": 0
+  },
+  "S1_S3": "NOT STARTED",
+  "blocker": {
+    "CRLF_lines": 207,
+    "eligibility": "Ordinary source-copy artifact; not a review record, separately anchored archive or a supported recovery object under check_git_whitespace.py Integrity.proof (lines 648-667). No proof or exception invented.",
+    "id": "S0-R5-REPRESENTATION-01",
+    "link": "../../verification-evidence/git-recording-retention/m2-supplement/recovery-01/independent-review-source.txt",
+    "native_diagnosis": {
+      "command": [
+        "git",
+        "--no-pager",
+        "-c",
+        "core.fsmonitor=false",
+        "diff",
+        "--no-index",
+        "--check",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--",
+        "nul",
+        "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/independent-review-source.txt"
+      ],
+      "evidence_transport": "Observed exec tool diagnostic summary; full raw diagnostic stream was not retained. Exact source bytes retained. This is NOT E5 or a policy exit.",
+      "first_diagnostic": "independent-review-source.txt:1: trailing whitespace.",
+      "native_exit": 3,
+      "stderr_bytes": 0,
+      "stdout_bytes": 46849
+    },
+    "outside_fixed_109_members_and_41_references": true,
+    "required_target": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/independent-review-source.txt",
+    "source": "docs/reviews/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.md",
+    "specification": "git-recording-m2-supplement-amendment.md: final selection closes over review dependencies and selected QA receipts; raw streams need an explicitly bounded lossless representation. S0 Decision admits only its two planning native streams; no implicit additional representation/migration scope.",
+    "target_pin": {
+      "sha256": "cc707f815c9d1b8ef35031fc2f990b707b908c8c9d1808047c7e758c51ecd8f3",
+      "size": 19249
+    },
+    "unresolved_disposition": "Need independently reviewed/adopted bounded lossless selection/retrieval treatment for the exact new recovery source and necessary pre-freeze receipts, or an authoritative justified exclusion route preserving closure. No overwrite of finalized record/archive, 42nd reference, checker change, normalization or scope growth."
+  },
+  "exclusions": "No staging/commit, M3, Gate 5, DB, remote or publication; SECURITY HOLD ACTIVE",
+  "gates": {
+    "R0": "PASS: independent source and exact human adoption/grants/B resolved",
+    "R1": "PASS: exclusive Windows sharing mode 0; competing writer rejected, durable preimage/intent",
+    "R2": "PASS: exactly one EOF 0x0A removed, read-back and unchanged validator/archive",
+    "R3": "PASS/0: 51 bindings, 5 historical warnings",
+    "R4-cached": "PASS/0: raw Git 0, zero findings/errors",
+    "R4-worktree": "PASS/0: raw Git 0, zero findings/errors",
+    "R5": "RESOURCE ADMISSION PASS; consumer/inclusion/exclusion closure BLOCKED",
+    "Recording B": "FINALIZED: draft/capture PASS, post-recording governance PASS/0: 52 bindings, 5 historical warnings"
+  },
+  "observed_at": "2026-11-05T17:29:41.039134+00:00",
+  "old_budgets": "Initial 2 spent; classification reentry 1/2 spent, one classification-only left; timeout 1/1; long-path 1/1. Frozen, no transfer/reset.",
+  "recovery_effects": {
+    "maximum": 1,
+    "rollback": "NONE; not authorized",
+    "used": 1
+  },
+  "resource": {
+    "admission_receipt": {
+      "sha256": "c98ed4dd801c1aba307ea273228caa65da17411621c16134cca6809b0fea508d",
+      "size": 3357
+    },
+    "attempt_children_created": false,
+    "created_children": [
+      "admission"
+    ],
+    "host_escalation": "Approved and executed solely for the exact grant/resource admission",
+    "observed_bytes_at_admission": 3357,
+    "root": "E:\\m2s-20261105",
+    "window": "ENDS EARLY at this mandatory stop; no automatic resumption or cleanup"
+  },
+  "status": "BLOCKED at R5 mandatory required-consumer/representation boundary"
+}

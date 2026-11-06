@@ -1,0 +1,12 @@
+unformatted: File would be reformatted
+  --> tests\unit\test_evidence_package.py:57:35
+   |
+56 | def bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Bundle:
+   -     payloads: dict[str, bytes] = {
+   -         n: ("historical " + n + "\r\n").encode() for n in ep.PINS
+   -     }
+57 +     payloads: dict[str, bytes] = {n: ("historical " + n + "\r\n").encode() for n in ep.PINS}
+58 |     payloads["SHA256SUMS.txt"] = b"".join(
+   |
+
+1 file would be reformatted

@@ -1,0 +1,17 @@
+{
+  "attempt": 3,
+  "budget": "Two diagnosed selection-recipe corrections declared in admission.json exhausted; no third correction or implicit retry performed.",
+  "cause": "Generic Markdown link recipe treats immutable COMMIT-A preserved/current.md as live documentation; relative plans/... links belong to its original historical namespace.",
+  "effect": "No exact candidate, isolated seed Git index, or materialized subject created. Empty attempt directories and recipe versions preserved. Canonical migration already installed exactly fifteen references.",
+  "evidence_origin": "exec_command failure observed this session, not a captured native stream",
+  "next_safe_action": "Separately authorize bounded final-selection recipe remediation/re-entry and its retry budget. Classify ALL immutable retained/preserved/recovery payloads by original logical namespace; keep active Markdown consumers checked. Reuse installed references only after journal, package, full original and Git identity rechecks. Prepare a fresh independent selected seed/candidate, complete preflight, retention, governance, cached/worktree whitespace and postflight. Do not reinstall references, change old docs or expand M2/M3.",
+  "path": "docs/verification-evidence/COMMIT-A/amendment-a3-stat-cache-20261026/preserved/current.md",
+  "retained_recipe_attempts": {
+    "path": "selection-failures.tar.gz",
+    "sha256": "e475b8efcddba8d40f703cadbd896bf44356a5f50802ccdfcdcdc45efdfd6106",
+    "size": 4579
+  },
+  "stage": "final exact-subject link audit before seed materialization",
+  "status": "BLOCKED",
+  "target": "plans/commit-a-accepted-foundation.md"
+}

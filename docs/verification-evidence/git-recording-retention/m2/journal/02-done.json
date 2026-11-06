@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "8443d9bd5c85e2e676d32925d66ea8e040fbd3c49d5ce0112fb8acf5aba24365",
+    "size": 1415
+  },
+  "intent_sha256": "c676f7d67a9df2a70a1dc04ec3aa6e882bab26d94e70bb2f7042757df78e87e6",
+  "path": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T081215Z-e6124718f0f5/run-f0c5cd42853e4f86a4510a89c42c0acf/04-Mypy.json",
+  "sequence": 2
+}

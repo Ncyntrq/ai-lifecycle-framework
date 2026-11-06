@@ -1,0 +1,1781 @@
+{
+  "GOV_CE_archives_preserved": 4,
+  "GOV_CE_historical_subjects": 71,
+  "active_reader_audit": "Bounded source inspection began; full dynamic reader, incoming Markdown, inclusion/exclusion and selection closure NOT COMPLETED after mandatory blocker. Do not treat this map as R5 PASS.",
+  "blockers": [
+    {
+      "CRLF_lines": 207,
+      "eligibility": "Ordinary source-copy artifact; not a review record, separately anchored archive or a supported recovery object under check_git_whitespace.py Integrity.proof (lines 648-667). No proof or exception invented.",
+      "id": "S0-R5-REPRESENTATION-01",
+      "link": "../../verification-evidence/git-recording-retention/m2-supplement/recovery-01/independent-review-source.txt",
+      "native_diagnosis": {
+        "command": [
+          "git",
+          "--no-pager",
+          "-c",
+          "core.fsmonitor=false",
+          "diff",
+          "--no-index",
+          "--check",
+          "--no-ext-diff",
+          "--no-textconv",
+          "--",
+          "nul",
+          "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/independent-review-source.txt"
+        ],
+        "evidence_transport": "Observed exec tool diagnostic summary; full raw diagnostic stream was not retained. Exact source bytes retained. This is NOT E5 or a policy exit.",
+        "first_diagnostic": "independent-review-source.txt:1: trailing whitespace.",
+        "native_exit": 3,
+        "stderr_bytes": 0,
+        "stdout_bytes": 46849
+      },
+      "outside_fixed_109_members_and_41_references": true,
+      "required_target": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/independent-review-source.txt",
+      "source": "docs/reviews/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.md",
+      "specification": "git-recording-m2-supplement-amendment.md: final selection closes over review dependencies and selected QA receipts; raw streams need an explicitly bounded lossless representation. S0 Decision admits only its two planning native streams; no implicit additional representation/migration scope.",
+      "target_pin": {
+        "sha256": "cc707f815c9d1b8ef35031fc2f990b707b908c8c9d1808047c7e758c51ecd8f3",
+        "size": 19249
+      },
+      "unresolved_disposition": "Need independently reviewed/adopted bounded lossless selection/retrieval treatment for the exact new recovery source and necessary pre-freeze receipts, or an authoritative justified exclusion route preserving closure. No overwrite of finalized record/archive, 42nd reference, checker change, normalization or scope growth."
+    }
+  ],
+  "fixed_counts": {
+    "members": 109,
+    "references": 41,
+    "unchanged": 68
+  },
+  "historical_metadata_ledger_pin": {
+    "sha256": "bd5889a006f181b4d6c5315592e6747e893e3619775606a9d8ac38586f1ea051",
+    "size": 48679
+  },
+  "historical_metadata_rows": 121,
+  "historical_recipe_readers": [
+    {
+      "disposition": "Historical full-repository recipe; retain/extract for inspection only, never replay against current repository; partial static inspection, not consumer closure",
+      "native_read_or_write_lines": [
+        {
+          "line": 79,
+          "text": "    baseline = json.loads((PACKET / 'baseline.json').read_text(encoding='utf-8'))"
+        },
+        {
+          "line": 80,
+          "text": "    text = PLAN.read_text(encoding='utf-8')"
+        },
+        {
+          "line": 95,
+          "text": "    check('raw index preserved', digest(index.read_bytes()) == baseline['index_sha256'])"
+        },
+        {
+          "line": 99,
+          "text": "        if not path.is_file() or digest(path.read_bytes()) != sha:"
+        },
+        {
+          "line": 102,
+          "text": "    current = (ROOT / 'docs/current.md').read_bytes()"
+        },
+        {
+          "line": 110,
+          "text": "    docs = [(PLAN, PLAN.read_bytes()), (PACKET / 'README.md', (PACKET / 'README.md').read_bytes()),"
+        },
+        {
+          "line": 127,
+          "text": "                for heading in re.findall(r'^#+ (.+)$', linked.read_text(encoding='utf-8'), re.M):"
+        },
+        {
+          "line": 139,
+          "text": "              'added_paths': sorted(added), 'plan_sha256': digest(PLAN.read_bytes()),"
+        },
+        {
+          "line": 144,
+          "text": "    attempt = attempts / f'{len(list(attempts.glob(\"*.json\"))) + 1:02}.json'"
+        },
+        {
+          "line": 145,
+          "text": "    with attempt.open('x', encoding='utf-8') as stream:"
+        }
+      ],
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa.py",
+      "pin": {
+        "sha256": "d77e01858d1fb541d037b957f14ae5023976a9a925f52cad34405186c850f37c",
+        "size": 7824
+      }
+    },
+    {
+      "disposition": "Historical full-repository recipe; retain/extract for inspection only, never replay against current repository; partial static inspection, not consumer closure",
+      "native_read_or_write_lines": [
+        {
+          "line": 38,
+          "text": "baseline = json.loads((PACKET / \"baseline.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 51,
+          "text": "    raw = path.read_bytes()"
+        },
+        {
+          "line": 60,
+          "text": "        if raw != (PACKET / SHARED[rel]).read_bytes():"
+        },
+        {
+          "line": 69,
+          "text": "    fragments[rel] = (ROOT / rel).read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 72,
+          "text": "    raw = (ROOT / rel).read_bytes()"
+        },
+        {
+          "line": 89,
+          "text": "        elif anchor and anchor not in anchors(path.read_text(encoding=\"utf-8\")):"
+        },
+        {
+          "line": 92,
+          "text": "scenario = json.loads((PACKET / \"scenarios.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 96,
+          "text": "proposal = (ROOT / PROPOSAL).read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 115,
+          "text": "m1 = (ROOT / \"docs/plans/git-recording-evidence-retention.md\").read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 122,
+          "text": "index_sha = digest(index.read_bytes())"
+        },
+        {
+          "line": 150,
+          "text": "    exit_record = json.loads((PACKET / \"governance-final-exit.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 151,
+          "text": "    output = json.loads((PACKET / \"governance-final.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 163,
+          "text": "    p.relative_to(ROOT).as_posix() for p in PACKET.rglob(\"*\")"
+        },
+        {
+          "line": 167,
+          "text": "    rel: {\"sha256\": digest((ROOT / rel).read_bytes()), \"size\": (ROOT / rel).stat().st_size}"
+        }
+      ],
+      "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.py",
+      "pin": {
+        "sha256": "6b7ff1fff1978115c3577edf78329d5cd09c584e139f3fb018fe3d9ba7c5c773",
+        "size": 7639
+      }
+    },
+    {
+      "disposition": "Historical full-repository recipe; retain/extract for inspection only, never replay against current repository; partial static inspection, not consumer closure",
+      "native_read_or_write_lines": [
+        {
+          "line": 9,
+          "text": "report = json.loads((PACKET / \"governance-final.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 10,
+          "text": "run = json.loads((PACKET / \"governance-final-run.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 11,
+          "text": "qa = json.loads((PACKET / \"qa.scope-fix.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 15,
+          "text": "operations = json.loads((PACKET / \"edits.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 20,
+          "text": "    raw = pending.get(rel, (ROOT / rel).read_bytes())"
+        }
+      ],
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/finalize.py",
+      "pin": {
+        "sha256": "cccc2fd0bc39244a44262e07542e85dce686bbd02e778ad2db069f01db0c3614",
+        "size": 4075
+      }
+    },
+    {
+      "disposition": "Historical full-repository recipe; retain/extract for inspection only, never replay against current repository; partial static inspection, not consumer closure",
+      "native_read_or_write_lines": [
+        {
+          "line": 9,
+          "text": "operations = json.loads((PACKET / \"edits.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 14,
+          "text": "    raw = (ROOT / rel).read_bytes()"
+        }
+      ],
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/handoff.py",
+      "pin": {
+        "sha256": "8f31531c597f8ff7d9bfd1a2990ae302843d3cd58f7874b4b37cb201e5067bbd",
+        "size": 12627
+      }
+    },
+    {
+      "disposition": "Historical full-repository recipe; retain/extract for inspection only, never replay against current repository; partial static inspection, not consumer closure",
+      "native_read_or_write_lines": [
+        {
+          "line": 11,
+          "text": "baseline = json.loads((PACKET / \"baseline.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 13,
+          "text": "    rel: (PACKET / saved).read_bytes()"
+        },
+        {
+          "line": 174,
+          "text": "    assert (ROOT / rel).read_bytes() == raw, (rel, \"baseline drift\")"
+        }
+      ],
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/integrate.py",
+      "pin": {
+        "sha256": "1f37f2b7d0bce65e58c294430ccfe6523dce7839f767fdbc3ee00af5384e212c",
+        "size": 16819
+      }
+    },
+    {
+      "disposition": "Historical full-repository recipe; retain/extract for inspection only, never replay against current repository; partial static inspection, not consumer closure",
+      "native_read_or_write_lines": [
+        {
+          "line": 41,
+          "text": "baseline = json.loads((PACKET / \"baseline.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 42,
+          "text": "operations = json.loads((PACKET / \"edits.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 52,
+          "text": "    raw = path.read_bytes()"
+        },
+        {
+          "line": 54,
+          "text": "        before = (PACKET / subjects[rel]).read_bytes()"
+        },
+        {
+          "line": 77,
+          "text": "for path in PACKET.glob(\"*.md\"):"
+        },
+        {
+          "line": 78,
+          "text": "    fragments[path.relative_to(ROOT).as_posix()] = path.read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 81,
+          "text": "    raw = (ROOT / rel).read_bytes()"
+        },
+        {
+          "line": 99,
+          "text": "        elif anchor and anchor not in anchors(path.read_text(encoding=\"utf-8\")):"
+        },
+        {
+          "line": 102,
+          "text": "proposal = (PACKET / subjects[\"docs/plans/gov-ce-001-work-package-amendment.md\"]).read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 103,
+          "text": "protocol = (ROOT / \"docs/agent/continuous_execution.md\").read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 109,
+          "text": "cases = json.loads((PACKET / \"scenarios.json\").read_text(encoding=\"utf-8\"))[\"cases\"]"
+        },
+        {
+          "line": 120,
+          "text": "    if not (ROOT / rel).is_file() or anchor not in anchors((ROOT / rel).read_text(encoding=\"utf-8\")):"
+        },
+        {
+          "line": 126,
+          "text": "    text = (ROOT / rel).read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 133,
+          "text": "current_plan = (ROOT / \"docs/plans/gov-ce-001-work-package-amendment.md\").read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 137,
+          "text": "m1 = (ROOT / \"docs/plans/git-recording-evidence-retention.md\").read_text(encoding=\"utf-8\")"
+        },
+        {
+          "line": 141,
+          "text": "    if token not in (ROOT / rel).read_text(encoding=\"utf-8\"):"
+        },
+        {
+          "line": 147,
+          "text": "if (head, branch, meta(index.read_bytes())) != (baseline[\"head\"], baseline[\"branch\"], baseline[\"index\"]):"
+        },
+        {
+          "line": 162,
+          "text": "        run = json.loads((PACKET / \"governance-handoff-run.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 163,
+          "text": "        report = json.loads((PACKET / \"governance-handoff.json\").read_text(encoding=\"utf-8\"))"
+        },
+        {
+          "line": 168,
+          "text": "            if meta((PACKET / name).read_bytes()) != expected:"
+        },
+        {
+          "line": 176,
+          "text": "    p.relative_to(ROOT).as_posix() for p in PACKET.rglob(\"*\")"
+        },
+        {
+          "line": 182,
+          "text": "    \"head\": head, \"branch\": branch, \"index\": meta(index.read_bytes()),"
+        },
+        {
+          "line": 191,
+          "text": "    \"issues\": issues, \"subjects\": {p: meta((ROOT / p).read_bytes()) for p in manifest_paths},"
+        }
+      ],
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.py",
+      "pin": {
+        "sha256": "3b82e821ee9609e3ff01d90215b2cb3a08fb1999aadcc9b3974c9c475d98664a",
+        "size": 9988
+      }
+    },
+    {
+      "disposition": "Historical full-repository recipe; retain/extract for inspection only, never replay against current repository; partial static inspection, not consumer closure",
+      "native_read_or_write_lines": [
+        {
+          "line": 28,
+          "text": "    with (PACKET / name).open(\"xb\") as stream:"
+        },
+        {
+          "line": 35,
+          "text": "with (PACKET / names[2]).open(\"x\", encoding=\"utf-8\") as stream:"
+        }
+      ],
+      "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/run_governance.py",
+      "pin": {
+        "sha256": "1843e1633ec315d693d8e3f2eb072d0c3fc2f1f7a00ebd381b7525601d76112e",
+        "size": 1654
+      }
+    }
+  ],
+  "members": [
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/package.json",
+        "selected": true,
+        "sha256": "af54564b9faafef853666514f2b4841acb9281ad1f4ff5cebcb8cf67c76aa847",
+        "size": 6188
+      },
+      "package_member": "package.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/QA-SHA256SUMS.txt",
+        "selected": false,
+        "sha256": "2278e1f7c5967ea212474af41693a2bb0a7e609a18a6d4ed9518485d27069ab8",
+        "size": 3711
+      },
+      "package_member": "QA-SHA256SUMS.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+        "selected": true,
+        "sha256": "436d25d812655475039c0fe1bd7f7e659843cb3a814d4d508f3dec0fd753b5bd",
+        "size": 2461
+      },
+      "package_member": "README.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/baseline.json",
+        "selected": true,
+        "sha256": "89aca39e8ecf5644495457296d4bee0c8cd8d7fc86a0dc8254158dd7a5462886",
+        "size": 480467
+      },
+      "package_member": "source/baseline.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+        "selected": true,
+        "sha256": "09ae4de0f90b3cd6068b359caff5a2e5de6d707bc04ca09917532379c4e43f7c",
+        "size": 46101
+      },
+      "package_member": "source/candidate-index-stat-diagnosis.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/current-handoff-addition.txt",
+        "selected": false,
+        "sha256": "b6fd1915c4ff7fa186435a72674c66987c192a992469c96e984c3b94e6e2ca86",
+        "size": 1516
+      },
+      "package_member": "source/current-handoff-addition.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/exact-candidate/manifest.json",
+        "selected": true,
+        "sha256": "cba2d3b4b26cefb5f93634e61e29d6e05ccac7130124f62805b17ba7c3f257a0",
+        "size": 141111
+      },
+      "package_member": "source/exact-candidate/manifest.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/exact-candidate/preparation.json",
+        "selected": true,
+        "sha256": "dcf12831065e96bb66d1b1311449bdae265f7f8ef52035e50a1cf04dfd7c2676",
+        "size": 112582
+      },
+      "package_member": "source/exact-candidate/preparation.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/execution-summary.json",
+        "selected": true,
+        "sha256": "132f285a2cd62103facbe064a59685debe38c5f15915bc5d2aa818da26fa8737",
+        "size": 1669
+      },
+      "package_member": "source/execution-summary.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+        "selected": true,
+        "sha256": "42cb03bd5ede7be653e46f5ee41689cc63c6b7efa027f404f5a51c3a46eb745a",
+        "size": 495
+      },
+      "package_member": "source/final-preservation.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/git-preflight.json",
+        "selected": false,
+        "sha256": "eb1e9535b2226ada1662754e43c93679ebfa16b51b875970f3b3c42d21d07f18",
+        "size": 413
+      },
+      "package_member": "source/git-preflight.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/00-byte-preflight.command.json",
+        "selected": false,
+        "sha256": "683c56ab2a264ac0df3e4d6acaccc548e3202b21086e73611902739af070b892",
+        "size": 1063
+      },
+      "package_member": "source/logs/00-byte-preflight.command.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/00-byte-preflight.stderr.bin",
+        "selected": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "source/logs/00-byte-preflight.stderr.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/00-byte-preflight.stdout.bin",
+        "selected": false,
+        "sha256": "5f469e0e9008d6f9e8196903bd8d8da8eb95d14ad70994f779727f9f55865716",
+        "size": 42574
+      },
+      "package_member": "source/logs/00-byte-preflight.stdout.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.command.json",
+        "selected": false,
+        "sha256": "de35ebcf2df29038edf9da30b42535b6ee2b76564d5d449e753bafbe58785d8a",
+        "size": 411
+      },
+      "package_member": "source/logs/01-governance.command.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stderr.bin",
+        "selected": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "source/logs/01-governance.stderr.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+        "selected": true,
+        "sha256": "6870714410a5a4af2d1e34196ea2ba4569c29cb8614fbc19018183a9bd84b510",
+        "size": 3190
+      },
+      "package_member": "source/logs/01-governance.stdout.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+        "selected": true,
+        "sha256": "84ed4ce622bb20bb04e5026ead47ca382de1357948287dcb7595f8f02029b2e0",
+        "size": 448
+      },
+      "package_member": "source/logs/02-whitespace-worktree.command.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stderr.bin",
+        "selected": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "source/logs/02-whitespace-worktree.stderr.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+        "selected": true,
+        "sha256": "720fb716400d8b587e3583e2115ce450ee058cc4331d2eb98e3ced8059e5fcf0",
+        "size": 73291
+      },
+      "package_member": "source/logs/02-whitespace-worktree.stdout.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+        "selected": true,
+        "sha256": "0f89d04b884a30fe3700f6e60a3c722803c473221db550388d4826dce2f241bb",
+        "size": 4808
+      },
+      "package_member": "source/logs/final-governance.tool-output.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/handoff-whitespace.stderr.bin",
+        "selected": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "source/logs/handoff-whitespace.stderr.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/handoff-whitespace.stdout.bin",
+        "selected": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "source/logs/handoff-whitespace.stdout.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/postfailure-preflight.command.json",
+        "selected": false,
+        "sha256": "0a309715f836beefbb09672558ca980021a72ec0535ec99b5aaef74b61108830",
+        "size": 793
+      },
+      "package_member": "source/logs/postfailure-preflight.command.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/postfailure-preflight.stderr.bin",
+        "selected": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "source/logs/postfailure-preflight.stderr.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/postfailure-preflight.stdout.bin",
+        "selected": false,
+        "sha256": "d024e7d43b808ea15b68a1c84daf8a2cbc6f7a4b36f0b6a3217a8a61e0dfb4c3",
+        "size": 342
+      },
+      "package_member": "source/logs/postfailure-preflight.stdout.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/prepare.command.json",
+        "selected": false,
+        "sha256": "5a2dfd89ac995139ba917f42bcb3bc32d07091c5e6d3339af7833a8f1891f480",
+        "size": 422
+      },
+      "package_member": "source/logs/prepare.command.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/prepare.stderr.bin",
+        "selected": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "source/logs/prepare.stderr.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/prepare.stdout.bin",
+        "selected": false,
+        "sha256": "87e03379741ce3788286e40555e19e8053b126b26459eef8d8a90e61383c86a6",
+        "size": 115248
+      },
+      "package_member": "source/logs/prepare.stdout.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/manifest.sha256",
+        "selected": false,
+        "sha256": "4034e3048a491b190d1181b8537a33dd23f2fca93b4446180321c2be70162fc3",
+        "size": 66
+      },
+      "package_member": "source/manifest.sha256",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/plan-handoff-addition.txt",
+        "selected": false,
+        "sha256": "e02501dcc42a9b848533f50028138fda0d8ca206b59bdc433281899940669d18",
+        "size": 2908
+      },
+      "package_member": "source/plan-handoff-addition.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/postfailure-preflight.json",
+        "selected": true,
+        "sha256": "330ad9212efdbd5f8b4ef6b8432dc6917c203e9bedc52e64a3c6728850903a03",
+        "size": 330
+      },
+      "package_member": "source/postfailure-preflight.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preflight.json",
+        "selected": true,
+        "sha256": "2504e175fbfb0ed4fdb19362f1e10bd3c58f51e5c78dcff45cf33b1ab8795d5e",
+        "size": 41620
+      },
+      "package_member": "source/preflight.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+        "selected": true,
+        "sha256": "0a0452b6bc69cb992971b53c4292e8b3cd015220623890c5db6127a2b8e3dffd",
+        "size": 4882
+      },
+      "package_member": "source/preservation-after-a3-fail.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preserved/current.md",
+        "selected": false,
+        "sha256": "ff508de475cf68b952efbeb5cc476ce28c91764f7c8229834708ab299f791d42",
+        "size": 124239
+      },
+      "package_member": "source/preserved/current.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preserved/plan.md",
+        "selected": false,
+        "sha256": "6c4a8f1ef0b9f23c3a5e73816c4db0d73ae704dc38605d11293046a5e001bc2e",
+        "size": 28083
+      },
+      "package_member": "source/preserved/plan.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/README.md",
+        "selected": true,
+        "sha256": "0cb9491b2016c3f6220adebd3956025fb09488c04030b3377d50671bbd6eedeb",
+        "size": 4025
+      },
+      "package_member": "source/README.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/SHA256SUMS.txt",
+        "selected": true,
+        "sha256": "7aec39a2ee2b8c4f30a0f30cfb5a4bb1ccaeca0477f466561aa20d06523435cc",
+        "size": 3230
+      },
+      "package_member": "source/SHA256SUMS.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/ac-map.json",
+        "selected": true,
+        "sha256": "59dad30e7af04d2a8cbde9986dc6942ca250f461398e9512b74de465f64f13e1",
+        "size": 5992
+      },
+      "package_member": "ac-map.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/admission.json",
+        "selected": true,
+        "sha256": "5537516e93aaf77f1f559ffdd2cdcd206eabd660969178483bddd2d3b05bd4f5",
+        "size": 1835
+      },
+      "package_member": "admission.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/G3.json",
+        "selected": true,
+        "sha256": "b3938ca33ef40a606f1c62db07330d3dda5b4385c4b61f4b557b661a8c8f8140",
+        "size": 2442
+      },
+      "package_member": "G3.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+        "selected": true,
+        "sha256": "8afb1e30f2ca377c4791fe3ca0db0384aa0134fa35007c477f92e41eed71a1fe",
+        "size": 1392
+      },
+      "package_member": "manifest.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+        "selected": true,
+        "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+        "size": 4665
+      },
+      "package_member": "README.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/resume-admission.json",
+        "selected": true,
+        "sha256": "e4cad79efa3209bbd7566b3630822208bb7d601246ec0ed5572f893f91ae0be3",
+        "size": 2590
+      },
+      "package_member": "resume-admission.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/resume-host.json",
+        "selected": true,
+        "sha256": "01efd9d251d234981b8889e9f23483c4eacdb35895b062afcbfba622c043062c",
+        "size": 869
+      },
+      "package_member": "resume-host.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/review-manifest.json",
+        "selected": true,
+        "sha256": "3e13753d13a45a818e5eda70b4f1779ccf34c3ee96aef7088397663eba833a3d",
+        "size": 31217
+      },
+      "package_member": "review-manifest.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/transport-notes.json",
+        "selected": true,
+        "sha256": "1f7de39a03b668f867159e02648125fb739b059e109d2624146a08b4c30249b3",
+        "size": 1230
+      },
+      "package_member": "transport-notes.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/verification.json",
+        "selected": true,
+        "sha256": "7d364c9ed49c50cc9d0fb7d16c0a16def749e7525efc4591c593791ae7449066",
+        "size": 9826
+      },
+      "package_member": "verification.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+        "selected": true,
+        "sha256": "1393c168b0d04b6d957f59f2f42e50fca1771391cd398611b4282d70d56cf4e0",
+        "size": 680227
+      },
+      "package_member": "baseline.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+        "selected": true,
+        "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+        "size": 509
+      },
+      "package_member": "governance-attempts/01/result.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stderr.txt",
+        "selected": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "governance-attempts/01/stderr.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+        "selected": true,
+        "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+        "size": 16589
+      },
+      "package_member": "governance-attempts/01/stdout.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+        "selected": true,
+        "sha256": "601b4e9bb9f945f22fee3b3d53804ddff262c6a569140a008b1064af80acdf5a",
+        "size": 510
+      },
+      "package_member": "governance-timeout120.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+        "selected": true,
+        "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+        "size": 509
+      },
+      "package_member": "governance.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stderr.txt",
+        "selected": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "governance.stderr.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+        "selected": true,
+        "sha256": "f76e2695d5554fd9972936ee1f2e6b6a9f978f99794fcbc906b5092df9a53a83",
+        "size": 16589
+      },
+      "package_member": "governance.stdout.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+        "selected": true,
+        "sha256": "cb2d1082806202ba5284707171bc13132018ab3d57de3bae510d370a48eba8e4",
+        "size": 4279
+      },
+      "package_member": "manifest.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+        "selected": true,
+        "sha256": "f97ffaf17bd542dcc5b43ba72630806b0e115a4a5ab2d19a115e3053f29598f5",
+        "size": 2741
+      },
+      "package_member": "qa-attempts/01.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+        "selected": true,
+        "sha256": "d492e133896737cbcf17ed7468e8b0fc94b5f4f6022b2da6e3467cdc3da3def5",
+        "size": 3411
+      },
+      "package_member": "qa-attempts/02.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+        "selected": true,
+        "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+        "size": 3830
+      },
+      "package_member": "qa-attempts/03.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+        "selected": true,
+        "sha256": "ab0e91367af8f3c2744975a0ccf305ffbdad0be34c93a92264342bf1ef8e6b5a",
+        "size": 2410
+      },
+      "package_member": "qa-initial-fail.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+        "selected": true,
+        "sha256": "86ee539a19ac22eb32f0f5b47033e0cf3e5ff126a3b1f21ecc3ff41b035623c7",
+        "size": 3830
+      },
+      "package_member": "qa-results.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa.py",
+        "selected": true,
+        "sha256": "d77e01858d1fb541d037b957f14ae5023976a9a925f52cad34405186c850f37c",
+        "size": 7824
+      },
+      "package_member": "qa.py",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+        "selected": true,
+        "sha256": "25ee06dedf0de942aa53d791c5b8b6246913ae09e73bbd9bbe7c927f90cc83a5",
+        "size": 4226
+      },
+      "package_member": "README.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+        "selected": true,
+        "sha256": "37163aaa568787c14b413eb0fd2ab255a2ab914e3f6b65503f5c294b0f0346dd",
+        "size": 459
+      },
+      "package_member": "verification-summary.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+        "selected": true,
+        "sha256": "e9027d903997c1620d60028a9833853d9604de5187a65b1c637531112f82c768",
+        "size": 463345
+      },
+      "package_member": "baseline.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/current.before.bin",
+        "selected": true,
+        "sha256": "fcad0d708d9f017e2755486185cb0f6404e86e40d328eb620a183c70f4eb3f5c",
+        "size": 223265
+      },
+      "package_member": "current.before.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+        "selected": true,
+        "sha256": "c673370caabddbfc1265657a9423e1454a48290b03e1f5173f8c22620daa5981",
+        "size": 75
+      },
+      "package_member": "governance-final-exit.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+        "selected": true,
+        "sha256": "e18372be82c02400acdb68752060ea40096457fc5f0c7180a0d1d9ced249bf1b",
+        "size": 15823
+      },
+      "package_member": "governance-final.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.stderr.txt",
+        "selected": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "governance-final.stderr.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-startup.txt",
+        "selected": true,
+        "sha256": "e0c8e6edd29a7f3d52e7f278a60efe685d9b1f41b226e43377c99b9797288da0",
+        "size": 8062
+      },
+      "package_member": "governance-startup.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/plan.before.bin",
+        "selected": true,
+        "sha256": "b982267090c75dad2cf6e6596fdb70670224b3b83bfd366cdbeec42b08ee70df",
+        "size": 25260
+      },
+      "package_member": "plan.before.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+        "selected": true,
+        "sha256": "acd4879440f266b220ac74748edf5c1093d0891f6c4d93c162d837abfa72b734",
+        "size": 4143
+      },
+      "package_member": "qa.initial.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+        "selected": true,
+        "sha256": "2b0528ffef6d91123b842047eac5dcb5254fe087f792f9ac8dbb26d2ad578115",
+        "size": 4092
+      },
+      "package_member": "qa.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.py",
+        "selected": true,
+        "sha256": "6b7ff1fff1978115c3577edf78329d5cd09c584e139f3fb018fe3d9ba7c5c773",
+        "size": 7639
+      },
+      "package_member": "qa.py",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+        "selected": true,
+        "sha256": "a61b62436e00723186d31e57626edc3c9a7065f3c2285d71456ae1b3d2143e55",
+        "size": 4721
+      },
+      "package_member": "README.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/scenarios.json",
+        "selected": true,
+        "sha256": "858317d7e6748657643725e5c458fcdd2d16dd3a0ed501ee31c4ff16aea575d3",
+        "size": 6505
+      },
+      "package_member": "scenarios.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/stage.before.bin",
+        "selected": true,
+        "sha256": "9696700ae13fd08d06b263185bfd56e5aaa01f8ed1b4c171038bd5f9f9a84439",
+        "size": 8530
+      },
+      "package_member": "stage.before.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+        "selected": true,
+        "sha256": "6894b7bf791811864802c48fe7f577ab3b492db11f946bb3038adcb463af0ecd",
+        "size": 468503
+      },
+      "package_member": "baseline.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/01.bin",
+        "selected": true,
+        "sha256": "b9dcc333b69598d99b259554b9e6a3da0d0e0adb56301451a798d90ed92f0447",
+        "size": 8522
+      },
+      "package_member": "before/01.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/02.bin",
+        "selected": true,
+        "sha256": "f33eeb60ce587d956ac9b3e361c90afed9525d589cfeb3a07c01c22d6b820206",
+        "size": 22190
+      },
+      "package_member": "before/02.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/03.bin",
+        "selected": true,
+        "sha256": "da36212dd1d0980289e787a3cba3c9c1c0e11228536691856b6ca2b25033c6c5",
+        "size": 13105
+      },
+      "package_member": "before/03.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/04.bin",
+        "selected": true,
+        "sha256": "25a4f745d4601dc1989182dc77b1aed7e864cb6a72a6722b261877e2cffbf4d4",
+        "size": 19652
+      },
+      "package_member": "before/04.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/05.bin",
+        "selected": true,
+        "sha256": "585e7e0456ca391390ffd962653b9f4850893dff4adc31034b8bc200e59c4d81",
+        "size": 46846
+      },
+      "package_member": "before/05.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/06.bin",
+        "selected": true,
+        "sha256": "46d7eae8f015771205b6693247efcb742bc870a7586d83799ff148152935801d",
+        "size": 14149
+      },
+      "package_member": "before/06.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/07.bin",
+        "selected": true,
+        "sha256": "390b42cc4204d86a6aaf85ced78a00715b6c1eba4a5e0aa2f90a5fad33199ec3",
+        "size": 11454
+      },
+      "package_member": "before/07.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/08.bin",
+        "selected": true,
+        "sha256": "c4ed6d5a49bce92aaf0710ffb027a4b6e5e402347015480433b73f98b6cd9425",
+        "size": 18696
+      },
+      "package_member": "before/08.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/09.bin",
+        "selected": true,
+        "sha256": "81f01c30e15d572cb755dbf12b8b66cdc7e5687d6e6c7adcef612083f9f13dd7",
+        "size": 7632
+      },
+      "package_member": "before/09.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/10.bin",
+        "selected": true,
+        "sha256": "ba262a24ab9fbd92eddf39fe641414f3acf989fa4ab07674119b1749b0989a17",
+        "size": 26470
+      },
+      "package_member": "before/10.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/11.bin",
+        "selected": true,
+        "sha256": "4d403b27057d69d8d0988fc36b1fe0fc3e89fb272746d1cc64efbe2bef851b01",
+        "size": 27288
+      },
+      "package_member": "before/11.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/12.bin",
+        "selected": true,
+        "sha256": "c312d21271a62d8f9a7ea31ec1398ff2040f3e01a535b7892e4e5c358925f67b",
+        "size": 225910
+      },
+      "package_member": "before/12.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/before/13.bin",
+        "selected": true,
+        "sha256": "ac60e3675c2bf6e21671d5e181fb0f030522fe311920c3f2c18288c625d08a15",
+        "size": 9409
+      },
+      "package_member": "before/13.bin",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+        "selected": true,
+        "sha256": "3873d8e016ad8ffd426fe1c522017030557eacb6214e6e1481816d4f8732fd23",
+        "size": 59719
+      },
+      "package_member": "edits.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/finalize.py",
+        "selected": true,
+        "sha256": "cccc2fd0bc39244a44262e07542e85dce686bbd02e778ad2db069f01db0c3614",
+        "size": 4075
+      },
+      "package_member": "finalize.py",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+        "selected": true,
+        "sha256": "cadeb6b2abfa74ddbd3059a4f186cc413c5220ba3932594fb8413defeac684e4",
+        "size": 646
+      },
+      "package_member": "governance-final-run.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+        "selected": true,
+        "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+        "size": 16211
+      },
+      "package_member": "governance-final.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.stderr.txt",
+        "selected": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "governance-final.stderr.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+        "selected": true,
+        "sha256": "c6e4d028d286f22118088fef7704d2a11956a1d2a2be621a54171ca82f658f6c",
+        "size": 650
+      },
+      "package_member": "governance-handoff-run.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+        "selected": true,
+        "sha256": "6c3685bf82f7ae00359a03a7e480a399670d6c84e92b8cd8fafad75cca0bd5c9",
+        "size": 16211
+      },
+      "package_member": "governance-handoff.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.stderr.txt",
+        "selected": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "package_member": "governance-handoff.stderr.txt",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/handoff.py",
+        "selected": true,
+        "sha256": "8f31531c597f8ff7d9bfd1a2990ae302843d3cd58f7874b4b37cb201e5067bbd",
+        "size": 12627
+      },
+      "package_member": "handoff.py",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/integrate.py",
+        "selected": true,
+        "sha256": "1f37f2b7d0bce65e58c294430ccfe6523dce7839f767fdbc3ee00af5384e212c",
+        "size": 16819
+      },
+      "package_member": "integrate.py",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+        "selected": true,
+        "sha256": "4022bb0871278a0ec9076cac09baf798268a1f7a83a77f3e6cdba8fd9dd6b21a",
+        "size": 10045
+      },
+      "package_member": "qa.final.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+        "selected": true,
+        "sha256": "874b5da49b04b52202dc6d2566209de14125ec4e47054bff4f1622a388a11294",
+        "size": 7961
+      },
+      "package_member": "qa.preflight.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.py",
+        "selected": true,
+        "sha256": "3b82e821ee9609e3ff01d90215b2cb3a08fb1999aadcc9b3974c9c475d98664a",
+        "size": 9988
+      },
+      "package_member": "qa.py",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+        "selected": true,
+        "sha256": "ab2852bdca60643adf63095640491ed340010aa3debfc22f6a249c42f0320321",
+        "size": 8367
+      },
+      "package_member": "qa.scope-fix.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+        "selected": true,
+        "sha256": "220fe12ee936a07c958345e03d4c86e566d1e11349d6b8554070e173acfe0533",
+        "size": 6218
+      },
+      "package_member": "README.md",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/run_governance.py",
+        "selected": true,
+        "sha256": "1843e1633ec315d693d8e3f2eb072d0c3fc2f1f7a00ebd381b7525601d76112e",
+        "size": 1654
+      },
+      "package_member": "run_governance.py",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "unchanged live original"
+    },
+    {
+      "original": {
+        "path": "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json",
+        "selected": true,
+        "sha256": "428e431a2edcf78b96809c38be2cf7d798fc4d4318032aa060dfa667ed27e363",
+        "size": 14865
+      },
+      "package_member": "scenarios.json",
+      "planned_package": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "prepared_or_installed": false,
+      "retrieval_route": "Planned additive --m2-supplement with --gov-ce-supplement --extract <fresh-root>; NOT IMPLEMENTED",
+      "selected_representation": "planned reference"
+    }
+  ],
+  "status": "PARTIAL / NOT CLOSED: mandatory stop at required review dependency"
+}

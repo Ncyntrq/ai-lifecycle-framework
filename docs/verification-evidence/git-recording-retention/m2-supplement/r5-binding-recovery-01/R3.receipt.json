@@ -1,0 +1,79 @@
+{
+  "bindings": 53,
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "completed_at": "2026-11-05T20:23:48.152565+00:00",
+  "criteria_pass": true,
+  "elapsed_seconds": 183.078,
+  "findings": [
+    {
+      "code": "LEGACY_FORMAT",
+      "message": "legacy Markdown binding",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-04/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-05/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-task-readiness/2026-10-16-r01.md",
+      "severity": "WARNING"
+    }
+  ],
+  "native_exit": 0,
+  "runtime": {
+    "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "size": 104952
+  },
+  "started_at": "2026-11-05T20:20:45.072165+00:00",
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "storage": "R3.stderr.raw.gz"
+    },
+    "stdout": {
+      "gzip": {
+        "sha256": "c98a8444732be442282e2532dbce0aad436b810ca336dca83e52bf876fd8108a",
+        "size": 3282
+      },
+      "raw": {
+        "sha256": "a76b79789edda30195206754a9c6d09d51834aa07a827f4c365e223679de150b",
+        "size": 18611
+      },
+      "storage": "R3.stdout.raw.gz"
+    }
+  },
+  "tool": {
+    "sha256": "17dcf6b53e78a3db31cfb05468727a373e83ed8766b8b775f8b4be54f42346d5",
+    "size": 30594
+  }
+}

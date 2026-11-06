@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "commit": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "parent": "245c9ed702f9680789c4d9d1a6e13c4a630080d7",
+  "branch": "main",
+  "commit_paths": [
+    "docs/plans/pub-v01-definition-of-ready.md"
+  ],
+  "commit_raw_bytes_exact": true,
+  "DoR_state": "preparation/pending; unchanged",
+  "index_matches_HEAD": true,
+  "previous_index_entries_preserved": 565,
+  "raw_index_sha256_after": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+  "staged_diff_empty": true,
+  "pre_existing_files": 1873,
+  "unchanged_whole_files": 1871,
+  "additive_handoff_files": [
+    "docs/plans/continuous-execution-governance.md",
+    "docs/current.md"
+  ],
+  "outside_work_exact": true,
+  "earlier_evidence_exact": true,
+  "unexpected_new_paths": [],
+  "handoff_whitespace_exit": 0,
+  "issues": []
+}

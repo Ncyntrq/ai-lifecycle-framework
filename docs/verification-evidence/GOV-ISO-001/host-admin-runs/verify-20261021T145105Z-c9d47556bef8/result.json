@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "mode": "verify",
+  "full_runner": "STARTED",
+  "security_hold": "ACTIVE",
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "db_preflight": "PASS",
+  "stop": {
+    "type": "Stop",
+    "code": "SECRET_OUTPUT_DETECTED"
+  },
+  "runner_directories": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-host-admin\\20261021T105839Z-99cd82df4d43\\exact-candidate\\run-5ad489dd1d57498f96fb90c7534b8a2b"
+  ],
+  "preservation": "PASS",
+  "secret_output_detected": true,
+  "raw_evidence_complete": false
+}

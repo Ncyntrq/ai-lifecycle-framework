@@ -1,0 +1,49 @@
+{
+  "task_id": "GOV-EP-002",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "evidence JSON parse",
+      "result": "PASS"
+    },
+    {
+      "name": "SHA256SUMS verification",
+      "result": "PASS",
+      "note": "Verified every listed file before final-qa.json was added; final-qa.json is listed by its final hash."
+    },
+    {
+      "name": "scoped whitespace",
+      "result": "PASS",
+      "paths": [
+        "tests/unit/test_evidence_package.py",
+        "docs/plans/evidence-package-test-typing.md",
+        "docs/current.md",
+        "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/README.md",
+        "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/result.json",
+        "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/preservation.json",
+        "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/SHA256SUMS.txt"
+      ]
+    },
+    {
+      "command": ["python", "scripts/check_agent_state.py"],
+      "native_exit_code": 0,
+      "result": "PASS: governance integrity (not task authorization)",
+      "warnings": [
+        "existing legacy Markdown binding warning",
+        "existing supplemental patch warnings"
+      ]
+    },
+    {
+      "name": "annotation-only subject diff inspection",
+      "result": "PASS",
+      "baseline": ".tmp/goviso-host-admin/20261022T030546Z-ea7258527a19/exact-candidate/repo/tests/unit/test_evidence_package.py"
+    }
+  ],
+  "preservation_rechecked": {
+    "head": "d6733f42456e218a2ef92ae0b1a8d8aa12e0d395",
+    "raw_index_sha256": "304e40328549ddb7c22d970ce38e3c6f4e4ebafa649d105c60d1b5caedfdbc6a",
+    "cached_binary_diff_stdout_sha256": "e1aa068cca6927998373a0e986843a7cec92700f427e1b5f2c0295977a09f4c3",
+    "pyproject_sha256": "449761dbd867ed4a51f01885b61ea46c9d7c35fdfca9e60f787c3c1847e60cfa",
+    "frozen_candidate_manifest_sha256": "fe41540d7a13278bf21086eb9956d609512a99b895dfd7320a60b394fe34ae20"
+  }
+}

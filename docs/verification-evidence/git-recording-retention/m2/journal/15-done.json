@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "4fb604d9b9ecfba2721b4322627557bdde452337f6f180aa0bdecb494a1d7c71",
+    "size": 1422
+  },
+  "intent_sha256": "0b2c352aba38f05ee90c920b48ae624b3d53c56db1582c2e32be96e5aeb1f007",
+  "path": "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json",
+  "sequence": 15
+}

@@ -1,0 +1,18 @@
+{
+  "authority": "Explicit human grant 2026-11-05: correct only the Pre-Gate 5 PLAN EOF whitespace, then continue existing local recording chain; locked records/snapshots excluded.",
+  "path": "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+  "before_sha256": "bda67515660e3cadeb0bc1af38cb5fec8512bd1e3f5f658bd11b5bc8acc24fa7",
+  "after_sha256": "7834e76664459f36122f78ffc0acdea44c7ba9664a818c8b844adaa37a0a50ec",
+  "before_size": 21421,
+  "after_size": 21420,
+  "exact_change": "Removed exactly one final LF byte (0x0a); all preceding bytes unchanged.",
+  "semantic_text_unchanged": true,
+  "review_impact": "Non-material EOF-only correction explicitly authorized. Historical review/archives keep old bytes and verdict; no rebind or claim of fresh independent review.",
+  "native_new_file_whitespace": {
+    "exit": 1,
+    "interpretation": "no-index difference only; no whitespace diagnostics",
+    "stdout": "",
+    "stderr": ""
+  },
+  "recording": "NOT YET STAGED OR COMMITTED"
+}

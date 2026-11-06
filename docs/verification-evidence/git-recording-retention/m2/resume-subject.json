@@ -1,0 +1,300 @@
+{
+  "archive_limits": "Within 8 MiB/file and 32 MiB aggregate for this partial manifest; any future review subject must measure its actual selected set",
+  "claim": "M2 partial subject identity for durable resume; NOT exact admission, independent acceptance or Git allowlist",
+  "decoded_subject_bytes": 9498594,
+  "files": {
+    "docs/current.md": {
+      "sha256": "38d09b51b5b329c97b02faaef0dad561fbf95b7fbd09079759998eee4ac4eb00",
+      "size": 236565
+    },
+    "docs/plans/continuous-execution-governance.md": {
+      "sha256": "46c33db3153cd5e55c3ab1e3119e52457662b79fce6f02208d310b3ae8f34797",
+      "size": 30578
+    },
+    "docs/plans/git-recording-evidence-retention.md": {
+      "sha256": "5474d22b9f4a2760fc680c1b5d8bc03d05fa09776576cc129181384969d7772a",
+      "size": 46546
+    },
+    "docs/verification-evidence/GOV-CE-001/README.md": {
+      "sha256": "e786244d6848c98071f11569a5232d027dfbca1de2b45183fbcaee21cdbd0e08",
+      "size": 1526
+    },
+    "docs/verification-evidence/GOV-CE-001/baseline.json": {
+      "sha256": "22d8a809f420bb67178eba7e3cece432ec36e55090c68f5ad2a00f43df7bfa25",
+      "size": 1322
+    },
+    "docs/verification-evidence/GOV-CE-001/governance-final.log": {
+      "sha256": "c4577c8ac37c9fa9ee5f8fe7635026aebd589664c77659695fdc724736b0f867",
+      "size": 1367
+    },
+    "docs/verification-evidence/GOV-CE-001/integration.patch": {
+      "sha256": "da1f91c4ccea6c9021e88c165b70feee13733e616aeb510e235ae6cc16260619",
+      "size": 1361
+    },
+    "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-cached.json": {
+      "sha256": "81fda0940fb2b671c9ceaf3b2204b2c68b83d7b566331168c8e5d508b979b2da",
+      "size": 1418
+    },
+    "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/dor-whitespace-worktree.json": {
+      "sha256": "4fb604d9b9ecfba2721b4322627557bdde452337f6f180aa0bdecb494a1d7c71",
+      "size": 1422
+    },
+    "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261021T145105Z-c9d47556bef8/run-5ad489dd1d57498f96fb90c7534b8a2b/12-Index-whitespace-policy.json": {
+      "sha256": "b89aa9edb9bc3b604b6c7d6be9faf5b9d27c2b1b6705b51e2f7da8b9f1f0aa78",
+      "size": 1453
+    },
+    "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T081215Z-e6124718f0f5/run-f0c5cd42853e4f86a4510a89c42c0acf/04-Mypy.json": {
+      "sha256": "8443d9bd5c85e2e676d32925d66ea8e040fbd3c49d5ce0112fb8acf5aba24365",
+      "size": 1415
+    },
+    "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T081215Z-e6124718f0f5/run-f0c5cd42853e4f86a4510a89c42c0acf/04-Mypy.log": {
+      "sha256": "a9d64b0a133c02fc52d12f774b7801307b844e5399c7de05e3a181224fe84624",
+      "size": 1446
+    },
+    "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T161538Z-59e83219583d/public-reference-cached.stdout.bin": {
+      "sha256": "5990247b0969b4824c31de3bc59e6423e268d01399243a1528b20a71960090be",
+      "size": 1421
+    },
+    "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/README.md": {
+      "sha256": "2a3f7048a1859db3325df3df57ceb8a82f653ba69ade77476dac92491257ef55",
+      "size": 1298
+    },
+    "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-attempt2.stdout.bin": {
+      "sha256": "72678203c57334c527cab7d004ce62aa2eb1d277691681fc813e59ec8910e202",
+      "size": 1332
+    },
+    "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-proposal.patch": {
+      "sha256": "9218ff1241e688e777779f27d11206d11cac5d6f2eb307af8e89569350b5a47e",
+      "size": 1322
+    },
+    "docs/verification-evidence/PUB-V01/rt1-remediation/README.md": {
+      "sha256": "d7455ba21f45fdf422736d9bdfee49d2d4ce039c5e853728850b32fccd8628f5",
+      "size": 1291
+    },
+    "docs/verification-evidence/PUB-V01/rt1-remediation/qa-summary.json": {
+      "sha256": "8baebcedb40927369cf9446c99cab9f67c055e2380092b7a3c6428c07f2ed390",
+      "size": 1270
+    },
+    "docs/verification-evidence/git-recording-retention/gov-ce-supplement/provenance.json": {
+      "sha256": "901d6a016766818fc2ae86faa39203d92a188d5b3b586a971c9b65c5cde8c4bc",
+      "size": 14652
+    },
+    "docs/verification-evidence/git-recording-retention/gov-ce-supplement/retained/GOV-CE-001-originals.tar.gz": {
+      "sha256": "9ea60367bb9cc16fd75d9406cd025f3f245ff72a2df615372b99c2a493fecdb8",
+      "size": 682593
+    },
+    "docs/verification-evidence/git-recording-retention/m2/README.md": {
+      "sha256": "106b310b550ae18dd84a38bc409a281c4913501fd61cd59d12f49b9fb1418a91",
+      "size": 5204
+    },
+    "docs/verification-evidence/git-recording-retention/m2/admission.json": {
+      "sha256": "6974c0d13ce84927f8b8404a34fd237de12d1140823f46b86ce1cc7d36d41541",
+      "size": 28248
+    },
+    "docs/verification-evidence/git-recording-retention/m2/baseline.json": {
+      "sha256": "7d8dac2a4574f11080cba2fa645e2031278dddc3112d1965cec877960c67f070",
+      "size": 469115
+    },
+    "docs/verification-evidence/git-recording-retention/m2/canonical-checks.json": {
+      "sha256": "5afa53398ff10562a9cc98c6b0e2db3753b8cdd390fdf2a72acc939f90ed4abe",
+      "size": 9404
+    },
+    "docs/verification-evidence/git-recording-retention/m2/canonical-checks.tar.gz": {
+      "sha256": "bf4adbabb63927825d10217cd676573f94f7235a754552e6e104fb06b05b9ea8",
+      "size": 10525
+    },
+    "docs/verification-evidence/git-recording-retention/m2/documentation-qa.json": {
+      "sha256": "e267229362256fc8877cedb753fafa1e11e20fd7657eff0234a6beac13a54f24",
+      "size": 3512
+    },
+    "docs/verification-evidence/git-recording-retention/m2/final-admission-blocker.json": {
+      "sha256": "393673a3cd2d8c9a7ffdfa5c895f9eea735683847e66fd950a9e20fd4a237dfe",
+      "size": 1638
+    },
+    "docs/verification-evidence/git-recording-retention/m2/final-governance.json": {
+      "sha256": "2355c575692398a23ded8ea60f4e056520a8183ad560012395c2a81e7c5302d5",
+      "size": 634
+    },
+    "docs/verification-evidence/git-recording-retention/m2/final-governance.stderr.gz": {
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "size": 20
+    },
+    "docs/verification-evidence/git-recording-retention/m2/final-governance.stdout.gz": {
+      "sha256": "6bd1cbce506a7f6e2714a1745239ccc24448785a96153634428f4831be493097",
+      "size": 3081
+    },
+    "docs/verification-evidence/git-recording-retention/m2/installation.json": {
+      "sha256": "575a359292c193fee7b1c58a31f3a1a950a7d4efb78b791c0a586b329788fab8",
+      "size": 674
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/01-done.json": {
+      "sha256": "bd58f62480fd87ff14d0b385e46c9828a08bd7f51c6a59cb9266db1bc49cfd42",
+      "size": 402
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/01-intent.json": {
+      "sha256": "eb55e003af15d1ea69fcea0236c6db98002b7cf1e67d3b9f4245d07568285b41",
+      "size": 2334
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/02-done.json": {
+      "sha256": "0d520222030d9e08545dbfe57b5af3bd0e4101d05dc8a9d200580f0996c3fe4b",
+      "size": 383
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/02-intent.json": {
+      "sha256": "c676f7d67a9df2a70a1dc04ec3aa6e882bab26d94e70bb2f7042757df78e87e6",
+      "size": 2277
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/03-done.json": {
+      "sha256": "6f9196072f365bb9a3b29c037fe3414e061bdc917fbb1fe564f66885bc4a4a62",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/03-intent.json": {
+      "sha256": "904bdd996984db59231e3a11e0be057f1759b72061e1de52f26331a1947a1c9b",
+      "size": 2274
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/04-done.json": {
+      "sha256": "f640836567f935c8198fc9448578da995f5657be288a4d0008c0db13c4e49172",
+      "size": 368
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/04-intent.json": {
+      "sha256": "d6228c4eb863fa3300adad11e0256cde056dc45400007fa623e364b46f23dd9b",
+      "size": 2235
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/05-done.json": {
+      "sha256": "5bac3c920cda256197d3e2b14f7bc1e7b77ef2afc141f8caec6f1b76703b8723",
+      "size": 309
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/05-intent.json": {
+      "sha256": "b5d59c5b57c06852e071d4052c5b671ee2f2c66e2f0fe6cfaabb2ca481b4caa0",
+      "size": 2056
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/06-done.json": {
+      "sha256": "c8d46a4e3a47e97167c967c5c000cd624536eab7bcd1d6f220fc073e7ea53bd4",
+      "size": 326
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/06-intent.json": {
+      "sha256": "944a86faf914450eda492a2cb2911f25f67131cc0dad1bec2fad6cc205ef1e6a",
+      "size": 2107
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/07-done.json": {
+      "sha256": "e5f9721a00981c877461d0f0a513a0d7d8c504cc9059ef98a9d583079f532aee",
+      "size": 321
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/07-intent.json": {
+      "sha256": "98a1aed5194476d9caf692d25401db7076659bd2095f355e021ec3634301a38f",
+      "size": 2092
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/08-done.json": {
+      "sha256": "f88c64b80cb4611b56ade9269bc7b5f0f177b394b6ac1cf7f2dae2b1ba03f02f",
+      "size": 302
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/08-intent.json": {
+      "sha256": "3ad903dd47c8dc94165de8df377145951031171bc8e93f2d6571445fa47a7fcf",
+      "size": 2035
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/09-done.json": {
+      "sha256": "c78c5c1d710cc36572a8236f700d516d8e47c16f495ad1da5cb437bf0a50e75d",
+      "size": 308
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/09-intent.json": {
+      "sha256": "e6912dbd287848b2031c44d179bf9dee722d3034a00e165e009adf3e2e45f445",
+      "size": 2053
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/10-done.json": {
+      "sha256": "72f05632177e0fa9cf027354e5b9cd6732f138c2dc1fde4f6925496c64609de7",
+      "size": 290
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/10-intent.json": {
+      "sha256": "bcb1723fa29fe830f44c0e3cadcb1f5ee4fd4edca618bc9e6d70f7b8d5137089",
+      "size": 1353
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/11-done.json": {
+      "sha256": "d4aab4fb8bea61bf70a99c5f3c8e6c940b46b5ce9bb4c8f9a1666f470cbacbce",
+      "size": 294
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/11-intent.json": {
+      "sha256": "a95ffac9bd926bbb478fd2c542eec293ef30c12aeacc2175c7d2abf045a27ba0",
+      "size": 1367
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/12-done.json": {
+      "sha256": "3b7119b5a5a3bae5bbcc79a4fb834c2d5203f8992ca637c9dd7f06996c547d2b",
+      "size": 301
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/12-intent.json": {
+      "sha256": "4454a24b46abf191c1e700bca9ad1ca827a07693b7ef256ff0b7cef5c1a56e8d",
+      "size": 1386
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/13-done.json": {
+      "sha256": "304d4a59ec0c7ddbf82d280e272c40b820748feda20bbf4dfd44c7e9f39b5945",
+      "size": 298
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/13-intent.json": {
+      "sha256": "8b9aa015355f4cc827df0c5a45f38930b400a18308faa534abef8f10d5dd5c6f",
+      "size": 1377
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/14-done.json": {
+      "sha256": "a54213237733ad75c2597d0cf92f16adb22d45297b87923c661833e3f80abb8c",
+      "size": 342
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/14-intent.json": {
+      "sha256": "156a03c9bb5ae81f2612eec5c4f61f4e31134390b76334189a68080bf157416c",
+      "size": 1511
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/15-done.json": {
+      "sha256": "bc0d6e100f027d1de6fccfbcb1ee0e7a5df61530f169458f7760f51570565269",
+      "size": 344
+    },
+    "docs/verification-evidence/git-recording-retention/m2/journal/15-intent.json": {
+      "sha256": "0b2c352aba38f05ee90c920b48ae624b3d53c56db1582c2e32be96e5aeb1f007",
+      "size": 1517
+    },
+    "docs/verification-evidence/git-recording-retention/m2/migrate.py": {
+      "sha256": "82482cc86409ad3f6c7c2d52ad84324860816b9548bfdd220fac4b165eb8dba5",
+      "size": 11598
+    },
+    "docs/verification-evidence/git-recording-retention/m2/native-link-regressions.json": {
+      "sha256": "2288374d8d5dc1523b96b4c22de202e9df9ae9b6f73ad1b9ef589167edb42dc0",
+      "size": 640
+    },
+    "docs/verification-evidence/git-recording-retention/m2/preservation.json": {
+      "sha256": "17a6975afcb8bd1f91488210e57947ce6aa4b859603a206870217a59ed40e995",
+      "size": 3919
+    },
+    "docs/verification-evidence/git-recording-retention/m2/restore-consumer-journal.json": {
+      "sha256": "8434ac39baf3524e16869a492133e442343ba0fdf536e444935dcca7019b643c",
+      "size": 1729
+    },
+    "docs/verification-evidence/git-recording-retention/m2/result.json": {
+      "sha256": "8e0f65bf7f506bb901d410dacfa5a70c08f09b912b716d5e858228f677937a06",
+      "size": 3306
+    },
+    "docs/verification-evidence/git-recording-retention/m2/selection-failures.tar.gz": {
+      "sha256": "e475b8efcddba8d40f703cadbd896bf44356a5f50802ccdfcdcdc45efdfd6106",
+      "size": 4579
+    },
+    "docs/verification-evidence/git-recording-retention/provenance.json": {
+      "sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+      "size": 603122
+    },
+    "docs/verification-evidence/git-recording-retention/retained/bundle-01.tar.gz": {
+      "sha256": "8d00603b7ef912d543ddce1a4eabc288186f5f56f09e82c73a0398d0be51d0c4",
+      "size": 6837072
+    },
+    "docs/verification-evidence/git-recording-retention/retained/bundle-02.tar.gz": {
+      "sha256": "4df3f7235a3cbaa251d37ea15402fcfc58dcc3a2deafb0371b14578ff6ad5ebf",
+      "size": 188401
+    },
+    "docs/verification-evidence/git-recording-retention/retained/bundle-03.tar.gz": {
+      "sha256": "5e3f9ad6d95785b47477ba7d4e906e0323974f46aa92367dc89144471b09b657",
+      "size": 204027
+    },
+    "scripts/check_git_recording_retention.py": {
+      "sha256": "53f1aeba436af0889b22554769c12632bb8b4615a935a63321b4403f9875427d",
+      "size": 26734
+    },
+    "tests/unit/test_git_recording_retention.py": {
+      "sha256": "da25403afcdba35e3e9443343888c4e09c8e4f0e6cef2a6a5c7eeae030388724",
+      "size": 16870
+    }
+  },
+  "largest_subject_bytes": 6837072
+}

@@ -708,3 +708,54 @@ implementation/evidence. No review record, human acceptance or M4 permission is
 created by this implementation session.
 docs/current.md retains its exact adopted current identity; this
 authorized ExecPlan/registry handoff is the resumption source. SECURITY HOLD ACTIVE.
+
+## M4 isolated local Git recording ? 2026-10-28 (Asia/Bangkok)
+
+The human explicitly authorized **GOV-EP-004 M4 only: selective Git index
+transition and isolated local commit**, with the frozen 306-path baseline,
+144 successors, preservation of the other 162 WP-PUB-01 staged entries,
+required integrity/whitespace gates, and no WP-PUB-01 commit or publication.
+This dated execution receipt supersedes the earlier pending-M4 narrative only
+for that authorized local operation; prior evidence remains historical.
+
+- Local commit: `1b893beeec0dda1ceaa6017e1f4816f4507e8f9f`.
+- Parent: `c5fef6b18cd6b712b9b7c2f3feff2f1213f1aedc`.
+- Actual tree: `5180364b34838dc78153e031881956fb88764e1c`, matching the
+  independently checked candidate and explicit manifest.
+- Exactly 194 committed paths: 144 successors and 50 GOV-EP-004 artifacts.
+  Recording used `git commit --only --pathspec-from-file=... --pathspec-file-nul`;
+  no broad staging/default commit was used.
+- Pre-transition admission PASS: exact 306 paths, raw index `197099a9...`,
+  complete tree, logical index, staged binary patch/path-list, all 298 original
+  blobs and their aggregate. The historical `ae312... -> 197099...` transition
+  remains UNPROVEN; no old failure was reclassified.
+- Dedicated final package validator PASS: 298 originals, 346 checksum
+  relationships, 144 exact successors and 154 unchanged clean originals.
+- Pre-commit governance PASS with the five existing compatibility warnings.
+  Working-tree, transitioned canonical cached and isolated GOV-only cached gates
+  PASS, native/policy exits 0, zero findings and no integrity errors.
+- Actual parent/tree/path delta, all 162 remaining staged modes/blob IDs and all
+  1,793 pre-existing worktree files verified unchanged by the commit. Only this
+  additive post-commit handoff changes a worktree file afterward; it stays
+  **unstaged**, outside the completed commit. `docs/current.md` remains protected
+  byte-for-byte in worktree and index; no new handoff is written there.
+
+The [M4 evidence directory](C:/Users/Nguyen/AppData/Local/Temp/gov-ep-004-m4-shared-20261028-r01/)
+retains `baseline.json`, original index bytes, the exact `commit-manifest.json`,
+per-command native outputs, transition/commit mapping and `commit.json`.
+The [final post-commit result](C:/Users/Nguyen/AppData/Local/Temp/gov-ep-004-m4-shared-20261028-r01/result.json)
+is created only after the post-commit governance, actual canonical cached and
+working-tree gates pass and preservation is rechecked. It binds this additive
+handoff separately from the unchanged commit subject.
+
+Execution-environment failures remain retained: sandbox ownership rejection,
+an unreadable sandbox-private scratch path, a scratch alternates-path CRLF error,
+and a long scratch path rejected on native Git stderr. Fresh scratch candidates
+corrected only invocation/output setup; no policy, repository Git configuration,
+accepted subject or canonical index entry was repaired to bypass a failed gate.
+The successful isolated candidate is retained at `C:/g4m403`.
+No historical product tests, full runner, Docker or database operation was rerun.
+
+Next action after the linked final result passes: **STOP**. No WP-PUB-01 recording
+retry is authorized by this M4 grant. **SECURITY HOLD ACTIVE; no push, remote
+configuration or publication.**

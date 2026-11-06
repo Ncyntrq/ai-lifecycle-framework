@@ -207,3 +207,9 @@ archives, finalized records or historical payloads, and do not rebind predecesso
 A new review/adoption record needs its own recording grant. Policy validation,
 independent review, human policy adoption, task acceptance and Git recording remain
 separate operations; none releases SECURITY HOLD.
+
+<!-- gov-ce-001:start -->
+## Continuous execution boundaries
+
+Apply [P3 shared-package review criteria](continuous_execution.md#p3--consolidated-review-checkpoints) at a canonically permitted shared checkpoint. Its report maps every task/criterion to changed paths, executed checks, findings and its closure rule; preserve required earlier review/acceptance dependencies. Any blocking constituent prevents shared PASS. A READY_FOR_REVIEW stop leaves one bounded stable subject for a distinct reviewer; self-checks supply no independent verdict. Record only under separate write authority and the existing [v2 durable archive convention](../reviews/README.md#binding-schema-v2-and-durable-archives), without extending predecessor bindings or changing schema. Human acceptance, authorized canonical state updates and Git/resource/publication grants remain separate. Changed review coverage needs affected verification and independent re-review.
+<!-- gov-ce-001:end -->

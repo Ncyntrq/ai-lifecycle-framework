@@ -1,0 +1,17 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "mypy",
+    "--config-file",
+    "docs\\verification-evidence\\git-recording-retention\\m1\\scoped-mypy.ini",
+    "--no-incremental",
+    "scripts/check_git_recording_retention.py",
+    "tests/unit/test_git_recording_retention.py",
+    "docs\\verification-evidence\\git-recording-retention\\m1\\rehearse.py"
+  ],
+  "exit": 0,
+  "stdout_sha256": "281a094c39385b4d7b53e5db635f52158036861433c2a4975b9039e77a627a24",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

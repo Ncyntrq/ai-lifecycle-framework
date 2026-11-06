@@ -1,0 +1,20 @@
+{
+  "changed_original_files": [
+    ".agent/PLANS.md",
+    "docs/current.md",
+    "docs/plans/exact-candidate-isolation.md",
+    "scripts/prepare_exact_candidate.py",
+    "scripts/verify.ps1",
+    "tests/unit/test_exact_candidate.py"
+  ],
+  "git": {
+    "head": "d6733f42456e218a2ef92ae0b1a8d8aa12e0d395",
+    "index": "304e40328549ddb7c22d970ce38e3c6f4e4ebafa649d105c60d1b5caedfdbc6a",
+    "staged": "46db2f3a735580a85005932de3ecface1d8a21780820ffa035cde4ef2c84bbf3"
+  },
+  "git_unchanged": true,
+  "observed_at": "2026-10-19T14:41:45.699469+00:00",
+  "original_files": 253,
+  "status": "PASS",
+  "unchanged_original_files": 247
+}

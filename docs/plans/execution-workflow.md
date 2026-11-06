@@ -66,8 +66,9 @@ acceptance. Trivial read-only questions need not run it; canonical authorities w
    confirm another agent is not still executing it. Do not blindly repeat writes,
    migrations or ambiguous external effects. If ownership/effects cannot be
    established safely, record BLOCKED with the precise required resolution.
-6. Select the earliest unfinished task in the **explicitly authorized milestone
-   scope**, in taskboard order, whose dependencies and approval gates are satisfied.
+6. Select the earliest eligible unfinished task in the **explicitly authorized
+   scope**, in canonical order, whose dependencies and approval gates are satisfied.
+   For a broader Work Package / Phase, first apply [P1 admission and gate mapping](../agent/continuous_execution.md#p1--work-package--phase-admission-and-stop-boundary); otherwise the scope remains one authorized milestone.
    Tasks with pending dependencies, planning placeholders or absent permission are
    not executable. A task ID also needs all eight readiness elements resolved;
    incomplete specifications cause zero subject edits and a precise NOT READY
@@ -87,6 +88,11 @@ routing. This is a human-readable protocol, not proof of automatic file/skill
 discovery or runtime routing by any particular agent.
 
 ## Execution loop within one authorized milestone
+
+This remains the default scope. A broader explicit Work Package / Phase grant
+uses the same loop under [P1–P3](../agent/continuous_execution.md), including
+per-child readiness, canonical order, affected checks and a permitted shared
+review boundary. No existing mandatory review/acceptance dependency is moved.
 
 1. Within authorized canonical-recording scope, mark the selected task IN_PROGRESS
    **before** implementation; if that required write is excluded, stop and report
@@ -110,8 +116,10 @@ discovery or runtime routing by any particular agent.
 6. Continue sequentially to the next eligible task within the same granted scope
    without demanding a new prompt for every atomic task. Stop at a human gate,
    unsatisfied dependency, critical verification failure, requirement conflict,
-   absent DB/destructive-operation authority or the authorized milestone boundary.
-   Do not automatically start another milestone. A task list is not blanket consent.
+   absent DB/destructive-operation authority or the granted stop boundary.
+   Crossing a milestone requires explicit surviving transition coverage and all
+   intervening gates satisfied. Handle ordinary failures and independent blocked
+   lanes under [P2](../agent/continuous_execution.md#p2--execution-ordinary-failures-and-dependencies); never bypass a dependency. A task list is not blanket consent.
 
 ### Independent review, remediation and acceptance
 
@@ -126,7 +134,7 @@ Use the [operational review loop](../agent/review_loop.md) at these same gates:
 the implementer leaves discoverable task/base/diff/verification evidence in
 existing authorized locations; a fresh reviewer resolves it independently.
 “Review task này.” requests read-only review; “Ghi nhận review.” separately requests
-only a new bound v1 record and checker validation. “Sửa theo review.” requests
+only a new bound v2 record/durable archive and checker validation. “Sửa theo review.” requests
 bounded fixes and re-verification, stopping for “Review lại.” by an independent
 reviewer. If the reviewer fixes the subject, another reviewer must review it;
 merely writing the self-excluded record does not change the reviewer's role.
@@ -621,3 +629,9 @@ human review was PENDING. Subsequent direct Decisions A–C accept setup/M1 and
 bound offline M2; see the canonical ledger. Current execution evidence is in the
 [ExecPlan](checkpoint-4.2b.md#m2-002-offline-evidence--2026-10-10).
 The historical setup QA table above is unchanged evidence, not new M2 results.
+
+<!-- gov-ce-001:start -->
+## Continuous execution extension
+
+Use the [single P1–P5 process definition](../agent/continuous_execution.md) for bounded Work Package / Phase execution within this workflow. The default remains one authorized milestone. A shared review checkpoint requires P3's canonical gate map, complete constituent coverage and stable reviewable contents; an unresolved blocking constituent prevents shared PASS. The author stops READY_FOR_REVIEW for a distinct reviewer. [The amendment plan](gov-ce-001-work-package-amendment.md) records P6 integration separately from accepted historical setup and retention M1. No product work, delegation, Git recording, DB execution or PUB-V01 Gate 5 is granted by this process.
+<!-- gov-ce-001:end -->

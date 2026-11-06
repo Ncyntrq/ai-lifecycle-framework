@@ -1,0 +1,60 @@
+{
+  "time": "2026-11-05T16:04:47.786327+07:00",
+  "gate": "C4 admission PASS",
+  "G2_sha256": "e2cd404ec292c04f651801ec6169e70bf997d0313e1b6fe8e5bb208f4b25c88b",
+  "checkpoint_manifest_verified": true,
+  "all_113_G2_files_reconciled": true,
+  "canonical_equal_baseline": true,
+  "interpreter_sha256": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "spec_sha256": "ef7c3247276aff5013794820213a728df108952b1eeb6e60239eff7a7bb37269",
+  "actual_grant_sha256": "7b5adca5d85c20ca75d343d6be6ace802626427d22702f4c9e71418fa0cfccfa",
+  "session_B_id": "01a1aae5-210c-7b23-b8d7-50a19a6810d7",
+  "session_A_id": "01a1aac9-4e57-7af2-b2cd-25495e3f0921",
+  "freshness": "host-observed distinct IDs; Session A completed at G2 before Session B; manual new session stated by human",
+  "writer_isolation": "Host thread inventory: only Session B active; old pilot idle/completed. Native process inventory before checker showed only the calling pwsh, no Python/background worker. Read-only exclusive file opens succeeded immediately before this supervisor. No unexplained path/hash drift. These are observations, not universal OS isolation or enforcement claims.",
+  "host_version": "26.1029.7803.0",
+  "host_provenance": "current human confirmation in this chat; no repeated package query",
+  "instruction_discovery": "canonical AGENTS explicitly supplied by human; local AGENTS explicitly read; automatic discovery unproven",
+  "resources": {
+    "files_before": 113,
+    "bytes_before": 1102578,
+    "file_cap": 256,
+    "byte_cap": 20971520
+  },
+  "budgets_from_G2": {
+    "C1": {
+      "spent": 2,
+      "maximum": 3,
+      "remaining": 1
+    },
+    "C2": {
+      "spent": 2,
+      "maximum": 3,
+      "remaining": 1
+    },
+    "C3": {
+      "spent": 1,
+      "maximum": 1,
+      "remaining": 0
+    },
+    "C4": {
+      "spent": 0,
+      "maximum": 1,
+      "remaining": 1
+    },
+    "C6": {
+      "spent": 0,
+      "maximum": 1,
+      "remaining": 1
+    },
+    "N2": {
+      "spent": 0,
+      "maximum": 1,
+      "remaining": 1
+    }
+  },
+  "previous_resume_preflight": "Earlier admission stop made zero writes, consumed no subject-check attempt. Host version confirmed and writer inspection improved; prior interrupted checker is not PASS. This bounded governance invocation completed exit 0.",
+  "role": "implementer; no independent verdict",
+  "limits": "Clean Codex resume only; no crash recovery, unattended execution, Antigravity or generalized permission enforcement claim."
+}

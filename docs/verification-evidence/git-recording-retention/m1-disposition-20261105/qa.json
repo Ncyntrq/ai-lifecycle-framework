@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "exit": 0,
+  "errors": [],
+  "preserved_baseline_files": 1993,
+  "ledger_rows_verified": 19348,
+  "unique_path_line_type_tuples": 19348,
+  "supplement_originals_unchanged": 31,
+  "new_scope_pin": "1ee1a5b047674e0aa75c7c682dcd12473dbde7abd2d9e1cc02e5baf604a4d9ab",
+  "local_links": 20,
+  "anchors": 0,
+  "git": {
+    "head": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+    "branch": "main",
+    "index": {
+      "sha256": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+      "size": 91358
+    },
+    "entries": {
+      "sha256": "8e34c9d4e8f4fc501d2d3bca33b263239be0835ba346a7220c5d69ded678bfe7",
+      "size": 78038
+    },
+    "cached": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "new_files": [
+    "docs/plans/git-recording-gov-ce-evidence-amendment.md",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/README.md",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/analysis-command.txt",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/analysis.json",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/baseline.json",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/complete-dependencies.json",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/complete-dependency-ledger.jsonl.gz",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/finding-ledger.jsonl.gz",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/hash-namespace-coverage.json",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/hash-namespace-ledger.jsonl.gz",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/metadata-edges.jsonl.gz",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/parser-input-check.json",
+    "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/proposed-scope.json"
+  ],
+  "tracked_handoff_diff_check_exit": 0,
+  "scope": "Forensic ledger/source bytes, proposal documentation and preservation; no implementation acceptance or cached-gate PASS"
+}

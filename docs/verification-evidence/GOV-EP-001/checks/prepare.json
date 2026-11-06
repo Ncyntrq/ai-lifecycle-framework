@@ -1,0 +1,32 @@
+{
+  "bytecode_empty": true,
+  "bytecode_prefix": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation\\bytecode-7ff1f8682c534117b8e584473702b8c3",
+  "command": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+    "-B",
+    "E:\\source\\repos\\ai-lifecycle-framework\\scripts\\prepare_exact_candidate.py",
+    "prepare",
+    "--source",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation\\selected-source",
+    "--destination",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation\\candidate"
+  ],
+  "completed_at": "2026-10-21T23:55:32.520526+00:00",
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+  "native_exit_code": 2,
+  "raw_streams": {
+    "stderr": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "path": "docs/verification-evidence/GOV-EP-001/checks/prepare.stderr.gz",
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    "stdout": {
+      "original_sha256": "09d237695a3e33a3cd0beb06e242512b4a5817dc470342825de166c50457e2d1",
+      "original_size": 151434,
+      "path": "docs/verification-evidence/GOV-EP-001/checks/prepare.stdout.gz",
+      "stored_sha256": "43164d5fd06655163218effac611b3e4311e0be866990ed5b19685aa53778f02"
+    }
+  },
+  "started_at": "2026-10-21T23:55:20.395523+00:00"
+}

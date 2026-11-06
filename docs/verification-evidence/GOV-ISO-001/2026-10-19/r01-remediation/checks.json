@@ -1,0 +1,343 @@
+{
+  "artifacts": [
+    {
+      "path": "baseline.json.gz",
+      "raw_sha256": "768bcf41f42fdf584d6c25b68f2e25fc7f931b215e37fba2ab5e94b66dcc8ab4",
+      "raw_size": 33459,
+      "stored_sha256": "783f62c053d7fced65a486c06fd58dc977473ebc85897afb204c9740a7aad49b"
+    },
+    {
+      "path": "final-ruff-check.json.gz",
+      "raw_sha256": "609e1e5da2f76b3539806525dd64c6f6eba546b900bb4c22b23d30d60017f738",
+      "raw_size": 8717,
+      "stored_sha256": "fba3264996f9c3126cfd9fd69d38200bb0ab2b9e0a3f3a204771b6e7db9ef47a"
+    },
+    {
+      "path": "final-ruff-check.log.gz",
+      "raw_sha256": "989c75a9439b95f6a52ce25a2f4d60514a9d8f1a09384b9560461c49a156a165",
+      "raw_size": 443,
+      "stored_sha256": "9430583529e7b035b26b4a82b25a3ec4ed7e88b6c73c0f3d2143ea1f422af1a8"
+    },
+    {
+      "path": "final-ruff-format.json.gz",
+      "raw_sha256": "31271e7e0db083470b75d60537f7077373c3417c454d61a4cb85ee08bc54de47",
+      "raw_size": 8734,
+      "stored_sha256": "4a51db1909a242ab24403f22d28bc5995598eff487e0c883d64614c783eb9dc6"
+    },
+    {
+      "path": "final-ruff-format.log.gz",
+      "raw_sha256": "2772c350639e62f4ac1fd7d6705889095361d04d939b0b53c228ea27d76bf2d5",
+      "raw_size": 424,
+      "stored_sha256": "1237fbe732bc58120d83568802120711548787b9085a92f7915a542c6e633189"
+    },
+    {
+      "path": "governance.json.gz",
+      "raw_sha256": "bd621075eacb9ca0adc2b898d70600bf3365f29a1004aa8c51063753b864e064",
+      "raw_size": 8677,
+      "stored_sha256": "2ffb3316c41191978bad7a0ecf313fb6037d881772fd07f646418e951088bef3"
+    },
+    {
+      "path": "governance.log.gz",
+      "raw_sha256": "882fa85d568c774180150eb7e85d5cc24bf97baca2120fd65e47332b249011c0",
+      "raw_size": 3358,
+      "stored_sha256": "f52d3f49aa921981d415df65841df1767ef0faa78ebf683265b42002f7a83d53"
+    },
+    {
+      "path": "repair-ruff-check.json.gz",
+      "raw_sha256": "d252cc52aac0ba9e25811985c5bfbb9f707005a12601faef6a6e65044defb4a3",
+      "raw_size": 8717,
+      "stored_sha256": "cdce702b0b989bf71320de3b7f89b187c1a09de341b2a42175a780d3306dc97a"
+    },
+    {
+      "path": "repair-ruff-check.log.gz",
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "raw_size": 19,
+      "stored_sha256": "84931ab9ec9e1526cb7bec3ccb46f05bfc2bdd164d156ef72c5d02f319baf464"
+    },
+    {
+      "path": "repair-ruff-format.json.gz",
+      "raw_sha256": "1e0f05c0714b44cdbf9d4c53b2c3db2c0f693ed16468cb62e17a16037ee53b5e",
+      "raw_size": 8734,
+      "stored_sha256": "2b6035ad5b4c28b78de8b0fd9af87d531bbe7e22ce4f8be682a5c823a5e87d25"
+    },
+    {
+      "path": "repair-ruff-format.log.gz",
+      "raw_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "raw_size": 27,
+      "stored_sha256": "6e503351e274b8640c78cd60a565e23c05c4d18e88503d238feb6c37c024f3bc"
+    },
+    {
+      "path": "retain_evidence.py.gz",
+      "raw_sha256": "0197d7a6518f3b879375fd167dc985753db333bdf4dcb2fa82f0c3e69a723d13",
+      "raw_size": 4657,
+      "stored_sha256": "448ba7c74c9a3b3d08befc0a24d06a633469042cb26ebfb1a782ccf6869eb239"
+    },
+    {
+      "path": "ruff-check.json.gz",
+      "raw_sha256": "bda74d4d2665bcb485b71094e315934683a463a8dc19fc669ea2376bc7d1088c",
+      "raw_size": 8717,
+      "stored_sha256": "196dc3d567a7049f60b454bb904da1140079d421295f0b6c27683ee8116403f5"
+    },
+    {
+      "path": "ruff-check.log.gz",
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "raw_size": 19,
+      "stored_sha256": "84931ab9ec9e1526cb7bec3ccb46f05bfc2bdd164d156ef72c5d02f319baf464"
+    },
+    {
+      "path": "ruff-format.json.gz",
+      "raw_sha256": "8099322a643ddfda892e1f7d7fb47c4a296275ddfe66d247318a503ed41631a0",
+      "raw_size": 8734,
+      "stored_sha256": "ef9c90fa0fb05ea1601106509a623c724eea941e0d4c84a1e5ea9f7061390059"
+    },
+    {
+      "path": "ruff-format.log.gz",
+      "raw_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "raw_size": 27,
+      "stored_sha256": "6e503351e274b8640c78cd60a565e23c05c4d18e88503d238feb6c37c024f3bc"
+    },
+    {
+      "path": "run_checks.py.gz",
+      "raw_sha256": "121749679a62f8cebb59f5e369454195a7519cad499fade68f5e2ac69e33ad23",
+      "raw_size": 1944,
+      "stored_sha256": "164522d85b2b4148832d6dd762f3ee5ab464a193bceb6757df47171f25d211a3"
+    },
+    {
+      "path": "run_final_checks.py.gz",
+      "raw_sha256": "bd4bc9c8dc66ca7c5abc87e3f90d5ffd7ccc512ac90d46287602e872c6b3f13d",
+      "raw_size": 2098,
+      "stored_sha256": "e74a25a31e22eff5192f5809cb94c41ba42300eb34841c9ff113dd52dbbe866c"
+    },
+    {
+      "path": "run_governance.py.gz",
+      "raw_sha256": "420c4ceba9db25d302c5d45b7b1d8bb0fea34b3ba9d16673e54ce74febc15229",
+      "raw_size": 1820,
+      "stored_sha256": "79477c08b3c6fc09a2c6d1381381dfd1521eb6d0ab8f600e6c2011b2b511cb7b"
+    },
+    {
+      "path": "run_repair_checks.py.gz",
+      "raw_sha256": "5c03728f3795382b346c34bf8104419f93964924728454d0a9e3399d10e5377e",
+      "raw_size": 2097,
+      "stored_sha256": "162c5152e18c9f84360c9a95eec995b151dab87fce48a21323ec47688fb5c784"
+    },
+    {
+      "path": "runner-regression.json.gz",
+      "raw_sha256": "76dbaa90a986f8240ba281e239155943254441e1d3ebfa7e37aef37a2aeb1008",
+      "raw_size": 8789,
+      "stored_sha256": "3394e8dc002638558b6913a77c7fe7cf2b3529d0c38a32bc781931be61094ea4"
+    },
+    {
+      "path": "runner-regression.log.gz",
+      "raw_sha256": "859cbb858daee902a1fd8dc17cffe3b261fb24482b5be11c581e59f8e1433714",
+      "raw_size": 932,
+      "stored_sha256": "2c7f69610ae216dad89568e2dcc089db32879d26ada5735b76a32cae4b7c1a94"
+    },
+    {
+      "path": "runner-repair.json.gz",
+      "raw_sha256": "971c198a48898b52883d9fb9cf550d23545c5be0c3103a8771c250cf5f53f512",
+      "raw_size": 8789,
+      "stored_sha256": "790cf5a375400a243ede8de6d8bcbbb4c617e49ea024197c744410468a0558f6"
+    },
+    {
+      "path": "runner-repair.log.gz",
+      "raw_sha256": "69fc0cf650f856e6269683f659b2e5eb0206dbae52339d2e8492e53c6d40505d",
+      "raw_size": 116,
+      "stored_sha256": "5ede069ecd0ae0e54f990597b393e6cd2a4ac7070baca2a5fe67dfbe982b3d1a"
+    },
+    {
+      "path": "targeted.json.gz",
+      "raw_sha256": "16eecf5dacd5849a24f1b4ee0f000d3886fdbd9a56dbf8c126dfda1ef1cc9c00",
+      "raw_size": 8743,
+      "stored_sha256": "3a6ed889751fe6f05eaa0d016e0f903e39a4430fba2457f31388134ea11a3a4b"
+    },
+    {
+      "path": "targeted.log.gz",
+      "raw_sha256": "2e71ebe2adca7540085cb15a38628c18160bd1b5fe8a24b03c23b30c0b3accc0",
+      "raw_size": 113,
+      "stored_sha256": "fa2a6d68a76384aef650620491e921d984217b9b6e140659248128b6a690c912"
+    }
+  ],
+  "blocked": [
+    "GOVISO-R02 full verification",
+    "canonical mypy",
+    "DB/Alembic",
+    "five historical native link cases"
+  ],
+  "checks": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "check",
+        "scripts",
+        "tests/unit"
+      ],
+      "exit_code": 1,
+      "input_manifest": "final-ruff-check.json.gz",
+      "inputs_unchanged": true,
+      "log": "final-ruff-check.log.gz",
+      "log_sha256": "989c75a9439b95f6a52ce25a2f4d60514a9d8f1a09384b9560461c49a156a165",
+      "name": "final-ruff-check"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "tests/unit"
+      ],
+      "exit_code": 1,
+      "input_manifest": "final-ruff-format.json.gz",
+      "inputs_unchanged": true,
+      "log": "final-ruff-format.log.gz",
+      "log_sha256": "2772c350639e62f4ac1fd7d6705889095361d04d939b0b53c228ea27d76bf2d5",
+      "name": "final-ruff-format"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/check_agent_state.py"
+      ],
+      "exit_code": 0,
+      "input_manifest": "governance.json.gz",
+      "inputs_unchanged": true,
+      "log": "governance.log.gz",
+      "log_sha256": "882fa85d568c774180150eb7e85d5cc24bf97baca2120fd65e47332b249011c0",
+      "name": "governance"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "check",
+        "scripts",
+        "tests/unit"
+      ],
+      "exit_code": 0,
+      "input_manifest": "repair-ruff-check.json.gz",
+      "inputs_unchanged": true,
+      "log": "repair-ruff-check.log.gz",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "name": "repair-ruff-check"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "tests/unit"
+      ],
+      "exit_code": 0,
+      "input_manifest": "repair-ruff-format.json.gz",
+      "inputs_unchanged": true,
+      "log": "repair-ruff-format.log.gz",
+      "log_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "name": "repair-ruff-format"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "check",
+        "scripts",
+        "tests/unit"
+      ],
+      "exit_code": 0,
+      "input_manifest": "ruff-check.json.gz",
+      "inputs_unchanged": true,
+      "log": "ruff-check.log.gz",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "name": "ruff-check"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "tests/unit"
+      ],
+      "exit_code": 0,
+      "input_manifest": "ruff-format.json.gz",
+      "inputs_unchanged": true,
+      "log": "ruff-format.log.gz",
+      "log_sha256": "7b4549ac2e9820f695aa60c4695796689a11c0dce1a49f0b01a6250eca9f55aa",
+      "name": "ruff-format"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "pytest",
+        "tests/unit/test_exact_candidate.py",
+        "-q",
+        "--tb=short",
+        "-k",
+        "powershell_exact_preflight"
+      ],
+      "exit_code": 1,
+      "input_manifest": "runner-regression.json.gz",
+      "inputs_unchanged": true,
+      "log": "runner-regression.log.gz",
+      "log_sha256": "859cbb858daee902a1fd8dc17cffe3b261fb24482b5be11c581e59f8e1433714",
+      "name": "runner-regression"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "pytest",
+        "tests/unit/test_exact_candidate.py",
+        "-q",
+        "--tb=short",
+        "-k",
+        "powershell_exact_preflight"
+      ],
+      "exit_code": 0,
+      "input_manifest": "runner-repair.json.gz",
+      "inputs_unchanged": true,
+      "log": "runner-repair.log.gz",
+      "log_sha256": "69fc0cf650f856e6269683f659b2e5eb0206dbae52339d2e8492e53c6d40505d",
+      "name": "runner-repair"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "pytest",
+        "tests/unit/test_exact_candidate.py",
+        "-q",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "input_manifest": "targeted.json.gz",
+      "inputs_unchanged": true,
+      "log": "targeted.log.gz",
+      "log_sha256": "2e71ebe2adca7540085cb15a38628c18160bd1b5fe8a24b03c23b30c0b3accc0",
+      "name": "targeted"
+    }
+  ],
+  "kind": "bounded remediation; not full verification or review",
+  "next": "independent re-review of GOVISO-R01"
+}

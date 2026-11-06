@@ -1,0 +1,13 @@
+{
+  "additional_grant": 2,
+  "additional_remediation_attempt": 1,
+  "changed_input": "Exact pinned original-path map replaces physical-path classification and broad recovery-prefix skip; all links still audited",
+  "global_recipe_attempt": 4,
+  "previous_corrections_spent": 2,
+  "recipe": {
+    "external_path": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\reentry-01\\attempt-04\\admit_subject.py",
+    "sha256": "10f5b9c440c75fcc6aab46deef4b9a15bc71351e4855105b7831a3298395999b"
+  },
+  "remaining_after_this_attempt": 1,
+  "stop": "Any mandatory integrity guard; no implicit retry or failed-candidate repair"
+}

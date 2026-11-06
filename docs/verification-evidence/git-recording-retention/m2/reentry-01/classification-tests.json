@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "format": "initial FAIL retained; single signature layout corrected, PASS/0",
+  "lint": "PASS/0",
+  "native_archive": {
+    "path": "classification-tests.tar.gz",
+    "sha256": "087e8027332326bf6aacb189ef204b33848cae43e692af75b969691a2f80bc21",
+    "size": 1484
+  },
+  "negative_cases": "unknown preserved names stay live; corrupt copies/proofs, unsafe paths and duplicate metadata rejected",
+  "real_original_namespaces": 9,
+  "status": "PASS",
+  "tests": 11
+}

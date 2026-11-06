@@ -1,0 +1,129 @@
+{
+  "result": "STOPPED BEFORE STAGING / COMMIT",
+  "grant": "Local Git Recording of independently reviewed and human-accepted PUB-V01/RT1 prerequisites, then GOV-CE-001; preserve all outside scope; stop on unsafe isolation or missing authority. No push, Gate 5 or publication.",
+  "accepted_publication_scopes": [
+    "successor PLAN",
+    "successor M2-M3",
+    "Pre-Gate 5 PLAN",
+    "Runtime Remediation RT1"
+  ],
+  "dependency_chain": [
+    "GOV-CE-001 protocol -> PUB-V01 Definition of Ready",
+    "GOV-CE-001 protocol -> accepted PUB-V01 successor PLAN -> PUB-V01 Definition of Ready"
+  ],
+  "blocker": {
+    "path": "docs/plans/pub-v01-definition-of-ready.md",
+    "sha256": "88af4c28adbd5bf5d1e902757466d0e7e949f5b232e130e042d0eda1c1d377b4",
+    "canonical_state": "Preparation only; independent review and human acceptance explicitly pending",
+    "v2_subject_binding_matches": [],
+    "v2_records_searched": 34,
+    "earliest_ordering_failure": "The accepted successor PLAN already links to this uncommitted DoR; an accepted-only predecessor commit would retain the missing dependency. A partial commit does not resolve this admission failure.",
+    "required_resolution": "Supply an existing exact review/acceptance binding for DoR if available, complete the applicable independent review/acceptance operations, or give separate explicit authority to record the historical preparation while retaining its pending status. This attempt authorizes none of those operations."
+  },
+  "review_binding_checks": [
+    {
+      "record": "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+      "record_sha256": "b632f9598ffcb2c895ba0357df19ffbff35e18246427867c631112f528742901",
+      "archive": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+      "archive_sha256": "cf9b3a1fe04ba89a5dca519db1404bb99ab6a32afa4c65687266bc4caf4d604c",
+      "verdict": "PASS WITH NON-BLOCKING NOTES",
+      "historical_binding_integrity": "PASS",
+      "subjects": [
+        ".agent/PLANS.md",
+        "AGENTS.md",
+        "docs/agent/continuous_execution.md",
+        "docs/agent/current_stage.md",
+        "docs/agent/project_context.md",
+        "docs/agent/review_loop.md",
+        "docs/agent/task_execution_contract.md",
+        "docs/agent/task_routing.md",
+        "docs/current.md",
+        "docs/plans/continuous-execution-governance.md",
+        "docs/plans/execution-workflow.md",
+        "docs/verification-evidence/GOV-CE-001/README.md"
+      ]
+    },
+    {
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md",
+      "record_sha256": "d1b0b34d5015dbbaa2a748b36269a9ecad83b42dbddd006016aaa01541433cfe",
+      "archive": "docs/review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json",
+      "archive_sha256": "9f260575bbea0b622378e12fe599a822adbc149ce7f1c33b4a60d78038ba8423",
+      "verdict": "PASS WITH NON-BLOCKING NOTES",
+      "historical_binding_integrity": "PASS",
+      "subjects": [
+        "docs/current.md",
+        "docs/plans/pub-v01-successor-candidate-plan.md",
+        "docs/plans/publication-remediation-tasks.md",
+        "docs/plans/publication-remediation.md"
+      ]
+    },
+    {
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.md",
+      "record_sha256": "40c0c51f7c3e84b715d2eb83c40ff5e024e7c826161998ed79c1fd0cadbf94cc",
+      "archive": "docs/review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json",
+      "archive_sha256": "2df1e2891485f5466545c79ab03af908eb254183435f22d58c046be763810ab7",
+      "verdict": "PASS WITH NON-BLOCKING NOTES",
+      "historical_binding_integrity": "PASS",
+      "subjects": [
+        "docs/current.md",
+        "docs/plans/pub-v01-successor-candidate-plan.md",
+        "docs/plans/publication-remediation-tasks.md",
+        "docs/plans/publication-remediation.md"
+      ]
+    },
+    {
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md",
+      "record_sha256": "5135ed28ea47e6e57c521c4a4115298641fd856f13aedae51f6a5d274b3ffb31",
+      "archive": "docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json",
+      "archive_sha256": "3e1b5ec89e6a83737c9bfe7597e96a5a1fd5a2db685ec60e5d45156af972ae03",
+      "verdict": "PASS WITH NON-BLOCKING NOTES",
+      "historical_binding_integrity": "PASS",
+      "subjects": [
+        "docs/current.md",
+        "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+        "docs/plans/publication-remediation-tasks.md",
+        "docs/plans/publication-remediation.md",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/README.md",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/diagnosis.json",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/final-qa.json",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/preservation.json",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/proposal.json",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/scoped-mypy.ini",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/stat-cache-proof.json",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-attempt2-result.json",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-attempt2.stdout.bin",
+        "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-proposal.patch"
+      ]
+    },
+    {
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md",
+      "record_sha256": "0edded3e2bbbfdd3f52c4643ae1ef87be12001311aefaf58be2cf60029b048da",
+      "archive": "docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json",
+      "archive_sha256": "b152f127b8f96301fba1b9fe9dc420ff23a4fb33cca42dcf6bdb1f6f9a5f3c07",
+      "verdict": "PASS WITH NON-BLOCKING NOTES",
+      "historical_binding_integrity": "PASS",
+      "subjects": [
+        "docs/current.md",
+        "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+        "docs/plans/publication-remediation-tasks.md",
+        "docs/plans/publication-remediation.md",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/README.md",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/authority.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/manifest-pin.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/path-budget.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/preservation.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/provisioning-library.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/qa-summary.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/result.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/runtime-relocation.json",
+        "docs/verification-evidence/PUB-V01/rt1-remediation/verification-interruption.json"
+      ]
+    }
+  ],
+  "limits": [
+    "Historical archive integrity is not acceptance of current whole-file contents.",
+    "No current-byte rebind or historical verdict changes.",
+    "No external candidate/runtime access.",
+    "No Git object/index/ref mutations or candidate materialization."
+  ]
+}

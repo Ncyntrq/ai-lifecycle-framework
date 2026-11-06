@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "active_documents": 22,
+  "local_targets": 713,
+  "errors": [],
+  "selected_files": 881,
+  "original_members": 598,
+  "native_originals_selected": 29,
+  "candidate_manifest_sha256": "f925c67cfc25dcc7631ebc8c4f6d02585a0fffdb2abb5f74b40473299c3a38a0",
+  "scope": "explicit active documentation overlays and delivered-tooling equality; no acceptance/whitespace waiver"
+}

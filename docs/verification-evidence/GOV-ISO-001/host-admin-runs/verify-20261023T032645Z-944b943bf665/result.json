@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "mode": "verify",
+  "full_runner": "PASS",
+  "security_hold": "ACTIVE",
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "db_preflight": "PASS",
+  "full_runner_state": "COMPLETED",
+  "runner_native_exit_observed": true,
+  "runner_exit_code": 0,
+  "runner_observed_at": "2026-10-23T03:54:51.367210+00:00",
+  "runner_completed_at": "2026-10-23T03:54:51.367210+00:00",
+  "five_native_pass": true,
+  "runner_directories": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\goviso-host-admin\\20261023T025502Z-44837e659e4c\\exact-candidate\\run-45a326f80a4148589a426e85b326d7d6"
+  ],
+  "preservation": "PASS",
+  "raw_evidence_complete": true
+}

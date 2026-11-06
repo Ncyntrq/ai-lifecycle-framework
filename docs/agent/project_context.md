@@ -106,3 +106,9 @@ B2-02 defines execution/review contracts and review storage conventions. B2-04's
 deterministic validation is operational; B2-05 documents the review loop. Automated
 external-agent handoff and state regeneration are not implemented; full fresh-session
 end-to-end behavior remains the separate B2-06 pilot.
+
+<!-- gov-ce-001:start -->
+## Continuous execution navigation
+
+[Continuous Execution Governance](continuous_execution.md) is the single process definition for package admission, bounded continuation/failure handling, valid shared review and durable resume (P1–P5). [GOV-CE-001](../plans/continuous-execution-governance.md) preserves accepted setup evidence; the [accepted amendment and P6 integration plan](../plans/gov-ce-001-work-package-amendment.md) owns only this integration package and actual grant/state. Neither changes product/publication boards or retention M1 acceptance. Default remains one authorized milestone unless broader transitions are granted; all mandatory gates hold. Codex/Antigravity share startup/resume contracts; automatic discovery and cross-tool runtime handoff remain unproven without a separately authorized pilot.
+<!-- gov-ce-001:end -->

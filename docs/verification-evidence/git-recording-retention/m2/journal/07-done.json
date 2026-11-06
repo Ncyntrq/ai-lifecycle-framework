@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "9218ff1241e688e777779f27d11206d11cac5d6f2eb307af8e89569350b5a47e",
+    "size": 1322
+  },
+  "intent_sha256": "98a1aed5194476d9caf692d25401db7076659bd2095f355e021ec3634301a38f",
+  "path": "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/typing-proposal.patch",
+  "sequence": 7
+}

@@ -1,0 +1,211 @@
+{
+  "authorization_reference": "Human instruction 2026-10-23 (Asia/Bangkok): L\u00e0m GOV-EP-003.; complete six-entry-point migration specified in docs/plans/evidence-package-qa-gap.md",
+  "created_at": "2026-10-22T17:05:47.488879+00:00",
+  "original_checksum_file": {
+    "member": "SHA256SUMS.txt",
+    "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/SHA256SUMS.txt",
+    "original_sha256": "8d32294f02abfab83b3a1ee873fd3d00cd1fd0350af81ac53212bb3e52f5f656",
+    "original_size": 2970
+  },
+  "originals": [
+    {
+      "member": "README.md",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/README.md",
+      "original_sha256": "b36b006a1ba65e758ef738bb3932886cabdfc691c0bd097ce2d7e67d3cb15d18",
+      "original_size": 1298
+    },
+    {
+      "member": "SHA256SUMS.txt",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/SHA256SUMS.txt",
+      "original_sha256": "8d32294f02abfab83b3a1ee873fd3d00cd1fd0350af81ac53212bb3e52f5f656",
+      "original_size": 2970
+    },
+    {
+      "member": "checks/01-ruff-lint.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/01-ruff-lint.stderr.log",
+      "original_sha256": "97a39db7218ae9303022c1ae05c566ab9686eeb2a0b185b2a7845b7055522632",
+      "original_size": 2970
+    },
+    {
+      "member": "checks/01-ruff-lint.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/01-ruff-lint.stdout.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/02-ruff-lint-host.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/02-ruff-lint-host.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/02-ruff-lint-host.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/02-ruff-lint-host.stdout.log",
+      "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "original_size": 19
+    },
+    {
+      "member": "checks/03-ruff-format.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/03-ruff-format.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/03-ruff-format.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/03-ruff-format.stdout.log",
+      "original_sha256": "a6c2651d71538a308e592184a1777b9beda2e8c4daca05c42ebaadf9b9cc7e5f",
+      "original_size": 480
+    },
+    {
+      "member": "checks/04-ruff-lint-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/04-ruff-lint-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/04-ruff-lint-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/04-ruff-lint-final.stdout.log",
+      "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "original_size": 19
+    },
+    {
+      "member": "checks/05-ruff-format-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/05-ruff-format-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/05-ruff-format-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/05-ruff-format-final.stdout.log",
+      "original_sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+      "original_size": 25
+    },
+    {
+      "member": "checks/06-pytest.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/06-pytest.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/06-pytest.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/06-pytest.stdout.log",
+      "original_sha256": "2337dc7bd9556dd1e5220e84d82ce04b6b684accca8833f15101fe4aec526e49",
+      "original_size": 101
+    },
+    {
+      "member": "checks/07-canonical-mypy.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/07-canonical-mypy.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/07-canonical-mypy.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/07-canonical-mypy.stdout.log",
+      "original_sha256": "a5ac09b3f011e2444adbe7e25a61bbf65698e76a0cdc7fa3edbaa5f84f8a19f8",
+      "original_size": 258
+    },
+    {
+      "member": "checks/08-ruff-lint-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/08-ruff-lint-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/08-ruff-lint-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/08-ruff-lint-final.stdout.log",
+      "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "original_size": 19
+    },
+    {
+      "member": "checks/09-ruff-format-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/09-ruff-format-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/09-ruff-format-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/09-ruff-format-final.stdout.log",
+      "original_sha256": "20135f0f866603bab933308e3a71585bfaa3823429850c2c2e7fefcf5c2ba9b1",
+      "original_size": 470
+    },
+    {
+      "member": "checks/10-ruff-lint-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/10-ruff-lint-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/10-ruff-lint-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/10-ruff-lint-final.stdout.log",
+      "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "original_size": 19
+    },
+    {
+      "member": "checks/11-ruff-format-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/11-ruff-format-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/11-ruff-format-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/11-ruff-format-final.stdout.log",
+      "original_sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+      "original_size": 25
+    },
+    {
+      "member": "checks/12-pytest-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/12-pytest-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/12-pytest-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/12-pytest-final.stdout.log",
+      "original_sha256": "e6df40270769ffd12c2c6c2ea9df9ec43bfd690cf847744be5b997bc3963470f",
+      "original_size": 102
+    },
+    {
+      "member": "checks/13-canonical-mypy-final.stderr.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/13-canonical-mypy-final.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0
+    },
+    {
+      "member": "checks/13-canonical-mypy-final.stdout.log",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/13-canonical-mypy-final.stdout.log",
+      "original_sha256": "e1933d29513c905ba6bf6828838a39f7d132a341e1fb63954bb71e0b3341fcff",
+      "original_size": 45
+    },
+    {
+      "member": "final-qa.json",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/final-qa.json",
+      "original_sha256": "2670acc1c1f2576345f2566cc7feb0428036c06ac4fff52c518091951cdf1f25",
+      "original_size": 1931
+    },
+    {
+      "member": "preservation.json",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/preservation.json",
+      "original_sha256": "72d8a127790c48d652114838357e56a8406962c3627c95e08f1f855a364d3a67",
+      "original_size": 1049
+    },
+    {
+      "member": "result.json",
+      "original_logical_path": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/result.json",
+      "original_sha256": "a7e03f956e7f280c64587c67d7835dd08afc7ab1e729c36ca9154c4720e4d374",
+      "original_size": 1831
+    }
+  ],
+  "package": {
+    "path": "docs/verification-evidence/GOV-EP-003/retained/GOV-EP-002-2026-10-22-implementation.tar.gz",
+    "stored_sha256": "c1874412e00fa87e052ab2f7c4851a4dacf56068719177596615e84cf4263f77",
+    "stored_size": 4260
+  },
+  "schema": "evidence-package-v1",
+  "source_candidate": {
+    "manifest_sha256": "81d2a071097f839e6931ed3b636b63654ecec159f99ffbd39a29b08096c0179f",
+    "tree": "5f054b674d987ccfb67137b1414e7df68f190f44"
+  },
+  "source_directory": "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation",
+  "supersession_role": "storage-reference-only; historical claims unchanged",
+  "task_id": "GOV-EP-003"
+}

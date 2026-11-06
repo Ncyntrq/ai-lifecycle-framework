@@ -1,0 +1,70 @@
+{
+  "bindings": 52,
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "completed_at": "2026-11-05T18:04:07.186154+00:00",
+  "elapsed_seconds": 266.7189999999973,
+  "findings": [
+    {
+      "code": "LEGACY_FORMAT",
+      "message": "legacy Markdown binding",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-04/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-05/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-task-readiness/2026-10-16-r01.md",
+      "severity": "WARNING"
+    }
+  ],
+  "native_exit": 0,
+  "scope": "Fresh startup governance for R5 bounded decision planning; not E4; gzip-only new streams, no raw canonical duplicates",
+  "started_at": "2026-11-05T17:59:40.472473+00:00",
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "stdout": {
+      "gzip": {
+        "sha256": "d493a8431b0a3864d21a98c454aeadd11b40be18166a6e659aa9cea70a263fab",
+        "size": 3215
+      },
+      "raw": {
+        "sha256": "bd1347c86ec9ea0680b74d5ed5ed63229b5cc04487354ea2375b9140c5b33d46",
+        "size": 18195
+      }
+    }
+  },
+  "tool_sha256": "17dcf6b53e78a3db31cfb05468727a373e83ed8766b8b775f8b4be54f42346d5"
+}

@@ -1,0 +1,36 @@
+{
+  "canonical_index_sha256": "304e40328549ddb7c22d970ce38e3c6f4e4ebafa649d105c60d1b5caedfdbc6a",
+  "commit_a": "BLOCKED at original A3; no retry",
+  "dependencies": {
+    "scripts/check_git_whitespace.py": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+    "scripts/prepare_exact_candidate.py": "cb665741e90cd606736897b5ce754049b8bcc59f0e5c652f96b6b09df0d57c77"
+  },
+  "execution_pins": "review candidates only; independent review and human acceptance still required",
+  "production_policy": "unchanged head/tree, 194 files, 65-path delta; no CLI synthetic override",
+  "raw_evidence_files": 417,
+  "raw_evidence_sha256": "5168280264fba6121658bb45c2b736cc4565a2366d5baf41b5fc4df675d91595",
+  "role": "implementation evidence; no independent verdict or human acceptance",
+  "security_hold": "ACTIVE",
+  "status": "READY_FOR_REVIEW",
+  "subjects": {
+    "scripts/prepare_commit_a_admission.py": {
+      "sha256": "ba2e995a426a441bf70efe1dea3b585431e4ca322a39d960dc065e913edf64b7",
+      "size": 42561
+    },
+    "tests/unit/test_commit_a_admission.py": {
+      "sha256": "9198b5485ae633c354bae0773e64286d93081831beb4fc9be0577af0c95e8fe8",
+      "size": 24365
+    }
+  },
+  "synthetic_windows": {
+    "count": 194,
+    "h0": "07f03421cd1fad53e0a6e3061589c64ed3f1eadc7d7893985fd9f344c56f8345",
+    "h1": "48971dddfd13d4148b6f68f44e70415a07b86d553ae3c4ac6bb038f8cfa24d01",
+    "hchain": "21d5337ca05095a03fe5b28d2ea4b34e04274ddc9410682bda2d6d5130f9e822",
+    "i0": "8de1586bd020f862eaa00ca7873e8603c16f43feffdc2ab1e334ed5cc433c852",
+    "i1": "3eb449bcceb96fd7de9d5ebff09ddcd595ae95537b507277924c135c44210060",
+    "runtime_git_helper_hashes": "retained chain/tools and helper runtime reports",
+    "synthetic_delta": 193
+  },
+  "task": "A3-STAT-01 adapter implementation"
+}

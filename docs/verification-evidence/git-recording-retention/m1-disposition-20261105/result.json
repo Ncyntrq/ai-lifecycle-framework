@@ -1,0 +1,75 @@
+{
+  "M1_status": "BLOCKED",
+  "SECURITY_HOLD": "ACTIVE",
+  "excluded": [
+    "locked evidence edits",
+    "whitespace exemption",
+    "staging/commit",
+    "M2/M3",
+    "Gate 5",
+    "canonical S1/DB/full runner",
+    "publication"
+  ],
+  "findings": {
+    "CRLF_only": 19343,
+    "distinct_patch_lines": [
+      52,
+      98,
+      118,
+      120
+    ],
+    "other_eligible_immutable_findings_unchanged": 211,
+    "patch_EOF_additional_diagnostic": 1,
+    "patch_context_space": 4,
+    "total": 19348
+  },
+  "governance": {
+    "command": [
+      "python",
+      "-B",
+      "scripts/check_agent_state.py",
+      "--json"
+    ],
+    "exit": 0,
+    "scope": "post-disposition canonical integrity; not implementation or new cached-gate admission",
+    "snapshots": 44,
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d2cbe723f6c26adb33599f8d3f4d72b360af699400ac690a8b3eccfa26adcff3",
+    "warnings": 5
+  },
+  "metadata_namespace_counts": {
+    "existing review/archive digest": 20,
+    "historical Git-object content fingerprint": 696,
+    "historical external logical-path snapshot digest": 11369,
+    "historical non-path index/diff/config/operator/selection identity": 28,
+    "historical tree-listing fingerprint keyed by commit": 30,
+    "retained member path digest": 85
+  },
+  "observed_at": "2026-11-05T02:02:58.983219+00:00",
+  "proposal_status": "READY_FOR_REVIEW",
+  "proposed_scope": {
+    "aggregate_only_if_accepted_and_authorized": {
+      "members": 629,
+      "references": 15,
+      "unchanged_original_entrypoints": 614
+    },
+    "bytes": 5274777,
+    "inventory_sha256": "1ee1a5b047674e0aa75c7c682dcd12473dbde7abd2d9e1cc02e5baf604a4d9ab",
+    "members": 31,
+    "references": 6
+  },
+  "qa": {
+    "baseline_files_preserved": 1993,
+    "cached_diff_unchanged": true,
+    "finding_tuples_checked": 19348,
+    "local_links": 20,
+    "status": "PASS",
+    "strict_source_JSON_documents": 22
+  },
+  "remaining_gate": "independent proposal review, separate v2 recording, human amendment acceptance, exact bounded M1 supplement/rehearsal grant; successful M1 checks/review before any separately authorized M2/M3",
+  "review_role": "Author analysis/preparation, no Independent Review verdict or record created",
+  "schema": "m1-disposition-review-handoff-v1",
+  "scope": "diagnosis/disposition/proposed amendment only; no implementation authority granted",
+  "supplement_implementation": "NOT STARTED; no new retention package/reference/tooling/test change or external rehearsal"
+}

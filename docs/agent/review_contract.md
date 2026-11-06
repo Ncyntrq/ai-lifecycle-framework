@@ -43,6 +43,19 @@ not identify uncommitted work. Report unexpected out-of-scope changes without
 altering them. If the reviewed contents change during review, rebind and inspect
 the affected scope before issuing a verdict; do not attest to an unstable snapshot.
 
+
+### Shared Work Package review scope
+
+Use [P3 consolidated checkpoint criteria](continuous_execution.md#p3--consolidated-review-checkpoints)
+only when the canonical gate map or existing policy permits grouping. Map each
+constituent task/criterion to paths, executed verification, outstanding findings
+and its own closure/acceptance rule. Inspect all relevant diffs and requirements;
+do not postpone a mandatory review/acceptance dependency. Split at a genuine risk,
+ownership, reviewability or mandatory acceptance boundary. Any blocking constituent
+prevents shared PASS; accepted historical scopes retain their identified evidence.
+The same independence, three verdicts, separate recording authority and current
+v2 schema apply. Grouped review creates no grouped automatic human acceptance.
+
 ## Verdicts and findings
 
 Every completed review must use exactly one verdict:

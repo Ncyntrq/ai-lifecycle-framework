@@ -1,0 +1,13 @@
+{
+  "command": "python scripts/check_agent_state.py",
+  "phase": "startup; canonical workspace; not selected candidate E4",
+  "native_exit": 0,
+  "status": "PASS",
+  "review_bindings": 50,
+  "warnings": {
+    "LEGACY_FORMAT": 1,
+    "SUPPLEMENTAL_PATCH": 4
+  },
+  "capture": "Complete native result observed in tool output; raw full stdout not retained as a file. No checker retry or patch.",
+  "authority": "Integrity only; no task acceptance or implementation permission"
+}

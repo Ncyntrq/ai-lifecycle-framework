@@ -1,0 +1,55 @@
+{
+  "budget": {
+    "attempts": [],
+    "cap": 2,
+    "id": "M2-SUPPLEMENT-NEW",
+    "old_budgets": "Initial 2 spent; classification re-entry 1/2 spent, one classification-only remaining; timeout 1/1 spent; long-path 1/1 spent. No transfer/reset.",
+    "reason": "No S1 implementation effect or subsequent subject correction occurred; only read-only S0 and explicit stop/handoff evidence.",
+    "spent": 0,
+    "started": 0
+  },
+  "canonical_plan": "docs/plans/git-recording-m2-supplement-amendment.md",
+  "checkpoint": "S0 mandatory admission stop; CP-M NOT REACHED",
+  "conditional_implementation_grant": "NOT ACTIVATED: completed startup governance checker exit 1, review archive record binding mismatch",
+  "effects": {
+    "db_remote_publication": false,
+    "journal_intent_done": 0,
+    "new_packages": 0,
+    "new_references": 0,
+    "persistent_git_config_changed": false,
+    "s1_tool_test_edits": 0,
+    "staging_commit": false
+  },
+  "exact_gates": {
+    "E1": "NOT RUN: S0 admission failed; no candidate manifest exists",
+    "E2": "NOT RUN: S0 admission failed; no candidate manifest exists",
+    "E3": "NOT RUN: S0 admission failed; no candidate manifest exists",
+    "E4": "NOT RUN: S0 admission failed; no candidate manifest exists",
+    "E5": "NOT RUN: S0 admission failed; no candidate manifest exists",
+    "E6": "NOT RUN: S0 admission failed; no candidate manifest exists",
+    "E7": "NOT RUN: S0 admission failed; no candidate manifest exists"
+  },
+  "grant_review": {
+    "archive": "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+    "implementation_integrity_condition": "FAIL",
+    "review": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+    "scope_acceptance": "Recorded; not revoked or rewritten"
+  },
+  "human_acceptance_source": "docs/current.md#human-acceptance-m2-lossless-supplement-amendment-accepted--2026-11-05-asiabangkok",
+  "next_safe_operation": "Separate bounded human disposition/remediation of failed review-record/archive binding, preserving both current identities and prior evidence; then complete governance PASS and exact fresh external resource grant/admission. Reconcile before S1; no unchanged checker retry or repair under this stop.",
+  "observed_at": "2026-11-05T15:57:25.042072+00:00",
+  "s0": {
+    "consumer_map": "NOT COMPLETED; admission stopped, no promotion readiness claimed",
+    "existing_packages_references": "PASS: 4 / 15",
+    "g3_identities": "PASS: historical 4664 bytes, live 4665 bytes = historical + LF",
+    "git_baseline": "PASS",
+    "governance": "FAIL/1: 50 successful bindings, 5 existing warnings, 1 REVIEW_BINDING failure",
+    "original_preservation": "PASS: 738 originals / 52877160 bytes",
+    "resource_admission": "NOT SATISFIED: fresh external target roots are required explicitly by canonical DoR element 5; accepted conditional grant and current instruction do not identify supplement target roots; filesystem capability is not task authority.",
+    "scope_source_pins": "PASS: 7 canonical and 4 external",
+    "ten_review_subject_live_archive_pins": "PASS"
+  },
+  "s1_s2_s3": "NOT RUN",
+  "security_hold": "ACTIVE",
+  "status": "BLOCKED"
+}

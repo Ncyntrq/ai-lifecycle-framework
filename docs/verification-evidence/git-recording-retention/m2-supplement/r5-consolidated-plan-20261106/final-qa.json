@@ -1,0 +1,276 @@
+{
+  "LF_and_scoped_git_whitespace": "PASS/0",
+  "R5_record_preimage_unchanged": {
+    "sha256": "c2b4bcc35a2189ae5217b6ab3f7fd4f151356124c9ed1c4b318d0d9a0039ad86",
+    "size": 11997
+  },
+  "Ruff_lint_and_format": "PASS/0",
+  "S1_attempts_spent": 0,
+  "S1_attempts_started": 0,
+  "archive_projection": {
+    "sha256": "28f6137558e979796484bf872bae2442ad499fd14661c33c532fbbe8cdaaf815",
+    "size": 6094
+  },
+  "audit_matches_recorded_results": true,
+  "commands": [
+    "python -B docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/audit.py",
+    "python -B docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/audit.py --eof",
+    "git --no-optional-locks diff --check -- docs/current.md",
+    "ruff check --no-cache audit.py",
+    "ruff format --check --no-cache audit.py"
+  ],
+  "document_links": 16,
+  "eof_blank_line_sweep": [
+    {
+      "disposition": "historical evidence or older valid binding outside new R5 scope",
+      "path": "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/reviews/publication-PUB-002/aud03-pub002-2026-10-16-r01.md",
+      "pin": {
+        "sha256": "2c505f7a189fa387dd1e3ebdd7cbc9c1bf6659ca12f9ca74bc071c3f2f282039",
+        "size": 11721
+      }
+    },
+    {
+      "disposition": "historical evidence or older valid binding outside new R5 scope",
+      "path": "docs/reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.md",
+      "pin": {
+        "sha256": "719f1edf94002193ba55484c361c4a11532a0003f3f8a674b5680fc656835262",
+        "size": 19268
+      }
+    },
+    {
+      "disposition": "historical evidence or older valid binding outside new R5 scope",
+      "path": "docs/reviews/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.md",
+      "pin": {
+        "sha256": "3cbb5b1f7390abed513bedd8a6630a09eb3a167c3fc723e2dabe8dcd375a1cd4",
+        "size": 12848
+      }
+    },
+    {
+      "disposition": "exact one-byte recovery proposed",
+      "path": "docs/reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md",
+      "pin": {
+        "sha256": "c2b4bcc35a2189ae5217b6ab3f7fd4f151356124c9ed1c4b318d0d9a0039ad86",
+        "size": 11997
+      }
+    },
+    {
+      "disposition": "historical evidence or older valid binding outside new R5 scope",
+      "path": "docs/reviews/phase-1a-design-approval-recording/2026-10-16-r01.md",
+      "pin": {
+        "sha256": "18e6b997aad2e863a63e1fc62d21b71fc9a29c5f0211dcecc106b0504ab39e5b",
+        "size": 8456
+      }
+    },
+    {
+      "disposition": "historical evidence or older valid binding outside new R5 scope",
+      "path": "docs/reviews/publication-PUB-002/aud03-pub002-2026-10-16-r01.md",
+      "pin": {
+        "sha256": "2c505f7a189fa387dd1e3ebdd7cbc9c1bf6659ca12f9ca74bc071c3f2f282039",
+        "size": 11721
+      }
+    },
+    {
+      "disposition": "fixed main package, unselected canonical-live original",
+      "native_whitespace_diagnosis": {
+        "exit": 3,
+        "first_diagnostic": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/current-handoff-addition.txt:22: new blank line at EOF.",
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "2d57336b8550af8bed4432fcd1df14fc4c9cbf81d793b1f2b78ddbbdb82b69ef",
+          "size": 130
+        }
+      },
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/current-handoff-addition.txt",
+      "pin": {
+        "sha256": "b6fd1915c4ff7fa186435a72674c66987c192a992469c96e984c3b94e6e2ca86",
+        "size": 1516
+      }
+    },
+    {
+      "disposition": "fixed main package, unselected canonical-live original",
+      "native_whitespace_diagnosis": {
+        "exit": 3,
+        "first_diagnostic": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/plan-handoff-addition.txt:43: new blank line at EOF.",
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "4c5fb11b0161e1180d660dfb7025acfe1e34dd3d9164b33410b49d5c8f4debdc",
+          "size": 127
+        }
+      },
+      "path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/plan-handoff-addition.txt",
+      "pin": {
+        "sha256": "e02501dcc42a9b848533f50028138fda0d8ca206b59bdc433281899940669d18",
+        "size": 2908
+      }
+    },
+    {
+      "disposition": "historical evidence or older valid binding outside new R5 scope",
+      "path": "docs/verification-evidence/COMMIT-A/amendment-a3-stat-cache-20261026/commit-a-accepted-foundation.md.addition.txt",
+      "pin": {
+        "sha256": "2a02d03b5cd69082bce8bca81efcf393120ae662b624946d3f24cc3de62bd82c",
+        "size": 1330
+      }
+    },
+    {
+      "disposition": "historical evidence or older valid binding outside new R5 scope",
+      "path": "docs/verification-evidence/COMMIT-A/amendment-a3-stat-cache-20261026/current.md.addition.txt",
+      "pin": {
+        "sha256": "3285b8e3c2c21b823ad1aba599beff4873eeb33eeaa1f23e784277df4239fa6e",
+        "size": 1093
+      }
+    },
+    {
+      "disposition": "both historical and live identities in fixed main contract",
+      "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+      "pin": {
+        "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+        "size": 4665
+      }
+    },
+    {
+      "block_marker": "m2-supplement-r5-lossless-decision-20261106",
+      "disposition": "historical handoff overlay in original docs/current.md namespace",
+      "native_whitespace_diagnosis": {
+        "exit": 3,
+        "first_diagnostic": "docs/verification-evidence/git-recording-retention/m2-supplement/r5-lossless-decision-20261106/current-handoff-addition.txt:24: new blank line at EOF.",
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "6e0077754274cdd4d63260b5ac68a6a73fbfb4d9ddaa0722ff4756bb94d5d299",
+          "size": 151
+        }
+      },
+      "path": "docs/verification-evidence/git-recording-retention/m2-supplement/r5-lossless-decision-20261106/current-handoff-addition.txt",
+      "pin": {
+        "sha256": "4981c8de13e2cab423df7c5f3f1a8d8bd6975f1aa76a446b1cd96703376a899f",
+        "size": 1581
+      }
+    },
+    {
+      "block_marker": "m2-supplement-s0-recovery-r5-stop-20261106",
+      "disposition": "historical handoff overlay in original docs/current.md namespace",
+      "native_whitespace_diagnosis": {
+        "exit": 3,
+        "first_diagnostic": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/current-handoff-addition.txt:32: new blank line at EOF.",
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "52f2ccaeccf7ed059be664c235147735565bddf9b5defac3f22e3a4d35715fab",
+          "size": 133
+        }
+      },
+      "path": "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/current-handoff-addition.txt",
+      "pin": {
+        "sha256": "4998195ac592d630ad0ee6e3de3da25da0cb1842efd7a0ad14e9d6dd1f51e5a7",
+        "size": 2122
+      }
+    },
+    {
+      "block_marker": "git-recording-m2-supplement-s0-stop-20261105",
+      "disposition": "historical handoff overlay in original docs/current.md namespace",
+      "native_whitespace_diagnosis": {
+        "exit": 3,
+        "first_diagnostic": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-admission-stop-20261105/current-handoff-addition.txt:21: new blank line at EOF.",
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "ae162881f0cc0d205cbcdbac1820765715457af2e2fda2e74a2bc9bc587584f0",
+          "size": 148
+        }
+      },
+      "path": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-admission-stop-20261105/current-handoff-addition.txt",
+      "pin": {
+        "sha256": "9e9a2dfcf48ee4cc433e9ab6fb0f3d0bfee7717b9219d1bbfb0cfc02cabfe396",
+        "size": 1359
+      }
+    },
+    {
+      "block_marker": "git-recording-m2-supplement-recovery-policy-stop-20261105",
+      "disposition": "historical handoff overlay in original docs/current.md namespace",
+      "native_whitespace_diagnosis": {
+        "exit": 3,
+        "first_diagnostic": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-binding-recovery-policy-stop-20261105/current-handoff-addition.txt:14: new blank line at EOF.",
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "0d865cc398b31749e6b6fe3435c1610433a404c0448889f9c44bd6978aa186b5",
+          "size": 162
+        }
+      },
+      "path": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-binding-recovery-policy-stop-20261105/current-handoff-addition.txt",
+      "pin": {
+        "sha256": "1bb58c0ffc9693f461104b71c21f68e60e5c4db96a6ad922ccb24f052006398a",
+        "size": 927
+      }
+    },
+    {
+      "block_marker": "m2-supplement-s0-exception-plan-20261105",
+      "disposition": "historical handoff overlay in original docs/current.md namespace",
+      "native_whitespace_diagnosis": {
+        "exit": 3,
+        "first_diagnostic": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/current-handoff-addition.txt:14: new blank line at EOF.",
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "0febd5f5bd3764821a5ee5571ca8ae4079c65fd3d46928731d6191318992c271",
+          "size": 148
+        }
+      },
+      "path": "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/current-handoff-addition.txt",
+      "pin": {
+        "sha256": "4ef67e119b07b84fac16a18a06d00fc02663f191ad73558a2eb6fd71e5b3f24c",
+        "size": 901
+      }
+    }
+  ],
+  "exact_historical_overlay_blocks": 5,
+  "four_archive_retrievals_and_two_corruption_tests": "PASS",
+  "full_runner_DB_CP_T_E1_E7": "NOT RUN",
+  "main_unselected_raw_diagnostics": 11,
+  "source_identity_preserved": {
+    "branch": "main",
+    "cached_patch": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "config": {
+      "sha256": "104ebfce51c385208d3d0a2d3341bd28529ea2c99ee65d06674e773c0c28d701",
+      "size": 1330
+    },
+    "content_inventory": {
+      "sha256": "5b86a9b2e094f37a6d59712174ba7e37719b595403a2e6cd5a5256ae6438ba88",
+      "size": 454256
+    },
+    "count": 2387,
+    "current_handoff": {
+      "sha256": "14f428f5881e631420f599c0d004064519eaf6538fc9a56b987d7850c3f792a3",
+      "size": 258688
+    },
+    "head": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+    "logical_index": {
+      "sha256": "8e34c9d4e8f4fc501d2d3bca33b263239be0835ba346a7220c5d69ded678bfe7",
+      "size": 78038
+    },
+    "raw_index": {
+      "sha256": "d9155b9cf4b938e5e57f22fdeb5ef4d03892711d080fa4e2d695eb86017a6e73",
+      "size": 91358
+    }
+  },
+  "status": "PASS for planning. Operational governance remains FAIL/1."
+}

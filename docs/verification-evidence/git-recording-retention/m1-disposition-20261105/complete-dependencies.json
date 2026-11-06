@@ -1,0 +1,21 @@
+{
+  "internal_member_mismatches": 0,
+  "ledger": {
+    "path": "complete-dependency-ledger.jsonl.gz",
+    "raw_sha256": "b0ba7d1345483117e6b85b20887ed7cfdcc31fd14c398ee714b78d7671fab5d4",
+    "stored_sha256": "a1faf675abd374d9a1f16602c4f1f6966738531d8cc94bd8f1cac6b7782d76bc",
+    "stored_size": 587778
+  },
+  "limits": "Historical outward paths/Git object/tree/index/config/operator identities are preserved declarations, not newly verified historical execution or current storage dependencies. Earlier generic hash-coverage counts are preliminary; this typed classification resolves their root-file and Git-object cases.",
+  "namespaces": {
+    "existing review/archive digest": 20,
+    "historical Git-object content fingerprint": 696,
+    "historical external logical-path snapshot digest": 11369,
+    "historical non-path index/diff/config/operator/selection identity": 28,
+    "historical tree-listing fingerprint keyed by commit": 30,
+    "retained member path digest": 85
+  },
+  "review_archive_digest_mismatches": 0,
+  "status": "PASS: every SHA-256-valued leaf has an explicit namespace/disposition",
+  "total_sha256_leaves": 12228
+}

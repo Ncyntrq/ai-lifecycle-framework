@@ -1,0 +1,116 @@
+"""Offline documentation QA for GOV-CE-001; no application imports or writes except qa.json."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+root = Path.cwd()
+evidence = root / "docs/verification-evidence/GOV-CE-001"
+baseline = json.loads((evidence / "baseline.json").read_text(encoding="utf-8"))
+shared = [
+    "AGENTS.md", ".agent/PLANS.md", "docs/agent/project_context.md",
+    "docs/agent/task_routing.md", "docs/agent/task_execution_contract.md",
+    "docs/plans/execution-workflow.md", "docs/agent/review_loop.md",
+    "docs/agent/current_stage.md", "docs/current.md",
+]
+new_docs = [
+    "docs/agent/continuous_execution.md",
+    "docs/plans/continuous-execution-governance.md",
+    "docs/verification-evidence/GOV-CE-001/README.md",
+]
+issues = []
+fragments = {}
+preserved = 0
+for rel, expected in baseline["files"].items():
+    path = root / rel
+    if not path.is_file():
+        issues.append([rel, "missing baseline file"])
+        continue
+    raw = path.read_bytes()
+    if rel in shared:
+        matches = list(re.finditer(
+            rb"\n<!-- gov-ce-001:start -->\n.*?<!-- gov-ce-001:end -->\n(?:\n)?",
+            raw, re.S,
+        ))
+        if len(matches) != 1:
+            issues.append([rel, "expected one integration block"])
+            continue
+        match = matches[0]
+        fragments[rel] = match.group().decode("utf-8")
+        raw = raw[:match.start()] + raw[match.end():]
+    if hashlib.sha256(raw).hexdigest() != expected["sha256"] or len(raw) != expected["size"]:
+        issues.append([rel, "pre-existing bytes changed"])
+    else:
+        preserved += 1
+fragments.update({rel: (root / rel).read_text(encoding="utf-8") for rel in new_docs})
+links = 0
+for rel, text in fragments.items():
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if line.endswith((" ", "\t")) or re.match(r"^\t* +\t", line):
+            issues.append([rel, line_no, "whitespace"])
+    raw = (root / rel).read_bytes()
+    raw.decode("utf-8")
+    if not raw.endswith(b"\n") or raw.endswith(b"\n\n"):
+        issues.append([rel, "final newline"])
+    for target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", text):
+        if re.match(r"[a-zA-Z]+:", target):
+            continue
+        path, _, anchor = target.partition("#")
+        resolved = (root / rel).parent / path if path else root / rel
+        links += 1
+        if not resolved.is_file():
+            issues.append([rel, target, "missing path"])
+            continue
+        if anchor:
+            content = resolved.read_text(encoding="utf-8")
+            anchors = set(re.findall(r'<a\s+id="([^"]+)"', content))
+            for heading in re.findall(r"^#{1,6}\s+(.+)$", content, re.M):
+                slug = heading.lower().replace(" ", "-")
+                anchors.add("".join(c for c in slug if c in "-_" or c.isalnum()))
+            if anchor not in anchors:
+                issues.append([rel, target, "missing anchor"])
+
+env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1")
+def git(*args):
+    return subprocess.check_output(["git", *args], env=env).decode("utf-8").strip()
+
+head = git("rev-parse", "HEAD")
+branch = git("branch", "--show-current")
+index = Path(git("rev-parse", "--git-path", "index"))
+index_sha = hashlib.sha256(index.read_bytes()).hexdigest()
+if (head, branch, index_sha) != (baseline["head"], baseline["branch"], baseline["index_sha256"]):
+    issues.append(["Git", "HEAD/branch/raw index drift"])
+for args in [("diff", "--check", "--", *shared), ("diff", "--cached", "--check")]:
+    check = subprocess.run(["git", *args], env=env, capture_output=True)
+    if check.returncode:
+        issues.append(["git", list(args), check.returncode, check.stdout.decode("utf-8", "replace"), check.stderr.decode("utf-8", "replace")])
+actual = set(git("ls-files", "--cached", "--others", "--exclude-standard").splitlines())
+unexpected = sorted(p for p in actual - set(baseline["files"]) if p not in new_docs and not p.startswith("docs/verification-evidence/GOV-CE-001/"))
+if unexpected:
+    issues.append(["unexpected new paths", unexpected])
+subjects = shared + new_docs
+manifest = {p: {"sha256": hashlib.sha256((root / p).read_bytes()).hexdigest(), "size": (root / p).stat().st_size} for p in subjects}
+report = {
+    "task": "GOV-CE-001", "role": "implementer self-check, not independent review",
+    "command": "Get-Content -Raw -Encoding UTF8 docs/verification-evidence/GOV-CE-001/qa-command.txt | python -",
+    "status": "FAIL" if issues else "PASS", "exit_code": int(bool(issues)),
+    "head": head, "branch": branch, "raw_index_sha256": index_sha,
+    "baseline_files": len(baseline["files"]), "preserved_original_files": preserved,
+    "unchanged_whole_files": len(baseline["files"]) - len(shared),
+    "shared_files_with_additions_only": len(shared), "scoped_documents": len(fragments),
+    "relative_links_and_anchors_checked": links, "unexpected_new_paths": unexpected,
+    "git_whitespace": "PASS" if not any(i[0] == "git" for i in issues) else "FAIL",
+    "subject_manifest": manifest, "issues": issues,
+    "limits": [
+        "Ignored files/runtimes and external candidates not inventoried or modified.",
+        "Link checks cover additions and new docs, not inherited historical links.",
+        "16 semantic scenarios are separately documented implementer assessments.",
+        "No runtime pilot, independent review, full runner, DB, canonical S1 or Gate 5.",
+        "Report/baseline/patch/log artifacts excluded from subject manifest to avoid circular identities.",
+    ],
+}
+(evidence / "qa.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+print(json.dumps({k: v for k, v in report.items() if k not in ("subject_manifest", "limits")}, indent=2))
+raise SystemExit(report["exit_code"])

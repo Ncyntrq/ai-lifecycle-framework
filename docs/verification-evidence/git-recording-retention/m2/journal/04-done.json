@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "5990247b0969b4824c31de3bc59e6423e268d01399243a1528b20a71960090be",
+    "size": 1421
+  },
+  "intent_sha256": "d6228c4eb863fa3300adad11e0256cde056dc45400007fa623e364b46f23dd9b",
+  "path": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T161538Z-59e83219583d/public-reference-cached.stdout.bin",
+  "sequence": 4
+}

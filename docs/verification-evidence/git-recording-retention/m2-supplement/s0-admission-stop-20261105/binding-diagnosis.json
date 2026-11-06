@@ -1,0 +1,83 @@
+{
+  "actual_minus_one_final_LF_matches_expected": true,
+  "actual_record": {
+    "sha256": "b1c88665909e7a2073c8d67a49f1d24d733c655c0a8aa2e4c438021279b547f7",
+    "size": 15468
+  },
+  "archive_expected_record": {
+    "path": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+    "sha256": "d1ccb3228efb7f849836f4e4be0e6e0493408d4450ff95da67aa272bba5efb03",
+    "size": 15467
+  },
+  "archive_identity": {
+    "sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+    "size": 818677
+  },
+  "archive_path": "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+  "attribution": "Not established; one final LF explains the mismatch, not its author or timing.",
+  "disposition": "Preserve both bytes; no trimming, archive recapture/rebinding, checker modification or automatic retry. Conditional implementation integrity prerequisite is not satisfied.",
+  "finding": "REVIEW_BINDING: archive record binding mismatch",
+  "record_path": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+  "subject_payload_checks": [
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/plans/git-recording-m2-supplement-amendment.md",
+      "sha256": "d66068f8396a5a7e980ec031464f433874ffcffcbb8598f8e0901d486d91eb7a",
+      "size": 29086
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/HANDOFF.md",
+      "sha256": "003d7977163030129abe5a757a429097496c28ba02081ae331875f02fe6e67e7",
+      "size": 1737
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/README.md",
+      "sha256": "7c505589c1d5b4c331e9f00696575a6f9e1178c4281525920e6a140b7f759370",
+      "size": 2659
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/baseline.json",
+      "sha256": "4a017702876d0b147ef7013734674eaed15bb68ec6138f6a0fae7832517bba4a",
+      "size": 500399
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/delivery-manifest.json",
+      "sha256": "1489ff8fbc0938b3b23f4bce21eacd73e347b60905118c7a8b5f10ce0576f304",
+      "size": 2145
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/governance-receipt.json",
+      "sha256": "1c457e8601a7f05e81b14d7735fa0485d86c2e0453b872ddb2037a8e7c60c312",
+      "size": 476
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/independent-review-source.txt",
+      "sha256": "c07fecbebb9889a218633ece6ab7fff252cc756c801b58cbf7151565904d3ffa",
+      "size": 20324
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/planning-qa.py",
+      "sha256": "8742e158df4990dfab16a76476aaa5a70a5165ec53558c7c2967cd31c5fe06cd",
+      "size": 7415
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/qa-results.json",
+      "sha256": "68bddef686ccc4e76f0db5ab941d4c20087824e93db942fca97178a3e5a14096",
+      "size": 662
+    },
+    {
+      "live_and_archived_payload": "PASS",
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/scope-lock.json",
+      "sha256": "b15bf9e60b61de8d7e2eb4be22cc2008388502c8afe7329dae2453b7697ceb74",
+      "size": 46578
+    }
+  ]
+}

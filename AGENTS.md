@@ -128,3 +128,9 @@ Load only the skills relevant to the task:
 - Architecture-sensitive review of modules, states, contracts, transactions,
   concurrency, or authorization: use
   [architecture-review](.agents/skills/architecture-review/SKILL.md).
+
+<!-- gov-ce-001:start -->
+## Continuous execution governance
+
+For an explicitly authorized Work Package / Phase, apply [Continuous Execution Governance](docs/agent/continuous_execution.md): admit the package and gate map, preserve per-child readiness and canonical order, handle ordinary in-scope failures/dependencies, and continue eligible work to the permitted shared review boundary. Default remains one authorized milestone without broader transition authority; mandatory review/human gates and explicit stops remain binding. Keep Impact & Conflict Analysis and Durable Handoff in existing canonical task/ExecPlan evidence. Short prompts and switching Codex/Antigravity add no authority. [GOV-CE-001 setup](docs/plans/continuous-execution-governance.md) and its [P1–P6 amendment integration](docs/plans/gov-ce-001-work-package-amendment.md) retain separate historical acceptance and current review scope. No Git recording, Gate 5 or publication; SECURITY HOLD ACTIVE.
+<!-- gov-ce-001:end -->

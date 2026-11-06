@@ -1,0 +1,17 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "pytest",
+    "tests/unit/test_git_recording_retention.py",
+    "tests/unit/test_evidence_package.py",
+    "tests/unit/test_ep002_evidence_package.py",
+    "tests/unit/test_wp_pub_evidence_package.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit": 1,
+  "stdout_sha256": "4304b4e86e34510f116c4148e3f92788bf783110d3c619cc2672f046ffc017d1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "replay_parser_matches_both_frozen_subjects": [
+    {
+      "attempt": "attempt-01",
+      "parser_sha256": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+      "source_bytes_equal_selected_parser": true
+    },
+    {
+      "attempt": "attempt-02",
+      "parser_sha256": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+      "source_bytes_equal_selected_parser": true
+    }
+  ],
+  "scope": "Parser input/byte identity, not a new cached-policy verdict"
+}

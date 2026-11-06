@@ -1,0 +1,113 @@
+{
+  "claim": "Pinned original namespace for link audit only; no whitespace exemption or integrity-policy change",
+  "copies": {
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/current.md": {
+      "copy": {
+        "sha256": "d23dc00867f85621cb900e3bc30af2ad85fbae4c3c0d9e7d03d133086269cafc",
+        "size": 51728
+      },
+      "logical_path": "docs/current.md",
+      "proof": {
+        "sha256": "4c85eab59876746cdf5e0693addc72ee445a636758d65076f03c7164b49016a4",
+        "size": 27368
+      },
+      "proof_path": "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/inventory.json"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/plans/publication-remediation-tasks.md": {
+      "copy": {
+        "sha256": "dafacc88c90829b90f7b80037badd8708a859ba62ba42560b2db981e653a505f",
+        "size": 25904
+      },
+      "logical_path": "docs/plans/publication-remediation-tasks.md",
+      "proof": {
+        "sha256": "4c85eab59876746cdf5e0693addc72ee445a636758d65076f03c7164b49016a4",
+        "size": 27368
+      },
+      "proof_path": "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/inventory.json"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/plans/publication-remediation.md": {
+      "copy": {
+        "sha256": "962848023ecab21efb3a6b2018e8bfd6981e300eaa31f14d6dde77e6ec2e11df",
+        "size": 29187
+      },
+      "logical_path": "docs/plans/publication-remediation.md",
+      "proof": {
+        "sha256": "4c85eab59876746cdf5e0693addc72ee445a636758d65076f03c7164b49016a4",
+        "size": 27368
+      },
+      "proof_path": "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/inventory.json"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/plans/review-binding-durability.md": {
+      "copy": {
+        "sha256": "bf2eacaea786fd7fc958ac96fcb08c35e593f60fd874950e3cee8a016ce17fd7",
+        "size": 26949
+      },
+      "logical_path": "docs/plans/review-binding-durability.md",
+      "proof": {
+        "sha256": "4c85eab59876746cdf5e0693addc72ee445a636758d65076f03c7164b49016a4",
+        "size": 27368
+      },
+      "proof_path": "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/inventory.json"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/reviews/publication-PUB-002/aud03-pub002-2026-10-16-r01.md": {
+      "copy": {
+        "sha256": "2c505f7a189fa387dd1e3ebdd7cbc9c1bf6659ca12f9ca74bc071c3f2f282039",
+        "size": 11721
+      },
+      "logical_path": "docs/reviews/publication-PUB-002/aud03-pub002-2026-10-16-r01.md",
+      "proof": {
+        "sha256": "4c85eab59876746cdf5e0693addc72ee445a636758d65076f03c7164b49016a4",
+        "size": 27368
+      },
+      "proof_path": "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/inventory.json"
+    },
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preserved/current.md": {
+      "copy": {
+        "sha256": "ff508de475cf68b952efbeb5cc476ce28c91764f7c8229834708ab299f791d42",
+        "size": 124239
+      },
+      "logical_path": "docs/current.md",
+      "proof": {
+        "sha256": "89aca39e8ecf5644495457296d4bee0c8cd8d7fc86a0dc8254158dd7a5462886",
+        "size": 480467
+      },
+      "proof_path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/baseline.json"
+    },
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preserved/plan.md": {
+      "copy": {
+        "sha256": "6c4a8f1ef0b9f23c3a5e73816c4db0d73ae704dc38605d11293046a5e001bc2e",
+        "size": 28083
+      },
+      "logical_path": "docs/plans/commit-a-accepted-foundation.md",
+      "proof": {
+        "sha256": "89aca39e8ecf5644495457296d4bee0c8cd8d7fc86a0dc8254158dd7a5462886",
+        "size": 480467
+      },
+      "proof_path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/baseline.json"
+    },
+    "docs/verification-evidence/COMMIT-A/amendment-a3-stat-cache-20261026/preserved/current.md": {
+      "copy": {
+        "sha256": "eaf2512c78b3af9cbd55bdf7fd4f17d62fe7482fb9e2cd07549475e4b8bc0b7f",
+        "size": 125755
+      },
+      "logical_path": "docs/current.md",
+      "proof": {
+        "sha256": "cee83b899723de6f3479425e2343a24f32dc873df311dcfc4463db8b29e503f7",
+        "size": 298895
+      },
+      "proof_path": "docs/verification-evidence/COMMIT-A/amendment-a3-stat-cache-20261026/baseline.json"
+    },
+    "docs/verification-evidence/COMMIT-A/amendment-a3-stat-cache-20261026/preserved/plan.md": {
+      "copy": {
+        "sha256": "3225aa97156795cf79da8570a3aa9d9405a7975eaaf2fd4ad08f56ec1ecfb169",
+        "size": 30991
+      },
+      "logical_path": "docs/plans/commit-a-accepted-foundation.md",
+      "proof": {
+        "sha256": "cee83b899723de6f3479425e2343a24f32dc873df311dcfc4463db8b29e503f7",
+        "size": 298895
+      },
+      "proof_path": "docs/verification-evidence/COMMIT-A/amendment-a3-stat-cache-20261026/baseline.json"
+    }
+  }
+}

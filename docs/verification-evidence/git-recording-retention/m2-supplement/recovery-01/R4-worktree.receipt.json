@@ -1,0 +1,57 @@
+{
+  "command": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_git_whitespace.py",
+    "--worktree",
+    "--json"
+  ],
+  "completed_at": "2026-11-05T17:21:31.412008+00:00",
+  "elapsed_seconds": 314.10899999999674,
+  "native_exit": 0,
+  "policy_exit": 0,
+  "report_keys": [
+    "candidate_mode",
+    "errors",
+    "execution_environment",
+    "exit_code",
+    "findings",
+    "fingerprints",
+    "integrity",
+    "policy",
+    "raw",
+    "schema_version",
+    "status"
+  ],
+  "scope": "canonical recovery check; neither exact candidate E gates nor full runner",
+  "started_at": "2026-11-05T17:16:17.305350+00:00",
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "gzip": {
+        "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+        "size": 20
+      },
+      "raw": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "stdout": {
+      "gzip": {
+        "sha256": "11b21614067e42c14ad6c3476eb09286fba2ad431981e70dd9f45d4affbdb25c",
+        "size": 115428
+      },
+      "raw": {
+        "sha256": "33890bb5e85f639572563fa17d07b4675e05e8df44fda4910f2481e0017b7143",
+        "size": 602893
+      }
+    }
+  },
+  "tool": {
+    "scripts/check_git_whitespace.py": {
+      "sha256": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+      "size": 40735
+    }
+  }
+}

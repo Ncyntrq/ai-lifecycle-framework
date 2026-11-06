@@ -1,0 +1,47 @@
+{
+  "admission_sha256": "6974c0d13ce84927f8b8404a34fd237de12d1140823f46b86ce1cc7d36d41541",
+  "original": {
+    "sha256": "c0b01073c35cc09a9be5b0714ea64ef11d4ea32f807aa4026fb30af3ffb70433",
+    "size": 200445
+  },
+  "packages": [
+    {
+      "expanded_size": 41108994,
+      "member_count": 578,
+      "path": "docs/verification-evidence/git-recording-retention/retained/bundle-01.tar.gz",
+      "prefix": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/",
+      "sha256": "8d00603b7ef912d543ddce1a4eabc288186f5f56f09e82c73a0398d0be51d0c4",
+      "size": 6837072
+    },
+    {
+      "expanded_size": 1832223,
+      "member_count": 10,
+      "path": "docs/verification-evidence/git-recording-retention/retained/bundle-02.tar.gz",
+      "prefix": "docs/verification-evidence/PUB-V01/pre-gate-5-remediation/",
+      "sha256": "4df3f7235a3cbaa251d37ea15402fcfc58dcc3a2deafb0371b14578ff6ad5ebf",
+      "size": 188401
+    },
+    {
+      "expanded_size": 725136,
+      "member_count": 10,
+      "path": "docs/verification-evidence/git-recording-retention/retained/bundle-03.tar.gz",
+      "prefix": "docs/verification-evidence/PUB-V01/rt1-remediation/",
+      "sha256": "5e3f9ad6d95785b47477ba7d4e906e0323974f46aa92367dc89144471b09b657",
+      "size": 204027
+    }
+  ],
+  "path": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T161538Z-59e83219583d/public-reference-cached.stdout.bin",
+  "prepared_path": "docs/verification-evidence/git-recording-retention/prepared/docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T161538Z-59e83219583d/public-reference-cached.stdout.bin",
+  "prior_validation": "admission PASS; all 629 originals/package pins validated; original rechecked immediately",
+  "provenance": {
+    "path": "docs/verification-evidence/git-recording-retention/provenance.json",
+    "sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+    "size": 603122
+  },
+  "sequence": 4,
+  "successor": {
+    "sha256": "5990247b0969b4824c31de3bc59e6423e268d01399243a1528b20a71960090be",
+    "size": 1421
+  },
+  "temporary": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T161538Z-59e83219583d/public-reference-cached.stdout.bin.m2-prepared"
+}

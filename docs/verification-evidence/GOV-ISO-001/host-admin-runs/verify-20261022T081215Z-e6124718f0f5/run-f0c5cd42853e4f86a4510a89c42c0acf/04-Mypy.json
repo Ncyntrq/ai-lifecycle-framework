@@ -1,0 +1,15 @@
+{
+  "exact_selection": "For a partial exact subject, additionally provide --exact-manifest <exact-manifest.json> --exact-manifest-sha256 <independently retained SHA-256>. All original package members are still validated and extracted.",
+  "kind": "historical-evidence-reference",
+  "meaning": "Reference only; not native output, an applicable patch, an original checksum inventory or a new test result. Historical claims use extracted originals.",
+  "member": "verify-20261022T081215Z-e6124718f0f5/run-f0c5cd42853e4f86a4510a89c42c0acf/04-Mypy.json",
+  "original_logical_path": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261022T081215Z-e6124718f0f5/run-f0c5cd42853e4f86a4510a89c42c0acf/04-Mypy.json",
+  "original_sha256": "d38bb9be6f5b75aca71b793d4a4c145c171c8960fc1dd5699e41f394f5f638f0",
+  "original_size": 435,
+  "package_path": "docs/verification-evidence/git-recording-retention/retained/bundle-01.tar.gz",
+  "package_sha256": "8d00603b7ef912d543ddce1a4eabc288186f5f56f09e82c73a0398d0be51d0c4",
+  "provenance_path": "docs/verification-evidence/git-recording-retention/provenance.json",
+  "provenance_sha256": "e580840993cd6ef4f2e9204d2136bf59ee17a2d80fa9d41eeb76ddb89bb4f32d",
+  "retrieve": "python -B scripts/check_git_recording_retention.py --manifest docs/verification-evidence/git-recording-retention/provenance.json --extract <fresh-root>",
+  "schema": "git-recording-reference-v1"
+}

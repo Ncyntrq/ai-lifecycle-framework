@@ -1,0 +1,19 @@
+{
+  "task_id": "GOV-EP-002",
+  "head_before_and_after": "d6733f42456e218a2ef92ae0b1a8d8aa12e0d395",
+  "raw_index_sha256_before_and_after": "304e40328549ddb7c22d970ce38e3c6f4e4ebafa649d105c60d1b5caedfdbc6a",
+  "cached_binary_diff_stdout_sha256_before_and_after": "e1aa068cca6927998373a0e986843a7cec92700f427e1b5f2c0295977a09f4c3",
+  "pyproject_sha256_before_and_after": "449761dbd867ed4a51f01885b61ea46c9d7c35fdfca9e60f787c3c1847e60cfa",
+  "frozen_candidate_manifest": {
+    "path": ".tmp/goviso-host-admin/20261022T030546Z-ea7258527a19/exact-candidate/manifest.json",
+    "sha256_before_and_after": "fe41540d7a13278bf21086eb9956d609512a99b895dfd7320a60b394fe34ae20",
+    "tree": "75497628f6ceb3a071495ed433a720f5b21d95fd"
+  },
+  "target": {
+    "path": "tests/unit/test_evidence_package.py",
+    "sha256_before": "530ca8127741b86331a9f8885f3719928cb3106776534524c27c5a1a0b8186b1",
+    "sha256_after": "643382b34e36dc8f58ad4e9ff4a6b5bee98779a9b26fde15e25ba52e1b32f90a"
+  },
+  "index_or_staging_modified": false,
+  "candidate_rematerialized": false
+}

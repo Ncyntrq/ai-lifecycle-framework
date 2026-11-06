@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "b89aa9edb9bc3b604b6c7d6be9faf5b9d27c2b1b6705b51e2f7da8b9f1f0aa78",
+    "size": 1453
+  },
+  "intent_sha256": "eb55e003af15d1ea69fcea0236c6db98002b7cf1e67d3b9f4245d07568285b41",
+  "path": "docs/verification-evidence/GOV-ISO-001/host-admin-runs/verify-20261021T145105Z-c9d47556bef8/run-5ad489dd1d57498f96fb90c7534b8a2b/12-Index-whitespace-policy.json",
+  "sequence": 1
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "execution-receipt-view",
+  "original_raw_path": "tests.original.gz",
+  "original_raw_sha256": "794a99201deac9ebb3c7a4ee84c53d630b299e53450c7337fdaf3982c3885f30",
+  "record": {
+    "command": [
+      "uv",
+      "run",
+      "--no-sync",
+      "python",
+      "-m",
+      "pytest",
+      "tests/unit/test_git_recording_retention.py",
+      "tests/unit/test_evidence_package.py",
+      "tests/unit/test_ep002_evidence_package.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit": 0
+  },
+  "meaning": "LF view of newly generated receipt; original raw bytes retained losslessly"
+}

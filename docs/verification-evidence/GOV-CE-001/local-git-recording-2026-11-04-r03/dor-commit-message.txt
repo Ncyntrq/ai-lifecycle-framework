@@ -1,0 +1,8 @@
+docs(publication): record PUB-V01 DoR preparation (review pending)
+
+Record only the existing DoR specification under the explicit human exception
+for local Git recording of preparation/pending contents. Independent review and
+human acceptance remain pending; this commit grants neither.
+
+No application execution, Gate 5, DB, canonical S1, push or publication.
+SECURITY HOLD ACTIVE. Other staged/working contents are excluded.

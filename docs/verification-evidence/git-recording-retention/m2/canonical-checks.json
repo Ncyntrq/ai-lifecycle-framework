@@ -1,0 +1,191 @@
+{
+  "canonical_governance": {
+    "bindings": 50,
+    "exit": 0,
+    "warnings": 5
+  },
+  "checks": {
+    "ep001": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-ep001",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/check_evidence_package.py",
+        "--manifest",
+        "docs/verification-evidence/GOV-EP-001/provenance.json"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "74d94acd67ac51a003f2dfc6f366c43939b27f5f2a9021c2d996764d4987674b"
+    },
+    "ep003": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-ep003",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/check_ep002_evidence_package.py",
+        "--manifest",
+        "docs/verification-evidence/GOV-EP-003/provenance.json"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2652716ddae3f401f41f2fb64895d2811048a1fcd6640a31ab112b678e9532da"
+    },
+    "governance": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-governance",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/check_agent_state.py",
+        "--json"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a4674e74bf7d3fb95d1f60be9928969fdd51639bd19414166516f8cf5d652489"
+    },
+    "helper-format": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-helper-format",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/check_git_recording_retention.py",
+        "tests/unit/test_git_recording_retention.py"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+    },
+    "helper-lint": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-helper-lint",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/check_git_recording_retention.py",
+        "tests/unit/test_git_recording_retention.py"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "helper-typing": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-helper-typing",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "mypy",
+        "--config-file",
+        "docs/verification-evidence/git-recording-retention/m1/scoped-mypy.ini",
+        "--no-incremental",
+        "--cache-dir",
+        "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\mypy-cache",
+        "scripts/check_git_recording_retention.py",
+        "tests/unit/test_git_recording_retention.py"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0c37c4158c91ef55c724ba017bf6465f26018199badb08e3ff13f98acdf056c2"
+    },
+    "recipe-format": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-recipe-format",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "docs/verification-evidence/git-recording-retention/m2/migrate.py"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+    },
+    "recipe-lint": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-recipe-lint",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "docs/verification-evidence/git-recording-retention/m2/migrate.py"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "regressions": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-regressions",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "E:\\source\\repos\\ai-lifecycle-framework\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_git_recording_retention.py",
+        "tests/unit/test_evidence_package.py",
+        "tests/unit/test_ep002_evidence_package.py",
+        "tests/unit/test_wp_pub_evidence_package.py",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\pytest-temp"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 1,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "dc5af2c59ca98addc19b914846517188149d539fdc760c4bfc97ea0a46282906"
+    },
+    "restore": {
+      "bytecode_prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\checks\\python-cache-restore",
+      "bytecode_writes_disabled": true,
+      "command": [
+        "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "scripts/check_git_recording_retention.py",
+        "--gov-ce-supplement",
+        "--extract",
+        "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\11\\05\\01a1ab19-a8b7-7ad3-b569-8f062a67ac38\\git-recording-retention-m2\\restored-originals"
+      ],
+      "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2097583b2aea147ab28dd42bc015b91092435ac5eacfc6fc2567534e9d00e7fc"
+    }
+  },
+  "raw_archive": {
+    "path": "canonical-checks.tar.gz",
+    "sha256": "bf4adbabb63927825d10217cd676573f94f7235a754552e6e104fb06b05b9ea8",
+    "size": 10525
+  },
+  "recipe_corrections": "Two bounded style/import corrections after execution; only new recipe under construction changed. Initial lint 36 findings -> 1 long path -> PASS; accepted helper/test unchanged. A capture-wrapper import without operation argument failed before running checks; corrected invocation supplied capture argument. No migration retry or accepted evidence rewrite.",
+  "regressions": "Initial sandbox exit 1: 217 passed, 3 native link creation denied, 2 symlink privilege skips. Three same link tests narrowly escalated in a fresh root: 3 passed/exit 0. No test modifications. See native-link-regressions.json.",
+  "standard_full_runner": "SKIPPED/outside M2 authority (DB/S1/Gate5 not granted)",
+  "status": "PASS"
+}

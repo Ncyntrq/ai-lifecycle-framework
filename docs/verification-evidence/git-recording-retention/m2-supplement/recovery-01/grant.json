@@ -1,0 +1,48 @@
+{
+  "source_thread": "01a1aca0-6dc4-7a01-8942-ad32fb77803e",
+  "source_turn": "01a1aca0-8ff0-7282-963c-226fec3e15ec",
+  "actual_grant_start_utc": "2026-11-05T16:52:46+00:00",
+  "expiry_utc": "2026-11-08T16:52:46+00:00",
+  "cap_bytes": 10737418240,
+  "root": "E:\\m2s-20261105",
+  "review_source_thread": "6aded210-510c-83ec-9270-4fd01d436d53",
+  "review_source_turn": "938c9439-9259-47e5-8a1e-630ae9ad60ad",
+  "review_source": {
+    "sha256": "cc707f815c9d1b8ef35031fc2f990b707b908c8c9d1808047c7e758c51ecd8f3",
+    "size": 19249
+  },
+  "review_verdict": "PASS WITH NON-BLOCKING NOTES",
+  "reviewer": "Antigravity independent session, as delivered in attached report",
+  "reviewed_plan": {
+    "docs/plans/m2-supplement-s0-exception-resource-admission.md": {
+      "sha256": "659ef07b29a3a38d7c4bbb05dbf33d5eef3b35bb217190086836ef70671b3d4b",
+      "size": 14770
+    }
+  },
+  "reviewed_resource_decision": {
+    "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/RESOURCE-DECISION.md": {
+      "sha256": "1ffdca6ad3672997c1c2639543e0f9ed6f2aa311dd955c1ec66bf0a9c8689fd4",
+      "size": 9291
+    }
+  },
+  "recording": "B: Human Adoption, recovery, global PASS/0, then authorized recording; no self-review of recovery",
+  "recovery_effect_allowance": 1,
+  "recovery_effects_before": 0,
+  "M2-SUPPLEMENT-NEW": {
+    "started": 0,
+    "spent": 0,
+    "maximum": 2
+  },
+  "continuation": "R0-R5 then eligible S1-S3; stop CP-M READY_FOR_REVIEW or mandatory gate",
+  "exclusions": [
+    "staging",
+    "commit",
+    "M3",
+    "Gate 5",
+    "DB",
+    "remote",
+    "publication"
+  ],
+  "security_hold": "ACTIVE",
+  "human_instruction": "T\u00f4i ph\u00ea duy\u1ec7t Human Adoption theo Independent Review PASS cho M2-SUPPLEMENT S0.\n\nC\u1ea5p one-time binding exception v\u00e0 external resource grant `E:\\m2s-20261105` (10 GiB/72h) \u0111\u00fang Canonical Decision. Ch\u1ecdn recording ph\u01b0\u01a1ng \u00e1n B.\n\nT\u1ef1 \u0111\u1ecdc repository, ti\u1ebfp t\u1ee5c R0\u2013R5 \u2192 S1\u2013S3 khi \u0111\u1ee7 \u0111i\u1ec1u ki\u1ec7n. D\u1eebng t\u1ea1i CP-M ho\u1eb7c mandatory gate.\n\nKh\u00f4ng v\u01b0\u1ee3t quy\u1ec1n, kh\u00f4ng staging/commit, M3, Gate 5 hay publication. SECURITY HOLD ACTIVE."
+}

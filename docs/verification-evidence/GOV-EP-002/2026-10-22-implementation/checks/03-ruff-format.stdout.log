@@ -1,0 +1,12 @@
+unformatted: File would be reformatted
+   --> tests\unit\test_evidence_package.py:180:56
+    |
+179 | @pytest.mark.parametrize("mutation", ["hash", "size", "path", "duplicate", "logical", "pin"])
+    - def test_manifest_cannot_redefine_originals_or_storage(
+    -     bundle: Bundle, mutation: str
+    - ) -> None:
+180 + def test_manifest_cannot_redefine_originals_or_storage(bundle: Bundle, mutation: str) -> None:
+181 |     root, _, m = bundle
+    |
+
+1 file would be reformatted

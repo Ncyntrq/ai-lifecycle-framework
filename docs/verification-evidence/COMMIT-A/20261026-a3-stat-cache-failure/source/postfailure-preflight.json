@@ -1,0 +1,12 @@
+{
+  "bytecode_policy": {
+    "empty": true,
+    "prefix": "C:\\Users\\Nguyen\\.codex\\visualizations\\2026\\10\\26\\01a177ba-0aa1-7af0-a0e2-7ca03a6fb38a\\COMMIT-A-20261026\\bytecode",
+    "writes_disabled": true
+  },
+  "errors": [
+    "candidate HEAD/index/objects/environment changed"
+  ],
+  "exit_code": 2,
+  "status": "FAIL"
+}

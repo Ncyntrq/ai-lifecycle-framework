@@ -1,0 +1,81 @@
+[
+  {
+    "affected_subjects": [
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json"
+    ],
+    "archive": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json",
+    "preexisting_payload_differences": [],
+    "sha256": "ccc71cfec0255bc1c80746ac844efa056d8b4e210a89f56edcaf0b789874557e",
+    "size": 2126325,
+    "subjects": 31
+  },
+  {
+    "affected_subjects": [
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json"
+    ],
+    "archive": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.json",
+    "preexisting_payload_differences": [
+      {
+        "archived": {
+          "sha256": "9fbf82db20411b23ef2ad8637c9dce376d68c39eb371cbc24feb960eb09a061a",
+          "size": 4664
+        },
+        "current": {
+          "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+          "size": 4665
+        },
+        "minus_one_final_LF_matches_archive": true,
+        "path": "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md"
+      }
+    ],
+    "sha256": "c5c57b87cbc671742885390c66dcea82a0443bfa499d50a7fd28f9f4412847a4",
+    "size": 444579,
+    "subjects": 10
+  },
+  {
+    "affected_subjects": [
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json"
+    ],
+    "archive": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.json",
+    "preexisting_payload_differences": [],
+    "sha256": "cf3a80e4eda1b577ae693eed13ffa0e1a7ba40052cc4fe1262d9ec0d46f1c415",
+    "size": 1349051,
+    "subjects": 17
+  },
+  {
+    "affected_subjects": [
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json"
+    ],
+    "archive": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.json",
+    "preexisting_payload_differences": [],
+    "sha256": "c68ea24b03f9252bd1fa1662aea719fbe6da4464c981900a139d5b1e265499ec",
+    "size": 1412993,
+    "subjects": 13
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "head": "245c9ed702f9680789c4d9d1a6e13c4a630080d7",
+  "branch": "main",
+  "raw_index_sha256": "e51a8c16a6f2383fd091a355a1aa70d91d06365b7e38b9ab8c7caa0d732d5084",
+  "pre_existing_files": 1869,
+  "whole_files_exact": 1867,
+  "additive_only": [
+    "docs/plans/continuous-execution-governance.md",
+    "docs/current.md"
+  ],
+  "outside_work_exact": true,
+  "earlier_evidence_exact": true,
+  "staged_diff_exact": true,
+  "unexpected_new_paths": [],
+  "handoff_whitespace_exit": 0,
+  "issues": [],
+  "staging_commit": "NOT EXECUTED",
+  "startup_governance_checker": {
+    "command": "python scripts/check_agent_state.py",
+    "native_exit": 0,
+    "result": "PASS",
+    "review_snapshots": 42,
+    "existing_warnings": 5,
+    "scope": "Started before handoff edits; not a post-handoff rerun."
+  },
+  "new_handoff_link_QA": {
+    "result": "PASS",
+    "links": 3
+  },
+  "final_preservation_recheck": "PASS",
+  "final_issues": []
+}

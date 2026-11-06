@@ -1,0 +1,32 @@
+{
+  "bytecode_empty": true,
+  "bytecode_prefix": "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\gov-ep-validation\\bytecode-92034dcdc2db4b2c94cbc821359b68df",
+  "command": [
+    "uv",
+    "run",
+    "--no-sync",
+    "ruff",
+    "format",
+    "--check",
+    "scripts/check_evidence_package.py",
+    "tests/unit/test_evidence_package.py"
+  ],
+  "completed_at": "2026-10-21T23:53:43.176634+00:00",
+  "cwd": "E:\\source\\repos\\ai-lifecycle-framework",
+  "native_exit_code": 0,
+  "raw_streams": {
+    "stderr": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size": 0,
+      "path": "docs/verification-evidence/GOV-EP-001/checks/ruff-format.stderr.gz",
+      "stored_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    "stdout": {
+      "original_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+      "original_size": 26,
+      "path": "docs/verification-evidence/GOV-EP-001/checks/ruff-format.stdout.gz",
+      "stored_sha256": "68988018b49a46869fd6dcecbcd93716cd68acbbb6675edd15eea6133b72f68a"
+    }
+  },
+  "started_at": "2026-10-21T23:53:43.041572+00:00"
+}

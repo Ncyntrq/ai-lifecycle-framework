@@ -1,0 +1,18 @@
+{
+  "excluded": [
+    "full runner",
+    "canonical S1",
+    "DB",
+    "Git recording",
+    "publication"
+  ],
+  "human_acceptance": "PENDING",
+  "independent_review": "PENDING",
+  "manifest_sha256": "5e08af8e1276ef3cfbea5f2f2169523cdaaf3e398656f410840fa1423aaeab2b",
+  "mypy_actual_interpreter": "E:\\pvg5r01-20261030\\r2\\rt1\\f\\repo\\.venv\\Scripts\\python.exe",
+  "preservation": "PASS",
+  "runtime_receipt_sha256": "2215b051b73b03f8b3c8adb41129c971c5d2e4ed7bc757ce81d3ae02fdc16a81",
+  "scope": "Offline runtime remediation and bounded pre-Gate 5 verification only",
+  "security_hold": "ACTIVE",
+  "status": "READY_FOR_REVIEW"
+}

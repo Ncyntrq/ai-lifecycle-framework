@@ -1,0 +1,9 @@
+{
+  "installed": {
+    "sha256": "22d8a809f420bb67178eba7e3cece432ec36e55090c68f5ad2a00f43df7bfa25",
+    "size": 1322
+  },
+  "intent_sha256": "a95ffac9bd926bbb478fd2c542eec293ef30c12aeacc2175c7d2abf045a27ba0",
+  "path": "docs/verification-evidence/GOV-CE-001/baseline.json",
+  "sequence": 11
+}

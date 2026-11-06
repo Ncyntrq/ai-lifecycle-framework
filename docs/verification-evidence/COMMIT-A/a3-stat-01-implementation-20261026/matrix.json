@@ -1,0 +1,288 @@
+{
+  "adapter_cases": {
+    "tests.unit.test_commit_a_admission::test_actual_junction_input_rejected": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_chain_and_manifest_tampering": {
+      "report": "bound-chain.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_failed_preguard_never_dispatches": {
+      "report": "bound-dispatch.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_hidden_drift_and_post_m1_rejected": {
+      "report": "bound-hidden.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_incomplete_prior_success_record_blocks_dispatch": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_native_failure_preserved_and_stops_next_command[1]": {
+      "report": "bound-native1.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_native_failure_preserved_and_stops_next_command[2]": {
+      "report": "bound-native2.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_native_failure_preserved_and_stops_next_command[7]": {
+      "report": "bound-native7.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_no_cli_synthetic_policy_override": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_paths_and_bootstrap_fail_before_any_write": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_postguard_drift_blocks_next_dispatch": {
+      "report": "bound-dispatch.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_real_windows_refresh_frozen_gates_m1_and_preservation": {
+      "report": "bound-windows.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_same_tree_assume_unchanged_counterexample": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_scope_output_ownership_fail_closed[canonical]": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_scope_output_ownership_fail_closed[config]": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_scope_output_ownership_fail_closed[existing-output]": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_scope_output_ownership_fail_closed[linked-git]": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_scope_output_ownership_fail_closed[repeat]": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_scope_output_ownership_fail_closed[wrong-H0]": {
+      "report": "bound-scope.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[appended]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[assume]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[case]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[checksum]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[count]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[duplicate]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[extended]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[extension]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[gitlink]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[ita]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[length]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[mode]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[oid]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[order]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[padding]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[path]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[signature]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[skip]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[sparse]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[split]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[stage]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[symlink]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[tree-count]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[tree-length]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[tree-name]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[tree-oid]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[tree-removed]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[truncated]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[unsafe]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[v3]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_semantic_and_malformed_rejected[v4]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_stat_pair_and_noop_with_complete_offsets[False]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    },
+    "tests.unit.test_commit_a_admission::test_stat_pair_and_noop_with_complete_offsets[True]": {
+      "report": "bound-pure.junit.xml",
+      "status": "PASS"
+    }
+  },
+  "adapter_skip": 0,
+  "adapter_unique_pass": 52,
+  "fixture_revisions": "The final complete 52-case matrix is bound to one adapter/test SHA-256 pair. Preliminary fixture failures and exact executed test revisions are retained without replacing their verdicts. Final additions validate complete prior-command proofs and wrong-chain rejection.",
+  "junction_targeted": {
+    "pass": 3,
+    "previous_regression_skips_closed": 2,
+    "skipped": 0
+  },
+  "regression_initial": {
+    "pass": 921,
+    "skipped": 5
+  },
+  "regression_remaining_skips": {
+    "tests.unit.test_agent_state::test_symlink_escape": {
+      "reason": "platform does not permit test symlink creation",
+      "status": "SKIPPED"
+    },
+    "tests.unit.test_git_whitespace::test_worktree_symlink_and_directory_rejected": {
+      "reason": "actual symlink creation unavailable on this platform",
+      "status": "SKIPPED"
+    },
+    "tests.unit.test_review_snapshot::test_actual_archive_symlink_rejected": {
+      "reason": "platform cannot create archive symlink",
+      "status": "SKIPPED"
+    }
+  },
+  "rows": [
+    {
+      "coverage": "v2 stat-only/no-op; 194 entries; 1746 exact field offsets",
+      "id": 1,
+      "status": "PASS"
+    },
+    {
+      "coverage": "semantic/header/flags/path/padding and real same-tree assume-unchanged",
+      "id": 2,
+      "status": "PASS"
+    },
+    {
+      "coverage": "unsupported formats/extensions/modes, lengths/checksum/TREE",
+      "id": 3,
+      "status": "PASS"
+    },
+    {
+      "coverage": "10 hidden-drift counterexamples, real junction, case aliases",
+      "id": 4,
+      "status": "PASS"
+    },
+    {
+      "coverage": "14 chain/manifest/tool/directory identity counterexamples",
+      "id": 5,
+      "status": "PASS"
+    },
+    {
+      "coverage": "native 1/2/7; pre/post guards; next dispatch blocked; stat/semantic drift",
+      "id": 6,
+      "status": "PASS"
+    },
+    {
+      "coverage": "canonical/existing/repeated/linked/config roots, preservation, traversal",
+      "id": 7,
+      "status": "PASS"
+    },
+    {
+      "coverage": "real Windows read-tree/194 files, refresh0/M1; worktree raw0/policy0, cached raw2/policy0/58 eligible",
+      "id": 8,
+      "status": "PASS"
+    }
+  ],
+  "standard_runner": {
+    "native_exit": 2,
+    "non_database_rows": "PASS",
+    "overall": "FAIL",
+    "powershell": "5.1.26100.9711",
+    "reason": "No DB target authorization; DB reads, full pytest and metadata SKIPPED; no connection attempted"
+  },
+  "synthetic_not_commit_a": true
+}

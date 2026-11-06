@@ -1,0 +1,15 @@
+{
+  "exact_selection": "For a partial exact subject, additionally provide --exact-manifest <exact-manifest.json> --exact-manifest-sha256 <independently retained SHA-256>. All original package members are still validated and extracted.",
+  "kind": "historical-evidence-reference",
+  "meaning": "Reference only; not native output, an applicable patch, an original checksum inventory or a new test result. Historical claims use extracted originals.",
+  "member": "source/final-preservation.json",
+  "original_logical_path": "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+  "original_sha256": "42cb03bd5ede7be653e46f5ee41689cc63c6b7efa027f404f5a51c3a46eb745a",
+  "original_size": 495,
+  "package_path": "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+  "package_sha256": "e6d398485c7466480328b4c95cbfc038fd7ac3de593b194a8835e2e7ba22d1de",
+  "provenance_path": "docs/verification-evidence/git-recording-retention/m2-supplement/provenance.json",
+  "provenance_sha256": "abf77423fcc7d3f1507205c55837982eab1591fb14f5bb9946cb11ab4345e8b6",
+  "retrieve": "python -B scripts/check_git_recording_retention.py --manifest docs/verification-evidence/git-recording-retention/provenance.json --gov-ce-supplement --m2-supplement --extract <fresh-root>",
+  "schema": "git-recording-reference-v1"
+}

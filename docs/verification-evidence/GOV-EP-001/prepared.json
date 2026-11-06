@@ -1,0 +1,35 @@
+{
+  "manifest_sha256": "502e8431bfe6f2c380fe16eca60ab87a697fa8533989cf9265bbb09cd888a2a5",
+  "package_sha256": "9a17667a16868f2dae8b3d8d5a1e0f140f15e6b665f702859c61a1c1c7f4bd5d",
+  "status": "PASS",
+  "successors": {
+    "README.md": {
+      "after_sha256": "af3e7b1fc64b89d7d560169494e96203fc30d5120e9ea0f9f806ed3438d05792",
+      "before_sha256": "d89537ec408eb2bcc172870e32d4ca93016fb8213bac1c1817957ae5403f580e"
+    },
+    "SHA256SUMS.txt": {
+      "after_sha256": "5c12846d01ce6cd8c6091751f2e9685bedba593646384594c6a7ef93654db3b3",
+      "before_sha256": "51f15027cfc09a0334add0f49c8c0b8149bcd46cf0db41c682c6baa455d61f30"
+    },
+    "byte-audit.json": {
+      "after_sha256": "300baa9731c3ca6f3f15577686a5d3ff4d476bc49e8f856ca99071b35211bd01",
+      "before_sha256": "64c8fe8f7eca551d172a844285e871dd704eb271e2c83cf3d1316bc3d64e40f8"
+    },
+    "cached-diagnostic-summary.json": {
+      "after_sha256": "95fa4bfb96b11d1f769b7d52c1c3d66b3be480405174d154eeb08e591fa324bc",
+      "before_sha256": "2a9d16fbb19be9fe93bbe24a5082942ad475259c1a2d01b667c89827a2f8b613"
+    },
+    "fixture-diagnostic.json": {
+      "after_sha256": "5514f9adfefb4287fe17b3ec2cac4ccce3b48347625e806b45114693a7217481",
+      "before_sha256": "380016e07df60492282c1543a6e0ff071094698c5feaf32279d90abed8ac09f2"
+    },
+    "git-diagnostic-comparison.json": {
+      "after_sha256": "cb3a1c7473e2f5ddc882e10c738c34986b58932919e3d6e91e29e35fec81e87a",
+      "before_sha256": "770c5e5e889286dd0ed65b01b29fa3c6205a3f3121caf213470e0a46120a66fb"
+    },
+    "qa-results.json": {
+      "after_sha256": "165fbd838fe743e549ceb25511e54ec9ad7116e805c338774104ed0fa19c93dc",
+      "before_sha256": "5e45409376b802616edb2a31e8b8a57d71c89f6470ed3fb1159f589cbf87d48e"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task": "WP-GOV-01 / COMMIT-A",
+  "status": "BLOCKED",
+  "date": "2026-10-26 Asia/Bangkok",
+  "canonical_parent": "d6733f42456e218a2ef92ae0b1a8d8aa12e0d395",
+  "selected_tree": "174191f1021616395c3ae12b545c8c4c870d39d1",
+  "selected_paths": 65,
+  "complete_tree_files": 194,
+  "manifest_sha256": "cba2d3b4b26cefb5f93634e61e29d6e05ccac7130124f62805b17ba7c3f257a0",
+  "A1": "PASS",
+  "A2": "PASS",
+  "A3": "FAIL: frozen worktree gate refreshes candidate raw index stat cache",
+  "A4": "NOT RUN",
+  "A5": "NOT RUN",
+  "A6": "NOT RUN: no commit",
+  "A7": "NOT RUN",
+  "checks": {
+    "external_byte_preflight": 0,
+    "candidate_governance": 0,
+    "candidate_worktree_policy": 2,
+    "candidate_worktree_raw_git": 0,
+    "candidate_cached_policy": "NOT RUN after blocking worktree result",
+    "postfailure_preflight": 2
+  },
+  "candidate_index_before": "8faa89ec2e64a4d020139aefa03912682dc14d03b652ee2875bacf0af2bae02d",
+  "candidate_index_after": "b049989e5d245a09a77427b5e4e8f69fa6821202c77893ed3ffb951887bea94c",
+  "candidate_logical_index_unchanged": "eb77640f91e9ab46a29d9b1999a6729939e1b5cbe675adec6d16192025ccf6d0",
+  "canonical_preservation_before_handoff": "PASS: all 1677 files, HEAD, raw/logical index and staged patch unchanged",
+  "security_hold": "ACTIVE",
+  "retry": "NOT PERFORMED; task forbids automatic fix/retry",
+  "final_canonical_governance": {
+    "exit_code": 0,
+    "warnings": 5,
+    "evidence": "logs/final-governance.tool-output.txt"
+  },
+  "final_preservation": "PASS: all original bytes recovered; only additive plan/current handoffs; unchanged HEAD/raw index/logical index/staged patch; 194 selected candidate source files unchanged"
+}
