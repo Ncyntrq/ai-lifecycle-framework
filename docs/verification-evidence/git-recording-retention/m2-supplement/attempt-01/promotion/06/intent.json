@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "720fb716400d8b587e3583e2115ce450ee058cc4331d2eb98e3ced8059e5fcf0",
+    "size": 73291
+  },
+  "prepared": {
+    "sha256": "df28241e7e4e12a3b07f4f02f7d475477652fc754dde45f88a867991833aa6a5",
+    "size": 1444
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\COMMIT-A\\20261026-a3-stat-cache-failure\\source\\logs\\02-whitespace-worktree.stdout.bin"
+}

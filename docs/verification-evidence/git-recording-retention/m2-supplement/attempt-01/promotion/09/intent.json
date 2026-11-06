@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "a10ac9af6352b210b6c054a3e4c2a4e834bde79f28058eb444664e99cd2fc427",
+    "size": 4665
+  },
+  "prepared": {
+    "sha256": "804f850e385260b831f1e27ccc6ae45a7382a5857ed351b8cfee4462d2a93f1e",
+    "size": 2055
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\GOV-CE-001-RUNTIME-PILOT-G3-20261105\\README.md"
+}

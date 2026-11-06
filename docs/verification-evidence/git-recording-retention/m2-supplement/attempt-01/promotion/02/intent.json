@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "09ae4de0f90b3cd6068b359caff5a2e5de6d707bc04ca09917532379c4e43f7c",
+    "size": 46101
+  },
+  "prepared": {
+    "sha256": "7afd365df928537f8eee5c7164a0acd3c6b6bba400779fdf4dddb589ef55cc58",
+    "size": 1405
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\COMMIT-A\\20261026-a3-stat-cache-failure\\source\\candidate-index-stat-diagnosis.json"
+}

@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "428e431a2edcf78b96809c38be2cf7d798fc4d4318032aa060dfa667ed27e363",
+    "size": 14865
+  },
+  "prepared": {
+    "sha256": "2c7ab90afc52a5f82eeee4bcad6a67532f10586eb27ce483220a0e664bad36b0",
+    "size": 1344
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\GOV-CE-001-WP-INTEGRATION-20261105\\scenarios.json"
+}

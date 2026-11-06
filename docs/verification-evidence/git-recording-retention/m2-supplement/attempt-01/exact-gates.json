@@ -1,0 +1,17 @@
+{
+  "candidate": "E:\\m2s-20261105\\attempt-01\\exact\\repo",
+  "exits": {
+    "E1": 0,
+    "E2": 0,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "E6": 0,
+    "E7": 0
+  },
+  "external_checks": "E:\\m2s-20261105\\attempt-01\\checks",
+  "manifest": {
+    "sha256": "14c43186cf51ad18b8429df307cc69f5a70932166a112edd9be9bf0baa2b35e8",
+    "size": 902167
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "e9027d903997c1620d60028a9833853d9604de5187a65b1c637531112f82c768",
+    "size": 463345
+  },
+  "prepared": {
+    "sha256": "6a59ebc74b27cb30b5da203231d74cd969c8a02fcd529268175840a2100f0f2a",
+    "size": 1341
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\GOV-CE-001-WP-AMENDMENT-20261105\\baseline.json"
+}

@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "3873d8e016ad8ffd426fe1c522017030557eacb6214e6e1481816d4f8732fd23",
+    "size": 59719
+  },
+  "prepared": {
+    "sha256": "d87fa367f1f39bc72c53688f5fcdc867c6e6bca6bd7326a6b1417b779d8fc7af",
+    "size": 1336
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\GOV-CE-001-WP-INTEGRATION-20261105\\edits.json"
+}

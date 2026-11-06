@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "c6e4d028d286f22118088fef7704d2a11956a1d2a2be621a54171ca82f658f6c",
+    "size": 650
+  },
+  "prepared": {
+    "sha256": "f3d5d923b309d999d090ac498db6285f0ca97c38138b92f9cdfaac90c7b5f00b",
+    "size": 1368
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\GOV-CE-001-WP-INTEGRATION-20261105\\governance-handoff-run.json"
+}

@@ -1,0 +1,240 @@
+{
+  "CP-T": {
+    "sha256": "c3f45403d46c083a94045fc17bd43201aa9cdb30974c1b41d8b09e4149acbc88",
+    "size": 1312
+  },
+  "artifacts": {
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md": {
+      "sha256": "4a2a250fd8b0a90c61f124d6833c8877861916a1b4c1ea8e14a5dd114f1dfd77",
+      "size": 1665
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json": {
+      "sha256": "7afd365df928537f8eee5c7164a0acd3c6b6bba400779fdf4dddb589ef55cc58",
+      "size": 1405
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json": {
+      "sha256": "13539da073b3b38cb7b813f1dc9bbebd2dc804d0a01254694da2722ca6ff85f4",
+      "size": 1379
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin": {
+      "sha256": "985f81c29af20abba39c8d3e6511cd7e8c73097b0869a4b357a2a4d179303235",
+      "size": 1425
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json": {
+      "sha256": "a86ea1c6bad0a87ad559366edd96b257f2b71edabd2d56a110a14f9f74f57d24",
+      "size": 1413
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin": {
+      "sha256": "df28241e7e4e12a3b07f4f02f7d475477652fc754dde45f88a867991833aa6a5",
+      "size": 1444
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt": {
+      "sha256": "f129299ea7ecd05fdf10febe71b39a58bd0c2fb64f8a0e7389d098d31183c4e1",
+      "size": 1441
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json": {
+      "sha256": "556800da46b6158105220a0a530ce45c034ec96c5fa2d2571508a7fda7724729",
+      "size": 1396
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md": {
+      "sha256": "804f850e385260b831f1e27ccc6ae45a7382a5857ed351b8cfee4462d2a93f1e",
+      "size": 2055
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json": {
+      "sha256": "e99ce6f5df04d29f3c05ddc8087a1e18745821e79d5007ac9fc9ccbec3cd6a83",
+      "size": 1343
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md": {
+      "sha256": "78ff95ca590c429b434a9dd7380a978109a823ba73b6fa7f3ae3e5d3a73d8654",
+      "size": 1664
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json": {
+      "sha256": "54ddad42241d6f3ce8e3e2b23ce7ce03111c3dfd6217f33b32649baf456ff383",
+      "size": 1347
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json": {
+      "sha256": "290b1acc4f289db78da32e2e2098f7bc9befa4ae9472de67e676fd7c2868dff1",
+      "size": 1386
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt": {
+      "sha256": "2ded7b03dd7fe11a0f93596e6680b1c2c5fa697bd7e770e09f2231999895b687",
+      "size": 1419
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json": {
+      "sha256": "5721844203860607f6a528207596fa08e8207a7e6e853f4c6ea15b4c35590fe7",
+      "size": 1370
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json": {
+      "sha256": "ff4b2b89d26cafc156cfc07ce572d5b61f6cbdb94a73c2324354d71fe6aca033",
+      "size": 1348
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt": {
+      "sha256": "6dafeea4b66738d70125e75f6badcdab1b761c6ac274fee12cf60680e3f173c2",
+      "size": 1395
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json": {
+      "sha256": "23c2f6716d5f33613af4883db62834b733e90079de8d5df6bed479f4ebf2a4b4",
+      "size": 1345
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json": {
+      "sha256": "eaec6a2e52bcf0789e126e2a4453b90621db1c7a5fa9da0db2e4fd3e7c2b97fd",
+      "size": 1357
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json": {
+      "sha256": "d5cab5bb76ac16cb6d4d8644ccca5c85dceba38d1adaa975024dd877bfcb8ce5",
+      "size": 1357
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json": {
+      "sha256": "2fd54e680d5536c266e0e9ab5a2458395ccbaf5bf16fd45ef9c171158dc27be5",
+      "size": 1357
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json": {
+      "sha256": "dd2f6e1abc5274ce1d559b715cbd29493a7676423e3ff4653b296e3e9f637eb6",
+      "size": 1359
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json": {
+      "sha256": "bb7144c227665be5284f294b17390ffecd7aa3b2370605900f826af5e627e281",
+      "size": 1349
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json": {
+      "sha256": "9670cc61bcfb5df791d5d1cb03529fb8f6cb14665008456508f8874a700b04a9",
+      "size": 1368
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md": {
+      "sha256": "e578fa74cd2157a6f749bed02272799dfce634846a09f9fdb136e51b1791c3d1",
+      "size": 1658
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json": {
+      "sha256": "6a59ebc74b27cb30b5da203231d74cd969c8a02fcd529268175840a2100f0f2a",
+      "size": 1341
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json": {
+      "sha256": "7c0e88c6a96a5f0438fffdfa6e867caf72ed343eb8c20c4b326aecd61c85c6a5",
+      "size": 1363
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json": {
+      "sha256": "0d838ee60fc812ea83c455276c051ee58e63f83a67c5ba223a44dfae41e99497",
+      "size": 1356
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json": {
+      "sha256": "6abc09ad8b948aa318644cc27d0f8168c96e6f241671557d0e9e977e6b42c02a",
+      "size": 1343
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json": {
+      "sha256": "30eb5328fc00db1ed4c5c511ff9202a9b1f35daa8d82ec1853b7062fb749c738",
+      "size": 1327
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md": {
+      "sha256": "bb76f88bf6558d2110480a02ba3bd2f0a29b792260644f6202f7310b90c38d49",
+      "size": 1660
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json": {
+      "sha256": "38174d455b078ac8e1ee97e1aaa287a640bae82e4fa4c60eae6d0cf5360142c4",
+      "size": 1343
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json": {
+      "sha256": "d87fa367f1f39bc72c53688f5fcdc867c6e6bca6bd7326a6b1417b779d8fc7af",
+      "size": 1336
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json": {
+      "sha256": "7d437382cff80fa30a168841f36d7e1ec0ff5a2d6d87628b8aebfc40b37597a0",
+      "size": 1364
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json": {
+      "sha256": "32e1c43d268b6770b4cb65502688ca4811a3834199bae896e96fc6d4e6340d2a",
+      "size": 1358
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json": {
+      "sha256": "f3d5d923b309d999d090ac498db6285f0ca97c38138b92f9cdfaac90c7b5f00b",
+      "size": 1368
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json": {
+      "sha256": "2e52d4d4133bd8210a370358d9d807ce47deb8b1f3c2a6cad50e58a6b72508fd",
+      "size": 1362
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json": {
+      "sha256": "6d6c12c66d213ddef15db0af6469e485792d412d22b4ffd00cc578d8cc057204",
+      "size": 1342
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json": {
+      "sha256": "03c6fafe079c134839e2ec963af6e69f2df8684f92f75907b1607de088d1cdc8",
+      "size": 1349
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json": {
+      "sha256": "fc2d7003bda6c1210db3343645611d2a1ea95c527c730007da34b98dce051e49",
+      "size": 1349
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json": {
+      "sha256": "2c7ab90afc52a5f82eeee4bcad6a67532f10586eb27ce483220a0e664bad36b0",
+      "size": 1344
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/provenance.json": {
+      "sha256": "abf77423fcc7d3f1507205c55837982eab1591fb14f5bb9946cb11ab4345e8b6",
+      "size": 83940
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz": {
+      "sha256": "e6d398485c7466480328b4c95cbfc038fd7ac3de593b194a8835e2e7ba22d1de",
+      "size": 282687
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz": {
+      "sha256": "70ae07317d9d370636b4bf09d28188fcda800caad8a517d71d0e925997f0f2f3",
+      "size": 13957
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz": {
+      "sha256": "b87c1bb19d47a7effc7bec879ff1c9a67dd257a7811867a48e99d574170d1761",
+      "size": 191159
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz": {
+      "sha256": "b3d8ef89ff70b8dc7c490bb86499c57d71fc3b0dacba2cf401ced68121dae5f2",
+      "size": 176477
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz": {
+      "sha256": "2f9f1704303ce6905c539f42ae4725e4b5b8d3db6dbe8b10b22eee61093cf762",
+      "size": 273965
+    }
+  },
+  "installed": [
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+    "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+    "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+    "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+    "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+    "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+    "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+    "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+    "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+    "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json"
+  ],
+  "status": "PASS"
+}

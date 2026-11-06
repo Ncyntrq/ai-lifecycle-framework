@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "90fb3c11abcc9f70f7087977c67a197b08cca8b65dff9d7d11ff16fe914c742e",
+    "size": 509
+  },
+  "prepared": {
+    "sha256": "ff4b2b89d26cafc156cfc07ce572d5b61f6cbdb94a73c2324354d71fe6aca033",
+    "size": 1348
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\GOV-CE-001-RUNTIME-PILOT-SPEC-20261105\\governance.json"
+}

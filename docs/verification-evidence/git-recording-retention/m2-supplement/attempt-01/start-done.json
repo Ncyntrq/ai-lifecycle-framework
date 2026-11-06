@@ -1,0 +1,24 @@
+{
+  "attempt": 1,
+  "intent": {
+    "sha256": "3a745606ef021618cadeb6c6eb5737625481fc1f47e09c4f06fd2d8915aeb81a",
+    "size": 546571
+  },
+  "observed_at": "2026-11-05T21:01:56.809832+00:00",
+  "spent_before": 0,
+  "status": "STARTED",
+  "tooling": {
+    "scripts/check_git_recording_retention.py": {
+      "sha256": "33404bdfae3a367e43c82330a3536be6d6b168134518abd4687e339db7a6f852",
+      "size": 40201
+    },
+    "scripts/run_m2_supplement.py": {
+      "sha256": "b26ebaaf6ae7298c5eac7db36d59b49bf81b2db04238b3164cd3c3240a1f66fd",
+      "size": 31767
+    },
+    "tests/unit/test_git_recording_retention.py": {
+      "sha256": "8cf683af4b10b45529788dca5341f86b2281ef3f771ce47d4cdf04546d2c761a",
+      "size": 23154
+    }
+  }
+}

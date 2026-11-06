@@ -1,3 +1,53 @@
+<!-- m2-supplement-attempt-01-human-acceptance-20261106:start -->
+## M2 ACCEPTED — M2-SUPPLEMENT attempt-01, 2026-11-06
+
+Human Acceptance closed the exact CP-M scope, including all four
+non-blocking notes. The [canonical closure](plans/git-recording-evidence-retention.md#m2-supplement-attempt-01-human-acceptance--2026-11-06)
+binds the human decision to the Independent Review, durable snapshot and
+candidate manifest SHA-256
+`14c43186cf51ad18b8429df307cc69f5a70932166a112edd9be9bf0baa2b35e8`.
+The [acceptance handoff](verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md)
+records the mandatory review recording sequence. CP-T and E1–E7 passed
+for the accepted scope. Attempt 1 of 2 completed.
+
+M3 requires separate authorization. SECURITY HOLD ACTIVE.
+<!-- m2-supplement-attempt-01-human-acceptance-20261106:end -->
+
+<!-- m2-supplement-cpm-attempt-01-review-20261106:start -->
+## Independent review recorded: M2-SUPPLEMENT attempt 1 at CP-M — 2026-11-06
+
+Recorded 2026-11-06T08:35:00+07:00 (Asia/Bangkok). Reviewer: Antigravity independent read-only session.
+Review recording authorized by human instruction.
+
+- Qualified task: **governance-git-recording-retention — M2-SUPPLEMENT attempt-01 at CP-M**.
+- Review Record: [`m2-supplement-cpm-attempt-01-2026-11-06-r01`](reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md).
+- Durable Snapshot: [`docs/review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json`](review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json).
+- Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 4 non-blocking notes).
+- Verified gates: S1–S3, CP-T (80 passed, 1 native symlink skip on unprivileged Windows with simulated reparse detection PASS), E1–E7 all PASS on manifest SHA-256 `14c43186cf51ad18b8429df307cc69f5a70932166a112edd9be9bf0baa2b35e8` (902,167 bytes).
+- Retention & representation: 738 main originals (52,877,160 bytes), 9 packages, 56 references (41 installed, 15 pre-existing preserved), 682 unchanged live originals, 24 auxiliary projections (13 R5 gzip, 2 S0 gzip, 4 review snapshot archives, 5 handoff additions) verified. Both G3 views preserved and described.
+- Budget accounting: `M2-SUPPLEMENT-NEW` attempt 1 of 2 completed at CP-M; attempt 2 unstarted. Spent: 1 of 2. Old segregated budgets untouched.
+- Boundaries: External resource execution window in `E:\m2s-20261105\` ended under mandatory stop at CP-M. Human acceptance remains separate, explicit and pending.
+- Non-permissions: No self-acceptance, no implementation, no canonical staging/commit, push, DB, Gate 5, publication or M3. SECURITY HOLD ACTIVE.
+<!-- m2-supplement-cpm-attempt-01-review-20261106:end -->
+
+<!-- m2-supplement-attempt-01-cpm-20261106:start -->
+## M2-SUPPLEMENT attempt 1 — CP-M READY_FOR_REVIEW, 2026-11-06
+
+The [attempt handoff](verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md)
+and [CP-M receipt](verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json)
+record S1, CP-T, S2 and S3 PASS. E1–E7 all passed on the same manifest,
+SHA-256 `14c43186cf51ad18b8429df307cc69f5a70932166a112edd9be9bf0baa2b35e8`.
+S2 installed exactly 41 journaled references. E3 restored the 738 originals
+through nine packages and 56 references, and verified the 24 auxiliary
+routes separately. E7 and source preservation passed.
+
+M2-SUPPLEMENT-NEW attempt 1 of 2 completed. Attempt 2 remains unstarted.
+The external execution window ended at CP-M. Next operation is independent
+CP-M review of the pinned candidate, followed by separate human acceptance.
+No canonical staging/commit, push, database, Gate 5, publication or M3.
+SECURITY HOLD ACTIVE.
+<!-- m2-supplement-attempt-01-cpm-20261106:end -->
+
 <!-- m2-supplement-r5-consolidated-plan-20261106:start -->
 ## M2-SUPPLEMENT R5 consolidated recovery proposal — 2026-11-06
 

@@ -506,13 +506,10 @@ recoverable; originals are never rewritten inside the packages or old snapshots.
   Independent review completed (`git-recording-retention-m1-2026-11-05-r01`, PASS WITH NON-BLOCKING NOTES)
   and human acceptance received. M2 (canonical migration) and M3 (local Git recording)
   remain pending separate explicit grants; SECURITY HOLD ACTIVE.
-- [ ] **M2 — Exact canonical migration.** Requires separate explicit authority
-  naming these nine replacements, retained package/manifest identities and the
-  accepted M1 evidence; preparation or external acceptance alone is insufficient.
-  Journal/publish in the order above, check all historical bindings and protected
-  files, then complete final subject admission. Stop for independent migration
-  review and human acceptance; no Git recording. A grant crossing M1/M2 must
-  explicitly cover that transition and satisfy all intervening gates.
+- [x] **M2 — Exact canonical migration. ACCEPTED.** The accepted M2 supplement
+  closes final admission on the exact attempt-01 CP-M subject. See the
+  [human acceptance and closure](#m2-supplement-attempt-01-human-acceptance--2026-11-06)
+  for the reviewed manifest, evidence and scope.
 - [ ] **M3 — Later local Git recording.** Separate exact Git grant and content
   selection, after migration acceptance. Reconstruct the dependency order and
   all pending-evidence recording conditions; validate each isolated commit's
@@ -765,3 +762,32 @@ Official human acceptance confirms the entire Milestone 1 (including GOV-CE Supp
 - Next step: Separate explicit human grant for Milestone 2 (Exact canonical migration).
 - **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
 <!-- bounded-m1-supplement-ready-20261105:end -->
+
+## M2-SUPPLEMENT attempt-01 human acceptance — 2026-11-06
+
+**M2 ACCEPTED** for exact canonical migration and admission under
+[the M2 amendment](git-recording-m2-supplement-amendment.md). The CP-M subject
+is the 1,312-file candidate with manifest SHA-256
+`14c43186cf51ad18b8429df307cc69f5a70932166a112edd9be9bf0baa2b35e8`
+and selected tree `5c74ae90a8f5c1e71b7dfd7a535434c30d66c90e`.
+
+Human acceptance in Codex chat `01a1ad06-3583-7fd3-85da-35d6464aa0dd`,
+message `01a1ae9e-4480-71d2-8b54-4fd5a5c3b9ed`, on 2026-11-06 (Asia/Bangkok).
+
+> Human Acceptance: Tôi chấp nhận M2-SUPPLEMENT attempt-01 tại CP-M, bao gồm 4 non-blocking notes đã được ghi nhận.
+
+- Independent review [m2-supplement-cpm-attempt-01-2026-11-06-r01](../reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md)
+  issued PASS WITH NON-BLOCKING NOTES with zero blocking findings. Human
+  acceptance includes notes `M2S-N01` through `M2S-N04`. The
+  [durable snapshot](../review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json)
+  retains all 192 reviewed subjects.
+- [Acceptance handoff](../verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md)
+  pins draft QA PASS/0 before capture PASS/0 and post-capture governance PASS/0.
+- [Attempt handoff](../verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md)
+  records CP-T and E1–E7 PASS. The 41 journaled replacements and 68 unchanged
+  live originals close the 109-member supplement. The aggregate is 738
+  originals, 52,877,160 bytes, nine packages and 56 references. The 24 auxiliary
+  routes remain separate. Attempt 1 of 2 completed and attempt 2 is unstarted.
+
+This entry closes M2. M3 and Git recording require a separate human grant.
+The external execution window ended at CP-M. SECURITY HOLD ACTIVE.

@@ -1,0 +1,41 @@
+{
+  "DB_and_full_runner": "out of scope",
+  "checks": {
+    "mypy-strict": {
+      "sha256": "35312ca330522116dde4e6be5a74466249411a8a2b91eb1d41ee4357f4689bf0",
+      "size": 1303
+    },
+    "pytest-unit": {
+      "sha256": "c3f4b3f764b47b794228c0196e3a6bdc3954342a3b4340852d9e5e11058bfb97",
+      "size": 1268
+    },
+    "ruff-check": {
+      "sha256": "c4978b5d47c7efe56594a0b25965bfd966d4a25e8d527bfd7626dd1cd12c3cec",
+      "size": 1219
+    },
+    "ruff-format": {
+      "sha256": "45753f74dfb78e1a562f9b736157704ee2070d4c739bd7a65a28d7729b76daae",
+      "size": 1237
+    }
+  },
+  "platform_evidence": "Native symlink unavailable; simulated Windows reparse guard PASS.",
+  "preparation": {
+    "sha256": "c45aef29ab80064c824ccdb04414f018561ca0fe72ece36631c6c561f2583342",
+    "size": 13946
+  },
+  "status": "PASS",
+  "tooling": {
+    "scripts/check_git_recording_retention.py": {
+      "sha256": "33404bdfae3a367e43c82330a3536be6d6b168134518abd4687e339db7a6f852",
+      "size": 40201
+    },
+    "scripts/run_m2_supplement.py": {
+      "sha256": "63da651d8cdd0ac98d152f245bc78f4410dbfefba4cf814de5c63e10e8d75ccb",
+      "size": 31755
+    },
+    "tests/unit/test_git_recording_retention.py": {
+      "sha256": "8cf683af4b10b45529788dca5341f86b2281ef3f771ce47d4cdf04546d2c761a",
+      "size": 23154
+    }
+  }
+}

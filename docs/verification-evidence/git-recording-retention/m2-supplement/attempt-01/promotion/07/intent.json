@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "0f89d04b884a30fe3700f6e60a3c722803c473221db550388d4826dce2f241bb",
+    "size": 4808
+  },
+  "prepared": {
+    "sha256": "f129299ea7ecd05fdf10febe71b39a58bd0c2fb64f8a0e7389d098d31183c4e1",
+    "size": 1441
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\COMMIT-A\\20261026-a3-stat-cache-failure\\source\\logs\\final-governance.tool-output.txt"
+}

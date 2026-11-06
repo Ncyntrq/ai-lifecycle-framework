@@ -1,0 +1,11 @@
+{
+  "original": {
+    "sha256": "0a0452b6bc69cb992971b53c4292e8b3cd015220623890c5db6127a2b8e3dffd",
+    "size": 4882
+  },
+  "prepared": {
+    "sha256": "556800da46b6158105220a0a530ce45c034ec96c5fa2d2571508a7fda7724729",
+    "size": 1396
+  },
+  "target": "E:\\source\\repos\\ai-lifecycle-framework\\docs\\verification-evidence\\COMMIT-A\\20261026-a3-stat-cache-failure\\source\\preservation-after-a3-fail.json"
+}
