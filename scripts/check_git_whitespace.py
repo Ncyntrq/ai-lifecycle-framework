@@ -12,7 +12,10 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 import types
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +70,9 @@ class Git:
         self.objects: dict[str, bytes] = {}
         self.trees: dict[str, dict[str, str]] = {}
         self.tree_inputs: dict[str, bytes] = {}
+        self.object_directory: str | None = None
+        self.alternate_objects: str | None = None
+        self.isolated_index: str | None = None
 
     def run(self, *args: str, data: bytes | None = None) -> subprocess.CompletedProcess[bytes]:
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -82,6 +88,11 @@ class Git:
             LC_ALL="C",
             LANG="C",
         )
+        if self.object_directory is not None:
+            env["GIT_OBJECT_DIRECTORY"] = self.object_directory
+            env["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = str(self.alternate_objects)
+        if self.isolated_index is not None:
+            env["GIT_INDEX_FILE"] = self.isolated_index
         return subprocess.run(
             [
                 "git",
@@ -286,6 +297,7 @@ class Candidate:
         self.index_raw = ordinary_bytes(self.index_path, MAX_ARCHIVE_BYTES)
         self.entries_raw = self.git.read("ls-files", "--stage", "-z")
         self.entries: dict[str, str] = {}
+        self.modes: dict[str, str] = {}
         for row in self.entries_raw.split(b"\0"):
             if not row:
                 continue
@@ -295,6 +307,7 @@ class Candidate:
                 raise GateError("unmerged index or unsupported file mode")
             path = name.decode("utf-8")
             self.entries[path] = oid.decode("ascii")
+            self.modes[path] = permission.decode("ascii")
         self.names_raw = self.list_names()
         self.names = set(self.names_raw.decode("utf-8").rstrip("\0").split("\0")) - {""}
         self.aliases: dict[str, str] = {}
@@ -397,6 +410,38 @@ class Candidate:
         }
 
 
+@contextmanager
+def selected_tree(candidate: Candidate) -> Iterator[str]:
+    """Build only temporary tree objects; never write/refresh the source index.
+
+    Object-to-object diff cannot reuse stat-matching converted worktree bytes.
+    The alternate object store is read-only; all new trees go to our owned temp.
+    """
+    git = candidate.git
+    objects = Path(git.read("rev-parse", "--git-path", "objects").decode().strip())
+    if not objects.is_absolute():
+        objects = candidate.root / objects
+    with tempfile.TemporaryDirectory(prefix="gov-iso-objects-") as directory:
+        object_dir = Path(directory) / "objects"
+        object_dir.mkdir()
+        git.object_directory = str(object_dir)
+        # Git accepts a C-quoted alternate path, including Windows drive colons.
+        # Git C quoting supports literal UTF-8, not JSON's \uXXXX escape form.
+        git.alternate_objects = json.dumps(str(objects.resolve()), ensure_ascii=False)
+        git.isolated_index = str(Path(directory) / "index")
+        try:
+            git.read("update-index", "-z", "--index-info", data=candidate.entries_raw)
+            tree = git.read("write-tree").decode().strip()
+            # Diff/pack need the object store, but must observe the real source
+            # index for drift checks. The temporary index has served its purpose.
+            git.isolated_index = None
+            yield tree
+        finally:
+            git.object_directory = None
+            git.alternate_objects = None
+            git.isolated_index = None
+
+
 def load_checker(candidate: Candidate) -> Any:
     raw = candidate.required(CHECKER, MAX_SUBJECT_BYTES)
     module = types.ModuleType("_whitespace_candidate_checker")
@@ -407,6 +452,31 @@ def load_checker(candidate: Candidate) -> Any:
     # checks consult the same candidate, never the other filesystem view.
     module.safe_path = candidate.path
     return module
+
+
+def working_tree(candidate: Candidate) -> str:
+    """Snapshot tracked working bytes into the already isolated object store.
+
+    Git's stat shortcut can also hide worktree changes after conversion-policy
+    changes. Compare index objects to these raw bytes, retaining git diff's
+    tracked-file semantics; untracked evidence is still validated by Integrity.
+    """
+    git = candidate.git
+    if git.object_directory is None:
+        raise GateError("working snapshot requires an isolated object store")
+    rows = []
+    for path in sorted(candidate.entries):
+        raw = candidate.read(path)
+        if raw is None:
+            continue
+        oid = git.read("hash-object", "-w", "--stdin", "--no-filters", data=raw).decode().strip()
+        rows.append(f"{candidate.modes[path]} {oid} 0\t{path}".encode() + b"\0")
+    git.isolated_index = str(Path(git.object_directory).parent / "worktree-index")
+    try:
+        git.read("update-index", "-z", "--index-info", data=b"".join(rows))
+        return git.read("write-tree").decode().strip()
+    finally:
+        git.isolated_index = None
 
 
 def is_record(path: str) -> bool:
@@ -668,7 +738,6 @@ def check(root: Path, mode: str) -> dict:
     raw_attempted = False
     command = [
         "diff",
-        *(["--cached"] if mode == "cached" else []),
         "--check",
         "--no-ext-diff",
         "--no-textconv",
@@ -680,7 +749,12 @@ def check(root: Path, mode: str) -> dict:
         candidate = Candidate(root, mode)
         environment.recheck()
         raw_attempted = True
-        raw = candidate.git.run(*command)
+        with selected_tree(candidate) as tree:
+            if mode == "cached":
+                command.extend([candidate.head, tree])
+            else:
+                command.extend([tree, working_tree(candidate)])
+            raw = candidate.git.run(*command)
         report["raw"] = {
             "command": ["git", *command],
             "exit_code": raw.returncode,
@@ -729,7 +803,7 @@ def check(root: Path, mode: str) -> dict:
     ) as exc:
         report["errors"].append(str(exc))
     finally:
-        if not raw_attempted and environment is not None and mode in {"cached", "worktree"}:
+        if not raw_attempted and environment is not None and mode == "worktree":
             # Candidate failures do not bypass raw-command admission. Preserve
             # diagnostics only when this same environment is still safe/stable.
             try:
@@ -751,7 +825,7 @@ def check(root: Path, mode: str) -> dict:
             report["raw_unavailable_reason"] = (
                 "raw Git invocation failed to return a result; not retried"
                 if raw_attempted
-                else "raw Git not executed: environment admission failed"
+                else "raw Git not executed: environment/candidate admission failed"
             )
         if environment is not None:
             report["execution_environment"] = environment.snapshot
@@ -858,6 +932,12 @@ def check_draft(root: Path, path: str) -> dict:
     return report
 
 
+def print_safe(value: str) -> None:
+    """Escape only presentation, keeping raw byte evidence in JSON base64 fields."""
+    encoding = sys.stdout.encoding or "ascii"
+    print(value.encode(encoding, errors="backslashreplace").decode(encoding))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -874,7 +954,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.draft_record
         else check(root, "cached" if args.cached else "worktree")
     )
-    print(render(report, args.json))
+    print_safe(render(report, args.json))
     return report["exit_code"]
 
 

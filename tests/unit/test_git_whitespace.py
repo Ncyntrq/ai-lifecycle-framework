@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import importlib.util
 import json
 import os
@@ -26,8 +27,10 @@ __all__ = ["repository"]
 
 
 def setup(root: Path) -> None:
-    write(root, gate.CHECKER, SCRIPT.read_bytes())
-    write(root, "scripts/check_git_whitespace.py", GATE_SCRIPT.read_bytes())
+    # Synthetic helper source has canonical LF regardless of the outer checkout.
+    # Evidence payloads and selected-byte regressions below never use this conversion.
+    write(root, gate.CHECKER, SCRIPT.read_bytes().replace(b"\r\n", b"\n"))
+    write(root, "scripts/check_git_whitespace.py", GATE_SCRIPT.read_bytes().replace(b"\r\n", b"\n"))
 
 
 def retain(
@@ -596,7 +599,9 @@ def test_concurrent_drift_fails(
     assert any("drift" in e for e in result["errors"])
 
 
-@pytest.mark.parametrize("fault", ["unknown", "git-error", "stderr", "line-mismatch"])
+@pytest.mark.parametrize(
+    "fault", ["unknown", "git-error", "stderr", "line-mismatch", "content-mismatch"]
+)
 def test_raw_error_or_unknown_diagnostic(
     repository: tuple[Path, str], monkeypatch: pytest.MonkeyPatch, fault: str
 ) -> None:
@@ -613,6 +618,8 @@ def test_raw_error_or_unknown_diagnostic(
                 response.returncode = 128
             elif fault == "stderr":
                 response.stderr = b"error\n"
+            elif fault == "content-mismatch":
+                response.stdout = (SUBJECT + ":1: trailing whitespace.\n+not selected\n").encode()
             else:
                 response.stdout = (RECORD + ":9999: new blank line at EOF.\n").encode()
         return response
@@ -957,3 +964,141 @@ exit $LASTEXITCODE
         assert "MOCK uv run --no-sync python -m pytest" not in output
         assert "MOCK uv run --no-sync alembic check" not in output
         assert "SKIPPED" in output
+
+
+@pytest.mark.parametrize("encoding", ["cp1252", "ascii", "utf-8"])
+@pytest.mark.parametrize("json_mode", [False, True])
+@pytest.mark.parametrize("expected", [0, 1, 2])
+def test_unicode_cli_preserves_computed_exit_and_raw_bytes(
+    repository: tuple[Path, str], encoding: str, json_mode: bool, expected: int
+) -> None:
+    root, base = repository
+    setup(root)
+    record = "docs/reviews/tiếng-Việt/review-unicode.md"
+    archive = retain(root, base, {SUBJECT: b"clean\n"}, record=record, ending=b"\r\n")
+    if expected == 1:
+        write(root, "notes/tiếng-Việt.txt", "lỗi \n".encode())
+    elif expected == 2:
+        write(root, archive, b"{}\n")
+    stage(root)
+    env = dict(os.environ, PYTHONIOENCODING=encoding + ":strict", PYTHONUTF8="0")
+    response = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            str(root / "scripts/check_git_whitespace.py"),
+            "--cached",
+            *(["--json"] if json_mode else []),
+        ],
+        capture_output=True,
+        check=False,
+        env=env,
+    )
+    assert response.returncode == expected, response.stderr
+    output = response.stdout.decode(encoding)
+    assert not response.stderr
+    if json_mode:
+        report = json.loads(output)
+        assert report["exit_code"] == expected
+        assert base64.b64decode(report["raw"]["stdout_base64"]).decode() == report["raw"]["stdout"]
+        assert report["raw"]["exit_code"] == 2
+    else:
+        assert "Raw Git exit: 2" in output
+
+
+def test_cached_stat_matching_converted_worktree_uses_objects(
+    repository: tuple[Path, str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root, base = repository
+    simple(root, base, b"\n")
+    write(root, SUBJECT, b"converted\r\n")
+    # Prime ONLY the disposable fixture before staging: avoid Git's racy-clean
+    # timestamp protection, so this tests actual stat reuse rather than a reread.
+    os.utime(root / SUBJECT, (1_600_000_000, 1_600_000_000))
+    # Git records stat information for these CRLF working bytes while staging LF.
+    git(root, "-c", "core.autocrlf=true", "add", "--all")
+    assert git(root, "show", ":" + SUBJECT) == "converted"
+    c = gate.Candidate(root, "cached")
+    assert c.required(SUBJECT) == b"converted\n"
+    legacy = c.git.run("diff", "--cached", "--check", "--no-ext-diff", "--no-textconv")
+    if os.name == "nt":
+        assert b"+converted\r\n" in legacy.stdout  # Reproduce the Windows stat-reuse defect.
+    index_before = (root / ".git/index").read_bytes()
+    stat_before = (root / SUBJECT).stat()
+    result = run(root)
+    assert_code(result, 0)
+    assert result["raw"]["exit_code"] == 0
+    assert "--cached" not in result["raw"]["command"]
+    # Ambient config never changes which selected objects feed diagnostics.
+    config = root.parent / (root.name + "-global.config")
+    config.write_text("[core]\n autocrlf = input\n", encoding="ascii")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    assert run(root) == result
+    assert_code(run(root, "worktree"), 1)
+    assert (root / ".git/index").read_bytes() == index_before
+    assert (root / SUBJECT).stat().st_mtime_ns == stat_before.st_mtime_ns
+    assert (root / SUBJECT).read_bytes() == b"converted\r\n"
+
+
+@pytest.mark.parametrize("mode", ["cached", "worktree"])
+def test_synthetic_helpers_independent_of_checkout_eol(
+    repository: tuple[Path, str], monkeypatch: pytest.MonkeyPatch, mode: str
+) -> None:
+    root, base = repository
+    original = Path.read_bytes
+
+    def converted(path: Path) -> bytes:
+        raw = original(path)
+        return (
+            raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            if path in {SCRIPT, GATE_SCRIPT}
+            else raw
+        )
+
+    with monkeypatch.context() as context:
+        context.setattr(Path, "read_bytes", converted)
+        simple(root, base)
+    assert b"\r\n" not in (root / gate.CHECKER).read_bytes()
+    assert_code(run(root, mode), 0)
+    write(root, SUBJECT, b"ordinary defect \n")
+    if mode == "cached":
+        stage(root)
+    assert_code(run(root, mode), 1)
+    write(root, RECORD, (root / RECORD).read_bytes() + b"corrupt\n")
+    if mode == "cached":
+        stage(root)
+    assert_code(run(root, mode), 2)
+
+
+@pytest.mark.parametrize("expected", [0, 1, 2])
+def test_powershell_redirected_unicode_json_retains_exit(
+    repository: tuple[Path, str], expected: int
+) -> None:
+    powershell = shutil.which("powershell.exe")
+    if powershell is None:
+        pytest.skip("Windows PowerShell 5.1 unavailable")
+    root, base = repository
+    setup(root)
+    archive = retain(root, base, {SUBJECT: b"clean\n"}, record="docs/reviews/tiếng-Việt/review.md")
+    if expected == 1:
+        write(root, "tiếng-Việt.txt", "lỗi \n".encode())
+    elif expected == 2:
+        write(root, archive, b"{}\n")
+    stage(root)
+    output = root / "redirected.json"
+    harness = root / "redirect.ps1"
+    python = sys.executable.replace("'", "''")
+    script = str(root / "scripts/check_git_whitespace.py").replace("'", "''")
+    target = str(output).replace("'", "''")
+    harness.write_text(
+        "$env:PYTHONIOENCODING = 'ascii:strict'\n"
+        f"& '{python}' -B '{script}' --cached --json > '{target}'\nexit $LASTEXITCODE\n",
+        encoding="ascii",
+    )
+    response = subprocess.run(
+        [powershell, "-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", str(harness)],
+        capture_output=True,
+        check=False,
+    )
+    assert response.returncode == expected, response.stderr
+    assert json.loads(output.read_text(encoding="utf-16"))["exit_code"] == expected
