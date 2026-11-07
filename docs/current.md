@@ -1,3 +1,44 @@
+<!-- git-recording-local-postflight-20261106:start -->
+## Three local Git commits recorded — 2026-11-06
+
+The three exact selections were recorded on main through `1d3588bd6dc87d873311bd207827edcdbdb881b5`.
+The [execution result](verification-evidence/git-recording-retention/recording-20261106/RESULT.json)
+records the completed local recording and postflight. The entries below
+preserve the review and human acceptance as they stood before recording.
+M3 remains unopened. SECURITY HOLD ACTIVE.
+<!-- git-recording-local-postflight-20261106:end -->
+
+<!-- git-recording-admission-human-acceptance-20261106:start -->
+## Git Recording candidate admission ACCEPTED — 2026-11-06
+
+The maintainer accepted the Independent Review of the three exact candidates,
+including AD-N01 through AD-N04. The [canonical acceptance and recording
+conditions](plans/git-recording-evidence-retention.md#git-recording-candidate-admission-human-acceptance--2026-11-06) bind
+the decision to the archived review and exact candidate identities.
+Fifteen review evidence files and the acceptance overlays are outside the
+frozen selections. Stop at mandatory Git recording authorization.
+M3 remains unopened. SECURITY HOLD ACTIVE.
+<!-- git-recording-admission-human-acceptance-20261106:end -->
+
+<!-- git-recording-admission-review-20261106:start -->
+## Independent review recorded: Git Recording candidates backlog admission — 2026-11-06
+
+Recorded 2026-11-06T11:45:00+07:00 (Asia/Bangkok). Reviewer: Antigravity independent read-only session.
+Review recording authorized by human instruction.
+
+- Qualified task: **governance-git-recording-retention — Git Recording backlog admission**.
+- Review Record: [`git-recording-admission-2026-11-06-r01`](reviews/governance-git-recording-retention/git-recording-admission-2026-11-06-r01.md).
+- Durable Snapshot: [`docs/review-snapshots/governance-git-recording-retention/git-recording-admission-2026-11-06-r01.json`](review-snapshots/governance-git-recording-retention/git-recording-admission-2026-11-06-r01.json).
+- Admission handoff: [`docs/verification-evidence/git-recording-retention/admission-20261106/HANDOFF.md`](verification-evidence/git-recording-retention/admission-20261106/HANDOFF.md).
+- Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 4 non-blocking notes).
+- Verified candidates:
+  - Candidate 1 (`01-foundation-tooling`): 11 paths, tree `f6d2fb9f86bfe353797ac73301a2eadf22893e9e`, manifest SHA-256 `51b6a9381034e911efebe3f1293e0fc1fa6a2324ecdc4b97075eaadfed95ff21`. Parent commit `d5f1df91570438b9b79e654d3ddabf8ff8c2637f`, parent tree `cc8e64080ec16c061112b64c07f9c5513cf9798c`. 306 unit tests passed (2 Windows unprivileged platform skips). Governance (28 bindings), preflight, cached/worktree whitespace, postflight PASS/0.
+  - Candidate 2 (`02-r03`): 792 paths, tree `2c26377fac53abe76f38fffd1a743f5432c3bcc8`, manifest SHA-256 `fc56303f90b6498ee101440d9af90f3ee1449db87aabd006ff4b843e39ddb371`. Parent tree `f6d2fb9f86bfe353797ac73301a2eadf22893e9e`, predecessor manifest SHA-256 `51b6a9381034e911efebe3f1293e0fc1fa6a2324ecdc4b97075eaadfed95ff21`. 80 pytest cases passed (1 Windows native symlink skip). AC1–AC7 retention losslessness (738 members, 52,877,160 bytes, 9 packages, 56 references), GOV-EP-001/003/004, governance (53 bindings), cached/worktree/parent-tree whitespace (policy 0), strict mypy, Ruff format/lint PASS/0.
+  - Candidate 3 (`03-r03`): 99 paths, tree `33be9576b86c306269331419fb00d47358e2d6e7`, manifest SHA-256 `5c8d8ea631833a24d663d529fea304b666898540519cf113e53ec458072c13b6`. Parent tree `2c26377fac53abe76f38fffd1a743f5432c3bcc8`, predecessor manifest SHA-256 `fc56303f90b6498ee101440d9af90f3ee1449db87aabd006ff4b843e39ddb371`. Governance (54 bindings), retention, cached/worktree/parent-tree whitespace PASS/0.
+- Boundaries: Backlog admission only. Human acceptance remains separate, explicit and pending.
+- Non-permissions: No canonical staging/commit, push, DB, Gate 5, publication or M3. SECURITY HOLD ACTIVE.
+<!-- git-recording-admission-review-20261106:end -->
+
 <!-- m2-supplement-attempt-01-human-acceptance-20261106:start -->
 ## M2 ACCEPTED — M2-SUPPLEMENT attempt-01, 2026-11-06
 

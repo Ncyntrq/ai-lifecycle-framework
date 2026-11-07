@@ -1,0 +1,22 @@
+{
+  "commit": "1d3588bd6dc87d873311bd207827edcdbdb881b5",
+  "eligible_findings": 0,
+  "git_after": {
+    "branch": "refs/heads/main",
+    "cached_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "config": "104ebfce51c385208d3d0a2d3341bd28529ea2c99ee65d06674e773c0c28d701",
+    "head": "1d3588bd6dc87d873311bd207827edcdbdb881b5",
+    "index": "b494cb48987eea4b28773bffb7fcbf287c6a0c5450891dfa5b3b48ba71402d4c",
+    "logical_index": "78b625bafb2e31fd0c5a7a40374fef57de957692173659cdac1ca16e7d2b4b5d"
+  },
+  "manifest_sha256": "5c8d8ea631833a24d663d529fea304b666898540519cf113e53ec458072c13b6",
+  "name": "03-r03",
+  "parent": "75a2d1d2cb81b6c7fb381633524f0be72c58c37f",
+  "paths": 99,
+  "protected_review_artifacts_preserved": 15,
+  "status": "PASS",
+  "tree": "33be9576b86c306269331419fb00d47358e2d6e7",
+  "whitespace_policy": 0,
+  "whitespace_raw": 0,
+  "worktree_paths_preserved": 2568
+}

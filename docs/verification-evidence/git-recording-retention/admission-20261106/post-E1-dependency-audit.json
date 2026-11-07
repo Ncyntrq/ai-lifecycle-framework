@@ -1,0 +1,3122 @@
+{
+  "checked": [
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "start-intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-intent.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "start-done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-done.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "S1-preparation.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S1-preparation.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "CP-T.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-T.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "S2.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S2.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "S3-selection.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S3-selection.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "E1.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/E1.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "exact-gates.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/exact-gates.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "CP-M.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/git-recording-evidence-retention.md#m2-supplement-attempt-01-human-acceptance--2026-11-06",
+      "docs/plans/git-recording-evidence-retention.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/m2-supplement-r5-consolidated-recovery.md",
+      "docs/plans/m2-supplement-r5-consolidated-recovery.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/audit-results.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/audit-results.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/delivery-manifest.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/r5-consolidated-plan-20261106/delivery-manifest.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/m2-supplement-r5-lossless-decision.md",
+      "docs/plans/m2-supplement-r5-lossless-decision.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md",
+      "docs/reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/m2-supplement-r5-lossless-decision.md",
+      "docs/plans/m2-supplement-r5-lossless-decision.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/r5-lossless-decision-20261106/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/r5-lossless-decision-20261106/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/m2-supplement-s0-exception-resource-admission.md",
+      "docs/plans/m2-supplement-s0-exception-resource-admission.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/recovery-01/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/recovery-01/R5-stop.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/recovery-01/R5-stop.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/m2-supplement-s0-exception-resource-admission.md",
+      "docs/plans/m2-supplement-s0-exception-resource-admission.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/s0-exception-plan-20261105/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/s0-binding-recovery-policy-stop-20261105/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/s0-binding-recovery-policy-stop-20261105/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2-supplement/s0-admission-stop-20261105/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/s0-admission-stop-20261105/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/git-recording-m2-supplement-amendment.md",
+      "docs/plans/git-recording-m2-supplement-amendment.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-m2-supplement-plan-20261105/README.md",
+      "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/git-recording-m2-supplement-amendment.md",
+      "docs/plans/git-recording-m2-supplement-amendment.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2/reentry-01/README.md",
+      "docs/verification-evidence/git-recording-retention/m2/reentry-01/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m2/README.md",
+      "docs/verification-evidence/git-recording-retention/m2/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/git-recording-evidence-retention.md#bounded-m1-supplement-ready-20261105",
+      "docs/plans/git-recording-evidence-retention.md",
+      "pinned historical anchor"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/gov-ce-supplement/README.md",
+      "docs/verification-evidence/git-recording-retention/gov-ce-supplement/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/gov-ce-001-work-package-amendment.md",
+      "docs/plans/gov-ce-001-work-package-amendment.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "agent/continuous_execution.md",
+      "docs/agent/continuous_execution.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+      "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/gov-ce-001-work-package-amendment.md",
+      "docs/plans/gov-ce-001-work-package-amendment.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+      "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/git-recording-evidence-retention.md#m1-implemented-work-and-scope-blocker--2026-11-05-asiabangkok",
+      "docs/plans/git-recording-evidence-retention.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention/m1/handoff.md",
+      "docs/verification-evidence/git-recording-retention/m1/handoff.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/git-recording-evidence-retention.md",
+      "docs/plans/git-recording-evidence-retention.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/git-recording-retention-plan-20261105/README.md",
+      "docs/verification-evidence/git-recording-retention-plan-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/git-recording-evidence-retention.md",
+      "docs/plans/git-recording-evidence-retention.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/continuous-execution-governance.md",
+      "docs/plans/continuous-execution-governance.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "agent/continuous_execution.md",
+      "docs/agent/continuous_execution.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+      "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+      "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/GOV-CE-001/README.md",
+      "docs/verification-evidence/GOV-CE-001/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/continuous-execution-governance.md",
+      "docs/plans/continuous-execution-governance.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+      "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+      "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/continuous-execution-governance.md#local-git-recording-grant-and-blocked-attempt--2026-11-04-asiabangkok",
+      "docs/plans/continuous-execution-governance.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/README.md",
+      "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/continuous-execution-governance.md#expanded-local-git-grant-and-dependency-admission-stop--2026-11-04-asiabangkok",
+      "docs/plans/continuous-execution-governance.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/README.md",
+      "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r02/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/continuous-execution-governance.md#dor-pending-state-recording-and-remaining-whitespace-stop--2026-11-04-asiabangkok",
+      "docs/plans/continuous-execution-governance.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/README.md",
+      "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-04-r03/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/continuous-execution-governance.md#authorized-eof-fix-immutable-payload-admission-stop--2026-11-05-asiabangkok",
+      "docs/plans/continuous-execution-governance.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md",
+      "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md",
+      "docs/reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/publication-PUB-004/aud05-pub004-2026-10-29-r01.json",
+      "docs/review-snapshots/publication-PUB-004/aud05-pub004-2026-10-29-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-d02--maintainer-personal-information-and-delivery-scope-decision",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-d01-human-decision--2026-10-29",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#pub-d01-decision-recording",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-04.md",
+      "docs/work-packages/publication/WP-PUB-04.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md",
+      "docs/reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json",
+      "docs/review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-003-human-acceptance-and-completion--2026-10-28",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/README.md#adopted-pub-003-mapping--2026-10-28",
+      "docs/work-packages/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-04.md",
+      "docs/work-packages/publication/WP-PUB-04.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-003--reconcile-current-gitreview-summaries",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md",
+      "docs/reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json",
+      "docs/review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-04.md#implementation-execution--2026-10-28",
+      "docs/work-packages/publication/WP-PUB-04.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-003-implementation-grant--2026-10-28",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-B2-05/2026-10-16-r01.md",
+      "docs/reviews/governance-B2-05/2026-10-16-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-B2-06/2026-10-16-r01.md",
+      "docs/reviews/governance-B2-06/2026-10-16-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/execution-workflow.md#implementer-observation--2026-10-16-asiabangkok",
+      "docs/plans/execution-workflow.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b-tasks.md#current-selection-and-milestone-rollup",
+      "docs/plans/checkpoint-4.2b-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-04.md",
+      "docs/work-packages/publication/WP-PUB-04.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md",
+      "docs/reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json",
+      "docs/review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-003-plan-human-acceptance-and-mapping-adoption--2026-10-28",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/README.md#adopted-pub-003-mapping--2026-10-28",
+      "docs/work-packages/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-04.md",
+      "docs/work-packages/publication/WP-PUB-04.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#pub-003--reconcile-current-gitreview-summaries",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md",
+      "docs/reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json",
+      "docs/review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-04.md",
+      "docs/work-packages/publication/WP-PUB-04.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "#gov-ep-004-and-wp-pub-01-local-git-recording-closure--2026-10-28-asiabangkok",
+      "docs/current.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#gov-ep-004-and-wp-pub-01-local-recording-closure--2026-10-28-asiabangkok",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/README.md#current-local-recording-receipt--2026-10-28-asiabangkok",
+      "docs/work-packages/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md",
+      "docs/reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-doc-closure/gov-doc-closure-2026-10-28-r01.json",
+      "docs/review-snapshots/governance-doc-closure/gov-doc-closure-2026-10-28-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-EP-004/gov-ep-004-2026-10-28-r01.md",
+      "docs/reviews/governance-GOV-EP-004/gov-ep-004-2026-10-28-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/wp-pub-01-evidence-provenance-remediation.md#decision-log",
+      "docs/plans/wp-pub-01-evidence-provenance-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md",
+      "docs/reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#wp-pub-01--pub-002-human-acceptance-and-completion--2026-10-26-asiabangkok",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md",
+      "docs/reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-01.md",
+      "docs/work-packages/publication/WP-PUB-01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#wp-pub-01--pub-002-human-acceptance-and-completion--2026-10-26-asiabangkok",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#wp-pub-01--pub-002-human-acceptance-and-completion--2026-10-26",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md",
+      "docs/reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/WP-PUB-01/wp-pub-01-2026-10-26-r01.json",
+      "docs/review-snapshots/WP-PUB-01/wp-pub-01-2026-10-26-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/README.md",
+      "docs/verification-evidence/WP-PUB-01/ready-20261026T080654Z-664964a7/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#wp-pub-01-native-qualification--readiness--2026-10-26",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#wp-pub-01-native-qualification--2026-10-26",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#wp-pub-01-host-admin-and-existing-service-continuation--2026-10-26",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#wp-pub-01-host-admin-continuation--2026-10-26",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/README.md",
+      "docs/verification-evidence/WP-PUB-01/host-20261026T070906Z-39ac97c1/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#wp-pub-01-exact-verification-grant--2026-10-26",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#wp-pub-01-exact-verification-attempt--2026-10-26",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/README.md",
+      "docs/verification-evidence/WP-PUB-01/20261026T062617Z-55bf3217/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-01.md",
+      "docs/work-packages/publication/WP-PUB-01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#wp-pub-01-local-continuation--2026-10-26",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#wp-pub-01-local-continuation-grant--2026-10-26",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/work-package-independent-review.md",
+      "docs/plans/work-package-independent-review.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/README.md",
+      "docs/work-packages/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/README.md",
+      "docs/work-packages/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/TEMPLATE.md",
+      "docs/work-packages/TEMPLATE.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-01.md",
+      "docs/work-packages/publication/WP-PUB-01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/product-4.2b/WP-4.2B-01.md",
+      "docs/work-packages/product-4.2b/WP-4.2B-01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.md",
+      "docs/reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.json",
+      "docs/review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/work-package-independent-review.md#milestone-m2-materialization--2026-10-26",
+      "docs/plans/work-package-independent-review.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/README.md",
+      "docs/work-packages/README.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/publication/WP-PUB-01.md",
+      "docs/work-packages/publication/WP-PUB-01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "work-packages/product-4.2b/WP-4.2B-01.md",
+      "docs/work-packages/product-4.2b/WP-4.2B-01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/work-package-independent-review.md",
+      "docs/plans/work-package-independent-review.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.md",
+      "docs/reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.json",
+      "docs/review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.json",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/publication-PUB-001/aud02-pub001-2026-10-18-r01.md",
+      "docs/reviews/publication-PUB-001/aud02-pub001-2026-10-18-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md#aud-02--pub-001-human-acceptance-and-completion--2026-10-18-asiabangkok",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#aud-02--pub-001-human-acceptance-and-completion--2026-10-18-asiabangkok",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#aud-02--pub-001-shared-full-verification-evidence--2026-10-18-asiabangkok",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md#human-acceptance-and-completion--2026-10-18-asiabangkok",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md#fresh-full-verification-recorded--2026-10-18-asiabangkok",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md#failed-full-verification-and-bounded-typing-repair--2026-10-17-asiabangkok",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md#adopted-policy-integration--2026-10-17-asiabangkok",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md#human-acceptance-and-policy-adoption--2026-10-17-asiabangkok",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r02.md",
+      "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r02.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r01.md",
+      "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md#review-remediation-verification--2026-10-17-asiabangkok",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md#implementation-grant-and-current-handoff--2026-10-17-asiabangkok",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/immutable-evidence-whitespace.md",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md#human-acceptance-and-canonical-completion--2026-10-17-asiabangkok",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r02.md",
+      "docs/reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r02.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/canonical-mypy-baseline.md#human-acceptance-and-canonical-completion--2026-10-17-asiabangkok",
+      "docs/plans/canonical-mypy-baseline.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.md",
+      "docs/reviews/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md#fresh-standard-runner-after-govrb-r01-human-reported--2026-10-17",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.md",
+      "docs/reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md#govrb-r01-remediation--2026-10-17",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md#standard-runner-evidence-human-reported--2026-10-16",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/canonical-mypy-baseline.md#standard-runner-pass-reported-by-maintainer--2026-10-16",
+      "docs/plans/canonical-mypy-baseline.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/canonical-mypy-baseline.md#canonical-mypy-pass-reported-by-maintainer--2026-10-16",
+      "docs/plans/canonical-mypy-baseline.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/canonical-mypy-baseline.md#implementation-handoff--2026-10-16-asiabangkok",
+      "docs/plans/canonical-mypy-baseline.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md#canonical-mypy-follow-up-and-baseline-handoff--2026-10-16",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/canonical-mypy-baseline.md",
+      "docs/plans/canonical-mypy-baseline.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md#mypy-verification-attempt--2026-10-16",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md#implementation-handoff--2026-10-16",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/review-binding-durability.md",
+      "docs/plans/review-binding-durability.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#aud-02--pub-001-execution--2026-10-16",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md#aud-03--pub-002-execution--2026-10-16",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "reviews/publication-readiness-audit/2026-10-16-r01.md",
+      "docs/reviews/publication-readiness-audit/2026-10-16-r01.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation-tasks.md",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/publication-remediation.md",
+      "docs/plans/publication-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b-tasks.md#phase-1a-design-acceptance--received-2026-10-16",
+      "docs/plans/checkpoint-4.2b-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md#phase-1a-design-acceptance--2026-10-16",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/execution-workflow.md#implementer-observation--2026-10-16-asiabangkok",
+      "docs/plans/execution-workflow.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "agent/task_execution_contract.md#definition-of-ready",
+      "docs/agent/task_execution_contract.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/execution-workflow.md#b2-06--fresh-session-agent-workflow-pilot",
+      "docs/plans/execution-workflow.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "agent/current_stage.md",
+      "docs/agent/current_stage.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "agent/project_context.md",
+      "docs/agent/project_context.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "agent/current_stage.md",
+      "docs/agent/current_stage.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b-tasks.md",
+      "docs/plans/checkpoint-4.2b-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/execution-workflow.md",
+      "docs/plans/execution-workflow.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md#candidate-context-and-supersession--2026-10-13",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md#phase-1a--linux-s1-typing-workflow-draft--2026-10-12",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b-tasks.md#ci-direction-acceptance-and-phase-1a-authoring-grant--received-2026-10-12",
+      "docs/plans/checkpoint-4.2b-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "../.github/workflows/ci.yml",
+      ".github/workflows/ci.yml",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b-tasks.md#formal-q2-003-gate-a-acceptance--recorded-2026-10-12",
+      "docs/plans/checkpoint-4.2b-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b-tasks.md",
+      "docs/plans/checkpoint-4.2b-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/project-roadmap.md",
+      "docs/plans/project-roadmap.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/execution-workflow.md",
+      "docs/plans/execution-workflow.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "../.agent/PLANS.md",
+      ".agent/PLANS.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "plans/checkpoint-4.2b.md",
+      "docs/plans/checkpoint-4.2b.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "checkpoint-4.2a.md",
+      "docs/checkpoint-4.2a.md",
+      "physical"
+    ],
+    [
+      "docs/current.md",
+      "adr/0001-validation-invocation-concurrency.md",
+      "docs/adr/0001-validation-invocation-concurrency.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m2/timeout-recovery-01/README.md",
+      "docs/verification-evidence/git-recording-retention/m2/timeout-recovery-01/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m2/reentry-01/README.md",
+      "docs/verification-evidence/git-recording-retention/m2/reentry-01/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m2/reentry-01/README.md",
+      "docs/verification-evidence/git-recording-retention/m2/reentry-01/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m2/README.md",
+      "docs/verification-evidence/git-recording-retention/m2/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../../AGENTS.md",
+      "AGENTS.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../../.agent/PLANS.md",
+      ".agent/PLANS.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../agent/task_execution_contract.md",
+      "docs/agent/task_execution_contract.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../agent/continuous_execution.md",
+      "docs/agent/continuous_execution.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "continuous-execution-governance.md#authorized-eof-fix-immutable-payload-admission-stop--2026-11-05-asiabangkok",
+      "docs/plans/continuous-execution-governance.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md",
+      "docs/verification-evidence/GOV-CE-001/local-git-recording-2026-11-05-r04/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "immutable-evidence-whitespace.md",
+      "docs/plans/immutable-evidence-whitespace.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../agent/review_contract.md",
+      "docs/agent/review_contract.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../reviews/README.md",
+      "docs/reviews/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "evidence-provenance-remediation.md#specified-representation-and-implementation-sequence",
+      "docs/plans/evidence-provenance-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "evidence-package-qa-gap.md",
+      "docs/plans/evidence-package-qa-gap.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "wp-pub-01-evidence-provenance-remediation.md",
+      "docs/plans/wp-pub-01-evidence-provenance-remediation.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "pub-v01-successor-candidate-plan.md",
+      "docs/plans/pub-v01-successor-candidate-plan.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "pub-v01-pre-gate-5-remediation-plan.md",
+      "docs/plans/pub-v01-pre-gate-5-remediation-plan.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "publication-remediation-tasks.md",
+      "docs/plans/publication-remediation-tasks.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "pub-v01-definition-of-ready.md",
+      "docs/plans/pub-v01-definition-of-ready.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "exact-candidate-isolation.md",
+      "docs/plans/exact-candidate-isolation.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention-plan-20261105/baseline.json",
+      "docs/verification-evidence/git-recording-retention-plan-20261105/baseline.json",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention-plan-20261105/analysis.json",
+      "docs/verification-evidence/git-recording-retention-plan-20261105/analysis.json",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "#m2-supplement-attempt-01-human-acceptance--2026-11-06",
+      "docs/plans/git-recording-evidence-retention.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention-plan-20261105/README.md",
+      "docs/verification-evidence/git-recording-retention-plan-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m1/handoff.md",
+      "docs/verification-evidence/git-recording-retention/m1/handoff.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m1/additional-scope-blocker.json",
+      "docs/verification-evidence/git-recording-retention/m1/additional-scope-blocker.json",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "git-recording-gov-ce-evidence-amendment.md",
+      "docs/plans/git-recording-gov-ce-evidence-amendment.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m1-disposition-20261105/README.md",
+      "docs/verification-evidence/git-recording-retention/m1-disposition-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../reviews/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md",
+      "docs/reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "git-recording-m2-supplement-amendment.md",
+      "docs/plans/git-recording-m2-supplement-amendment.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/plans/git-recording-evidence-retention.md",
+      "../verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "CP-M.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "../../../../reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "../../../../review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json",
+      "docs/review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "CP-T.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-T.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "exact-gates.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/exact-gates.json",
+      "physical"
+    ],
+    [
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md",
+      "HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/current.md",
+      "docs/current.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/plans/git-recording-m2-supplement-amendment.md",
+      "docs/plans/git-recording-m2-supplement-amendment.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/plans/m2-supplement-r5-lossless-decision.md",
+      "docs/plans/m2-supplement-r5-lossless-decision.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/plans/m2-supplement-s0-exception-resource-admission.md",
+      "docs/plans/m2-supplement-s0-exception-resource-admission.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+      "docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+      "docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+      "docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json",
+      "docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-T.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-T.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/E1.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/E1.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S1-preparation.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S1-preparation.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S2.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S2.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S3-selection.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S3-selection.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/exact-gates.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/exact-gates.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-done.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-done.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-intent.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-intent.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/final-preservation.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/01-governance.stdout.bin",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.command.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/02-whitespace-worktree.stdout.bin",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/logs/final-governance.tool-output.txt",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/preservation-after-a3-fail.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/manifest.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/baseline.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/result.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-attempts/01/stdout.txt",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance-timeout120.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/governance.stdout.txt",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/manifest.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/01.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/02.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-attempts/03.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-initial-fail.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/qa-results.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/verification-summary.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/baseline.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final-exit.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/governance-final.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.initial.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/qa.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/README.md",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/baseline.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/edits.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final-run.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-final.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff-run.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/governance-handoff.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.final.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.preflight.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/qa.scope-fix.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/prepared/docs/verification-evidence/GOV-CE-001-WP-INTEGRATION-20261105/scenarios.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/provenance.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/provenance.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/r5-binding-recovery-01/R5-consumer-map.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/r5-binding-recovery-01/R5-consumer-map.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/independent-review-source.txt.gz",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/independent-review-source.txt.gz",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/representations.json",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/representations.json",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-01.tar.gz",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-02.tar.gz",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-03.tar.gz",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-04.tar.gz",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "docs/verification-evidence/git-recording-retention/m2-supplement/retained/bundle-05.tar.gz",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../scripts/check_git_recording_retention.py",
+      "scripts/check_git_recording_retention.py",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../scripts/run_m2_supplement.py",
+      "scripts/run_m2_supplement.py",
+      "physical"
+    ],
+    [
+      "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md",
+      "../../../tests/unit/test_git_recording_retention.py",
+      "tests/unit/test_git_recording_retention.py",
+      "physical"
+    ]
+  ],
+  "history": {
+    "E1_current": {
+      "sha256": "e0ad88983d451d5d0977935bdc21518bd44f7585ebc1434d0c3621673c290dda",
+      "size": 165901
+    },
+    "proposed_current": {
+      "sha256": "417ff56f0598e5bb74397154a0f6e5cc5efc07c32f5e939c952f5f97ea3c761b",
+      "size": 169766
+    },
+    "recorded_live_current": {
+      "sha256": "1f84886c90ecabd1caeb82f37de230768192f592acd54580a91e6dbc1ed62060",
+      "size": 265957
+    }
+  },
+  "origin": "CP-M v2 archive and recorded Human Acceptance closure, composed from exact blocks",
+  "post_E1_paths": {
+    "docs/current.md": {
+      "sha256": "417ff56f0598e5bb74397154a0f6e5cc5efc07c32f5e939c952f5f97ea3c761b",
+      "size": 169766
+    },
+    "docs/plans/git-recording-evidence-retention.md": {
+      "sha256": "e9db1acc81cb32fa57c185fe47a915bd3e98014489875fd28046cc818eb150ff",
+      "size": 57012
+    },
+    "docs/review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json": {
+      "sha256": "458289efa48186a5ec3fe240b0c5f404f91df57d078b333641e8681919fbcdc5",
+      "size": 5767969
+    },
+    "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md": {
+      "sha256": "fcf48541402fb9fe6849d06d5b7d9f4f55feb90c2279d9e5c12db1b981da02cd",
+      "size": 120097
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json": {
+      "sha256": "f205a8769ccc22c37e83d42d31ef186644ed390b3d6245cbc5640bea2ff1a74c",
+      "size": 393
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-T.json": {
+      "sha256": "c3f45403d46c083a94045fc17bd43201aa9cdb30974c1b41d8b09e4149acbc88",
+      "size": 1312
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/E1.json": {
+      "sha256": "1bf88031e65e4ec0422bbe7cc3416aa06f395818e353bda8c249ec0e34edc5da",
+      "size": 253
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md": {
+      "sha256": "4cc467402abfb4e4f08bc1b4853616d2f4b04d00b3a12956a1b09339dabc78d5",
+      "size": 2863
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md": {
+      "sha256": "d1ded18128cdd27dae0fe1fa8e36378e548f746adb6be087d4514e6d2ff5406d",
+      "size": 2740
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S1-preparation.json": {
+      "sha256": "c45aef29ab80064c824ccdb04414f018561ca0fe72ece36631c6c561f2583342",
+      "size": 13946
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S2.json": {
+      "sha256": "199b2c9e50fa77faf47254f11a709e7d36435f09dc168b89883e112eec5dc48f",
+      "size": 16731
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S3-selection.json": {
+      "sha256": "61a1a3ad8f64bc354640c802dae82053e566e4798ee6b286f5c1bc90a4816202",
+      "size": 415989
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/exact-gates.json": {
+      "sha256": "61ac22faef58ff52555ef217c4f0995eae31cde7acd75d1425ce53b4df395f2e",
+      "size": 354
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/done.json": {
+      "sha256": "8e107032dbc6e22bc41f9c3c02dbecea3a8b8da3ddc9adc80545133b5d6fd3d0",
+      "size": 263
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/intent.json": {
+      "sha256": "0ad023d6f0692e12991235d3ac92735e25dd85f24acdbc085d3058c97f77b920",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/done.json": {
+      "sha256": "d94f8978bb2d08a8d9e55e32a36ad1054efeb00cdea51563881815693c7d5da2",
+      "size": 297
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/intent.json": {
+      "sha256": "77bbc3421001b1c12c7d15d20a8725827f00f554b8331f267ae3f938f57109a5",
+      "size": 417
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/done.json": {
+      "sha256": "12fa81e3d118ee822cd569cc89284b269a5cdb72ab94b1c4871e09089f18a088",
+      "size": 285
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/intent.json": {
+      "sha256": "310ebea43bf87c7a29a3c099e2c92378eab056d5aa8306dc8664228618169d2a",
+      "size": 403
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/done.json": {
+      "sha256": "f339f1b909e552b171fb7080a98b506e7a1bcfca8008d04226b31da8c177c292",
+      "size": 292
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/intent.json": {
+      "sha256": "0f65436c98c88a9319045a3aef6e8d5265d70f4a544b9126ccbd162873de7fd3",
+      "size": 411
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/done.json": {
+      "sha256": "66e6a5a39e47edf0371eb02d5b5ca36676d173ae2c6b77e76ed3f7ca2f0194ae",
+      "size": 303
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/intent.json": {
+      "sha256": "c99618c9451db8534ff1d7d61e0b67e3b3ef40bac38c2e01626513edf56885bd",
+      "size": 421
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/done.json": {
+      "sha256": "9b11596b29cd60cc5ff0771f81d1607e0663e7af2f6024c813b5e085fb5c6d2a",
+      "size": 301
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/intent.json": {
+      "sha256": "894a8e805dbec3dbcf0c6a825f16cc786a4708cdf1dbe5b894461511e4bc8a78",
+      "size": 421
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/done.json": {
+      "sha256": "3dda078edf2a3f6751e91951320761647486b357f6dfadd9ce0a5e2eaeb04a5d",
+      "size": 300
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/intent.json": {
+      "sha256": "1a43f3fb1f457a3494365c90ef1c2d78bca1e894878877c7094a635413c0f306",
+      "size": 419
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/done.json": {
+      "sha256": "7090db58eb4609276ea03f23567804868a98409303454437f1b228b9c326005c",
+      "size": 293
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/intent.json": {
+      "sha256": "e24d7785a7da7c70038d4aa409d24735f8a858aca958c1ca9ab7b08bd2f08c55",
+      "size": 412
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/done.json": {
+      "sha256": "7e47fcb692d80aea5705eade1652d1675f439a0c5a188c6f401a2d52d4c19020",
+      "size": 259
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/intent.json": {
+      "sha256": "245f4651f91aec320f2cd6161380043168bc44306e77a6b546d562b94a849569",
+      "size": 378
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/done.json": {
+      "sha256": "6636bdcc6112d654c67f0bf30453bb58ea07738b1e9a4d9f72636540ce442d2d",
+      "size": 263
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/intent.json": {
+      "sha256": "0746590521759889c0148dd8c6bf77eacabd775a0fbfbacf0170294f4f39c669",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/done.json": {
+      "sha256": "9d31cefc24bf075caba861fb9bba46742b25af961b37fb6b97ec242acf9e99b0",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/intent.json": {
+      "sha256": "ec16c8218600292e83159ace1e968fcd1767b25c24bf4dd45c30e3d3bd94ee9c",
+      "size": 380
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/done.json": {
+      "sha256": "2be6407be6ec1d927d8400aee733c7a198c9abff24b82480c0b44fd82cf295f3",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/intent.json": {
+      "sha256": "6e0d2c41f0c47d2012d28e5eaa55fecaa8f87f240693bb0694a1ec93580351c0",
+      "size": 386
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/done.json": {
+      "sha256": "9f82ea55d881f62e712043145798bf54a8c31972c816bf5bcd5144828a708002",
+      "size": 288
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/intent.json": {
+      "sha256": "7c90fbb7ad4659f16341937c2956c918b1e2af2c887772128c6b01f64af28916",
+      "size": 406
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/done.json": {
+      "sha256": "9d6c435d50e169db6dbca05c7ea144b64c972603d7a2404b44fb476cb50bf35c",
+      "size": 287
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/intent.json": {
+      "sha256": "c9442750a3b9215677c7d734ec0ea24413d095bddd5a2d5a65460f20482dd73e",
+      "size": 407
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/done.json": {
+      "sha256": "221bb27f41098dad8db9451dc7d2d853590be3c9e24cf97bcf43677b0ef082ca",
+      "size": 278
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/intent.json": {
+      "sha256": "9b7ec54b15a08878c4831484c246a4105519931861b1da1067463b7a7eacbd0f",
+      "size": 396
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/done.json": {
+      "sha256": "b10cca0c32cabbc914ec6ee96f0972047327366c2e32e7ba65a71fa90a2640ac",
+      "size": 267
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/intent.json": {
+      "sha256": "0706efd8cff399bc93eb5c154faaa58d6ad0eee3a375d543cd87bb9fd8615590",
+      "size": 385
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/done.json": {
+      "sha256": "dd93c186af56549f398f3e611f1691d2684ecb7a69c35e05dda9ffcf2bc5753b",
+      "size": 273
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/intent.json": {
+      "sha256": "04f617362dbf05c1c450ae874c2ff97f5eaa2d65b2fca471de7f0a8e79504f1d",
+      "size": 393
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/done.json": {
+      "sha256": "d8cc8757bff7091669e1b8043e6da67cb4ba720ecabef11689c4dd6312cd5c0a",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/intent.json": {
+      "sha256": "86cc9ddb4da6802c6234c701bdd87600085582b4c8278045cb09978a8a19bcec",
+      "size": 384
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/done.json": {
+      "sha256": "f8adb979f45bfaa7ff8b3d4a672742494e8e33b054b6f452f0054b6b947f4d7e",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/intent.json": {
+      "sha256": "22ffb32ba302769b443904c6eb298aa4c04c2c10246dccb1e666b89d18258d01",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/done.json": {
+      "sha256": "cece88ddd4d9b1ef5ec92d8e3ebd49f921b973bb6a30cf9499d0c9d71358294b",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/intent.json": {
+      "sha256": "5a1187f07eea97d0eeff3aff8231da90586f627107dac9e4f8dae35f5433a89a",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/done.json": {
+      "sha256": "a58ef914cf658c0d8d2d263e04afd82a42f6157550114286599c0685032192c7",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/intent.json": {
+      "sha256": "f6ff9ae391e5a4c0aebc875e91fc630fa3633da929b736369c7ad9b075f8d1da",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/done.json": {
+      "sha256": "ae71b560559a27f2fb84ad975a8ec8f21d82cd6d336f88db03c9596a105197b9",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/intent.json": {
+      "sha256": "378219efbcd72c18f0881a1114922a3f5804436ccf5130503079e3264cf3fdbc",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/done.json": {
+      "sha256": "879d503d0cc94204e8b6307b418ead25b45ac6ba7e6a47a927af4473a42a2681",
+      "size": 267
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/intent.json": {
+      "sha256": "1a4beb8a8180e3dab60531597a0bf9d92bb542c7a8a60331b374b33211b10ae0",
+      "size": 386
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/done.json": {
+      "sha256": "da7b352ba2bdff04f84216dcd38938808d14f00da9e66ead2a2f5c1616aff630",
+      "size": 277
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/intent.json": {
+      "sha256": "12e39e4de6dffa550ccc5107d4f318e1637f926fa14d959586391822b7d3f464",
+      "size": 395
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/done.json": {
+      "sha256": "65b14feb9bd856eb6850d1545d50a1aaa3ea0225cf42e2e2ae2e53b848c3a898",
+      "size": 255
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/intent.json": {
+      "sha256": "eec63cdd6dbb560fd69d304b925b784eb4b14551c480a9130121c1510e148b9f",
+      "size": 374
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/done.json": {
+      "sha256": "f6990191e63a1051724c2c0ac05f7c739a77cf2f46f8ceadd17915a774d294f6",
+      "size": 259
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/intent.json": {
+      "sha256": "ac6b6028bb068a21ef63f9500e30886bc622624ed0353aa65d26baaf4303aee1",
+      "size": 380
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/done.json": {
+      "sha256": "dfd04f762c588459cd68701912cfe09ba91fac64b2800df3415354200e1e3370",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/intent.json": {
+      "sha256": "2875a52c15cc7e0b59472ecefba270914db899bb16f25fe840d6da296488f1ab",
+      "size": 389
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/done.json": {
+      "sha256": "603d26c454ae6e768813daed06adc7d949d835c9473fc212989881d7ce821ecc",
+      "size": 267
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/intent.json": {
+      "sha256": "e6621736394fcba6d980b5dfb68ce7c13237147c53925b1f69699b73d5bbefce",
+      "size": 387
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/done.json": {
+      "sha256": "664825b3e2e8482af6ef88b2224d056ecd86e3c11996ec87123d1375e9a80ca2",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/intent.json": {
+      "sha256": "dc913d378e513aca4ef35a225a74695560f9f9d002396b1259b7775012be6854",
+      "size": 380
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/done.json": {
+      "sha256": "7006c42d57ff51f497f00543f47f013aac6873f5ad3d569896d2c87c3bec47b5",
+      "size": 253
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/intent.json": {
+      "sha256": "400723abe57becdb9e36f9c430596ff0dbcf21ca710142dc5e967b42adf1b8f6",
+      "size": 372
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/done.json": {
+      "sha256": "034dfc2d9865dbc467016b2b66d0974bc0a064b14b1e7373d8a6ee40bf6bd09c",
+      "size": 257
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/intent.json": {
+      "sha256": "f2b92f71e36c20c7d4f3c43118c3a9b81ff4bc8d59d85cd9d520efe0464c62db",
+      "size": 376
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/done.json": {
+      "sha256": "2ee05e968e8b30c93ae7f4929130b40248480266dab509af764d97e96c78c8bf",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/intent.json": {
+      "sha256": "84a9af420b181dd865812a2690862f1705d16c21e88c41351c952f6284a379a4",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/done.json": {
+      "sha256": "3edf96826df82e2bd7799d81d61cb67653cc5b0578aad4777e7bd364ae578a2b",
+      "size": 258
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/intent.json": {
+      "sha256": "ba9b3171de1de7b44eeff2c9983f2c221df4b65097430a373950a7e95c7d79f4",
+      "size": 378
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/done.json": {
+      "sha256": "90f8308bd2416ce44cf47e5acebe7c6c01d048aacdb72e5b352a684f2580baa5",
+      "size": 273
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/intent.json": {
+      "sha256": "ad65a6cb58197cb2bc9c41cf0fb4e5f6dbd36c2f5d5214e69bdc47fb1b09fd47",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/done.json": {
+      "sha256": "21b9c71c718b21b764c992b4d8e5f7337bee7d85be1cc461f4c7a25b3f20c59d",
+      "size": 269
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/intent.json": {
+      "sha256": "26053f88b9a50d2746992e8bad9c492a93fa8c95cff42e9b5d69e47e23ccff17",
+      "size": 389
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/done.json": {
+      "sha256": "f84f53e616059327870ef9b5801e45a27aaaff9df6ec8e11c1601b469ebd8380",
+      "size": 275
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/intent.json": {
+      "sha256": "9ba0c9d696c258047479c068ea52b2abf16face6c54aaebc28ab99cbd6ba232b",
+      "size": 393
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/done.json": {
+      "sha256": "70822c8afc58fcff0acd1306f4c6fa5df9cb75ab321e9576b0eed99ad34d80e5",
+      "size": 271
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/intent.json": {
+      "sha256": "72d40ce8c9bf451ded4c7f2b92393c7564c0c837b8eeac797e1b5e193489b24a",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/done.json": {
+      "sha256": "ae3681ccb380bf3d5a0f617fe5421c13c11424c38e5e760c18020895ccc09274",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/intent.json": {
+      "sha256": "b8d8558e90f3680b5510b20454e7fa63a72ec97d5a29be38f1b3698a90402fdc",
+      "size": 381
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/done.json": {
+      "sha256": "6003be46958bcdb6bcc472fa76d956f4017720e3d6b74fe990e606a8eb0c2e33",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/intent.json": {
+      "sha256": "12c3eb0d44e16c23e872036a83dfe7376e679b83aecc16e7893c1c698f9cc9b0",
+      "size": 384
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/done.json": {
+      "sha256": "9de25e942015ea639f3bd87d7f2be7684bf2888b90f2f353f5f47c14839d92a1",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/intent.json": {
+      "sha256": "1067fbe3d55f6ecb1f018b157f52eed9f7bddc528e1a16f8152eeea36ec0725d",
+      "size": 384
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/done.json": {
+      "sha256": "e4799767a17b959f6fb8aac90f6365e34b262438555d00f2b0ec26e88c0a5592",
+      "size": 262
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/intent.json": {
+      "sha256": "1acd65f98032d5a7209661d41a7855e17dc777dcaa30f208cd59a831cd63f647",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-done.json": {
+      "sha256": "d2cc24b6a68c77e89147c4b310e3ce2f65cbcc66a4ae153c8335e6ae7d08dbc2",
+      "size": 12752
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-intent.json": {
+      "sha256": "864c11262fd49630980ceb904b873869a9b22132dbe1a7b79c627ec5c2c35803",
+      "size": 12746
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-done.json": {
+      "sha256": "2de94131cb440e534fd1541d37906a80f4ae64dc36e5ba7af63242a86fb142bf",
+      "size": 728
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-intent.json": {
+      "sha256": "3a745606ef021618cadeb6c6eb5737625481fc1f47e09c4f06fd2d8915aeb81a",
+      "size": 546571
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/r5-binding-recovery-01/R5-consumer-map.json": {
+      "sha256": "bbfdcdfd66d576a10c8f59320812d917ee25566589958dc54d38b072f604523a",
+      "size": 1648246
+    }
+  },
+  "unresolved": []
+}

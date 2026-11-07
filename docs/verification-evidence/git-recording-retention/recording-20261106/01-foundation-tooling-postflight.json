@@ -1,0 +1,22 @@
+{
+  "commit": "ffeb97172f2db37404de5b01eaf8aeb85133e18e",
+  "eligible_findings": 0,
+  "git_after": {
+    "branch": "refs/heads/main",
+    "cached_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "config": "104ebfce51c385208d3d0a2d3341bd28529ea2c99ee65d06674e773c0c28d701",
+    "head": "ffeb97172f2db37404de5b01eaf8aeb85133e18e",
+    "index": "40408c67f97bce2e4cc69a868f7dc1debed7eaf3ac0f0b90dcc8b6189f2462cc",
+    "logical_index": "357f4f4598f016b655e0d0cffe4838df53972f99c4dd6360020edc178b3d1664"
+  },
+  "manifest_sha256": "51b6a9381034e911efebe3f1293e0fc1fa6a2324ecdc4b97075eaadfed95ff21",
+  "name": "01-foundation-tooling",
+  "parent": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "paths": 11,
+  "protected_review_artifacts_preserved": 15,
+  "status": "PASS",
+  "tree": "f6d2fb9f86bfe353797ac73301a2eadf22893e9e",
+  "whitespace_policy": 0,
+  "whitespace_raw": 0,
+  "worktree_paths_preserved": 2568
+}

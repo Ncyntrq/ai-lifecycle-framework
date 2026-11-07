@@ -1,0 +1,11 @@
+{
+  "args": [
+    "C:\\Users\\Nguyen\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "scripts/check_agent_state.py",
+    "--json"
+  ],
+  "exit": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d7b2327384b383407885f9d4cc9ed27ee48f99ff561a25c6700dad398433b9d8"
+}

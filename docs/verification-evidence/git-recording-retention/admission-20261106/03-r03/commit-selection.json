@@ -1,0 +1,1007 @@
+{
+  "baseline_commit": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "delta": {
+    "docs/current.md": {
+      "after": [
+        "100644",
+        "0fcbb50ad02478e5aefeccc096f064a77fdc30cc"
+      ],
+      "before": [
+        "100644",
+        "44ffc0eca0107ee4ac6229687a45efa19dd41c1f"
+      ],
+      "reason": "exact E1 projection plus the three exact CP-M review/attempt/acceptance blocks",
+      "sha256": "417ff56f0598e5bb74397154a0f6e5cc5efc07c32f5e939c952f5f97ea3c761b",
+      "size": 169766
+    },
+    "docs/plans/git-recording-evidence-retention.md": {
+      "after": [
+        "100644",
+        "a074fb556690492e99d0a37db9bf9e2948664393"
+      ],
+      "before": [
+        "100644",
+        "7026b2f47c4874193edb7577e78e608c661c65a7"
+      ],
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "e9db1acc81cb32fa57c185fe47a915bd3e98014489875fd28046cc818eb150ff",
+      "size": 57012
+    },
+    "docs/review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json": {
+      "after": [
+        "100644",
+        "aee465036c8ee0413618a10e9222ae5c71883f9f"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "458289efa48186a5ec3fe240b0c5f404f91df57d078b333641e8681919fbcdc5",
+      "size": 5767969
+    },
+    "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md": {
+      "after": [
+        "100644",
+        "2b1d54150106160efe30635a78be88bea0e2d812"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "fcf48541402fb9fe6849d06d5b7d9f4f55feb90c2279d9e5c12db1b981da02cd",
+      "size": 120097
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-M.json": {
+      "after": [
+        "100644",
+        "ac2fe85b2f42ef9c90e4d58891b9e652a332ba8f"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "f205a8769ccc22c37e83d42d31ef186644ed390b3d6245cbc5640bea2ff1a74c",
+      "size": 393
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/CP-T.json": {
+      "after": [
+        "100644",
+        "5345f7a2f24df9be4beb6d484d85d18097b982c7"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "c3f45403d46c083a94045fc17bd43201aa9cdb30974c1b41d8b09e4149acbc88",
+      "size": 1312
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/E1.json": {
+      "after": [
+        "100644",
+        "828b700281edabab0446aff8f9cf545dab06d23c"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "1bf88031e65e4ec0422bbe7cc3416aa06f395818e353bda8c249ec0e34edc5da",
+      "size": 253
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HANDOFF.md": {
+      "after": [
+        "100644",
+        "77f2fcfd499eb336dc94c5cfb42c58d8d421dca1"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "4cc467402abfb4e4f08bc1b4853616d2f4b04d00b3a12956a1b09339dabc78d5",
+      "size": 2863
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/HUMAN-ACCEPTANCE-HANDOFF.md": {
+      "after": [
+        "100644",
+        "55cf36c02c47cad2910ed5570f94f9372e17dd9e"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "d1ded18128cdd27dae0fe1fa8e36378e548f746adb6be087d4514e6d2ff5406d",
+      "size": 2740
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S1-preparation.json": {
+      "after": [
+        "100644",
+        "db1032d56a4d4e3d719841780500b3d3c1776828"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "c45aef29ab80064c824ccdb04414f018561ca0fe72ece36631c6c561f2583342",
+      "size": 13946
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S2.json": {
+      "after": [
+        "100644",
+        "f5872636564bba08820f2f38f392510f5ef18abf"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "199b2c9e50fa77faf47254f11a709e7d36435f09dc168b89883e112eec5dc48f",
+      "size": 16731
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/S3-selection.json": {
+      "after": [
+        "100644",
+        "b8963d35da014dc1bb98a4098030a2a46431d474"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "61a1a3ad8f64bc354640c802dae82053e566e4798ee6b286f5c1bc90a4816202",
+      "size": 415989
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/exact-gates.json": {
+      "after": [
+        "100644",
+        "038505549a1767093c36764af29ad942eb260c72"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "61ac22faef58ff52555ef217c4f0995eae31cde7acd75d1425ce53b4df395f2e",
+      "size": 354
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/done.json": {
+      "after": [
+        "100644",
+        "8d2ec54ea6abd0fec8e55029cf914ff4b77f5ed6"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "8e107032dbc6e22bc41f9c3c02dbecea3a8b8da3ddc9adc80545133b5d6fd3d0",
+      "size": 263
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/01/intent.json": {
+      "after": [
+        "100644",
+        "521ec15a93da1180afb050e731c90d0efebd370d"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "0ad023d6f0692e12991235d3ac92735e25dd85f24acdbc085d3058c97f77b920",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/done.json": {
+      "after": [
+        "100644",
+        "58ec87209db4ee612bcc843c617ea2bfade15dcd"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "d94f8978bb2d08a8d9e55e32a36ad1054efeb00cdea51563881815693c7d5da2",
+      "size": 297
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/02/intent.json": {
+      "after": [
+        "100644",
+        "2cc3f808e83a708c9f307507909b373793435f61"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "77bbc3421001b1c12c7d15d20a8725827f00f554b8331f267ae3f938f57109a5",
+      "size": 417
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/done.json": {
+      "after": [
+        "100644",
+        "a7434d315e7a1938f8bea87326614127938d5418"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "12fa81e3d118ee822cd569cc89284b269a5cdb72ab94b1c4871e09089f18a088",
+      "size": 285
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/03/intent.json": {
+      "after": [
+        "100644",
+        "00456560fb5972ec56d597beed6c98663b860db5"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "310ebea43bf87c7a29a3c099e2c92378eab056d5aa8306dc8664228618169d2a",
+      "size": 403
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/done.json": {
+      "after": [
+        "100644",
+        "20d2749a41a4026973b98ea502099a9abeab0575"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "f339f1b909e552b171fb7080a98b506e7a1bcfca8008d04226b31da8c177c292",
+      "size": 292
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/04/intent.json": {
+      "after": [
+        "100644",
+        "ba0c00a7aa465bca42663279229f03d2bc4f4843"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "0f65436c98c88a9319045a3aef6e8d5265d70f4a544b9126ccbd162873de7fd3",
+      "size": 411
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/done.json": {
+      "after": [
+        "100644",
+        "5b861bc06355b5b5393804b502237f7cee26aef0"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "66e6a5a39e47edf0371eb02d5b5ca36676d173ae2c6b77e76ed3f7ca2f0194ae",
+      "size": 303
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/05/intent.json": {
+      "after": [
+        "100644",
+        "4d7759c57dc9b0c7fd74d035531a8ff5adc6571c"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "c99618c9451db8534ff1d7d61e0b67e3b3ef40bac38c2e01626513edf56885bd",
+      "size": 421
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/done.json": {
+      "after": [
+        "100644",
+        "246bb09190b62f10df749977d96bd9c0ee57a71a"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "9b11596b29cd60cc5ff0771f81d1607e0663e7af2f6024c813b5e085fb5c6d2a",
+      "size": 301
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/06/intent.json": {
+      "after": [
+        "100644",
+        "d76ffe893346b9078cd182d62d9ddc23650e1183"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "894a8e805dbec3dbcf0c6a825f16cc786a4708cdf1dbe5b894461511e4bc8a78",
+      "size": 421
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/done.json": {
+      "after": [
+        "100644",
+        "bd3cce2c10a7d4cdca815491b751d8a4f5ecca2c"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "3dda078edf2a3f6751e91951320761647486b357f6dfadd9ce0a5e2eaeb04a5d",
+      "size": 300
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/07/intent.json": {
+      "after": [
+        "100644",
+        "0f92c75d91aaf789c1b64fdfee820c8048279fcb"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "1a43f3fb1f457a3494365c90ef1c2d78bca1e894878877c7094a635413c0f306",
+      "size": 419
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/done.json": {
+      "after": [
+        "100644",
+        "c55f76fbd051cf4962d9be931ce85846cb9fc4b1"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "7090db58eb4609276ea03f23567804868a98409303454437f1b228b9c326005c",
+      "size": 293
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/08/intent.json": {
+      "after": [
+        "100644",
+        "6bf4b4af4d0fbc9a9c7e20bebee19775e72057a6"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "e24d7785a7da7c70038d4aa409d24735f8a858aca958c1ca9ab7b08bd2f08c55",
+      "size": 412
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/done.json": {
+      "after": [
+        "100644",
+        "1dda8b405fd20826b07dfc56398275de580a7cd1"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "7e47fcb692d80aea5705eade1652d1675f439a0c5a188c6f401a2d52d4c19020",
+      "size": 259
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/09/intent.json": {
+      "after": [
+        "100644",
+        "35179c0b9e4799d81e58ecc8ea0188778ce00f10"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "245f4651f91aec320f2cd6161380043168bc44306e77a6b546d562b94a849569",
+      "size": 378
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/done.json": {
+      "after": [
+        "100644",
+        "053a2bfc48f7aedeb4cb2d7a8ee63eec42c6a314"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "6636bdcc6112d654c67f0bf30453bb58ea07738b1e9a4d9f72636540ce442d2d",
+      "size": 263
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/10/intent.json": {
+      "after": [
+        "100644",
+        "9f3a9d1b5aad5ae3b38344f596c955a9b3a50d93"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "0746590521759889c0148dd8c6bf77eacabd775a0fbfbacf0170294f4f39c669",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/done.json": {
+      "after": [
+        "100644",
+        "e9261c2e38c871d1e2237856ebda10c5be2cc454"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "9d31cefc24bf075caba861fb9bba46742b25af961b37fb6b97ec242acf9e99b0",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/11/intent.json": {
+      "after": [
+        "100644",
+        "1033b2383cf98452dd67d28520ed3d4b7b6d0fa7"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "ec16c8218600292e83159ace1e968fcd1767b25c24bf4dd45c30e3d3bd94ee9c",
+      "size": 380
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/done.json": {
+      "after": [
+        "100644",
+        "a88db1477e7a0ef4e87b69b8c8f681fd3f2651e9"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "2be6407be6ec1d927d8400aee733c7a198c9abff24b82480c0b44fd82cf295f3",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/12/intent.json": {
+      "after": [
+        "100644",
+        "6a5aa4133df85997690211288f7887808c1301d2"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "6e0d2c41f0c47d2012d28e5eaa55fecaa8f87f240693bb0694a1ec93580351c0",
+      "size": 386
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/done.json": {
+      "after": [
+        "100644",
+        "eddb15e2eb3fff4d08c73ce62b3ccec5b8ed484c"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "9f82ea55d881f62e712043145798bf54a8c31972c816bf5bcd5144828a708002",
+      "size": 288
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/13/intent.json": {
+      "after": [
+        "100644",
+        "8e0e1e7d2e854590305dfa798892498e7320a838"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "7c90fbb7ad4659f16341937c2956c918b1e2af2c887772128c6b01f64af28916",
+      "size": 406
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/done.json": {
+      "after": [
+        "100644",
+        "0c9d2e72505f01979a6391876a10b128bb3c3c5b"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "9d6c435d50e169db6dbca05c7ea144b64c972603d7a2404b44fb476cb50bf35c",
+      "size": 287
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/14/intent.json": {
+      "after": [
+        "100644",
+        "13336aeaff845cacfd112b0e8a654c0d74aee30c"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "c9442750a3b9215677c7d734ec0ea24413d095bddd5a2d5a65460f20482dd73e",
+      "size": 407
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/done.json": {
+      "after": [
+        "100644",
+        "fd2280f6337bfdd162cb7b4f49b7237b3af9d397"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "221bb27f41098dad8db9451dc7d2d853590be3c9e24cf97bcf43677b0ef082ca",
+      "size": 278
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/15/intent.json": {
+      "after": [
+        "100644",
+        "08a4122edd6c17c377fba17bf298e78ad4250f58"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "9b7ec54b15a08878c4831484c246a4105519931861b1da1067463b7a7eacbd0f",
+      "size": 396
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/done.json": {
+      "after": [
+        "100644",
+        "1edc70eac14abcadf3ca2cbbad703f1858d08251"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "b10cca0c32cabbc914ec6ee96f0972047327366c2e32e7ba65a71fa90a2640ac",
+      "size": 267
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/16/intent.json": {
+      "after": [
+        "100644",
+        "afa47a181026829e003d6f21eca4c0d93401e5b3"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "0706efd8cff399bc93eb5c154faaa58d6ad0eee3a375d543cd87bb9fd8615590",
+      "size": 385
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/done.json": {
+      "after": [
+        "100644",
+        "4c853b94d9f561901d8991099a9b21cb4dde5d57"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "dd93c186af56549f398f3e611f1691d2684ecb7a69c35e05dda9ffcf2bc5753b",
+      "size": 273
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/17/intent.json": {
+      "after": [
+        "100644",
+        "1644714d892546975591bec18abea50181a5d681"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "04f617362dbf05c1c450ae874c2ff97f5eaa2d65b2fca471de7f0a8e79504f1d",
+      "size": 393
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/done.json": {
+      "after": [
+        "100644",
+        "fc9878e9fb0ec50d1fb11a76afacbb7e7b9fb43b"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "d8cc8757bff7091669e1b8043e6da67cb4ba720ecabef11689c4dd6312cd5c0a",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/18/intent.json": {
+      "after": [
+        "100644",
+        "09df5aa2d01919d012ffba29d7efa99d1d1de9a3"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "86cc9ddb4da6802c6234c701bdd87600085582b4c8278045cb09978a8a19bcec",
+      "size": 384
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/done.json": {
+      "after": [
+        "100644",
+        "10fc243b79f3775a5bc73a9da85971fa48ebcddb"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "f8adb979f45bfaa7ff8b3d4a672742494e8e33b054b6f452f0054b6b947f4d7e",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/19/intent.json": {
+      "after": [
+        "100644",
+        "77c78b68c21732fdc891302d2399149dd2c3a25d"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "22ffb32ba302769b443904c6eb298aa4c04c2c10246dccb1e666b89d18258d01",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/done.json": {
+      "after": [
+        "100644",
+        "5e8116f54b6ca17d4c01f6d19a3b539a1cdd1006"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "cece88ddd4d9b1ef5ec92d8e3ebd49f921b973bb6a30cf9499d0c9d71358294b",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/20/intent.json": {
+      "after": [
+        "100644",
+        "d0b041221d4a4cc106729db2582b878ec8ae31ea"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "5a1187f07eea97d0eeff3aff8231da90586f627107dac9e4f8dae35f5433a89a",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/done.json": {
+      "after": [
+        "100644",
+        "eaa22638f1a6d72cd646c03a1a2b1aa40e818102"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "a58ef914cf658c0d8d2d263e04afd82a42f6157550114286599c0685032192c7",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/21/intent.json": {
+      "after": [
+        "100644",
+        "9c561f257e2b12e32988c57cd468641ba970c6c8"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "f6ff9ae391e5a4c0aebc875e91fc630fa3633da929b736369c7ad9b075f8d1da",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/done.json": {
+      "after": [
+        "100644",
+        "b7f449e276aeace163360e7ac34ab8a54d254cc9"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "ae71b560559a27f2fb84ad975a8ec8f21d82cd6d336f88db03c9596a105197b9",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/22/intent.json": {
+      "after": [
+        "100644",
+        "d4b9cd6d9a9b327fb71880c1c1949ecbeadd4a89"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "378219efbcd72c18f0881a1114922a3f5804436ccf5130503079e3264cf3fdbc",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/done.json": {
+      "after": [
+        "100644",
+        "06eb2fd22b536a9c0f511a114368471e3a0255c8"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "879d503d0cc94204e8b6307b418ead25b45ac6ba7e6a47a927af4473a42a2681",
+      "size": 267
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/23/intent.json": {
+      "after": [
+        "100644",
+        "6a97e2221d175ebebc5d28a4dc1e67d5ded6c53e"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "1a4beb8a8180e3dab60531597a0bf9d92bb542c7a8a60331b374b33211b10ae0",
+      "size": 386
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/done.json": {
+      "after": [
+        "100644",
+        "1f0fd8d04f0ea403744e7e9d92c95315f822464a"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "da7b352ba2bdff04f84216dcd38938808d14f00da9e66ead2a2f5c1616aff630",
+      "size": 277
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/24/intent.json": {
+      "after": [
+        "100644",
+        "1b04ee1bcfa358eb228b49e8747d562ef714a20e"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "12e39e4de6dffa550ccc5107d4f318e1637f926fa14d959586391822b7d3f464",
+      "size": 395
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/done.json": {
+      "after": [
+        "100644",
+        "a9605dbe5c5d9f5394ce7f00dc634e882cbf1f00"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "65b14feb9bd856eb6850d1545d50a1aaa3ea0225cf42e2e2ae2e53b848c3a898",
+      "size": 255
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/25/intent.json": {
+      "after": [
+        "100644",
+        "2cfcf2c5a1626f350f45991de79ad865237bffae"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "eec63cdd6dbb560fd69d304b925b784eb4b14551c480a9130121c1510e148b9f",
+      "size": 374
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/done.json": {
+      "after": [
+        "100644",
+        "8421f0ed479c1c27c26e98214d7d5f1a0a2d6dd1"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "f6990191e63a1051724c2c0ac05f7c739a77cf2f46f8ceadd17915a774d294f6",
+      "size": 259
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/26/intent.json": {
+      "after": [
+        "100644",
+        "7ba106cb33dff3c284417bcc3c1c9881ee3b2edc"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "ac6b6028bb068a21ef63f9500e30886bc622624ed0353aa65d26baaf4303aee1",
+      "size": 380
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/done.json": {
+      "after": [
+        "100644",
+        "feaa9eb4859380904e3faa59ae65f4ef44b094d7"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "dfd04f762c588459cd68701912cfe09ba91fac64b2800df3415354200e1e3370",
+      "size": 272
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/27/intent.json": {
+      "after": [
+        "100644",
+        "df1f70e08c59969bffbf8fe6833a6b873fc0923e"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "2875a52c15cc7e0b59472ecefba270914db899bb16f25fe840d6da296488f1ab",
+      "size": 389
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/done.json": {
+      "after": [
+        "100644",
+        "27a2c9a38449513336f79cdea4ff170b6d75d39a"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "603d26c454ae6e768813daed06adc7d949d835c9473fc212989881d7ce821ecc",
+      "size": 267
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/28/intent.json": {
+      "after": [
+        "100644",
+        "96f2d1931309aeb97163199368073f8fba9de9e7"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "e6621736394fcba6d980b5dfb68ce7c13237147c53925b1f69699b73d5bbefce",
+      "size": 387
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/done.json": {
+      "after": [
+        "100644",
+        "ae7521783951583aec1bbdf15108443e4c3efa6b"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "664825b3e2e8482af6ef88b2224d056ecd86e3c11996ec87123d1375e9a80ca2",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/29/intent.json": {
+      "after": [
+        "100644",
+        "dbfcff129b8fcb3eafed6618668cad0cbe72420b"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "dc913d378e513aca4ef35a225a74695560f9f9d002396b1259b7775012be6854",
+      "size": 380
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/done.json": {
+      "after": [
+        "100644",
+        "d01b496611e9cfd86eb60144b246edabc98be418"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "7006c42d57ff51f497f00543f47f013aac6873f5ad3d569896d2c87c3bec47b5",
+      "size": 253
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/30/intent.json": {
+      "after": [
+        "100644",
+        "e166f1d5211265029d3648cdd7801b5b561b601e"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "400723abe57becdb9e36f9c430596ff0dbcf21ca710142dc5e967b42adf1b8f6",
+      "size": 372
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/done.json": {
+      "after": [
+        "100644",
+        "7b17635f37124f4fa3a779c94303da8cad20e7c5"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "034dfc2d9865dbc467016b2b66d0974bc0a064b14b1e7373d8a6ee40bf6bd09c",
+      "size": 257
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/31/intent.json": {
+      "after": [
+        "100644",
+        "8086ad24f439156d2708f4bf21904e9f5fb0f457"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "f2b92f71e36c20c7d4f3c43118c3a9b81ff4bc8d59d85cd9d520efe0464c62db",
+      "size": 376
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/done.json": {
+      "after": [
+        "100644",
+        "2cdf132f802c49ad40eb10438809c3568bcd6a7a"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "2ee05e968e8b30c93ae7f4929130b40248480266dab509af764d97e96c78c8bf",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/32/intent.json": {
+      "after": [
+        "100644",
+        "8b5f7e8f949899265b222cb5f695f38e951e0a25"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "84a9af420b181dd865812a2690862f1705d16c21e88c41351c952f6284a379a4",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/done.json": {
+      "after": [
+        "100644",
+        "b2d58000fe6880defe3d0ee5dc35844ddc34e3a1"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "3edf96826df82e2bd7799d81d61cb67653cc5b0578aad4777e7bd364ae578a2b",
+      "size": 258
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/33/intent.json": {
+      "after": [
+        "100644",
+        "08cd8c852f208bbd392882b4bff1112bd8e80604"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "ba9b3171de1de7b44eeff2c9983f2c221df4b65097430a373950a7e95c7d79f4",
+      "size": 378
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/done.json": {
+      "after": [
+        "100644",
+        "74872c8959778fdd2d9d63bc3c2a26006f624865"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "90f8308bd2416ce44cf47e5acebe7c6c01d048aacdb72e5b352a684f2580baa5",
+      "size": 273
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/34/intent.json": {
+      "after": [
+        "100644",
+        "1eda8d608e13b1fd990de7e4fc69606315a534f0"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "ad65a6cb58197cb2bc9c41cf0fb4e5f6dbd36c2f5d5214e69bdc47fb1b09fd47",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/done.json": {
+      "after": [
+        "100644",
+        "b41d4efcbd6a7e660d3d6103e0c990ed78476acd"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "21b9c71c718b21b764c992b4d8e5f7337bee7d85be1cc461f4c7a25b3f20c59d",
+      "size": 269
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/35/intent.json": {
+      "after": [
+        "100644",
+        "a995a8349524dac857d4df216ea4911e7fce8770"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "26053f88b9a50d2746992e8bad9c492a93fa8c95cff42e9b5d69e47e23ccff17",
+      "size": 389
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/done.json": {
+      "after": [
+        "100644",
+        "d9cc958edd22f371583fa4364d7be7cdde46c0ae"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "f84f53e616059327870ef9b5801e45a27aaaff9df6ec8e11c1601b469ebd8380",
+      "size": 275
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/36/intent.json": {
+      "after": [
+        "100644",
+        "adb21d80834c9f60ccfe1513bd53d52ed3929a0c"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "9ba0c9d696c258047479c068ea52b2abf16face6c54aaebc28ab99cbd6ba232b",
+      "size": 393
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/done.json": {
+      "after": [
+        "100644",
+        "34e654c7f4cb9b9670720c4376af2dcd6ec7321b"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "70822c8afc58fcff0acd1306f4c6fa5df9cb75ab321e9576b0eed99ad34d80e5",
+      "size": 271
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/37/intent.json": {
+      "after": [
+        "100644",
+        "d8eda05f46c92d907dcd0f77845f35f3abf61149"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "72d40ce8c9bf451ded4c7f2b92393c7564c0c837b8eeac797e1b5e193489b24a",
+      "size": 391
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/done.json": {
+      "after": [
+        "100644",
+        "fbf628ff06d599d25588f1d4b6fe257f38f3c5aa"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "ae3681ccb380bf3d5a0f617fe5421c13c11424c38e5e760c18020895ccc09274",
+      "size": 261
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/38/intent.json": {
+      "after": [
+        "100644",
+        "35e619f235cac2c892035304c6b0800c7db21488"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "b8d8558e90f3680b5510b20454e7fa63a72ec97d5a29be38f1b3698a90402fdc",
+      "size": 381
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/done.json": {
+      "after": [
+        "100644",
+        "8f017127b198bad1f739ce9e5f1f141c7f94371e"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "6003be46958bcdb6bcc472fa76d956f4017720e3d6b74fe990e606a8eb0c2e33",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/39/intent.json": {
+      "after": [
+        "100644",
+        "95bac87df3556278866ab34ce8b174365b11ff46"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "12c3eb0d44e16c23e872036a83dfe7376e679b83aecc16e7893c1c698f9cc9b0",
+      "size": 384
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/done.json": {
+      "after": [
+        "100644",
+        "f0a17880293b09e654e7192eb530f09c6739e348"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "9de25e942015ea639f3bd87d7f2be7684bf2888b90f2f353f5f47c14839d92a1",
+      "size": 265
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/40/intent.json": {
+      "after": [
+        "100644",
+        "1300af7e8928b40da3db0c4179f2074d357e186a"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "1067fbe3d55f6ecb1f018b157f52eed9f7bddc528e1a16f8152eeea36ec0725d",
+      "size": 384
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/done.json": {
+      "after": [
+        "100644",
+        "e497cbeeb3d06e4131dcd6b38f0af78544ae8aa3"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "e4799767a17b959f6fb8aac90f6365e34b262438555d00f2b0ec26e88c0a5592",
+      "size": 262
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/41/intent.json": {
+      "after": [
+        "100644",
+        "8be04342c6d83844ccc9595a91ffe165c2aa05ad"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "1acd65f98032d5a7209661d41a7855e17dc777dcaa30f208cd59a831cd63f647",
+      "size": 382
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-done.json": {
+      "after": [
+        "100644",
+        "486826a0f8e79d3b3049c954629cc242fe14fa6f"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "d2cc24b6a68c77e89147c4b310e3ce2f65cbcc66a4ae153c8335e6ae7d08dbc2",
+      "size": 12752
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/promotion/package-intent.json": {
+      "after": [
+        "100644",
+        "0b17c69b7e76d50dfb9ef1b293b31ab9755e316d"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "864c11262fd49630980ceb904b873869a9b22132dbe1a7b79c627ec5c2c35803",
+      "size": 12746
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-done.json": {
+      "after": [
+        "100644",
+        "6d6125bc7839779f1f77d8ad08bea5dace69190b"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "2de94131cb440e534fd1541d37906a80f4ae64dc36e5ba7af63242a86fb142bf",
+      "size": 728
+    },
+    "docs/verification-evidence/git-recording-retention/m2-supplement/attempt-01/start-intent.json": {
+      "after": [
+        "100644",
+        "72482594fa651e3e1d0c8d4b2541d59e1c56e022"
+      ],
+      "before": null,
+      "reason": "preserved CP-M acceptance evidence",
+      "sha256": "3a745606ef021618cadeb6c6eb5737625481fc1f47e09c4f06fd2d8915aeb81a",
+      "size": 546571
+    }
+  },
+  "future_parent_binding_required": true,
+  "parent_commit": null,
+  "parent_tree": "2c26377fac53abe76f38fffd1a743f5432c3bcc8",
+  "previous_manifest_sha256": "fc56303f90b6498ee101440d9af90f3ee1449db87aabd006ff4b843e39ddb371",
+  "scope": "03-r03",
+  "tree": "33be9576b86c306269331419fb00d47358e2d6e7"
+}

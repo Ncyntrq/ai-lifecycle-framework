@@ -1,0 +1,75 @@
+{
+  "M3": "unopened",
+  "canonical_governance": "PASS/0, 55 bindings, 5 historical warnings",
+  "commits": [
+    {
+      "commit": "ffeb97172f2db37404de5b01eaf8aeb85133e18e",
+      "eligible_findings": 0,
+      "git_after": {
+        "branch": "refs/heads/main",
+        "cached_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "config": "104ebfce51c385208d3d0a2d3341bd28529ea2c99ee65d06674e773c0c28d701",
+        "head": "ffeb97172f2db37404de5b01eaf8aeb85133e18e",
+        "index": "40408c67f97bce2e4cc69a868f7dc1debed7eaf3ac0f0b90dcc8b6189f2462cc",
+        "logical_index": "357f4f4598f016b655e0d0cffe4838df53972f99c4dd6360020edc178b3d1664"
+      },
+      "manifest_sha256": "51b6a9381034e911efebe3f1293e0fc1fa6a2324ecdc4b97075eaadfed95ff21",
+      "name": "01-foundation-tooling",
+      "parent": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+      "paths": 11,
+      "protected_review_artifacts_preserved": 15,
+      "status": "PASS",
+      "tree": "f6d2fb9f86bfe353797ac73301a2eadf22893e9e",
+      "whitespace_policy": 0,
+      "whitespace_raw": 0,
+      "worktree_paths_preserved": 2568
+    },
+    {
+      "commit": "75a2d1d2cb81b6c7fb381633524f0be72c58c37f",
+      "eligible_findings": 406,
+      "git_after": {
+        "branch": "refs/heads/main",
+        "cached_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "config": "104ebfce51c385208d3d0a2d3341bd28529ea2c99ee65d06674e773c0c28d701",
+        "head": "75a2d1d2cb81b6c7fb381633524f0be72c58c37f",
+        "index": "8a35388a3931bfd0acf2fa663dc1d992206ba896642b8117ce9160c834281750",
+        "logical_index": "66707f69b45b048006c7f288d375a29eade652caf1a6e814bd5cd81ff457a23f"
+      },
+      "manifest_sha256": "fc56303f90b6498ee101440d9af90f3ee1449db87aabd006ff4b843e39ddb371",
+      "name": "02-r03",
+      "parent": "ffeb97172f2db37404de5b01eaf8aeb85133e18e",
+      "paths": 792,
+      "protected_review_artifacts_preserved": 15,
+      "status": "PASS",
+      "tree": "2c26377fac53abe76f38fffd1a743f5432c3bcc8",
+      "whitespace_policy": 0,
+      "whitespace_raw": 2,
+      "worktree_paths_preserved": 2568
+    },
+    {
+      "commit": "1d3588bd6dc87d873311bd207827edcdbdb881b5",
+      "eligible_findings": 0,
+      "git_after": {
+        "branch": "refs/heads/main",
+        "cached_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "config": "104ebfce51c385208d3d0a2d3341bd28529ea2c99ee65d06674e773c0c28d701",
+        "head": "1d3588bd6dc87d873311bd207827edcdbdb881b5",
+        "index": "b494cb48987eea4b28773bffb7fcbf287c6a0c5450891dfa5b3b48ba71402d4c",
+        "logical_index": "78b625bafb2e31fd0c5a7a40374fef57de957692173659cdac1ca16e7d2b4b5d"
+      },
+      "manifest_sha256": "5c8d8ea631833a24d663d529fea304b666898540519cf113e53ec458072c13b6",
+      "name": "03-r03",
+      "parent": "75a2d1d2cb81b6c7fb381633524f0be72c58c37f",
+      "paths": 99,
+      "protected_review_artifacts_preserved": 15,
+      "status": "PASS",
+      "tree": "33be9576b86c306269331419fb00d47358e2d6e7",
+      "whitespace_policy": 0,
+      "whitespace_raw": 0,
+      "worktree_paths_preserved": 2568
+    }
+  ],
+  "security_hold": "ACTIVE",
+  "status": "PASS",
+  "worktree_preserved": 2568
+}

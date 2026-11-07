@@ -791,3 +791,73 @@ message `01a1ae9e-4480-71d2-8b54-4fd5a5c3b9ed`, on 2026-11-06 (Asia/Bangkok).
 
 This entry closes M2. M3 and Git recording require a separate human grant.
 The external execution window ended at CP-M. SECURITY HOLD ACTIVE.
+
+
+## Git Recording candidate admission human acceptance — 2026-11-06
+
+**ACCEPTED** for the three exact candidates bound by the
+[Independent Review](../reviews/governance-git-recording-retention/git-recording-admission-2026-11-06-r01.md)
+and its [durable snapshot](../review-snapshots/governance-git-recording-retention/git-recording-admission-2026-11-06-r01.json).
+The maintainer stated in the current acceptance turn on 2026-11-06 (Asia/Bangkok):
+
+> Human Acceptance: Tôi chấp nhận Independent Review của 3 Git Recording candidates, gồm 4 non-blocking notes.
+
+The verdict is PASS WITH NON-BLOCKING NOTES, with zero blocking findings.
+Acceptance includes AD-N01 through AD-N04. The
+[admission handoff](../verification-evidence/git-recording-retention/admission-20261106/HANDOFF.md)
+and [machine result](../verification-evidence/git-recording-retention/admission-20261106/ADMISSION-RESULT.json)
+identify the exact accepted contents.
+
+| Candidate | Delta paths | Tree OID | Exact manifest SHA-256 |
+| --- | ---: | --- | --- |
+| 01-foundation-tooling | 11 | `f6d2fb9f86bfe353797ac73301a2eadf22893e9e` | `51b6a9381034e911efebe3f1293e0fc1fa6a2324ecdc4b97075eaadfed95ff21` |
+| 02-r03 | 792 | `2c26377fac53abe76f38fffd1a743f5432c3bcc8` | `fc56303f90b6498ee101440d9af90f3ee1449db87aabd006ff4b843e39ddb371` |
+| 03-r03 | 99 | `33be9576b86c306269331419fb00d47358e2d6e7` | `5c8d8ea631833a24d663d529fea304b666898540519cf113e53ec458072c13b6` |
+
+Review recording corroboration from Antigravity session
+`8e4dd5ad-4213-423a-97a8-d9d42cf5660b` on 2026-11-06, Asia/Bangkok.
+Draft QA task 431 PASS/0 (transcript completion step 433 at 11:54:14),
+snapshot capture PASS/0 (step 435, completed 11:54:22), then governance task 437
+PASS/0 (step 439 at 11:57:44). The task log SHA-256 pins are
+`d382e36cc28bd608fd58abc641572778c126a3f84cc30d6f344a37f3ffa8a24d`
+and `db4ae1d45e911c2d1f394aa4b6dde031cf3e7847314983a1d9be09218f402c79`,
+respectively. Record SHA-256
+`a523f71897f0ec0a0cb2becd638e5b6ca454af53f6a7b45ce2804145c9749bc0`.
+Archive SHA-256 `eeb70e63317b374a13b9255b3a1dedddbf8560eab1efa7cdf07c9bb4aaa9e57a`.
+The archive binds all 14 subjects, including the pre-acceptance current handoff.
+
+For Git selection, the exact manifest controls where the Review Record's
+narrative path list differs. Candidate 1 includes `scripts/verify.ps1` and
+`tests/unit/test_ep002_evidence_package.py` and `tests/unit/test_evidence_package.py`.
+The retention helper, M2 runner and retention test first enter in candidate 2.
+The 406 eligible raw findings in AD-N02 are from the locked RT1 and G3 Markdown
+review records (211 and 195). The raw and policy exit distinction is preserved.
+GOV-EP-004 passed its component verification under the historical
+protected-document limitation. These observations do not amend the review,
+its verdict or any tree or manifest pin.
+
+Read-only corroboration reconstructed all three tree OIDs from the Git
+blob/mode manifests, compared exact deltas against their parents, and verified
+all materialized path hashes. Preliminary no-index whitespace QA found no
+diagnostics in the 15 untracked review artifacts.
+
+### Mandatory Git recording authorization
+
+- The 13 admission artifacts plus the Review Record and Durable Snapshot are
+  15 separate, untracked evidence files outside all three selected manifests.
+  The new acceptance text is also outside the accepted bytes of the two live
+  handoff/plan files. Keep these paths and overlays separate from the three
+  exact commit selections. A future evidence commit needs its own pinned
+  selection, link and consumer closure, applicable review and explicit grant.
+- Bind candidate 1 to `main` at `d5f1df91570438b9b79e654d3ddabf8ff8c2637f`
+  and parent tree `cc8e64080ec16c061112b64c07f9c5513cf9798c`. After each
+  separately authorized commit, verify parent, tree and exact delta, and
+  bind the actual commit OID as parent for the next candidate.
+- Before any authorized stage, recheck HEAD, raw/logical index, empty cached
+  diff, Git configuration, protected worktree inventory and each exact blob
+  and mode. Source shared documents from the pinned candidate projections.
+  Recheck the staged tree before commit and preserve unrelated work in
+  postflight. Stop on drift or a failed required gate.
+- Authorization for the exact local Git recording scope is pending. M3
+  remains unopened. Stage, commit, push, Gate 5, DB and publication are
+  outside the current operation. SECURITY HOLD ACTIVE.

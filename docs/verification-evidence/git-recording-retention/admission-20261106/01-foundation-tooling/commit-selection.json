@@ -1,0 +1,130 @@
+{
+  "baseline_commit": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "delta": {
+    "scripts/check_ep002_evidence_package.py": {
+      "after": [
+        "100644",
+        "2fbb71a93745b452787e83f54f3dc518c01c6226"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "c983faea8cc61dfcf655f9c965987261912bc51e816fb11b7f9bd7a16d41b32d",
+      "size": 16097
+    },
+    "scripts/check_evidence_package.py": {
+      "after": [
+        "100644",
+        "ce2983ad0b92a1f0da8c9c2e54382bfd1f238535"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "f20c36f5150cf24532a3a670162a0f236512b6bb8bdc7e4e7e023c4c09b905e9",
+      "size": 12749
+    },
+    "scripts/check_git_whitespace.py": {
+      "after": [
+        "100644",
+        "d892dd4c8968314cf80588af945c520e74c12d08"
+      ],
+      "before": [
+        "100644",
+        "352768cb40f2bfe2642351d004c9c5fa7ee45ba8"
+      ],
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e",
+      "size": 40735
+    },
+    "scripts/prepare_commit_a_admission.py": {
+      "after": [
+        "100644",
+        "f4b086661f240f2e4998d3937e8eb6d5ade410dc"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "ba2e995a426a441bf70efe1dea3b585431e4ca322a39d960dc065e913edf64b7",
+      "size": 42561
+    },
+    "scripts/prepare_exact_candidate.py": {
+      "after": [
+        "100644",
+        "2df75afda8e0c6e68d6f3237304fd13a7bc167fe"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "cb665741e90cd606736897b5ce754049b8bcc59f0e5c652f96b6b09df0d57c77",
+      "size": 15301
+    },
+    "scripts/verify.ps1": {
+      "after": [
+        "100644",
+        "e6a9079e43d32a77bbae34bd70c117d651d9a361"
+      ],
+      "before": [
+        "100644",
+        "16a396f20864defe67053f835e69bd25a50fcc20"
+      ],
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "b3ffb9ff22a07101dbb4cbcba64dafc160fab56404339b2309a9ac4378553152",
+      "size": 13947
+    },
+    "tests/unit/test_commit_a_admission.py": {
+      "after": [
+        "100644",
+        "311954ab9e1d2b41f5a36ea86208fbc406948155"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "9198b5485ae633c354bae0773e64286d93081831beb4fc9be0577af0c95e8fe8",
+      "size": 24365
+    },
+    "tests/unit/test_ep002_evidence_package.py": {
+      "after": [
+        "100644",
+        "d197fbdb36fcd48398fb2b121abdc45f39c686eb"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "6b29467d0eee2299a806f83ccbf9b48088102877ede88ae60e70f9702f00f4db",
+      "size": 8867
+    },
+    "tests/unit/test_evidence_package.py": {
+      "after": [
+        "100644",
+        "a6185f1a49c4976c2a83a7385350ac1d634197ac"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "643382b34e36dc8f58ad4e9ff4a6b5bee98779a9b26fde15e25ba52e1b32f90a",
+      "size": 8462
+    },
+    "tests/unit/test_exact_candidate.py": {
+      "after": [
+        "100644",
+        "7f278c311b1c7117be6c3acb39d47360d70a3c94"
+      ],
+      "before": null,
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "69a284e0e46be8a4a82e9084a4ca6ffbb0af7df7e8dbcf4b67d92d92a4f375ed",
+      "size": 17416
+    },
+    "tests/unit/test_git_whitespace.py": {
+      "after": [
+        "100644",
+        "01f0748613fdb5b507f0ac05b6552712ff03d813"
+      ],
+      "before": [
+        "100644",
+        "3a8945d5045b31d75503d899f02cf00daf08dea4"
+      ],
+      "reason": "foundation tooling and affected tests; exact E1 pins",
+      "sha256": "7bddcbe5124351433221980a50eb118393bb541264e4cc74c8e23666a2a383db",
+      "size": 40622
+    }
+  },
+  "future_parent_binding_required": false,
+  "parent_commit": "d5f1df91570438b9b79e654d3ddabf8ff8c2637f",
+  "parent_tree": "cc8e64080ec16c061112b64c07f9c5513cf9798c",
+  "previous_manifest_sha256": null,
+  "scope": "01-foundation-tooling",
+  "tree": "f6d2fb9f86bfe353797ac73301a2eadf22893e9e"
+}
