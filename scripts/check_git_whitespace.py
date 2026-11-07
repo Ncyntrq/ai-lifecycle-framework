@@ -97,6 +97,7 @@ class Git:
             [
                 "git",
                 "--no-pager",
+                "--no-optional-locks",
                 "-c",
                 "protocol.allow=never",
                 "-c",
