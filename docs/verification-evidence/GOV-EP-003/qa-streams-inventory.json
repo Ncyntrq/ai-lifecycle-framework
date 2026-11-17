@@ -1,0 +1,163 @@
+{
+  "meaning": "Raw native outputs and command/exit metadata. Early failures preserved; final checks 08 through 13 pass. Storage is not test approval.",
+  "members": {
+    "01-format.json": {
+      "sha256": "898101bf713d0198ee262bd32bca19ae3fc86fc2b9688868d2b5cc566d5b8304",
+      "size": 466
+    },
+    "01-format.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "01-format.stdout.bin": {
+      "sha256": "96a977f329ec3c59092d40e041a019b49dcf03ca04055e177aa0ccb8c27234df",
+      "size": 20
+    },
+    "02-mypy.json": {
+      "sha256": "9167b71818ca15daaffff51df5fb8c7da9648a6648ed9bc52e02019a986cfa7a",
+      "size": 453
+    },
+    "02-mypy.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "02-mypy.stdout.bin": {
+      "sha256": "449b188d8437e42c46da36a878e5a6849354f71645e69556537c3fbe612d1443",
+      "size": 356
+    },
+    "03-pytest.json": {
+      "sha256": "fd7faec119d8884bcd1c92c50905450d4fc6fabb531f5dd33265423517aa801d",
+      "size": 439
+    },
+    "03-pytest.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "03-pytest.stdout.bin": {
+      "sha256": "a932d0d3499037bfc00a84bb84ef01d1d2c5fc8e62c979b25f80e2e78d6973b8",
+      "size": 188178
+    },
+    "04-mypy.json": {
+      "sha256": "37c849d39df4095488d621e65bf88ad04562d1dfc6213847ed9a855c737c93e8",
+      "size": 452
+    },
+    "04-mypy.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "04-mypy.stdout.bin": {
+      "sha256": "0c37c4158c91ef55c724ba017bf6465f26018199badb08e3ff13f98acdf056c2",
+      "size": 44
+    },
+    "05-lint.json": {
+      "sha256": "c0af044e844ae24769aedffcd3458053176bed2cd0d2b83bb338b6b04cc0e0f6",
+      "size": 466
+    },
+    "05-lint.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "05-lint.stdout.bin": {
+      "sha256": "135390f1930b9774beeb227f5758855428f26ddb6175fafcfc78c252eb48ffb5",
+      "size": 596
+    },
+    "06-format.json": {
+      "sha256": "37e78dc9c5a05a179fec027ccc328f919199aa9e724ef77a4dfd92885ff2bd37",
+      "size": 481
+    },
+    "06-format.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "06-format.stdout.bin": {
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+      "size": 26
+    },
+    "07-pytest.json": {
+      "sha256": "10cc88dd84bd9dc35ba58f2f2497e9f4ca86f20484b6d6282c67363113f3870e",
+      "size": 494
+    },
+    "07-pytest.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "07-pytest.stdout.bin": {
+      "sha256": "9ddbc3cdd3b7338ca58728ff77890f631a03d2b7db62a4018ac3b2189fa43798",
+      "size": 101
+    },
+    "08-pytest.json": {
+      "sha256": "5360c3078c1fcbf1ee4a87ffad8717b35f5d26a8aa701d83d37d0c13669a08b5",
+      "size": 494
+    },
+    "08-pytest.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "08-pytest.stdout.bin": {
+      "sha256": "0b238e915fa9676a3192859de0960dc0e70acd2f3df4c82c15f2c3c312f4d3ec",
+      "size": 101
+    },
+    "09-lint.json": {
+      "sha256": "165a6b93b5a716646367de33777d70949901dfc2c3abc79aaa7971f6da4d7dd5",
+      "size": 465
+    },
+    "09-lint.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "09-lint.stdout.bin": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "size": 19
+    },
+    "10-format.json": {
+      "sha256": "37e78dc9c5a05a179fec027ccc328f919199aa9e724ef77a4dfd92885ff2bd37",
+      "size": 481
+    },
+    "10-format.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "10-format.stdout.bin": {
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+      "size": 26
+    },
+    "11-mypy.json": {
+      "sha256": "37c849d39df4095488d621e65bf88ad04562d1dfc6213847ed9a855c737c93e8",
+      "size": 452
+    },
+    "11-mypy.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "11-mypy.stdout.bin": {
+      "sha256": "0c37c4158c91ef55c724ba017bf6465f26018199badb08e3ff13f98acdf056c2",
+      "size": 44
+    },
+    "12-validate.json": {
+      "sha256": "901c5dfe01a5159215e5000048c4d744cc00c2c89934b68a0bf5e1aaa667d12f",
+      "size": 513
+    },
+    "12-validate.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "12-validate.stdout.bin": {
+      "sha256": "2652716ddae3f401f41f2fb64895d2811048a1fcd6640a31ab112b678e9532da",
+      "size": 75
+    },
+    "13-governance.json": {
+      "sha256": "f2e15bb84301652529f0a669dd38a52f07289c666fe0ef19e7c3ad7abf92ec58",
+      "size": 368
+    },
+    "13-governance.stderr.bin": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "13-governance.stdout.bin": {
+      "sha256": "87543e15aa7a1289bed780a3c8c2487a93896231feed4fe17e6a69f3fb361ef2",
+      "size": 3854
+    }
+  },
+  "package_sha256": "f85225dc570d9618fdbdcf3b2bbc6e8b3ae16321cf3e64d54df52142e0fc65ab",
+  "package_size": 6749
+}

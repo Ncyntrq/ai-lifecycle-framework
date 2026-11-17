@@ -1,0 +1,1370 @@
+{
+  "entries": {
+    ".agent/PLANS.md": {
+      "role": "old-selected-unchanged"
+    },
+    ".agents/skills/architecture-review/SKILL.md": {
+      "role": "old-selected-unchanged"
+    },
+    ".agents/skills/checkpoint-implementation/SKILL.md": {
+      "role": "old-selected-unchanged"
+    },
+    ".agents/skills/checkpoint-verification/SKILL.md": {
+      "role": "old-selected-unchanged"
+    },
+    ".agents/skills/database-migration-safety/SKILL.md": {
+      "role": "old-selected-unchanged"
+    },
+    ".env.example": {
+      "role": "old-selected-unchanged"
+    },
+    ".github/workflows/ci.yml": {
+      "role": "old-selected-unchanged"
+    },
+    ".gitignore": {
+      "role": "old-selected-unchanged"
+    },
+    ".python-version": {
+      "role": "old-selected-unchanged"
+    },
+    "AGENTS.md": {
+      "role": "old-selected-unchanged"
+    },
+    "README.md": {
+      "role": "old-selected-unchanged"
+    },
+    "alembic.ini": {
+      "role": "old-selected-unchanged"
+    },
+    "docker-compose.yml": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/adr/0001-validation-invocation-concurrency.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/agent/current_stage.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/agent/project_context.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/agent/review_contract.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/agent/review_loop.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/agent/task_execution_contract.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/agent/task_routing.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/architecture.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/checkpoint-4.1a.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/checkpoint-4.1b.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/checkpoint-4.2a.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/current.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/decisions/ADR-001-modular-monolith.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/domain-contract.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/implementation-plan.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/lifecycle-data-model.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/module-interface-design.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/canonical-mypy-baseline.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/checkpoint-4.2a.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/checkpoint-4.2b-tasks.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/checkpoint-4.2b.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/evidence-package-qa-gap.md": {
+      "role": "added-subject"
+    },
+    "docs/plans/evidence-package-test-typing.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/evidence-provenance-remediation.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/exact-candidate-isolation.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/execution-workflow.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/immutable-evidence-whitespace.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/project-roadmap.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/publication-remediation-tasks.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/publication-remediation.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plans/review-binding-durability.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/plugin-registry.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/project-charter.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/requirements.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/current.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/plans/publication-remediation-tasks.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/plans/publication-remediation.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/plans/review-binding-durability.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/docs/reviews/publication-PUB-002/aud03-pub002-2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/src/ai_lifecycle/workflow/service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/conftest.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/test_domain_validation.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/test_plugin_registry_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/test_plugin_resolver.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/test_preprocessing_migrations.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/test_preprocessing_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/test_quality_gate_policy_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/integration/test_workflow_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/unit/test_database_target_guard.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/files/tests/unit/test_preexecution_diagnostics.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/index-entries.bin": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/inventory.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/20261016T082607345662Z/inventory.sha256": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshot-recovery/GOV-RB-001/reconstruct_aud03.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-EP-001/gov-ep-001-2026-10-22-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-EP-002/gov-ep-002-2026-10-22-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-ISO-001/gov-iso-001-2026-10-19-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-ISO-001/gov-iso-001-2026-10-20-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-RB-001/gov-rb-001-2026-10-17-r02.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-17-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-17-r02.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-17-r03.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-18-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/publication-PUB-001/aud02-pub001-2026-10-18-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/review-snapshots/publication-PUB-002/aud03-pub002-2026-10-16-r01.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/README.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-B2-03/2026-10-15-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-B2-04/2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-B2-05/2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-B2-06/2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-EP-001/gov-ep-001-2026-10-22-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-EP-002/gov-ep-002-2026-10-22-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-19-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-20-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r02.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r02.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r03.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-18-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/governance-task-readiness/2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/phase-1a-design-approval-recording/2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/publication-PUB-001/aud02-pub001-2026-10-18-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/publication-PUB-002/aud03-pub002-2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/publication-readiness-audit/2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/reviews/publication-recording-planning/2026-10-16-r01.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/scope.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/use-cases.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/README.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/baseline-inputs.tar.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/before.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-2/inclusion-map.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/candidate-manifest.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/candidate-preflight.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/candidate-preparation.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-cached.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-cached.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-cached.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-worktree.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-worktree.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/gate-worktree.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/preflight.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/preflight.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/preflight.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/prepare.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/prepare.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/checks/prepare.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/gate-cached.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/gate-worktree.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-3/inclusion-map.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/candidate-manifest.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/candidate-preflight.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/candidate-preparation.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-cached.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-cached.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-cached.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-worktree.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-worktree.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/gate-worktree.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/preflight.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/preflight.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/preflight.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/prepare.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/prepare.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/checks/prepare.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/gate-cached.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/gate-worktree.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/candidate-attempt-4/inclusion-map.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/governance.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/governance.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/governance.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/package.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/package.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/package.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/prepare.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/prepare.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/prepare.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/pytest.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/pytest.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/pytest.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/ruff-format.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/ruff-format.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/ruff-format.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/ruff-lint.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/ruff-lint.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/checks/ruff-lint.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/compare.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/comparison.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/erratum-2026-10-22.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/extraction-check.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/final-qa.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/inclusion-map.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/00-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/00-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/01-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/01-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/02-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/02-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/03-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/03-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/04-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/04-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/05-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/05-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/06-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/06-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/07-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/07-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/08-done.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/journal/08-intent.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/migrate.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/prepared.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/preservation.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/provenance.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/retained/GOV-ISO-001-2026-10-19.tar.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-001/verify_bounded.py": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/README.md": {
+      "role": "representation-substitution"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/SHA256SUMS.txt": {
+      "role": "representation-substitution"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/01-ruff-lint.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/01-ruff-lint.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/02-ruff-lint-host.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/02-ruff-lint-host.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/03-ruff-format.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/03-ruff-format.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/04-ruff-lint-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/04-ruff-lint-final.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/05-ruff-format-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/05-ruff-format-final.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/06-pytest.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/06-pytest.stdout.log": {
+      "role": "representation-substitution"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/07-canonical-mypy.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/07-canonical-mypy.stdout.log": {
+      "role": "representation-substitution"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/08-ruff-lint-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/08-ruff-lint-final.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/09-ruff-format-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/09-ruff-format-final.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/10-ruff-lint-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/10-ruff-lint-final.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/11-ruff-format-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/11-ruff-format-final.stdout.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/12-pytest-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/12-pytest-final.stdout.log": {
+      "role": "representation-substitution"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/13-canonical-mypy-final.stderr.log": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/checks/13-canonical-mypy-final.stdout.log": {
+      "role": "representation-substitution"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/final-qa.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/preservation.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-002/2026-10-22-implementation/result.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-EP-003/README.md": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/baseline-preservation.json": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/coverage-clarification.md": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/inclusion-map.json": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/migration-journal.jsonl": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/provenance.json": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/qa-streams-inventory.json": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/qa-streams.tar.gz": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-EP-003/retained/GOV-EP-002-2026-10-22-implementation.tar.gz": {
+      "role": "added-subject"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/README.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/SHA256SUMS.txt": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/byte-audit.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/cached-diagnostic-summary.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/candidate-manifest.txt.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/fixture-diagnostic.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/git-diagnostic-comparison.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/README.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/SHA256SUMS.txt": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/baseline.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/cached-gate.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/cached-gate.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/checks.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/crlf-suite.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/crlf-suite.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-cached-gate.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-cached-gate.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-governance.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-governance.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-ruff-check.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-ruff-check.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-ruff-format.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-ruff-format.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-targeted.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-targeted.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-worktree-gate.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/final-worktree-gate.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/governance.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/governance.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/matrix-repair.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/matrix-smoke.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/preservation.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/qa.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/retain_evidence.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/ruff-check.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/ruff-check.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/ruff-format.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/ruff-format.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/run_checks.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/run_crlf.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/run_final.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/run_post_handoff.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/runner-stat.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/runtime.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/smoke.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/stat-repair.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/targeted.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/targeted.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/worktree-gate.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/implementation/worktree-gate.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/qa-results.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/README.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/SHA256SUMS.txt": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/baseline.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/checks.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/final-ruff-check.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/final-ruff-check.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/final-ruff-format.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/final-ruff-format.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/governance.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/governance.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/preservation.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/qa.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/repair-ruff-check.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/repair-ruff-check.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/repair-ruff-format.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/repair-ruff-format.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/retain_evidence.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/ruff-check.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/ruff-check.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/ruff-format.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/ruff-format.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/run_checks.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/run_final_checks.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/run_governance.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/run_repair_checks.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/runner-regression.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/runner-regression.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/runner-repair.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/runner-repair.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/targeted.json.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/targeted.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/tree-diff-check.txt.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-19/verify.log.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/baseline.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/candidate-tests.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/candidate-tests.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/candidate-tests.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/db-availability.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/external-source-location.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/native-links.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/native-links.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/native-links.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/scoped-mypy.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/scoped-mypy.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/scoped-mypy.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/scoped-ruff.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/scoped-ruff.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/scoped-ruff.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/staged-base-identity.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/test-before.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/README.md": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/SHA256SUMS.txt": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/baseline.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/canonical-mypy.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/canonical-mypy.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/canonical-mypy.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/final-qa.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/launcher.py.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/native-links.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/native-links.stderr.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/native-links.stdout.gz": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/outcome.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/verification-evidence/GOV-ISO-001/2026-10-20/verification/preservation.json": {
+      "role": "old-selected-unchanged"
+    },
+    "docs/workflow-state-model.md": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/README": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/env.py": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/script.py.mako": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/versions/2c8c464e7661_baseline.py": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/versions/41ca12d774db_create_plugin_registrations.py": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/versions/8bd742c93e10_create_quality_gate_policies.py": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/versions/b62f4e9a730c_create_preprocessing_tables.py": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/versions/ca6f9e2b3104_create_workflows.py": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/versions/e72a9c418b06_create_validation_results.py": {
+      "role": "old-selected-unchanged"
+    },
+    "migrations/versions/f633438c4c6e_create_dataset_tables.py": {
+      "role": "old-selected-unchanged"
+    },
+    "pyproject.toml": {
+      "role": "old-selected-unchanged"
+    },
+    "scripts/capture_review_snapshot.py": {
+      "role": "old-selected-unchanged"
+    },
+    "scripts/check_agent_state.py": {
+      "role": "old-selected-unchanged"
+    },
+    "scripts/check_ep002_evidence_package.py": {
+      "role": "added-subject"
+    },
+    "scripts/check_evidence_package.py": {
+      "role": "old-selected-unchanged"
+    },
+    "scripts/check_git_whitespace.py": {
+      "role": "old-selected-unchanged"
+    },
+    "scripts/prepare_exact_candidate.py": {
+      "role": "old-selected-unchanged"
+    },
+    "scripts/verify.ps1": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/api/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/api/main.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/audit_provenance/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/cli/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/common/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/common/authorization.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/common/immutable_json.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/errors.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/models.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/preprocessing_contracts.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/preprocessing_snapshots.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/repository.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/schemas.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/dataset/service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/domain_contract/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/domain_contract/capabilities.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/domain_contract/schemas.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/evaluation/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/evaluation/errors.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/evaluation/models.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/evaluation/repository.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/evaluation/schemas.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/evaluation/service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/human_review/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/infrastructure/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/infrastructure/artifact_store.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/infrastructure/config.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/infrastructure/database.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/model_lifecycle/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/artifact_integrity.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/capability_handles.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/capability_validation.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/errors.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/loader.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/models.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/registration_validation.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/repository.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/resolver.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/schemas.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/plugin_management/verification_contracts.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/errors.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/models.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/preprocessing_contracts.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/repository.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/schemas.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/state.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle/workflow/validation.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle_plugins/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle_plugins/fake_demo/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "src/ai_lifecycle_plugins/validation_only_demo/__init__.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/architecture/test_import_boundaries.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/contract/test_domain_plugin_contract.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/conftest.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/database_target_guard.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_dataset_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_domain_validation.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_plugin_registry_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_plugin_resolver.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_preprocessing_migrations.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_preprocessing_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_quality_gate_policy_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/integration/test_workflow_service.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_agent_state.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_api_app.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_artifact_store_references.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_database_target_guard.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_ep002_evidence_package.py": {
+      "role": "added-subject"
+    },
+    "tests/unit/test_evidence_package.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_exact_candidate.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_git_whitespace.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_plugin_artifact_integrity.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_plugin_capability_validation.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_plugin_loader.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_plugin_registration_validation.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_preprocessing_contracts.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_preprocessing_schema.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_quality_gate_policy_schemas.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_review_snapshot.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_validation_evidence.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_workflow_schemas.py": {
+      "role": "old-selected-unchanged"
+    },
+    "tests/unit/test_workflow_state.py": {
+      "role": "old-selected-unchanged"
+    },
+    "uv.lock": {
+      "role": "old-selected-unchanged"
+    },
+    "var/artifacts/.gitkeep": {
+      "role": "old-selected-unchanged"
+    }
+  },
+  "hash_authority": "Prepared candidate manifest contains hashes for ALL entries, including this map. Final native reports are outside this frozen subject.",
+  "old_candidate_manifest_sha256": "81d2a071097f839e6931ed3b636b63654ecec159f99ffbd39a29b08096c0179f",
+  "old_path_count": 442,
+  "schema": "ep3-inclusion-v1"
+}
