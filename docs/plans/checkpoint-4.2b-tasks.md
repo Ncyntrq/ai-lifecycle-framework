@@ -9,9 +9,11 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 
 ## Current selection and milestone rollup
 
-- Current selection (2026-10-16): **M3-003 S1 BLOCKED**; Phase 1A Linux S1 typing workflow design human-approved for the reviewed bytes only, not executed. See the [design acceptance](#phase-1a-design-acceptance--received-2026-10-16). No canonical task executing or advanced. Q2-001/Q2-002/Q2-003 DONE; Gate A APPROVED — CONDITIONAL.
-- Last completed task: **M3-001 DONE**, actual human-accepted planning/decomposition and approved M3-003 mapping only. M1/M2 APPROVED; M2-001–M2-008 DONE; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
-- Next action: STOP after recording Phase 1A design acceptance. Delivery, remote setup, push and CI execution are expressly excluded; SECURITY HOLD remains ACTIVE. Any future delivery requires satisfied security gates and explicit GitHub repository, delivery manifest/revision and Git-write scope; manual dispatch requires separate exact authorization. Gates B/C NOT SATISFIED; no automatic S2 or S1 acceptance.
+- Current selection (2026-11-08): No task selected. **M3-004 S2 DONE** and **WP-4.2B-02 closed for Category W/offline** under [human acceptance](#wp-42b-02-s2-human-acceptance--received-2026-11-08). M3-003 S1 DONE. Gate A APPROVED — CONDITIONAL.
+- Last completed task: **M3-004 DONE**, offline synthetic eligibility and sequencing. M3-001 planning and M3-003 S1 remain DONE. M1/M2 APPROVED; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
+- Next action: The [S3 plan and mapping are adopted](#wp-42b-03-s3-human-adoption--2026-11-08). M3-005 is TODO and unselected. Stop at the [next-grant checklist](checkpoint-4.2b-s3.md#next-grant-checklist). Implementation DoR INCOMPLETE. Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
+- Historical S2 planning follow-up (2026-11-07): [WP-4.2B-02 proposal and conditional grant](#wp-42b-02--s2-planning-and-conditional-implementation-grant--received-2026-11-07) supersede the previous stop for planning only. No task selected for implementation while plan and mapping adoption are pending.
+- Historical human adoption follow-up (2026-11-07): the [S2 plan and M3-004 mapping are adopted](#wp-42b-02-human-adoption--received-2026-11-07). M3-004 is READY_FOR_REVIEW. Stop for consolidated Antigravity Independent Review.
 - Historical M2-007 disposable DB: ai_lifecycle_m2_migration_test (OID 25389 / owner 10) was qualified and conditionally dropped; absence verified then. No target creation/reuse or DB connection occurred in this acceptance task.
 - Earlier M2-008 verification grant covered only existing ai_lifecycle_m2_test. This acceptance grants no new DB access; ai_lifecycle and the deleted migration target remain protected.
 - Historical S1 verification (not rerun in Phase 1A): 190 pytest cases PASS / 0 in 0.93s; Ruff lint/format PASS / 0. Mandatory single mypy retry BLOCKED / exit 1 INTERNAL ERROR, no typing diagnostics. [Remediation and integrity evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12); historical failed run preserved below.
@@ -21,11 +23,119 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 | M1 Pure Contracts | APPROVED by Decision B for eight unchanged reviewed fingerprints; independent of Q2 |
 | M2 Dataset Persistence | Formally APPROVED on 2026-10-11 for exact M2-008 verified contents; all M2-001–M2-008 DONE; no whole-checkpoint approval |
 | Q2 Platform Decision | Gate A APPROVED — CONDITIONAL; Q2-001/002/003 DONE. Actual support/conformance unverified: Gates B/C NOT SATISFIED; Windows publication DEFERRED; deployment UNDECIDED |
-| M3 ArtifactStore | BLOCKED / NOT APPROVED; M3-001 planning DONE, M3-003 S1 partial/verification BLOCKED. M3-002 TODO, S2–S8 unauthorized/PENDING; B/C NOT SATISFIED |
+| M3 ArtifactStore | BLOCKED / NOT APPROVED; M3-001 planning DONE, M3-003 S1 DONE. M3-002 TODO, M3-004 S2 DONE (Category W/offline), M3-005 S3 TODO (plan adopted, implementation unauthorized), S4–S8 unauthorized/PENDING. B/C NOT SATISFIED |
 | M4 Workflow Coordination | PENDING; necessary M2 and M3 capabilities required; malformed historical-config reporting remains open |
 | M5 Verification/Handoff | PENDING; requires implemented pipeline, authorized DB/migration verification and human acceptance |
 
 ## Authorization ledger and shared task constraints
+
+### WP-4.2B-03 S3 human adoption — 2026-11-08
+
+The maintainer accepts [Independent Plan Review wp-4.2b-03-plan-2026-11-08-r02](../reviews/WP-4.2B-03/wp-4.2b-03-plan-2026-11-08-r02.md),
+its **PASS WITH NON-BLOCKING NOTES** verdict and NOTE-PLAN-01–04 for the
+[exact six archived planning subjects](../review-snapshots/WP-4.2B-03/wp-4.2b-03-plan-2026-11-08-r02.json).
+The decision adopts the [Work Package Spec](../work-packages/product-4.2b/WP-4.2B-03.md),
+[S3 ExecPlan](checkpoint-4.2b-s3.md) and [canonical M3-005 mapping](#m3-005--artifactstore-private-linux-native-primitives-s3).
+It confirms the proposed `tests/native/` layout for Category L component
+tests outside the integration DB fixtures.
+
+This decision authorizes recording and handoff only. Implementation DoR
+**INCOMPLETE**. M3-005 is unselected and awaits the separate grant and P1
+admission described in the [checklist](checkpoint-4.2b-s3.md#next-grant-checklist).
+M3-002 remains TODO. Gates B/C NOT SATISFIED. Product M3 NOT APPROVED.
+SECURITY HOLD ACTIVE.
+
+### WP-4.2B-03 S3 planning-only — 2026-11-08
+
+The maintainer authorizes planning-only for ArtifactStore S3, Category L,
+after Governance and 64/66 snapshot reconciliation. Author the
+[Work Package Spec](../work-packages/product-4.2b/WP-4.2B-03.md) and
+[ExecPlan](checkpoint-4.2b-s3.md), complete planning QA and stop at
+Independent Plan Review. No S3 code, filesystem probes, Linux/DB connection,
+repeat of A–D or S1/S2, Git stage/commit/push or publication.
+
+**Proposed mapping for adoption.** `4.2B / M3-005 — ArtifactStore private
+Linux native primitives (S3)` has one direct predecessor, **M3-004 S2 DONE**.
+M3-003 S1 is transitive and M3-001 owns the accepted decomposition. M3-002
+remains the TODO acceptance placeholder. The proposal does not register a
+task, alter canonical dependencies or select implementation. Independent
+Plan Review and Human Adoption precede any registration. An implementation
+grant, exact native target/build authority and P1 admission are pending.
+Product M3 NOT APPROVED. Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
+
+### WP-4.2B-02 S2 human acceptance — received 2026-11-08
+
+The maintainer accepted [Independent Review wp-4.2b-02-impl-2026-11-08-r02](../reviews/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r02.md),
+**PASS WITH NON-BLOCKING NOTES**, and all four notes NOTE-IMPL-01–04 for the
+[exact ten archived subjects](../review-snapshots/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r02.json).
+The instruction authorizes recording and closure of M3-004 and WP-4.2B-02
+only for Category W/offline. M3-004 is DONE and WP-4.2B-02 execution is closed
+for that scope. See [closure and postflight](checkpoint-4.2b-s2.md#wp-42b-02-s2-human-acceptance--2026-11-08).
+The separately preserved r01 implementation review and recovery journal
+retain the historic Draft QA failure and the exact original capture.
+Product M3 remains NOT APPROVED, M3-002 remains TODO, and Gates B/C remain
+NOT SATISFIED. S3–S8, Git stage/commit/push, DB and publication are excluded.
+SECURITY HOLD ACTIVE.
+
+### WP-4.2B-02 human adoption — received 2026-11-07
+
+The maintainer accepts [wp-4.2b-02-plan-2026-11-07-r01](../reviews/WP-4.2B-02/wp-4.2b-02-plan-2026-11-07-r01.md),
+**PASS WITH NON-BLOCKING NOTES**, and NOTE-WP02-01–04. The decision adopts
+the exact [archived seven-file planning subject](../review-snapshots/WP-4.2B-02/wp-4.2b-02-plan-2026-11-07-r01.json),
+the [Work Package Spec](../work-packages/product-4.2b/WP-4.2B-02.md),
+[S2 ExecPlan](checkpoint-4.2b-s2.md) and mapping to [M3-004](#m3-004--artifactstore-offline-eligibility-and-sequencing-seam-s2).
+The earlier Category W grant survives for implementation and offline testing
+only after P1 admission. This decision authorizes recording adoption, P1 and,
+on PASS, continuous in-scope implementation, fixes and verification through
+consolidated Independent Review at READY_FOR_REVIEW. The accepted review and
+its archive are preserved. No S3–S8, Linux native, filesystem probe, DB, Git
+stage/commit/push, or publication. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+### WP-4.2B-02 — S2 planning and conditional implementation grant — received 2026-11-07
+
+The human conditionally approved WP-4.2B-02 for ArtifactStore S2, Category W/offline,
+and expressly requested a Work Package spec, atomic mapping and ExecPlan.
+Implementation, in-scope corrections, offline tests and an isolated candidate
+when needed are authorized only after the mandatory plan and admission gates.
+Stop for Antigravity consolidated Independent Review at implementation
+READY_FOR_REVIEW, subject to the preceding Human Gate. No S3–S8, Linux native,
+filesystem probe, DB, stage/commit/push or publication. Product M3 NOT APPROVED.
+SECURITY HOLD ACTIVE.
+
+**Mapping proposal for adoption.** [WP-4.2B-02](../work-packages/product-4.2b/WP-4.2B-02.md)
+maps one prospective task, **4.2B / M3-004 — ArtifactStore offline eligibility
+and sequencing seam (S2)**, with sole direct predecessor **M3-003 (S1 DONE)**.
+M3-001 remains the accepted decomposition. M3-002 remains the TODO acceptance
+rollup. The [S2 ExecPlan](checkpoint-4.2b-s2.md) defines scope, behavioral
+invariants, acceptance, verification, review and completion for this one task.
+The ID and dependency are proposed in this ledger. Register the atomic entry
+only after scoped independent plan review and human mapping adoption. No task
+state, dependency edge, or current selection is changed by this proposal.
+
+### M3-003 S1 human acceptance — received 2026-11-07
+
+The maintainer explicitly accepted
+[Independent Review m3-003-s1-2026-11-07-r01](../reviews/4.2b-M3-003-S1/m3-003-s1-2026-11-07-r01.md),
+its **PASS WITH NON-BLOCKING NOTES** verdict and all four notes
+NOTE-S1-01–04, and authorized closure recording. Acceptance binds to the
+[exact archived S1 review subject](../review-snapshots/4.2b-M3-003-S1/m3-003-s1-2026-11-07-r01.json)
+at base `ed130e05f63c0e278f1f022c5aa1ae82c274adda`.
+**M3-003 S1 DONE** and **WP-4.2B-M3-S1-UNBLOCK closed**. The accepted
+scope is the existing S1 implementation, the Windows typing unblock and their
+offline evidence. M3-002 remains TODO, Product M3 remains BLOCKED / NOT APPROVED,
+and Gates B/C remain NOT SATISFIED. S2–S8, Git recording, DB and publication
+remain outside the grant. SECURITY HOLD ACTIVE.
+
+### WP-4.2B-M3-S1-UNBLOCK authorization — received 2026-11-07
+
+The maintainer authorized reproducing and resolving the mandatory mypy failure
+for M3-003 S1, a typing correction within S1 if required, and fresh offline
+verification through READY_FOR_REVIEW. This grant covers an isolated candidate
+for the QA input budget and retains the existing gate. It renews only this
+bounded operation after the 2026-10-12 retry was spent. Independent Review is
+the required stop, with separate human acceptance afterward. S2–S8, DB,
+publication, Git recording and changes to orchestration A–D are excluded.
+See the [admission and verification evidence](checkpoint-4.2b.md#wp-42b-m3-s1-unblock--2026-11-07).
 
 ### Phase 1A design acceptance — received 2026-10-16
 
@@ -754,10 +864,36 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 - Expected files/components: two new approved source/unit files; canonical ledger and linked ExecPlan/current evidence. No migration or existing M1/M2 change.
 - Acceptance: exact Q1 staging/prepared grammar, canonical UUID spelling without version restriction, complete expected-reference and producer/artifact identity equality, narrow typed errors, no forbidden imports/I/O/publication descriptor; mandatory scoped checks PASS and independent technical review. Human final acceptance separate.
 - Verification: offline new unit tests plus protected import-boundary architecture tests, Ruff lint/format check on two new files, strict project mypy for implementation, documentation/Git/85 accepted Python/runner/frozen report integrity. No full verify.ps1, integration fixtures, DB/native/probes.
-- Status: **BLOCKED**.
-- Evidence/results: Original TODO -> IN_PROGRESS -> BLOCKED history preserved in [initial S1 evidence](checkpoint-4.2b.md#m3-003-s1-execution-and-review-handoff--2026-10-12). Bounded 2026-10-12 test-only remediation resolved guard/Ruff: 190 tests PASS / 0 (0.93s), Ruff lint/format PASS / 0. Single mypy retry BLOCKED / exit 1 INTERNAL ERROR (2.4.0); no typing success. [Latest evidence](checkpoint-4.2b.md#m3-003-test-only-remediation-and-verification--2026-10-12). State remains BLOCKED, no readiness/acceptance.
-- Blockers: Mandatory typing verification unresolved: mypy INTERNAL ERROR, cause unverified. Human decision on permitted diagnosis/environment and separately authorized verification needed; single retry spent. Independent technical/human acceptance pending. No environment/security/package workaround or automatic S2.
-- Human approval required: Implementation/offline testing SATISFIED for two named paths only; final technical/human acceptance PENDING. STOP at READY_FOR_REVIEW; no automatic S2.
+- Status: **DONE**.
+- Evidence/results: [2026-11-07 offline evidence](checkpoint-4.2b.md#wp-42b-m3-s1-unblock--2026-11-07) resolves the cache-path crash. Strict scoped mypy, 190 tests, scoped Ruff and offline QA passed. [Consolidated Independent Review and human acceptance](#m3-003-s1-human-acceptance--received-2026-11-07) close S1 and its unblock package for the archived scope.
+- Blockers: None for accepted S1. Gates B/C and later slices remain outside this closure.
+- Human approval required: SATISFIED for the archived S1 subject, verdict and all four non-blocking notes. STOP at S1 closure; S2–S8 and Git recording require separate authority.
+
+### M3-004 — ArtifactStore offline eligibility and sequencing seam (S2)
+
+- Objective: demonstrate the synthetic P0 eligibility and call-order boundary on Windows.
+- Dependencies: M3-003 (S1 DONE).
+- Allowed scope: Category W only, under [WP-4.2B-02 human adoption](#wp-42b-02-human-adoption--received-2026-11-07) and its P1 admission. Private sibling and in-memory tests. S1 source/test and protected architecture tests read/execute only.
+- Expected files/components: src/ai_lifecycle/infrastructure/_artifact_store_offline.py, tests/unit/test_artifact_store_platform.py, tests/unit/test_artifact_store_protocol.py and the approved execution documents.
+- Acceptance: fail closed before callbacks for unsupported/incomplete/stale/contradictory evidence; exact call order and stop on fault; no runtime or official completion path. See the [adopted ExecPlan](checkpoint-4.2b-s2.md).
+- Verification: approved offline scoped pytest, Ruff lint/format, project-strict mypy, cached/worktree whitespace, governance and exact-content preservation.
+- Status: **DONE**.
+- Evidence/results: [Offline implementation verification](checkpoint-4.2b-s2.md#implementation-verification-and-review-handoff) and [accepted consolidated Independent Review](../reviews/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r02.md) cover the same ten archived subjects. [S2 closure](checkpoint-4.2b-s2.md#wp-42b-02-s2-human-acceptance--2026-11-08) records the scope and postflight.
+- Blockers: None for the accepted Category W task. Gates B/C still block real publication.
+- Human approval required: SATISFIED for the exact r02 verdict, ten subjects and NOTE-IMPL-01–04 under the [maintainer decision](#wp-42b-02-s2-human-acceptance--received-2026-11-08).
+
+### M3-005 — ArtifactStore private Linux native primitives (S3)
+
+- Objective: provide private lazy Linux primitive bindings and explicit file-descriptor ownership for ArtifactStore S3.
+- Dependencies: M3-004 (S2 DONE), with M3-003 as its transitive predecessor. M3-001 supplies the accepted decomposition.
+- Allowed scope: planning adoption and handoff under the [human decision](#wp-42b-03-s3-human-adoption--2026-11-08). Future implementation is Category L and requires separate exact grants and P1 admission.
+- Expected files/components: the [three adopted proposed source/test paths](checkpoint-4.2b-s3.md#scope-and-interfaces), including the DB-independent `tests/native/test_artifact_store_linux.py` path.
+- Acceptance: component proof of C3-01–C3-10 on one reviewed ABI/build and disposable native Linux/local ext4 fixture, with independent native ABI/security review and explicit S3 acceptance.
+- Verification: the [adopted verification route](checkpoint-4.2b-s3.md#verification) covers scoped offline/static and native component checks under separate authority.
+- Status: **TODO**. Unselected. Implementation DoR **INCOMPLETE**.
+- Evidence/results: the maintainer adopted the exact six-subject plan, r02 verdict and NOTE-PLAN-01–04. Implementation and native verification are pending.
+- Blockers: see the [next-grant checklist](checkpoint-4.2b-s3.md#next-grant-checklist) for ABI/build, fixture, permissions and P1.
+- Human approval required: plan and mapping adoption satisfied. Separate implementation/native grants and later S3 acceptance remain required.
 
 ### M4-001 — Resolve reporting boundary and approve coordinator task design
 

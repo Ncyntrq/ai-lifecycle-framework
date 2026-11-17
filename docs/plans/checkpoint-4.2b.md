@@ -1,5 +1,141 @@
 # Checkpoint 4.2B — Optional source preprocessing
 
+## WP-4.2B-02 — S2 acceptance and closure — 2026-11-08
+
+The [maintainer accepted S2](checkpoint-4.2b-tasks.md#wp-42b-02-s2-human-acceptance--received-2026-11-08)
+under independent implementation review [r02](../reviews/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r02.md) and all four notes.
+**M3-004 DONE. WP-4.2B-02 closed for Category W/offline.**
+See the [S2 ExecPlan closure](checkpoint-4.2b-s2.md#wp-42b-02-s2-human-acceptance--2026-11-08) for the archived
+subject and postflight. Gates B/C remain NOT SATISFIED. Product M3 remains
+NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## WP-4.2B-02 — S2 plan adoption — 2026-11-07
+
+The [canonical decision](checkpoint-4.2b-tasks.md#wp-42b-02-human-adoption--received-2026-11-07)
+adopts the reviewed S2 plan and mapping to M3-004. The [active ExecPlan](checkpoint-4.2b-s2.md#human-adoption-and-execution-status)
+records P1 and subsequent offline verification. Gate A remains conditional.
+Product M3 remains NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## WP-4.2B-02 — ArtifactStore S2 planning handoff — 2026-11-07
+
+The [Work Package spec](../work-packages/product-4.2b/WP-4.2B-02.md),
+[proposed M3-004 mapping and conditional grant](checkpoint-4.2b-tasks.md#wp-42b-02--s2-planning-and-conditional-implementation-grant--received-2026-11-07)
+and [S2 ExecPlan](checkpoint-4.2b-s2.md) describe offline eligibility and
+synthetic sequencing under the accepted M3-001 decomposition. Stop for
+independent plan review and human adoption before P1 implementation admission.
+S1 remains DONE. Product M3 remains NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## WP-4.2B-M3-S1-UNBLOCK — 2026-11-07
+
+[Maintainer grant](checkpoint-4.2b-tasks.md#wp-42b-m3-s1-unblock-authorization--received-2026-11-07)
+and [adopted S1 specification](../work-packages/product-4.2b/WP-4.2B-01.md)
+govern this single-child package. M3-001 is DONE. The package resolves the
+specific typing blocker for M3-003 S1 on the existing Windows Python 3.12
+environment. The target is the existing lexical parser, exact assigned-identity
+check and narrow typed error. Permitted source changes are limited to a necessary
+typing correction within the two S1 files. The architecture test is read/execute
+only. M3-002, S2–S8, DB, storage qualification and publication are excluded.
+
+**Impact & Conflict Analysis.** Startup was `main` at
+`ed130e05f63c0e278f1f022c5aa1ae82c274adda`, with an empty staged diff and
+two modified tracked docs plus 1,118 untracked paths. Preserve unrelated
+work, the existing current.md bytes and A–D evidence. The bounded grant addresses
+the spent retry and does not invoke the Phase 1A Linux design. Q1, ownership,
+public contracts, transactions and lifecycle transitions are unaffected. All three
+frozen M3-001/P0–P16/C1–C4 sections match their accepted hashes. Of the 85
+historical M2 Python pins, 76 still match and nine match later committed HEAD
+bytes instead. The runner likewise has later committed changes. The current
+S1 test matches the [reviewed GOV-TYP repair](canonical-mypy-baseline.md),
+which supersedes the historical S1 test fingerprint for this baseline.
+
+**Gate map.** Reproduce once with the previous cache argument and a traceback.
+Run strict mypy on the same source with the project config and import scope,
+then the S1 unit and protected import-boundary suites, scoped Ruff lint/format,
+Git whitespace, governance and fingerprint/documentation QA. For the mandatory
+worktree whitespace check, the mixed checkout exceeds the input budget. Use the
+unchanged policy against the admitted isolated candidate with exact subject
+and review dependencies. At a mandatory remaining failure, preserve evidence
+and stop. After fresh required checks pass, hand off the identified S1 subject
+and verification together at READY_FOR_REVIEW for Independent Review. Human
+acceptance and Git recording are separate gates. SECURITY HOLD ACTIVE.
+
+### Diagnosis and application checks
+
+The historical command with `--cache-dir NUL`, repeated with `--show-traceback`,
+reproduced `INTERNAL ERROR` on compiled mypy 2.4.0, process exit 2. The stack
+terminated in `mypy.metastore` at `os.makedirs` with `FileNotFoundError` /
+WinError 3 for `NUL\3.12`, before source analysis. The corrected invocation uses
+`--config-file pyproject.toml --follow-imports=skip --no-incremental --cache-dir`
+with a fresh ordinary temporary directory. This keeps the checker, strictness and
+source scope and returned exit 0 with `Success: no issues found in 1 source file`.
+No S1 source or test edits were necessary.
+
+Using the existing `.venv/Scripts/python.exe -B`, the offline pytest run for
+`tests/unit/test_artifact_store_references.py` and
+`tests/architecture/test_import_boundaries.py`, with
+`-p no:anyio -p no:pytest_cov -p no:cacheprovider -q --tb=short`, passed 190 tests
+in 1.57s, exit 0. Ruff `check --no-cache` and `format --check --no-cache` on the
+two S1 paths both returned 0. Full `verify.ps1`, integration, DB and native/storage
+qualification are outside the S1 verification route.
+
+A controlled diagnostic kept `--show-traceback` and the rest of the
+reproduction command fixed and replaced only `NUL` with a fresh directory.
+Mypy returned exit 0 and reported no issues in one source file.
+
+### Offline QA and review handoff
+
+The primary checkout's worktree policy reported gate exit 2, candidate input
+budget exceeded, with raw Git exit 0. Cached policy passed (exit 0).
+The authorized standalone candidate retained the same HEAD/tree and index
+entries, all tracked inputs, and every live review record/archive and plan.
+It omitted only unrelated untracked verification-evidence files and used the
+same 256 MiB gate. The worktree gate and governance checker passed (exit 0)
+on the isolated review subject. Exact path/byte inventory, omitted paths,
+commands and gate logs are in the Codex task workspace
+`01a1b580-2de0-7123-ba6a-89dbd3450ab5`, named `s1-overlay.json`,
+`s1-review-subject.json`, `s1-gate-*` and `s1-postflight.json`. The overlay
+contains 1490 paths. This scoped PASS applies to that candidate.
+
+Review the existing S1 implementation and GOV-TYP-corrected tests together
+with the diagnostic, exact Windows invocation and fresh checks. Source
+SHA-256 `a9b270cce8407bc3dac4676720e79d80c6f5760333213c5b6cdbf5b3378bb573`,
+unit test `53645f4dd1f28fd6e60f32f7796d4ee1bfedf2513880d86e77c78572af37d147`,
+and protected import-boundary test
+`4116d753c09666b3c7d1c5ca8e0ab1522e6b6476387ff663a93b0850d6af10f8`.
+The source and both test files are identical to startup and candidate bytes.
+**READY_FOR_REVIEW.** The next operation is consolidated Independent Review.
+The historical Linux design and qualification gates retain their own scope.
+
+### S1 human acceptance and package closure — 2026-11-07
+
+The maintainer accepted [Independent Review m3-003-s1-2026-11-07-r01](../reviews/4.2b-M3-003-S1/m3-003-s1-2026-11-07-r01.md)
+with **PASS WITH NON-BLOCKING NOTES**, zero blocking findings and all four notes.
+The [taskboard ledger](checkpoint-4.2b-tasks.md#m3-003-s1-human-acceptance--received-2026-11-07)
+records the decision for the [retained seven-file subject](../review-snapshots/4.2b-M3-003-S1/m3-003-s1-2026-11-07-r01.json).
+
+- NOTE-S1-01 records the Windows mypy cache-path failure and the successful ordinary temporary cache invocation.
+- NOTE-S1-02 records the primary checkout's QA budget limit and the successful isolated-candidate check under the existing gate.
+- NOTE-S1-03 confines acceptance to pure S1 lexical validation and typed errors.
+- NOTE-S1-04 records the protected architecture test as read/execute-only and all seven checks passing.
+
+**M3-003 S1 DONE. WP-4.2B-M3-S1-UNBLOCK closed.** This records acceptance
+of the archived bytes and review. The current handoff retains the earlier
+review-recording entry and reviewed payload. The three S1 Python files and the
+frozen P0–P16, C1–C4 and M3-001 planning sections remain pinned. The Windows
+typing and offline checks above are evidence from the unblock and review runs.
+Acceptance recording uses `python -B scripts/check_agent_state.py --json`
+for the mandatory governance postflight.
+
+Receipt identity clarification: the hash `4ad708d01eb42752e5b42a2ae3d7cf8e7654f48c330af71a46a50c1f695a4bf5`
+cited next to `s1-postflight.json` in the immutable review narrative identifies
+`s1-review-subject.json`. The postflight receipt carries this value as
+`candidate_review_subject_sha256`. The review binding and archived subjects
+remain authoritative for the accepted bytes.
+
+STOP at S1 closure. M3-002 remains TODO, Product M3 remains BLOCKED / NOT APPROVED
+and Gates B/C remain NOT SATISFIED. S2–S8 require separate authority.
+SECURITY HOLD ACTIVE.
+
 ## Current provenance reconciliation -- 2026-10-28
 
 Canonical Git root `8d0a4571496e4c945e430abc1220984853463d70` already exists;

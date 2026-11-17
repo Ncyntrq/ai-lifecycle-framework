@@ -65,6 +65,47 @@ The new closure documentation is **ACCEPTED** following independent review
 Other work package and product gates are unchanged.
 **SECURITY HOLD ACTIVE; no publication authorized.**
 
+## WP-4.2B-03 plan adoption — 2026-11-08
+
+The [maintainer decision](../plans/checkpoint-4.2b-tasks.md#wp-42b-03-s3-human-adoption--2026-11-08)
+adopts the six-file Category L planning subject and canonical M3-005 mapping.
+The [S3 ExecPlan](../plans/checkpoint-4.2b-s3.md#human-adoption--2026-11-08)
+records adoption. Implementation DoR remains INCOMPLETE and no task is
+selected. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## WP-4.2B-03 planning entry — 2026-11-08
+
+The [S3 Spec](product-4.2b/WP-4.2B-03.md) and [ExecPlan](../plans/checkpoint-4.2b-s3.md)
+cover Category L private Linux primitives and component evidence. The
+[ledger](../plans/checkpoint-4.2b-tasks.md#wp-42b-03-s3-planning-only--2026-11-08)
+contains the proposed M3-005 mapping. Stop at Independent Plan Review.
+Implementation and native operations require separate authority.
+Product M3 NOT APPROVED. Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
+
+## WP-4.2B-02 implementation closure — 2026-11-08
+
+[WP-4.2B-02](product-4.2b/WP-4.2B-02.md) is ACCEPTED and closed for Category W/offline.
+[Canonical M3-004](../plans/checkpoint-4.2b-tasks.md#m3-004--artifactstore-offline-eligibility-and-sequencing-seam-s2)
+is DONE under the [recorded human acceptance](../plans/checkpoint-4.2b-tasks.md#wp-42b-02-s2-human-acceptance--received-2026-11-08).
+The [S2 ExecPlan closure](../plans/checkpoint-4.2b-s2.md#wp-42b-02-s2-human-acceptance--2026-11-08) binds the decision
+to r02. Product M3 remains NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## WP-4.2B-02 plan adoption — 2026-11-07
+
+The maintainer adopted the [reviewed S2 specification](product-4.2b/WP-4.2B-02.md)
+and [canonical M3-004 mapping](../plans/checkpoint-4.2b-tasks.md#m3-004--artifactstore-offline-eligibility-and-sequencing-seam-s2).
+The [S2 ExecPlan](../plans/checkpoint-4.2b-s2.md#human-adoption-and-execution-status)
+owns P1 and implementation evidence.
+
+## WP-4.2B-02 planning entry — 2026-11-07
+
+[WP-4.2B-02](product-4.2b/WP-4.2B-02.md) now has a complete draft specification
+for S2 offline eligibility and sequencing. See the
+[proposed M3-004 mapping](../plans/checkpoint-4.2b-tasks.md#wp-42b-02--s2-planning-and-conditional-implementation-grant--received-2026-11-07)
+and [S2 ExecPlan](../plans/checkpoint-4.2b-s2.md). This entry supersedes the
+roadmap-only statement for WP-4.2B-02. Plan review, human mapping adoption
+and implementation admission remain open.
+
 ## Storage and metadata
 
 Start from [TEMPLATE.md](TEMPLATE.md). Store one specification per

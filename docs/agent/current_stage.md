@@ -1,5 +1,44 @@
 # Current stage — convenience pointer
 
+## Product plan adoption pointer — WP-4.2B-03 S3 — 2026-11-08
+
+DERIVED NAVIGATION. The [maintainer decision](../plans/checkpoint-4.2b-tasks.md#wp-42b-03-s3-human-adoption--2026-11-08)
+adopts the S3 plan and M3-005 mapping. M3-005 is TODO and unselected.
+Implementation DoR **INCOMPLETE**. Stop at the
+[next-grant checklist](../plans/checkpoint-4.2b-s3.md#next-grant-checklist).
+Gates B/C NOT SATISFIED. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## Product planning pointer — WP-4.2B-03 S3 — 2026-11-08
+
+DERIVED NAVIGATION. The [ledger proposal](../plans/checkpoint-4.2b-tasks.md#wp-42b-03-s3-planning-only--2026-11-08)
+and [S3 ExecPlan](../plans/checkpoint-4.2b-s3.md) route to Independent Plan
+Review. M3-005 is proposed. No implementation task is selected. Gates B/C
+NOT SATISFIED. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## Product closure pointer — WP-4.2B-02 S2 — 2026-11-08
+
+DERIVED NAVIGATION. [M3-004 S2 is DONE and WP-4.2B-02 is closed](../plans/checkpoint-4.2b-tasks.md#wp-42b-02-s2-human-acceptance--received-2026-11-08)
+for Category W/offline. The [S2 ExecPlan](../plans/checkpoint-4.2b-s2.md#wp-42b-02-s2-human-acceptance--2026-11-08)
+records acceptance of implementation review r02 and its four notes. No task
+is selected. Product M3 remains NOT APPROVED and S3–S8 remain unauthorized.
+SECURITY HOLD ACTIVE.
+
+## Historical product execution pointer — WP-4.2B-02 S2 — 2026-11-07
+
+DERIVED NAVIGATION. The [human adoption](../plans/checkpoint-4.2b-tasks.md#wp-42b-02-human-adoption--received-2026-11-07)
+and [S2 ExecPlan](../plans/checkpoint-4.2b-s2.md#human-adoption-and-execution-status)
+supersede the earlier planning pointer. M3-004 is the adopted Category W task.
+M3-004 is READY_FOR_REVIEW for Antigravity. M3 remains NOT APPROVED.
+SECURITY HOLD ACTIVE.
+
+## Product planning pointer — WP-4.2B-02 S2 — 2026-11-07
+
+DERIVED NAVIGATION. The [canonical conditional grant and mapping proposal](../plans/checkpoint-4.2b-tasks.md#wp-42b-02--s2-planning-and-conditional-implementation-grant--received-2026-11-07)
+and [S2 ExecPlan](../plans/checkpoint-4.2b-s2.md) describe a plan review subject.
+The S1 grant is closed. S2 implementation awaits independent plan review,
+human adoption and P1 admission. S3–S8 remain unauthorized. M3 NOT APPROVED.
+SECURITY HOLD ACTIVE.
+
 <!-- gov-ce-runtime-pilot-spec-20261105:start -->
 ## Human acceptance: GOV-CE-001 Runtime Pilot SPEC accepted — 2026-11-05 (Asia/Bangkok)
 
@@ -70,16 +109,16 @@ and [aud05-pub004-2026-10-29-r01](../reviews/publication-PUB-004/aud05-pub004-20
 - Last completed planning task: **M3-001 DONE**, accepted decomposition only.
   [M3-002 is TODO](../plans/checkpoint-4.2b-tasks.md#m3-002--artifactstore-implementation-and-acceptance-placeholder):
   an acceptance placeholder, explicitly not selectable for implementation itself.
-- Current blocked work: [M3-003 S1](../plans/checkpoint-4.2b-tasks.md#m3-003--implement-pure-artifact-reference-validation-and-typed-errors-s1).
-  Mandatory typing remains unresolved after mypy 2.4.0 INTERNAL ERROR; cause
-  unverified. Historical test/Ruff findings were resolved. Independent S1 review
-  and human acceptance remain pending; **S2–S8 remain unauthorized**.
+- Latest completed product task: [M3-003 S1](../plans/checkpoint-4.2b-tasks.md#m3-003--implement-pure-artifact-reference-validation-and-typed-errors-s1)
+  **DONE**. The maintainer accepted the independent review and all four
+  non-blocking notes. See the [S1 closure handoff](../current.md#human-acceptance-and-s1-closure--2026-11-07).
+  Product M3 remains BLOCKED / NOT APPROVED. M3-004 S2 is DONE for Category W/offline; S3–S8 remain unauthorized.
 - Phase 1A design human-approved on 2026-10-16 per the
   [canonical acceptance](../plans/checkpoint-4.2b-tasks.md#phase-1a-design-acceptance--received-2026-10-16).
   STOP after approval recording; delivery, remote setup, push and CI/manual dispatch
   are expressly excluded. No Linux typing PASS is recorded. Future delivery and
   dispatch require applicable security gates and separate exact authorization;
-  no product implementation task is currently selected to run.
+  S1 is closed for its accepted Windows typing and lexical validation scope.
 - Q2 **Gate A APPROVED — CONDITIONAL; Gates B/C NOT SATISFIED**. See
   [canonical acceptance](../plans/checkpoint-4.2b-tasks.md#formal-q2-003-gate-a-acceptance--recorded-2026-10-12).
   Windows publication is deferred; deployment OS/filesystem remains undecided.
@@ -118,8 +157,8 @@ contents require their own review when applicable. The pilot observed explicit
 AGENTS injection; automatic discovery and remediation/re-review runtime remain
 unproven. See the [current reconciliation](../current.md#pub-003-implementation-handoff--2026-10-28).
 For other unready roadmap work, identify missing specification or prerequisite
-gates before recommending implementation. No product task is selected by this
-pointer; S1's spent typing attempt and product gates remain unchanged.
+gates before recommending implementation. The canonical board owns the S1
+closure and the scope of the accepted typing operation.
 
 The binding below is DERIVED / NON-AUTHORITATIVE. It fingerprints only canonical
 sources used by the product-state assertions above, using raw-byte SHA-256.
@@ -130,11 +169,11 @@ Any change makes the pointer stale; refresh only after authorized canonical revi
   "sources": [
     {
       "path": "docs/plans/checkpoint-4.2b-tasks.md",
-      "sha256": "22bb5f924f14e985868bd1f5e504e5d96a50c4011ece50fe969d53bbf9914c76"
+      "sha256": "7a0e78425d80b4ce3ad5f18bfd1f71ef00aee6a3c364911a8dcbdc7d9551d6c7"
     },
     {
       "path": "docs/plans/checkpoint-4.2b.md",
-      "sha256": "12b61ce6d11082cb51a415444ec7a08807bd4f3ef1f27a92c076b1e0996659fc"
+      "sha256": "15ab2b6796c0702b103950fa17f18e6c4333433131e7d42a81fb46d59376a5bf"
     }
   ]
 }
