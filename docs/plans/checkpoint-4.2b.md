@@ -1,5 +1,181 @@
 # Checkpoint 4.2B — Optional source preprocessing
 
+## M4-001 — Planning-only supplement adopted
+
+The maintainer adopted the [planning-only supplement](#m4-001-planning-only-admission-supplement)
+on 2026-11-12 (Asia/Bangkok) for the exact four subjects and notes in
+[Independent Plan Review r01](../reviews/4.2b-M4-001/m4-001-planning-supplement-2026-11-12-r01.md).
+The [canonical adoption ledger](checkpoint-4.2b-tasks.md#planning-only-human-adoption-for-m4-001)
+links the retained review bytes. The original supplement below records
+review-time status.
+
+**R1 Option 2 is the preferred design direction.** The additive stage response
+variant would report a committed Workflow-only technical failure while
+preserving the strict M1 outcome and historical Workflow snapshot. Carry
+forward the NOTE-M4-PLAN-02 guard for the later decision. The variant must
+require genuinely invalid LifecycleConfig and committed FAILED/PREPROCESSING
+evidence with the approved context-invalid code. The exact signature,
+discriminator and validation rules await the M4-001 architecture decision.
+
+**NOTE-M4-PLAN-03 remains open** for the coordinator specification and
+M4-002 atomic decomposition.
+
+- Decide the Tx1 failure classification and exact failure codes for blank
+  manifest references and disabled, invalid or missing-capability registrations.
+  Define when only Workflow fails and when a CREATED operation can also fail.
+- Decide which M3 staging errors propagate and which classify as
+  PREPARATION_FAILED on the CREATED attempt. Cover
+  `UnsupportedPublicationPlatform` and `PublicationStorageFailure`.
+- Specify the public Plugin Management verifier export and entry revalidation,
+  including the `verify_capability_snapshot` export and
+  `PluginCapabilityVerificationInput.model_validate(command)` at entry.
+  Specify resolved identity and `PreprocessingCapability` handle checks and
+  fresh independent Sessions across Tx1–Tx3.
+
+NOTE-M4-PLAN-01 retains the M3-002 gate. NOTE-M4-PLAN-04 records isolated
+review QA provenance and requires no remediation. Pre-adoption verification
+matched all four live documents byte for byte to the retained archive and
+confirmed the review-time Git index. Governance preflight PASS / exit 0
+with 76 snapshots and five historical warnings. Adoption closes planning only.
+M4-001 remains TODO and unselected. Canonical M4-001 work requires
+M3-002 DONE and a specific grant. SECURITY HOLD ACTIVE.
+
+## M4-001 Planning-Only Admission Supplement
+
+### Planning scope and P1
+
+The 2026-11-12 maintainer instruction authorizes a documentation-only
+supplement for [4.2B M4-001](checkpoint-4.2b-tasks.md#m4-001--resolve-reporting-boundary-and-approve-coordinator-task-design).
+The deliverable is one reviewable proposal for the reporting decision and
+coordinator planning gates. [P1](../agent/continuous_execution.md#p1--work-package--phase-admission-and-stop-boundary)
+and the [Definition of Ready](../agent/task_execution_contract.md#definition-of-ready)
+apply to the operation being considered. This authoring pass covers one
+supplement and stops at **Independent Plan Review** or a mandatory blocker.
+There are no selected executable children or parallel lanes. The authority
+and exact review subject are recorded in the
+[taskboard ledger](checkpoint-4.2b-tasks.md#planning-only-supplement-scope-for-m4-001).
+
+| P1 / readiness element | Planning disposition |
+| --- | --- |
+| Outcome | Explain the R1 reporting gap, candidate boundaries, and evidence required to resume canonical M4 planning. |
+| Requirements | Use the [R1 observation](#external-major-r1--configuration-consistency-remediation), [accepted transaction design](#failure-handling-state-guards-transactions-and-recovery), [M4 scope](#m4--workflow-preprocessing-coordination-pending), and [module ownership](../module-interface-design.md#64-workflow-module-ownership). |
+| Boundary | Additive documentation in this ExecPlan, its taskboard ledger, `docs/current.md` and `docs/agent/current_stage.md`. The grant excludes source, tests, migrations, cloud, DB, Git recording and publication. |
+| Invariants | Preserve historical snapshots, strict outcome validation, exact pins, existing owners, and committed evidence. Preserve the direct M2-008 and M3-002 dependencies. |
+| Preconditions and authority | The current instruction covers authoring and offline QA. [M2-008](checkpoint-4.2b-tasks.md#m2-008--persistence-review-verification-and-milestone-handoff) is DONE. [M3-002](checkpoint-4.2b-tasks.md#m3-002--artifactstore-implementation-and-acceptance-placeholder) is TODO and continues to block canonical M4 execution. Implementation admission is blocked. |
+| Acceptance | The four-document subject must state the open reporting decision, future proof and gate order, preserve all canonical states and dependencies, and make the Independent Plan Review stop unambiguous. |
+| Verification | Offline Planning QA, governance integrity and Git preservation postflight. Correct ordinary issues in the four-document candidate before the review stop. A failed required check or a scope conflict blocks handoff. |
+| Review and completion | A distinct reviewer examines the exact four documents. Human Adoption of the supplement is a separate gate. Any later canonical work needs its own satisfied dependencies and authority. |
+
+### Impact and conflict analysis
+
+The latest repository handoff closes [M3-008](checkpoint-4.2b-tasks.md#m3-008-human-acceptance)
+for its test-only offline fixture. It leaves real-host B05 and Cloud Gates B/C
+unsatisfied. Accepted offline M3 slices provide component evidence. M3-002
+still requires its own real publication proof and explicit Product M3 acceptance.
+No synthetic descriptor, replay fixture, Cloud Gate A decision or offline slice
+supplies that proof. Product M3 remains BLOCKED / NOT APPROVED.
+
+Workflow owns stage entry and failure reporting. Dataset owns operation and
+artifact evidence. Plugin Management owns the exact release verifier. The
+[existing outcome contract](../../src/ai_lifecycle/workflow/preprocessing_contracts.py)
+revalidates the config in its Workflow snapshot. The
+[regression](../../tests/unit/test_preprocessing_contracts.py) demonstrates that
+malformed historical JSON survives a WorkflowSnapshot round-trip while outcome
+validation rejects it. The
+[existing resolver](../../src/ai_lifecycle/plugin_management/resolver.py) uses
+a Session-backed lookup before validating and loading the release. Future
+coordination needs the planned additive Session-free verifier within Plugin
+Management. Existing resolver callers keep their contract.
+
+The baseline is `main` at `ed130e05f63c0e278f1f022c5aa1ae82c274adda`, with an
+empty staged diff and pre-existing tracked and untracked work. The four subject
+documents already contain earlier handoffs. The supplement adds text at bounded
+insertion points and refreshes the two derived source hashes. Prior review
+records, snapshots, acceptance evidence and other work are protected. The postflight
+checks the index and existing path contents.
+
+### Reporting decision for later M4-001
+
+After role, ownership, IN_PROGRESS and committed valid evidence checks, the
+accepted Tx1 design permits a Workflow-only PREPROCESSING technical failure
+for malformed historical configuration. This branch creates no operation,
+artifact or plugin call and has no known `preprocessing_required` value.
+A public report can describe a durable failure only after an acknowledged
+commit or exact durable evidence establishing the result after ambiguity.
+Authorization, stale context and missing or negative validation evidence
+retain their existing rejection behavior. Preserve the historical payload and
+use sanitized stage, code and message diagnostics.
+
+Evaluate two candidate boundaries in the later design review. One candidate
+is a typed technical error from the stage call after commit, with the
+committed Workflow snapshot available through its existing read path. Review
+how callers distinguish persisted failure from a conflict, persistence error
+or ambiguous commit. Another candidate is an explicitly approved additive
+stage response variant carrying the committed Workflow-only failure. Review
+its compatibility and its separation from the strict
+`PreprocessingExecutionOutcome`. The choice and public contract require a
+separate architecture decision. Existing snapshots, outcome shape and R1
+validation remain in force for both candidates. Valid `None` still disables
+preprocessing and a valid empty object still enables it.
+
+### Evidence for the later coordinator design
+
+| Boundary | Future acceptance evidence |
+| --- | --- |
+| Tx1 entry | Role, initiating owner, IN_PROGRESS and the committed valid ValidationResult gate both enabled and disabled paths. Disabled creates no operation and resolves no capability. Eligible malformed config preserves the original snapshot and records only the Workflow technical failure. Cover rejection and rollback cases. |
+| Detached preparation | Public Plugin Management verification takes a detached exact registration snapshot and returns the exact PREPROCESSING handle. Demonstrate that hashing, loading and staging run after the creation transaction closes. Preserve the existing resolver entry point and requested versus applied config. |
+| Tx2 admission | Workflow-before-operation locks and fresh reads compare exact validation, source, plugin, operation and config context against the detached basis. Recheck release eligibility. Cover changed pins, disable races and competing admission. Only this request's acknowledged RUNNING commit permits invocation. Rollback or ambiguity dispatches zero calls. |
+| Outside transactions | Use the assigned output target and accepted M3 real-byte publication boundary. Show that resolution, invocation and artifact I/O have no coordinator transaction or row lock. Failed or unsupported publication prevents completion even with a well-formed descriptor. |
+| Tx3 and failure | Recheck the admitted context and exact producer. Commit the artifact and SUCCEEDED atomically through Dataset after real publication. A classified execution failure uses the guarded Workflow and operation failure path with no official artifact. Cover stale completion, rollback, lost acknowledgment, preserved orphans and propagation of persistence errors and termination. |
+| Compatibility and ownership | Cover historical JSON round-trip, strict outcome/config matching, safe diagnostics, public cross-module calls and preserved validation behavior. No migration is proposed in this supplement. A later schema proposal would need separate scope and review. |
+
+The future verification plan must identify concrete unit, contract,
+architecture and integration checks for those rows and exact target permissions
+before execution. Real publication and DB integration evidence remain later
+scoped operations. The existing [verification matrix](#unit-integration-contract-and-architecture-test-strategy)
+provides the starting coverage.
+
+### Progress and decision log
+
+- [x] Resolve the canonical task, dependencies and planning scope.
+- [x] Draft the reporting candidates, impact analysis and future proof.
+- [ ] Independent Plan Review of the four-document subject.
+- [ ] Separate Human Adoption of the reviewed supplement.
+
+The current grant applies only to drafting and verifying this proposal. No
+new task IDs or state transitions are proposed here. The latest handoff records an offline fixture closure. Its historical review
+and acceptance apply to that fixture. The R1 reporting decision remains open.
+
+### Outcomes and handoff
+
+First complete the Independent Plan Review and separate Human Adoption of
+this supplement. Before canonical M4-001 work resumes, require M3-002 DONE
+with accepted Product M3 capability evidence, then confirm the specific
+M4-001 grant. Before M4 implementation, require the approved reporting
+decision and canonical atomic mapping, a separate implementation grant and
+fresh per-child P1 admission. M4-002 and M4-003 remain future gates. No task
+is selected. **SECURITY HOLD ACTIVE.**
+
+### Planning QA and postflight
+
+<!-- m4-001-planning-qa:start -->
+2026-11-12 (Asia/Bangkok)
+
+- Governance preflight **PASS / exit 0** from
+  `python scripts/check_agent_state.py` with 75 snapshots and five historical
+  warnings. Repeat governance on the final four-document review subject.
+- Planning QA **PASS / exit 0** for UTF-8, 23 local links and anchors,
+  eight planning readiness elements, six future evidence rows, all 28
+  canonical task headings, statuses, dependencies and selection, and the
+  derived source bindings. Scoped `git diff --check -- <four paths>` and
+  `git diff --cached --check` passed with no diagnostics.
+- Preservation **PASS / exit 0** for 2,632 protected tracked or nonignored
+  paths, pre-existing subject text, HEAD, index and Git config. Index SHA-256
+  `8d8732e63fc085e67caa8c1d0d34584a4f71ba4a6339edba873ebf47f59f6d96`.
+- Product tests and runtime verification **SKIPPED** for this documentation
+  scope. Independent Plan Review and Human Adoption are pending.
+<!-- m4-001-planning-qa:end -->
+
 ## WP-4.2B-02 — S2 acceptance and closure — 2026-11-08
 
 The [maintainer accepted S2](checkpoint-4.2b-tasks.md#wp-42b-02-s2-human-acceptance--received-2026-11-08)

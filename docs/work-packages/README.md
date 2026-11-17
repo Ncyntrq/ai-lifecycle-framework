@@ -1,5 +1,13 @@
 # Work Package registry and authoring standard
 
+## Cloud ArtifactStore MVP breakdown adoption — 2026-11-08
+
+The [canonical Gate A decision](../plans/checkpoint-4.2b-tasks.md#cloud-artifactstore-mvp--human-adoption-and-gate-a--2026-11-08)
+adopts the exact [Cloud MVP Work Package breakdown](product-4.2b/artifactstore-cloud-mvp.md)
+and its 20 criteria. [GCS target qualification](../plans/checkpoint-4.2b-cloud-artifactstore.md#next-package-sequence)
+is the next dependency. Cloud reference compatibility is the first proposed
+implementation package. Canonical mapping, grants and P1 admission are pending.
+
 <a id="adopted-pub-003-mapping--2026-10-28"></a>
 <a id="proposed-pub-003-mapping--2026-10-28"></a>
 ## Adopted PUB-003 mapping — 2026-10-28

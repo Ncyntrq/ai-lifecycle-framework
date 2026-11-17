@@ -9,6 +9,8 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 
 ## Current selection and milestone rollup
 
+- Current Cloud offline selection: no task selected. **M3-006 / O1 DONE**, **M3-007 / O2 DONE**, and **M3-008 DONE** for the [accepted test-only offline scope](#m3-008-human-acceptance). The dated entries below preserve prior lane history.
+
 - Current selection (2026-11-08): No task selected. **M3-004 S2 DONE** and **WP-4.2B-02 closed for Category W/offline** under [human acceptance](#wp-42b-02-s2-human-acceptance--received-2026-11-08). M3-003 S1 DONE. Gate A APPROVED — CONDITIONAL.
 - Last completed task: **M3-004 DONE**, offline synthetic eligibility and sequencing. M3-001 planning and M3-003 S1 remain DONE. M1/M2 APPROVED; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
 - Next action: The [S3 plan and mapping are adopted](#wp-42b-03-s3-human-adoption--2026-11-08). M3-005 is TODO and unselected. Stop at the [next-grant checklist](checkpoint-4.2b-s3.md#next-grant-checklist). Implementation DoR INCOMPLETE. Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
@@ -28,6 +30,162 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 | M5 Verification/Handoff | PENDING; requires implemented pipeline, authorized DB/migration verification and human acceptance |
 
 ## Authorization ledger and shared task constraints
+
+### M3-009 human acceptance
+
+The maintainer accepts [Independent Implementation Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-b04-prototype-impl-2026-11-12-r01.md),
+**PASS WITH NON-BLOCKING NOTES** and NOTE-M3-009-01–04 for the
+[exact four reviewed subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-offline-b04-prototype-impl-2026-11-12-r01.json)
+and its bound scratch evidence. **M3-009 READY_FOR_REVIEW → DONE** for the
+test-only F-B04-01–04 prototype. No task is selected in the B04 lane.
+F-B04-05, real B04/B05, Cloud Gate B/C and M3-002 remain open.
+Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+### M3-009 B04 offline amendment adoption
+
+The maintainer adopts [Plan Re-review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-b04-amendment-plan-2026-11-12-r01.md), **PASS WITH NON-BLOCKING NOTES**,
+zero blockers and NOTE-PLAN-B04-01–03, for the [exact four archived subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-offline-b04-amendment-plan-2026-11-12-r01.json).
+The accepted r02 mapping registers M3-009 and selects it for fresh P1 under
+the surviving conditional grant. The grant covers the adopted scratch
+candidate only. SECURITY HOLD ACTIVE.
+
+### B04 offline prototype — proposed admission ledger
+
+The maintainer's conditional grant covers one test-only B04 package after
+the [r02 amendment](checkpoint-4.2b-cloud-offline-amendment.md#proposed-b04-offline-only-work-package)
+passes Plan Re-review, the exact revision and mapping are adopted, and
+fresh P1 passes. [M3-009 mapping](#proposed-m3-009--b04-offline-prototype)
+is proposed and unselected. No Human Adoption or implementation
+transition has been recorded. SECURITY HOLD ACTIVE.
+
+### Planning-only Human Adoption for M4-001
+
+On 2026-11-12 (Asia/Bangkok), the maintainer adopted the M4-001 Planning-Only
+Supplement and accepted [Independent Plan Review r01](../reviews/4.2b-M4-001/m4-001-planning-supplement-2026-11-12-r01.md),
+**PASS WITH NON-BLOCKING NOTES**, and NOTE-M4-PLAN-01–04 for the
+[exact four archived subjects](../review-snapshots/4.2b-M4-001/m4-001-planning-supplement-2026-11-12-r01.json).
+The [adoption overlay](checkpoint-4.2b.md#m4-001--planning-only-supplement-adopted)
+records R1 Option 2 as the preferred direction pending the final architecture
+decision and carries forward the open NOTE-M4-PLAN-03 design items.
+
+Planning adoption is closed. M4-001 is TODO and unselected with direct
+dependencies M2-008 and M3-002. M3-002 is TODO and Product M3 remains
+NOT APPROVED. Real-host B05 and Cloud Gates B/C remain NOT SATISFIED.
+No implementation admission or task transition is authorized. SECURITY HOLD ACTIVE.
+
+### Planning-only supplement scope for M4-001
+
+On 2026-11-12 the maintainer requested the
+[M4-001 Planning-Only Admission Supplement](checkpoint-4.2b.md#m4-001-planning-only-admission-supplement)
+with offline Planning QA, governance verification and postflight. The
+planning review subject is the additive change in this taskboard, the
+checkpoint ExecPlan, [current handoff](../current.md#m4-001--planning-supplement-handoff)
+and [derived stage pointer](../agent/current_stage.md#m4-001--planning-supplement-review-pending).
+Stop at Independent Plan Review or a mandatory blocker. Human Adoption
+is a separate gate. No task is selected. M4-001 stays TODO with M2-008 and
+M3-002 as direct dependencies. M3-002 stays TODO as the Product M3
+acceptance gate. Implementation, cloud, DB, Git recording and publication
+are outside the grant. SECURITY HOLD ACTIVE.
+
+### M3-008 human acceptance
+
+The maintainer accepts [Antigravity Independent Implementation Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-b05-fixture-impl-2026-11-10-r01.md),
+**PASS WITH NON-BLOCKING NOTES**, and NOTE-M3-008-01–04 for the [exact six
+reviewed subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-offline-b05-fixture-impl-2026-11-10-r01.json). Before recording acceptance, the live subject bytes
+matched the retained payloads and Governance passed with the reviewed Git index.
+
+**M3-008 READY_FOR_REVIEW → DONE** for the admitted test-only offline fixture.
+The notes retain the process-crash boundary, read-only recovery with conservative
+reservation retention, independent supervisor oracle, and separation from
+production and live qualification. No new fixture or Work Package is selected.
+Real-host B05 and Cloud Gate B/C NOT SATISFIED. Product M3 NOT APPROVED.
+SECURITY HOLD ACTIVE.
+
+### M3-008 human adoption and P1
+
+The maintainer adopts the exact [B05 fixture plan review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-b05-fixture-plan-2026-11-10-r01.md),
+its PASS WITH NON-BLOCKING NOTES verdict and NOTE-B05-01–04. The
+[adopted supplement](checkpoint-4.2b-cloud-offline-amendment.md#b05-offline-fixture-admission-supplement)
+reactivates the consolidated grant for M3-008 only. O2 is DONE. M3-008 is
+admitted after separate P1 PASS. Stop at Antigravity Independent
+Implementation Review or a mandatory blocker.
+
+### M3-008 B05 fixture admission recovery and grant
+
+The maintainer authorizes one planning recovery for the B05 offline fixture.
+Register M3-008 as the test-only child with sole direct dependency M3-007.
+The [admission supplement](checkpoint-4.2b-cloud-offline-amendment.md#b05-offline-fixture-admission-supplement)
+is pending Independent Plan Review and Human Adoption. The earlier explicit
+B05 implementation grant covers only the fixture under `tests/unit/`,
+bounded Windows subprocess/temporary filesystem operations, scoped checks,
+self-fix and handoff. It remains conditional on adoption and separate P1 PASS.
+No new grant is needed when resuming within that adopted scope. Real B05
+qualification remains a separate requirement on the exact GCS target and host.
+No task selected. SECURITY HOLD ACTIVE.
+
+### M3-007 / O2 human acceptance
+
+The maintainer accepts [Antigravity Independent Implementation Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-o2-impl-2026-11-10-r01.md),
+its **PASS WITH NON-BLOCKING NOTES** verdict and NOTE-O2-01–04 for the
+[exact six archived subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-offline-o2-impl-2026-11-10-r01.json).
+M3-007 transitions READY_FOR_REVIEW → DONE for the synthetic offline scope
+only. Carry forward the in-memory model limits, conservative reservations
+pending reconciliation, private evidence outside Dataset and mandatory
+Gate B/C. No Cloud offline task is selected. Product M3 NOT APPROVED.
+SECURITY HOLD ACTIVE.
+
+### M3-006 / O1 human acceptance
+
+The maintainer accepts [Antigravity Independent Implementation Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-o1-impl-2026-11-10-r01.md),
+**PASS WITH NON-BLOCKING NOTES** and NOTE-O1-01–04 for the
+[exact six reviewed subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-offline-o1-impl-2026-11-10-r01.json).
+M3-006 transitions READY_FOR_REVIEW → DONE for offline C01–C02 only.
+Carry forward the pure lexical trust boundary, Dataset local-only, mandatory
+Gate B/C and O2 admission dependency. The accepted O1 source and tests remain
+byte-pinned. The adopted consolidated grant survives for O2 after O1 closure
+postflight and separate O2 P1 PASS. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+### Cloud Offline Amendment — human adoption and execution grant
+
+The maintainer accepts [Antigravity Plan Review r02](../reviews/4.2b-cloud-artifactstore/cloud-offline-amendment-plan-2026-11-09-r02.md),
+**PASS WITH NON-BLOCKING NOTES** and NOTE-AMEND-01–04, for the
+[exact two reviewed subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-offline-amendment-plan-2026-11-09-r02.json).
+The maintainer adopts the [Cloud Offline Amendment](checkpoint-4.2b-cloud-offline-amendment.md)
+and its ordering exception for offline O1 and O2 before GCS Gate B. This
+maps O1 to **M3-006** and O2 to **M3-007**, the next unused M3 IDs.
+The consolidated human grant authorizes those exact slices and scoped
+offline verification, with separate P1 admission for each. O1 is the only
+selected slice. O2 may be selected only after O1 Independent Implementation
+Review, scoped human acceptance and O2 P1 PASS, within this same grant.
+This adoption does not alter the Cloud Gate A review, full 20-row matrix,
+ext4 evidence, or S1/S2/S3 scope. Cloud Gate B/C NOT SATISFIED. Product M3
+NOT APPROVED. SECURITY HOLD ACTIVE.
+
+### Cloud ArtifactStore MVP — human adoption and Gate A — 2026-11-08
+
+The maintainer accepts [Independent Architecture Review r01](../reviews/4.2b-cloud-artifactstore/cloud-artifactstore-plan-2026-11-08-r01.md),
+its **PASS WITH NON-BLOCKING NOTES** verdict and NOTE-ARCH-01–04 for the
+[exact four archived subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-artifactstore-plan-2026-11-08-r01.json).
+The maintainer adopts [ADR 0002](../adr/0002-artifactstore-cloud-mvp.md),
+the [Cloud ExecPlan](checkpoint-4.2b-cloud-artifactstore.md) and the
+[Cloud MVP Work Package breakdown](../work-packages/product-4.2b/artifactstore-cloud-mvp.md)
+at that reviewed scope.
+
+**Cloud Gate A APPROVED — CONDITIONAL** for GCS Standard `us-central1` as
+the MVP target architecture, with AWS S3 as a separately qualified fallback
+for new admissions only. The adopted scope includes the cloud-only D1/Q1
+amendment and bounded operator recovery. The exact review archive controls
+the adopted design. The existing ext4 Gate A and S1/S2/S3 decisions, statuses
+and evidence retain their scope. The 32 MB/object cap, aggregate 4 GB storage
+cap, request/egress budgets and 20 acceptance criteria are adopted as reviewed.
+
+The [next package sequence](checkpoint-4.2b-cloud-artifactstore.md#next-package-sequence)
+carries NOTE-ARCH-01–04 into qualification and conformance. Cloud Gate B/C
+NOT SATISFIED. No canonical task or implementation selection is created by
+this decision. This grant covers adoption recording and documentation QA.
+Cloud access, provisioning, retention locking, credentials, implementation,
+DB access, staging, commit, push and publication require separate authority.
+Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
 
 ### WP-4.2B-03 S3 human adoption — 2026-11-08
 
@@ -995,3 +1153,54 @@ accepts unchanged M1; Decision C permits bounded offline M2. Current state:
 first mandatory unresolved gate. M2-002 has offline evidence only; all database,
 Q2/M3–M5 and Git permissions remain absent. STOP; resume at M2-003 after the
 separate resource/permission condition is satisfied.
+
+## Cloud offline atomic tasks
+
+### M3-006 — Cloud reference compatibility offline O1
+
+- Objective: parse version-pinned cloud prepared references and match trusted targets and identities.
+- Requirements: adopted amendment O1, ADR 0002, NOTE-AMEND-01 and NOTE-AMEND-04, C01–C02 offline subset.
+- Scope: `src/ai_lifecycle/common/artifact_reference.py` and `tests/unit/test_cloud_artifact_references.py`. Dataset stays local-only.
+- Dependency: accepted Cloud Gate A and amendment, exact consolidated grant, and fresh O1 P1. Gate B applies to runtime integration.
+- Acceptance: lossless canonical pins, no ambiguous aliases, exact trusted identity, local regressions and no credential/network effects.
+- Verification: adopted scoped Ruff, strict mypy, unit/contract/architecture and Governance checks.
+- Evidence: [O1 verification and handoff](checkpoint-4.2b-cloud-offline-amendment.md#o1-verification-and-review-handoff).
+- Status: **DONE** after scoped human acceptance of the exact O1 implementation review.
+- Stop: Antigravity Independent Implementation Review and separate scoped human acceptance before O2.
+
+### M3-007 — GCS publication decision logic offline O2
+
+- Objective: implement the adopted private synthetic GCS decision seam, including recovery and budget decisions.
+- Requirements and scope: adopted amendment O2, NOTE-AMEND-02–04 and its two listed Infrastructure/unit paths.
+- Dependency: M3-006 accepted, then separate O2 P1 PASS under the consolidated grant.
+- Acceptance and verification: O2 synthetic acceptance and scoped verification in the adopted amendment. No official Dataset descriptor or provider effects.
+- Status: **DONE** after scoped human acceptance of the exact O2 implementation review.
+- Evidence and closure: [O2 human acceptance](#m3-007--o2-human-acceptance) and [O2 verification](checkpoint-4.2b-cloud-offline-amendment.md#o2-verification-and-review-handoff).
+
+### M3-008 — B05 offline crash/restart fixture
+
+- Objective: test fixture-local commit and fresh-process recovery without provider I/O.
+- Requirements/scope: [test-only admission supplement](checkpoint-4.2b-cloud-offline-amendment.md#b05-offline-fixture-admission-supplement), with exact paths, oracle, barriers and resource limits.
+- Dependency: accepted M3-007, Independent Plan Review and Human Adoption of the supplement, then separate P1 PASS under the existing [fixture grant](#m3-008-b05-fixture-admission-recovery-and-grant).
+- Acceptance and verification: the supplement's crash matrix, bounded subprocess, offline checks and preservation evidence.
+- Status: **DONE** after [Human Acceptance](#m3-008-human-acceptance) of the exact six reviewed subjects for the test-only offline scope.
+- Closure: real-host B05 and Cloud Gate B/C NOT SATISFIED. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+### Proposed M3-009 — B04 offline prototype
+
+- **Proposed identity**: 4.2B / M3-009, B04 offline transport, durable arm/crash and reconciliation prototype for F-B04-01–04.
+- **Proposed direct dependency**: M3-008 (DONE). M3-007/O2 and M3-006/O1 are DONE transitive prerequisites. Cloud Gate A is APPROVED — CONDITIONAL.
+- **Proposed boundary and criteria**: one test-only scratch candidate under the [r02 DoR, acceptance, verification and evidence specification](checkpoint-4.2b-cloud-offline-amendment.md#proposed-b04-offline-only-work-package).
+- **Registration**: proposal only, unregistered and unselected. Human Adoption of the reviewed revision may register the mapping. Fresh P1 and the surviving grant govern execution.
+- **Closure**: consolidated Independent Implementation Review and scoped Human Acceptance before DONE. F-B04-05, real B04/B05, Gate B/C and M3-002 stay open.
+
+### M3-009 — B04 offline transport, durable arm and reconciliation prototype
+
+- Objective: close F-B04-01–04 for one isolated test-only candidate.
+- Dependencies: M3-008 (DONE). M3-007/O2 and M3-006/O1 are transitive. Cloud Gate A APPROVED — CONDITIONAL.
+- Requirements/scope: [adopted r02](checkpoint-4.2b-cloud-offline-amendment.md#proposed-b04-offline-only-work-package), exact scratch, pins and four handoff paths.
+- Acceptance and verification: r02 finding matrix and executed verification. One consolidated Independent Implementation Review and separate Human Acceptance.
+- Status: **DONE**.
+- Selection: unselected after [Human Acceptance](#m3-009-human-acceptance).
+- Evidence: [B04 handoff](../current.md#b04--m3-009-adoption-and-execution).
+- Closure: F-B04-05, real B04/B05, Cloud Gate B/C and M3-002 remain open. SECURITY HOLD ACTIVE.
