@@ -3,7 +3,7 @@
 - **Work Package:** [WP-02](../work-packages/product-p0/WP-02.md)
 - **Canonical Roadmap Coverage:** [Implementation Plan](../implementation-plan.md) §54 (Phase VII) & §55 (Phase VIII)
 - **Governing Decisions:** [ADR 0001](../decisions/ADR-001-modular-monolith.md), [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md) (`HD-01`), [ADR 0004](../adr/0004-hd02-continuous-swarm-execution.md) (`HD-02`)
-- **Status:** `READY_FOR_REVIEW` (`VERIFIED` across offline, disposable migration, and live PostgreSQL suites; awaiting Wave 2 Independent Implementation Review by `@reviewer`)
+- **Status:** `DONE` under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) (2026-11-19, Asia/Bangkok).
 
 ---
 
@@ -196,7 +196,7 @@ Note: `WP02-A` and `WP02-B` execute in parallel once `WP02-C` (or coordinator pr
 - [x] `2026-11-18`: Authored complete `WP-02` specification and ExecPlan under `HD-02`.
 - [x] `2026-11-18`: Completed Wave 1 Independent Plan Review (`@reviewer` `PASS`).
 - [x] `2026-11-18`: Executed M1–M4 implementation and offline + disposable migration + live PostgreSQL verification in Wave 2 (`WP02-A`, `WP02-B`, `WP02-C`).
-- [ ] Complete Wave 2 Independent Implementation Review (`@reviewer`).
+- [x] Record terminal review and Human Acceptance under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 14. Surprises & Discoveries
 
@@ -214,9 +214,9 @@ Note: `WP02-A` and `WP02-B` execute in parallel once `WP02-C` (or coordinator pr
   - Disposable migration parity/downgrade/preservation/roundtrip (`test_wp02_migrations.py` on `localhost:55432/ai_lifecycle_m2_migration_test`, OID `42866`): `PASS` (`exit 0`, `1 passed in 116.05s`, Phases A–D PASS, `compare_metadata == []`, `alembic check` PASS, 8-table baseline SHA-256 `d156b509602a3114bd8e518cc98a5d8e687f52c8ee0df24323f722080fdf0003`, disposable DB dropped post-test).
   - Live PostgreSQL upgrade & integration (`localhost:55432/ai_lifecycle_m2_test`, OID `25246`): `PASS` (`exit 0`, `alembic upgrade head` `b62f4e9a730c -> c41d8f20a91b`, `alembic current == heads == c41d8f20a91b (head)`, `alembic check` PASS, `165 passed in 99.42s`, `0` leaked rows across all `13` public tables postflight; full-repository `verify.ps1` scheduled at terminal `WP-05` per `HD-02`).
   - Governance & preservation (`check_agent_state.py --json`, `preservation.json`): `PASS` (`exit 0`, `95` snapshots verified, `0` staged changes, `HEAD` and `.git/index` and all protected M1/M3 R&D files byte-identical).
-- **Review / approval status:** Wave 1 Independent Plan Review `PASS` (`@reviewer`); Wave 2 Independent Implementation Review `READY_FOR_REVIEW` (`@reviewer`); Human Acceptance reserved for P3 Terminal `READY_FOR_REVIEW` stop after `WP-05`; Git commit unauthorized (`SECURITY HOLD ACTIVE`).
+- **Review / approval status:** The [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) issued **PASS WITH NON-BLOCKING NOTES**. The Maintainer accepted WP-02 under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 16. Outcomes & Retrospective / Final Handoff
 
 - **Achieved:** Complete Phase VII (`model_lifecycle` + `ModelTrainingCoordinator`) and Phase VIII (`evaluation` runs/results/`QualityGateEvaluator`/gate + `ModelEvaluationCoordinator`) implementation, cohesive Alembic migration `c41d8f20a91b`, AST boundary tests, disposable migration roundtrip proof, and live PostgreSQL integration verification.
-- **Resumption point:** Independent Implementation Review of `WP-02` by `@reviewer` against [review-subject.json](../verification-evidence/WP-02/review-subject.json), advancing continuous execution to Wave 3 (`WP-03`) upon qualifying `PASS`.
+- **Final handoff:** This package is DONE under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).

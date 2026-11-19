@@ -15,10 +15,11 @@ SECURITY HOLD ACTIVE.
 
 ## HD-03 — P0 MVP Human Acceptance & Closure (WP-01 -> WP-05) — 2026-11-19
 
-On 2026-11-19 (Asia/Bangkok), the Maintainer formally accepted the entire P0 MVP delivery across
-`WP-01`, `WP-02`, `WP-03`, `WP-04`, and `WP-05` under qualifying Independent Review verdicts
-(`PASS WITH NON-BLOCKING NOTES` across all 5 packages).
-`WP-01..WP-05` are **ACCEPTED; DONE**. Local Git recording authorized; **SECURITY HOLD ACTIVE**.
+**P0 MVP and WP-01 through WP-05 are DONE** under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md), effective
+2026-11-19 (Asia/Bangkok). The Maintainer accepted the [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md)
+with verdict **PASS WITH NON-BLOCKING NOTES** and the 137 deliverable subjects in its [v2 snapshot](../review-snapshots/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.json).
+HD-03 ratifies local Git Recording of `ebb1465` ex post and admits the 64
+supporting evidence files. **SECURITY HOLD ACTIVE.**
 
 ## HD-02 — Continuous Swarm Execution (WP-01 -> WP-05) — 2026-11-18
 
@@ -27,8 +28,7 @@ authorizes continuous swarm execution across `WP-01 -> WP-02 -> WP-03 -> WP-04 -
 to a single P3 Terminal `READY_FOR_REVIEW` stop at the end of `WP-05`.
 Each work package enforces strict disjoint worker slicing, per-package independent review by `@reviewer`,
 fail-closed database target safety (`localhost:55432/ai_lifecycle_m2_test` and `localhost:55432/ai_lifecycle_m2_migration_test`),
-and zero Git mutation or publication (`SECURITY HOLD ACTIVE`). All five packages (`WP-01..WP-05`) are
-at `READY_FOR_REVIEW` awaiting Maintainer Human Acceptance.
+and zero Git mutation or publication (`SECURITY HOLD ACTIVE`). The five packages reached the historical P3 handoff before HD-03.
 
 ## Cloud ArtifactStore MVP breakdown adoption — 2026-11-08
 
@@ -60,13 +60,13 @@ Authority: [AGENTS](../../AGENTS.md), [PLANS](../../.agent/PLANS.md),
 
 ## Registry
 
-| Work Package | Specification | Canonical task / source | Specification state | Execution gate at M2 handoff |
+| Work Package | Specification | Canonical task / source | Specification state | Execution state |
 | --- | --- | --- | --- | --- |
 | WP-PUB-01 | [Workflow diagnostic cleanup](publication/WP-PUB-01.md) | [PUB-002 / AUD-03](../plans/publication-remediation-tasks.md#pub-002--sanitize-produced-pre_execution-failure-messages) | Adopted; review PASS; ACCEPTED | Execution completed; PUB-002 DONE; review wp-pub-01-2026-10-26-r01 PASS; human accepted |
 | WP-4.2B-01 | [Pure reference validation / S1](product-4.2b/WP-4.2B-01.md) | [M3-003](../plans/checkpoint-4.2b-tasks.md#m3-003--implement-pure-artifact-reference-validation-and-typed-errors-s1) | Complete draft; independent M2 review pending | Canonical BLOCKED; mandatory typing unresolved; single retry spent |
 | WP-GOV-02 | [WP-PUB-01 evidence packaging and provenance](../plans/wp-pub-01-evidence-provenance-remediation.md) | [GOV-EP-004](../plans/wp-pub-01-evidence-provenance-remediation.md) (ExecPlan alias, following WP-GOV-01) | Implementation ACCEPTED; review PASS | Implementation ACCEPTED; review gov-ep-004-2026-10-28-r01 PASS; human acceptance received; M4 index transition and local Git recording remain pending separate explicit authorization; frozen index preserved; GOV-EP-004 commit must precede WP-PUB-01; SECURITY HOLD ACTIVE |
 | WP-GOV-AI-NATIVE | [Offline governance execution](governance/WP-GOV-AI-NATIVE.md) | [WP-GOV-AI-NATIVE ExecPlan and ledger](governance/WP-GOV-AI-NATIVE.md) | Maintainer adopted 2026-11-17 | [ACCEPTED; DONE](governance/WP-GOV-AI-NATIVE.md#human-acceptance-and-closure--2026-11-17-asiabangkok), independent review r01 |
-| WP-01 | [Checkpoint 4.2B Closure & LocalArtifactStore Foundation](product-4.2b/WP-01.md) | [4.2B M3-011 / M3-002 / M4-001 / M4-004](../plans/checkpoint-4.2b-tasks.md#hd-01--p0-deadline-rebaseline-and-wp-01-execution--2026-11-18) | Adopted by HD-01 & HD-02; DoR SATISFIED | Full live test DB qualification PASS; review PASS; ACCEPTED; DONE |
+| WP-01 | [Checkpoint 4.2B Closure & LocalArtifactStore Foundation](product-4.2b/WP-01.md) | [4.2B M3-011 / M3-002 / M4-001 / M4-004](../plans/checkpoint-4.2b-tasks.md#hd-03--p0-mvp-human-acceptance--2026-11-19) | Adopted by HD-01 & HD-02; DoR SATISFIED | Full live test DB qualification PASS; review PASS; ACCEPTED; DONE |
 | WP-02 | [Training & Model Lifecycle + Evaluation & Quality Gate](product-p0/WP-02.md) | [Phases VII & VIII](../plans/checkpoint-wp02-training-evaluation.md) | Adopted by HD-02 (2026-11-18); DoR SATISFIED | Implementation, migration c41d8f20a91b & full verification PASS; review PASS; ACCEPTED; DONE |
 | WP-03 | [Human Review & DAG Audit/Provenance](product-p0/WP-03.md) | [Phases IX & X](../plans/checkpoint-wp03-review-provenance.md) | Adopted by HD-02 (2026-11-18); DoR SATISFIED | Implementation, migration d83e5a17c402 & full verification PASS; review PASS; ACCEPTED; DONE |
 | WP-04 | [Primary CV & Secondary Detection Plugins + Orchestrator, API, CLI & E2E](product-p0/WP-04.md) | [Phases XI, XII & XIII Part A](../plans/checkpoint-wp04-plugins-orchestrator-api-cli.md) | Adopted by HD-02 (2026-11-18); DoR SATISFIED | Implementation, contract suites, 17+ E2E scenarios & full verification PASS; review PASS; ACCEPTED; DONE |

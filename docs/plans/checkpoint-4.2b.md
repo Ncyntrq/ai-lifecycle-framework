@@ -1,5 +1,15 @@
 # Checkpoint 4.2B — Optional source preprocessing
 
+## HD-03 — P0 local checkpoint closure — 2026-11-19
+
+[HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) closes WP-01 and the local P0 scope of Checkpoint 4.2B after the
+consolidated review **PASS WITH NON-BLOCKING NOTES**. The
+[WP-01 live PostgreSQL receipts](../verification-evidence/WP-01/db-integration/README.md)
+and [WP-05 terminal qualification](checkpoint-wp05-hardening-demo-report.md#15-verification-results--review-status)
+supersede the initial DB-target stop below for the accepted P0 delivery.
+The [canonical taskboard](checkpoint-4.2b-tasks.md#hd-03--p0-mvp-human-acceptance--2026-11-19) records
+the standalone runner evidence limitation and the Cloud/Linux deferrals.
+
 ## HD-01 — P0 Deadline Rebaseline and WP-01 Execution — 2026-11-18
 
 Under Maintainer Decision `HD-01 — P0 Deadline Rebaseline` (2026-11-18,

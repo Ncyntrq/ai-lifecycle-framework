@@ -1,12 +1,17 @@
 # Current stage — convenience pointer
 
-## HD-03 — P0 MVP Human Acceptance & Closure (WP-01 -> WP-05)
+## HD-03 — P0 MVP Human Acceptance and Closure
 
-On 2026-11-19 (Asia/Bangkok), the Maintainer formally accepted the complete P0 MVP delivery
-(`WP-01` through `WP-05`). All work packages are formally ACCEPTED; DONE.
-Local Git recording authorized; SECURITY HOLD ACTIVE (no publication or remote push).
+**P0 MVP and WP-01 through WP-05 are DONE** under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md), effective
+2026-11-19 (Asia/Bangkok). The [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) and the
+[canonical 4.2B taskboard](../plans/checkpoint-4.2b-tasks.md#hd-03--p0-mvp-human-acceptance--2026-11-19)
+record the accepted scope. HD-03 ratifies `ebb1465` ex post.
+The next P0 implementation selection is empty. DERIVED / NON-AUTHORITATIVE.
+**SECURITY HOLD ACTIVE; no publication authorized.**
 
-## WP-05 — P0 MVP Hardening, Qualification & Terminal Acceptance Handoff
+The WP-05 and WP-01 handoffs below describe earlier execution gates.
+
+## Historical WP-05 — P0 MVP Hardening, Qualification & Terminal Acceptance Handoff
 
 Under Maintainer Decisions `HD-01` ([ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md))
 and `HD-02` ([ADR 0004](../adr/0004-hd02-continuous-swarm-execution.md)), the entire P0 critical
@@ -19,7 +24,7 @@ Terminal `READY_FOR_REVIEW` stop:
 - `WP-05`: Clean-DB `base -> head` migration proof on `ai_lifecycle_m2_migration_test`, multi-stage historical preservation, CLI/API demo rehearsals across both plugins, documentation ([README.md](../../README.md), [docs/demo-guide.md](../demo-guide.md), [docs/testing.md](../testing.md)), and defense technical report ([docs/technical-report.md](../technical-report.md)).
 - Terminal review and human acceptance: Stopped at `READY_FOR_REVIEW` for Maintainer Human Acceptance. Zero self-approval. DERIVED / NON-AUTHORITATIVE. SECURITY HOLD ACTIVE; no publication authorized.
 
-## WP-01 — HD-01 Rebaseline & 4.2B DB Target Gate
+## Historical WP-01 — HD-01 Rebaseline & 4.2B DB Target Gate
 
 Under `HD-01 — P0 Deadline Rebaseline` ([ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md),
 [WP-01](../work-packages/product-4.2b/WP-01.md)): `LocalArtifactStore` is official P0
@@ -538,11 +543,11 @@ Any change makes the pointer stale; refresh only after authorized canonical revi
   "sources": [
     {
       "path": "docs/plans/checkpoint-4.2b-tasks.md",
-      "sha256": "f867cd20f7fb3ca0df2cae610b396a5ddb39dd2e0ccc24ac6082f6d9e241ee89"
+      "sha256": "ccfd93dfdddbbffd1605e6e33962027633c553ad322f2102a986ad77d11b8676"
     },
     {
       "path": "docs/plans/checkpoint-4.2b.md",
-      "sha256": "bc59600395461fa5ff075683825a29c8b86fd172bddab05658a0a18f2cc6128c"
+      "sha256": "d0dd950f43e3c293c57ca876b585d29757445308bb1653621bfc415241967241"
     }
   ]
 }

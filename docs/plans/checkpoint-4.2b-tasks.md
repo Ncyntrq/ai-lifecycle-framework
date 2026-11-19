@@ -9,15 +9,15 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 
 ## Current selection and milestone rollup
 
-- Current P0 Rebaseline / WP-01 status (**2026-11-18**): **HD-01 — P0 Deadline Rebaseline** adopted ([ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md), [WP-01](../work-packages/product-4.2b/WP-01.md)). `LocalArtifactStore` (`M3-011`) and `M3-002` P0 local rollup are **READY_FOR_REVIEW**; `M3-005` (S3 Linux-native), Linux/ext4 qualification (Gates B/C), and Cloud Gates B/C are **DEFERRED / Future Work** (offline M3-003, M3-004, M3-006–M3-010 retained as R&D evidence). `M4-001` is **READY_FOR_REVIEW** (R1 Option 2 + `NOTE-M4-PLAN-03` closed). `M4-004` (`verify_capability_snapshot` + `SourcePreprocessingCoordinator` + `tests/integration/test_source_preprocessing.py`) is **IMPLEMENTED** and offline-verified (`ruff`, `mypy`, `alembic heads`, unit/contract/architecture suites PASS); live PostgreSQL integration execution (`M4-003` / `M5-001`) is **BLOCKED** at the `Database target safety` trust boundary pending explicit maintainer permission for a dedicated test DB target (e.g., `localhost:55432/ai_lifecycle_m2_test`). SECURITY HOLD ACTIVE.
+- Current P0 status (2026-11-19): **WP-01 and Checkpoint 4.2B local P0 scope DONE** under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md). No P0 task is selected. The Cloud/Linux deferrals under HD-01 remain in force.
 
 - Current B04 selection: none. **M3-010 DONE** for the accepted F-B04-05 offline scope. **M3-009 DONE** for the accepted test-only scope.
 
 - Current Cloud offline selection: no task selected. **M3-006 / O1 DONE**, **M3-007 / O2 DONE**, and **M3-008 DONE** for the [accepted test-only offline scope](#m3-008-human-acceptance). The dated entries below preserve prior lane history.
 
-- Current selection (2026-11-08): No task selected. **M3-004 S2 DONE** and **WP-4.2B-02 closed for Category W/offline** under [human acceptance](#wp-42b-02-s2-human-acceptance--received-2026-11-08). M3-003 S1 DONE. Gate A APPROVED — CONDITIONAL.
-- Last completed task: **M3-004 DONE**, offline synthetic eligibility and sequencing. M3-001 planning and M3-003 S1 remain DONE. M1/M2 APPROVED; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
-- Next action: The [S3 plan and mapping are adopted](#wp-42b-03-s3-human-adoption--2026-11-08). M3-005 is TODO and unselected. Stop at the [next-grant checklist](checkpoint-4.2b-s3.md#next-grant-checklist). Implementation DoR INCOMPLETE. Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
+- Historical S2 selection (2026-11-08): No task selected. **M3-004 S2 DONE** and **WP-4.2B-02 closed for Category W/offline** under [human acceptance](#wp-42b-02-s2-human-acceptance--received-2026-11-08). M3-003 S1 DONE. Gate A APPROVED — CONDITIONAL.
+- At the S2 handoff the last completed task was **M3-004 DONE**, offline synthetic eligibility and sequencing. M3-001 planning and M3-003 S1 remain DONE. M1/M2 APPROVED; checkpoint 4.2B IN_PROGRESS / NOT YET APPROVED.
+- Historical Cloud sequence: The [S3 plan and mapping are adopted](#wp-42b-03-s3-human-adoption--2026-11-08). M3-005 is TODO and unselected. Stop at the [next-grant checklist](checkpoint-4.2b-s3.md#next-grant-checklist). Implementation DoR INCOMPLETE. Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
 - Historical S2 planning follow-up (2026-11-07): [WP-4.2B-02 proposal and conditional grant](#wp-42b-02--s2-planning-and-conditional-implementation-grant--received-2026-11-07) supersede the previous stop for planning only. No task selected for implementation while plan and mapping adoption are pending.
 - Historical human adoption follow-up (2026-11-07): the [S2 plan and M3-004 mapping are adopted](#wp-42b-02-human-adoption--received-2026-11-07). M3-004 is READY_FOR_REVIEW. Stop for consolidated Antigravity Independent Review.
 - Historical M2-007 disposable DB: ai_lifecycle_m2_migration_test (OID 25389 / owner 10) was qualified and conditionally dropped; absence verified then. No target creation/reuse or DB connection occurred in this acceptance task.
@@ -29,11 +29,28 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 | M1 Pure Contracts | APPROVED by Decision B for eight unchanged reviewed fingerprints; independent of Q2 |
 | M2 Dataset Persistence | Formally APPROVED on 2026-10-11 for exact M2-008 verified contents; all M2-001–M2-008 DONE; no whole-checkpoint approval |
 | Q2 Platform Decision | Gate A APPROVED — CONDITIONAL; Q2-001/002/003 DONE. Actual support/conformance unverified: Gates B/C NOT SATISFIED; Windows publication DEFERRED; deployment UNDECIDED |
-| M3 ArtifactStore | **READY_FOR_REVIEW** (P0 local scope under HD-01); M3-001, M3-003, M3-004, M3-006–M3-010 DONE (offline R&D retained); **M3-011** (`LocalArtifactStore`) VERIFIED / READY_FOR_REVIEW; **M3-002** rollup READY_FOR_REVIEW; **M3-005** / Linux-ext4 Gates B–C / Cloud Gates B–C **DEFERRED / Future Work** |
-| M4 Workflow Coordination | **IN_PROGRESS**; `M4-001` READY_FOR_REVIEW (R1 Option 2 + `NOTE-M4-PLAN-03` resolved); **M4-004** (`verify_capability_snapshot` + `SourcePreprocessingCoordinator`) IMPLEMENTED & offline-verified; `M4-002` / `M4-003` live PostgreSQL verification BLOCKED on explicit test DB target grant |
-| M5 Verification/Handoff | **IN_PROGRESS / BLOCKED at DB target grant**; static checks, `alembic heads`, and DB-independent suites verified; `M5-001` (`verify.ps1 -DevelopmentTestDatabaseTarget`) & `M5-002` Human Acceptance pending explicit DB target permission |
+| M3 ArtifactStore | **DONE** for P0 local scope (`M3-002`, `M3-011`); `M3-005` / Linux-ext4 Gates B–C / Cloud Gates B–C **DEFERRED / Future Work**. Accepted offline R&D evidence remains in its historical lane. |
+| M4 Workflow Coordination | **DONE** for P0 (`M4-001` through `M4-004`) after WP-01 live PostgreSQL verification and HD-03. |
+| M5 Verification/Handoff | **DONE for the P0 terminal handoff** under HD-03. `M5-002` records acceptance. `M5-001` retains the separate standalone-runner evidence limitation. |
 
 ## Authorization ledger and shared task constraints
+
+### HD-03 — P0 MVP Human Acceptance — 2026-11-19
+
+The Maintainer issued [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) on 2026-11-19 (Asia/Bangkok), accepting the
+[record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) (**PASS WITH NON-BLOCKING NOTES**) and its exact 137 deliverable
+subjects. WP-01 through WP-05 and P0 MVP are **DONE**. HD-03 ratifies
+`ebb14653b9e9e6c147eec04156572592cd5d8654` ex post and admits its other 64
+paths as supporting verification/governance evidence. It permits exactly one
+local commit for this regularization. **SECURITY HOLD ACTIVE.**
+
+The [WP-01 live-DB receipts](../verification-evidence/WP-01/db-integration/README.md)
+close the earlier local preprocessing verification stop. The
+[WP-05 qualification](checkpoint-wp05-hardening-demo-report.md#15-verification-results--review-status)
+and terminal review support the accepted release. The retained evidence establishes
+component checks, while the standalone DB-enabled `verify.ps1` run for `M5-001`
+lacks a PASS receipt. The full-runner evidence gap is recorded below without
+inferring new DB authority.
 
 ### HD-01 — P0 Deadline Rebaseline and WP-01 execution — 2026-11-18
 
@@ -1138,10 +1155,10 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 - Expected files/components: `src/ai_lifecycle/infrastructure/local_artifact_store.py`, `src/ai_lifecycle/infrastructure/__init__.py`, `tests/unit/test_local_artifact_store.py`, `src/ai_lifecycle_plugins/preprocessing_demo/__init__.py`, `tests/contract/test_local_preprocessing_demo.py`.
 - Acceptance: all active appended P0 tasks verified (`M3-003`, `M3-004`, `M3-006`–`M3-010` DONE; `M3-011` VERIFIED offline), real-byte hash/safety/local durability/failure evidence, and explicit M3 Human Acceptance; `M3-005` & Cloud Gates B/C deferred.
 - Verification: offline unit, contract, architecture, Ruff, and strict mypy checks PASS; M3-002 is **DB-independent**.
-- Status: **READY_FOR_REVIEW** (P0 LocalArtifactStore scope under HD-01; pending Independent Review and Human Acceptance).
+- Status: **DONE** for the P0 scope under HD-03.
 - Evidence/results: `M3-011` offline unit/contract/architecture/static checks PASS; `artifact_store.py` (S1) preserved unchanged; `M3-005` deferred.
-- Blockers: Independent Review and Human Acceptance of WP-01.
-- Human approval required: **YES**, WP-01 Human Acceptance closes M3-002 for P0.
+- Blockers: None for accepted P0 scope.
+- Human approval required: Satisfied by [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) for the reviewed P0 scope.
 
 ### M3-003 — Implement Pure Artifact Reference Validation and Typed Errors (S1)
 
@@ -1190,10 +1207,10 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 - Expected files/components: ADR 0003, WP-01 specification, `M4-004` task mapping.
 - Acceptance: R1 Option 2 anti-bypass contract, Tx1-Tx3 lock/session rules, `NOTE-M4-PLAN-03` failure classification, and verification plan specified cleanly.
 - Verification: unit/contract/architecture/static checks PASS; PostgreSQL integration tests authored in `tests/integration/test_source_preprocessing.py`.
-- Status: **READY_FOR_REVIEW** (materialized and verified under WP-01; pending Independent Review and Human Acceptance).
+- Status: **DONE** for the P0 scope under HD-03.
 - Evidence/results: R1 Option 2 + `NOTE-M4-PLAN-03` materialized in ADR 0003, WP-01, and `workflow/preprocessing.py`.
-- Blockers: WP-01 Independent Review and Human Acceptance.
-- Human approval required: **YES**, bound to WP-01 Human Acceptance.
+- Blockers: None for accepted P0 scope.
+- Human approval required: Satisfied by [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) for the reviewed P0 scope.
 
 ### M4-002 — Workflow integration implementation placeholder
 
@@ -1202,11 +1219,11 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 - Allowed scope: materialized through appended atomic task `M4-004`; this ID remains the M4 integration rollup placeholder.
 - Expected files/components: `src/ai_lifecycle/workflow/preprocessing.py`, `src/ai_lifecycle/plugin_management/resolver.py` (`verify_capability_snapshot`), `tests/unit/test_source_preprocessing_coordinator.py`, `tests/integration/test_source_preprocessing.py`.
 - Acceptance: disabled/true-success/technical-failure paths, owner/role/prerequisite/pins, acknowledged admission, no long transaction, no completion after failed/unsupported publication, no distributed exactly-once/retry claims.
-- Verification: offline coordinator + snapshot-verifier tests PASS; live PostgreSQL integration tests in `tests/integration/test_source_preprocessing.py` awaiting explicit DB target grant.
-- Status: **IN_PROGRESS** (`M4-004` implemented & offline verified; live DB execution pending).
-- Evidence/results: see `M4-004` and `docs/verification-evidence/WP-01/`.
-- Blockers: explicit PostgreSQL test target authorization (`-DevelopmentTestDatabaseTarget`) to execute `tests/integration/test_source_preprocessing.py`.
-- Human approval required: WP-01 Human Acceptance after live DB verification and Independent Review.
+- Verification: Passed offline and in the [WP-01 live PostgreSQL qualification](../verification-evidence/WP-01/db-integration/README.md).
+- Status: **DONE** for the P0 scope under HD-03.
+- Evidence/results: Targeted source preprocessing tests and broader WP-01 integration suite passed. The terminal review and HD-03 cover the reviewed WP-01 scope.
+- Blockers: None for accepted P0 scope.
+- Human approval required: Satisfied by [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) for the reviewed P0 scope.
 
 ### M4-003 — Coordinator technical review and human acceptance placeholder
 
@@ -1215,11 +1232,11 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 - Allowed scope: WP-01 terminal Independent Review and Human Acceptance after permitted verification.
 - Expected files/components: M4 diff/tests and WP-01/ExecPlan/taskboard/current evidence.
 - Acceptance: required stage checks (including authorized PostgreSQL integration) pass with no unresolved critical finding and explicit human acceptance.
-- Verification: checkpoint-verification/architecture-review, approved targeted integration (`tests/integration/test_source_preprocessing.py`) and static checks.
-- Status: **BLOCKED** (on explicit PostgreSQL test target permission for `test_source_preprocessing.py`).
-- Evidence/results: offline static/unit/contract/architecture suites PASS; DB guard preflight confirmed fail-closed behavior.
-- Blockers: explicit `-DevelopmentTestDatabaseTarget` grant.
-- Human approval required: **YES**, WP-01 Human Acceptance.
+- Verification: Passed offline and in the [WP-01 live PostgreSQL qualification](../verification-evidence/WP-01/db-integration/README.md).
+- Status: **DONE** for the P0 scope under HD-03.
+- Evidence/results: Targeted source preprocessing tests and broader WP-01 integration suite passed. The terminal review and HD-03 cover the reviewed WP-01 scope.
+- Blockers: None for accepted P0 scope.
+- Human approval required: Satisfied by [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) for the reviewed P0 scope.
 
 ### M5-001 — Full checkpoint verification and architecture review placeholder
 
@@ -1228,24 +1245,24 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 - Allowed scope: WP-01 verification, static/whitespace/governance checks, and `verify.ps1` once DB target is granted.
 - Expected files/components: full affected source/tests, `docs/checkpoint-4.2b.md`, `docs/verification-evidence/WP-01/`.
 - Acceptance: every 4.2B P0 DoD item has executed appropriate proof; full `verify.ps1 -DevelopmentTestDatabaseTarget ...` passes without required skips or critical findings.
-- Verification: standard `verify.ps1` without target refused DB checks cleanly (exit 2); full DB-independent suite, Ruff, strict mypy across 124 files, `alembic heads`, whitespace policy gates, and `check_agent_state.py` executed.
-- Status: **BLOCKED** (on explicit `-DevelopmentTestDatabaseTarget` authorization for `verify.ps1`).
-- Evidence/results: see `docs/verification-evidence/WP-01/`.
-- Blockers: explicit `-DevelopmentTestDatabaseTarget` authorization.
-- Human approval required: DB target authorization and M5-002 Human Acceptance.
+- Verification: WP-01 integration and WP-05 migration, demo, static and governance checks are retained. The standalone DB-enabled `verify.ps1` PASS receipt is absent.
+- Status: **BLOCKED for the standalone DB-enabled `verify.ps1` run.** P0 terminal qualification was accepted separately under HD-03.
+- Evidence/results: The [no-target standard runner](../verification-evidence/WP-01/standard-verifier-no-db.log) skipped DB checks. See [WP-05 component qualification](../verification-evidence/WP-05/README.md) for executed checks.
+- Blockers: A standalone DB-enabled runner invocation requires its own exact target and operation authority.
+- Human approval required: Separate exact DB-target and operation grant for any standalone rerun.
 
 ### M5-002 — Human checkpoint acceptance and final handoff placeholder
 
 - Objective: obtain explicit 4.2B acceptance with accurate remaining risks and next checkpoint planning pointer.
-- Dependencies: M5-001.
+- Dependencies: For the accepted P0 handoff, WP-05 terminal qualification, the consolidated independent review and the explicit HD-03 decision.
 - Allowed scope: WP-01 closure, [Checkpoint 4.2B report](../checkpoint-4.2b.md), ExecPlan/taskboard/current and roadmap.
 - Expected files/components: `docs/checkpoint-4.2b.md`, `docs/work-packages/product-4.2b/WP-01.md`, ExecPlan/taskboard/current/roadmap.
 - Acceptance: actual human checkpoint decision recorded; remaining deferrals explicit; statuses agree; Git authorization remains separate.
 - Verification: evidence-to-DoD review, document/link/Git QA, governance checker PASS, and explicit human decision after `M5-001`.
-- Status: **TODO** (awaiting `M5-001` live DB pass, Independent Review, and Human Acceptance).
-- Evidence/results: report `docs/checkpoint-4.2b.md` authored for review.
-- Blockers: `M5-001` DB target verification and WP-01 Independent Review.
-- Human approval required: **YES**, checkpoint acceptance; stage/commit/push remain separate even afterward.
+- Status: **DONE** for the P0 scope under HD-03.
+- Evidence/results: [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md), the [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) and the [terminal handoff](checkpoint-wp05-hardening-demo-report.md#16-outcomes--retrospective--final-handoff).
+- Blockers: None for accepted P0 scope.
+- Human approval required: Satisfied by [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) for the reviewed P0 scope.
 
 ## Evidence inventory, counts and setup handoff
 
@@ -1386,10 +1403,10 @@ unsatisfied and M3-002 stays TODO. SECURITY HOLD ACTIVE.
 - Allowed scope: `src/ai_lifecycle/infrastructure/local_artifact_store.py`, `src/ai_lifecycle/infrastructure/__init__.py`, `src/ai_lifecycle_plugins/preprocessing_demo/__init__.py`, `tests/unit/test_local_artifact_store.py`, `tests/contract/test_local_preprocessing_demo.py`, `tests/architecture/test_preprocessing_boundaries.py`.
 - Acceptance: path confinement, symlink/junction rejection, `.seal.<uuid>.bin` copy + stability checks, actual SHA-256 verification, `os.fsync`, exclusive no-overwrite publish, reopen/rehash verification, deterministic local demo plugin contract pass, zero DB/persistence imports.
 - Verification: `tests/unit/test_local_artifact_store.py`, `tests/contract/test_local_preprocessing_demo.py`, `tests/architecture/test_preprocessing_boundaries.py`, Ruff, and strict mypy PASS.
-- Status: **READY_FOR_REVIEW** (VERIFIED offline; awaits WP-01 Independent Review and Human Acceptance).
+- Status: **DONE** for the P0 scope under HD-03.
 - Evidence/results: see `docs/verification-evidence/WP-01/`.
-- Blockers: WP-01 Independent Review and Human Acceptance.
-- Human approval required: **YES**, bound to WP-01 Human Acceptance (closes M3-002 rollup for P0).
+- Blockers: None for accepted P0 scope.
+- Human approval required: Satisfied by [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) for the reviewed P0 scope.
 
 ### M4-004 — Session-free plugin snapshot verifier and SourcePreprocessingCoordinator implementation
 
@@ -1397,8 +1414,8 @@ unsatisfied and M3-002 stays TODO. SECURITY HOLD ACTIVE.
 - Dependencies: M2-008, M3-011 / M3-002 (P0 local scope), M4-001.
 - Allowed scope: `src/ai_lifecycle/plugin_management/resolver.py`, `src/ai_lifecycle/plugin_management/__init__.py`, `src/ai_lifecycle/workflow/errors.py`, `src/ai_lifecycle/workflow/preprocessing.py`, `src/ai_lifecycle/workflow/__init__.py`, `tests/unit/test_plugin_snapshot_verification.py`, `tests/unit/test_source_preprocessing_coordinator.py`, `tests/architecture/test_preprocessing_boundaries.py`, `tests/integration/test_source_preprocessing.py`.
 - Acceptance: Session-free verifier supports all 5 capabilities with entry revalidation; Tx1/Tx2/Tx3 enforce owner/role/pin/lock order and zero open transaction across staging/verifier/invocation/publication; R1 Option 2 anti-bypass verified; Tx3 rollback retains published orphan bytes; PostgreSQL integration tests pass under explicit target grant.
-- Verification: offline unit/contract/architecture suites, Ruff, strict mypy PASS; live PostgreSQL execution of `tests/integration/test_source_preprocessing.py` awaits explicit `-DevelopmentTestDatabaseTarget` permission.
-- Status: **IMPLEMENTED** (offline verified; live PostgreSQL integration **BLOCKED** at `Database target safety` trust boundary).
-- Evidence/results: offline suites and static checks PASS; `db-guard-preflight.log` proved fail-closed DB guard; see `docs/verification-evidence/WP-01/`.
-- Blockers: explicit PostgreSQL test target authorization (`-DevelopmentTestDatabaseTarget`) before executing `tests/integration/test_source_preprocessing.py`.
-- Human approval required: explicit test DB target permission for live integration run, followed by WP-01 Independent Review and Human Acceptance.
+- Verification: Passed offline and in the [WP-01 live PostgreSQL qualification](../verification-evidence/WP-01/db-integration/README.md).
+- Status: **DONE** for the P0 scope under HD-03.
+- Evidence/results: Targeted source preprocessing tests and broader WP-01 integration suite passed. The terminal review and HD-03 cover the reviewed WP-01 scope.
+- Blockers: None for accepted P0 scope.
+- Human approval required: Satisfied by [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) for the reviewed P0 scope.

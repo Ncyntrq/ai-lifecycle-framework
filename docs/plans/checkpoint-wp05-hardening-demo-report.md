@@ -3,7 +3,7 @@
 - **Work Package:** [WP-05](../work-packages/product-p0/WP-05.md)
 - **Canonical Roadmap Coverage:** [Implementation Plan](../implementation-plan.md) §§60, 71–73 (Phase XIII Part B — Final Hardening, Demo & Technical Report)
 - **Governing Decisions:** [ADR 0001](../decisions/ADR-001-modular-monolith.md), [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md) (`HD-01`), [ADR 0004](../adr/0004-hd02-continuous-swarm-execution.md) (`HD-02`)
-- **Status:** `READY_FOR_REVIEW` (Implementation & Qualification Complete; awaiting Terminal Independent Review)
+- **Status:** `DONE` under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) (2026-11-19, Asia/Bangkok).
 
 ---
 
@@ -91,7 +91,7 @@ Note: `WP05-B` and `WP05-C` author documentation concurrently while `WP05-A` exe
 - [ ] **M1 — Clean-DB `base -> head` & 16-Table Historical Preservation (`WP05-A`):** Implement and run `test_wp05_clean_migration_qualification.py` on `localhost:55432/ai_lifecycle_m2_migration_test`.
 - [ ] **M2 — Reproducible CLI & HTTP API Demo Rehearsals (`WP05-A`) + Documentation Authoring (`WP05-B`, `WP05-C`):** Rehearse both plugins via CLI and API while authoring `README.md`, `docs/demo-guide.md`, `docs/testing.md`, and `docs/technical-report.md`.
 - [ ] **M3 — Canonical Handoff Updates & Final Whole-Repo Gate Execution (`WP05-C` -> `WP05-A`):** Update `docs/work-packages/README.md`, `docs/plans/project-roadmap.md`, `docs/current.md`, and `docs/agent/current_stage.md`; run full Ruff, `mypy`, pytest, `verify.ps1`, `GOV-WS-001` whitespace checks, `check_agent_state.py --json`, `git diff --cached --stat`, and `wp05-preservation.json` SHA-256 comparison against `WP-01/preflight.json`.
-- [ ] **M4 — Terminal Independent Swarm Review (`@reviewer`) & P3 `READY_FOR_REVIEW` Stop:** Obtain `@reviewer`'s terminal verdict across `WP-05` and the consolidated `WP-01..WP-05` subject, and stop at `READY_FOR_REVIEW` for Maintainer Human Acceptance.
+- [x] **M4 — Terminal Independent Review and P3 handoff:** The [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) records the consolidated verdict for WP-01 through WP-05.
 
 ## 8. Acceptance Criteria and Definition of Done
 
@@ -130,7 +130,7 @@ Note: `WP05-B` and `WP05-C` author documentation concurrently while `WP05-A` exe
 - [x] `2026-11-18`: Authored complete `WP-05` specification and ExecPlan under `HD-02`.
 - [x] Complete Wave 1 Independent Plan Review (`@reviewer`).
 - [x] Execute M1–M3 qualification, demo rehearsal, documentation, and verification in Wave 5 after `WP-04` passes review (`2026-11-19`).
-- [ ] Complete Wave 5 Terminal Independent Review (`@reviewer`) and stop `READY_FOR_REVIEW`.
+- [x] Record the completed terminal review and Maintainer acceptance under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 14. Surprises & Discoveries
 
@@ -146,9 +146,11 @@ Note: `WP05-B` and `WP05-C` author documentation concurrently while `WP05-A` exe
   - DB postflight: `docs/verification-evidence/WP-05/db-postflight.json` (0 rows across all 16 tables).
   - Baseline preservation: `docs/verification-evidence/WP-05/wp05-preservation.json` (`staged_diff_count = 0`).
   - Byte hygiene: `GOV-WS-001` (zero BOM, LF-only, zero trailing whitespace).
-- **Review / approval status:** Wave 5 Terminal Independent Review `PENDING` (`@reviewer`); **Final Human Acceptance (`APPROVED` / `DONE`) and Git recording strictly PENDING Maintainer decision after `READY_FOR_REVIEW` stop** (`SECURITY HOLD ACTIVE`).
+- **Review / approval status:** The [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) issued **PASS WITH NON-BLOCKING NOTES**. The Maintainer accepted WP-05 under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 16. Outcomes & Retrospective / Final Handoff
 
 - **Achieved:** Complete end-to-end hardening, clean migration qualification, demo rehearsal, operational documentation, technical report, and sealed verification receipts for `WP-05`.
-- **Resumption point:** Swarm halts at `READY_FOR_REVIEW` for `@reviewer` to conduct final Terminal Independent Review.
+- **Final handoff:** P0 MVP and WP-01 through WP-05 are DONE. [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) ratifies `ebb1465` ex post and authorizes one local governance-regularization commit. SECURITY HOLD ACTIVE.
+- **Git recording boundary:** HD-03 authorizes one local governance follow-up, including the accepted review transcription and snapshot. The [current handoff](../current.md#hd-03-git-recording-boundary) records the scope and source evidence.
+- **Verification boundary:** The migration, demo, static and governance receipts support the accepted terminal qualification. The retained evidence does not contain a standalone DB-enabled `verify.ps1` PASS receipt.

@@ -327,6 +327,9 @@ Continuous swarm execution proceeded through Waves 1 to 5, completing the entire
 
 ## HD-03 — P0 MVP Human Acceptance & Closure — 2026-11-19
 
-On **2026-11-19 (Asia/Bangkok)**, following qualifying Independent Review verdicts across all waves,
-the Maintainer officially issued Human Acceptance for the entire P0 MVP package (`WP-01` through `WP-05`).
-All five work packages are formally **ACCEPTED; DONE**. Local Git recording authorized; **SECURITY HOLD ACTIVE** (no remote push).
+**P0 MVP and WP-01 through WP-05 are DONE** under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md), effective
+2026-11-19 (Asia/Bangkok). The Maintainer accepted the [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md)
+with verdict **PASS WITH NON-BLOCKING NOTES** and the 137 deliverable subjects in its [v2 snapshot](../review-snapshots/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.json).
+HD-03 ratifies local Git Recording of `ebb1465` ex post and admits the 64
+supporting evidence files. **SECURITY HOLD ACTIVE.**
+The HD-01 schedule and HD-02 P3 stop above describe earlier states.

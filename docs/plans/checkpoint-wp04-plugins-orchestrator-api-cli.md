@@ -3,7 +3,7 @@
 - **Work Package:** [WP-04](../work-packages/product-p0/WP-04.md)
 - **Canonical Roadmap Coverage:** [Implementation Plan](../implementation-plan.md) §58 (Phase XI), §59 (Phase XII), & §§20–23, 31–40, 60 (Phase XIII Part A)
 - **Governing Decisions:** [ADR 0001](../decisions/ADR-001-modular-monolith.md), [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md) (`HD-01`), [ADR 0004](../adr/0004-hd02-continuous-swarm-execution.md) (`HD-02`)
-- **Status:** `READY_FOR_REVIEW` (Wave 4 implementation and E2E qualification complete across slices `WP04-A..D`; sealed for Wave 4 Independent Implementation Review)
+- **Status:** `DONE` under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) (2026-11-19, Asia/Bangkok).
 
 ---
 
@@ -164,7 +164,7 @@ Note: `WP04-A`, `WP04-B` (plugin + unit tests), and `WP04-C` have 100% disjoint 
 - [x] `2026-11-18`: Authored complete `WP-04` specification and ExecPlan under `HD-02`.
 - [x] `2026-11-18`: Completed Wave 1 Independent Plan Review (`@reviewer` PASS).
 - [x] `2026-11-19`: Executed M1–M4 implementation and E2E verification across disjoint slices `WP04-A..D`.
-- [ ] Complete Wave 4 Independent Implementation Review (`@reviewer`).
+- [x] Record terminal review and Human Acceptance under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 14. Surprises & Discoveries
 
@@ -179,9 +179,9 @@ Note: `WP04-A`, `WP04-B` (plugin + unit tests), and `WP04-C` have 100% disjoint 
 - **Database Safety & Postflight State:** 16 public tables at 0 rows (`db-postflight.json`).
 - **Governance Postflight:** `PASS (exit 0)` — `scripts/check_agent_state.py --json` (`governance-postflight.json`).
 - **Preservation Verification:** Branch `main`, HEAD `1b8c384494cf043421315e8a7e1de50e6f033283`, `staged_diff_count = 0`, `.git/index` and `.git/config` exact SHA-256 match, 100% byte-for-byte preservation (`preservation.json`).
-- **Review / approval status:** Wave 4 Independent Implementation Review `READY_FOR_REVIEW` (`@reviewer`); Human Acceptance reserved for P3 Terminal `READY_FOR_REVIEW` stop after `WP-05`; Git commit unauthorized (`SECURITY HOLD ACTIVE`).
+- **Review / approval status:** The [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) issued **PASS WITH NON-BLOCKING NOTES**. The Maintainer accepted WP-04 under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 16. Outcomes & Retrospective / Final Handoff
 
 - **Achieved:** Complete real Computer Vision classification (`primary_cv`), 2D bounding-box detection (`secondary_detection`), `LocalArtifactStore`, `WorkflowOrchestrator`, derived stage projection, thin FastAPI routers, stdlib argparse CLI, AST architecture boundary enforcement, and 14 lifecycle/extensibility E2E scenarios.
-- **Handoff:** Handed off to `@reviewer` for Wave 4 Independent Implementation Review. Upon reviewer `PASS`, swarm advances to `WP-05` (Hardening, Full Lifecycle Integration Demonstration & Final Summary Report).
+- **Final handoff:** This package is DONE under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).

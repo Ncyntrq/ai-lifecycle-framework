@@ -8,7 +8,7 @@ guarded `SourcePreprocessingCoordinator` across short independent transactions. 
 `Gates B/C` are formally `DEFERRED / Future Work`, while accepted offline M3 results are
 preserved intact as R&D evidence.
 
-Status: **READY_FOR_REVIEW (offline & live PostgreSQL integration VERIFIED under HD-01/HD-02)**; `M3-011`, `M3-002` (P0 local scope), `M4-001`, `M4-004`, and `M4-003` are **READY_FOR_REVIEW**; consolidated Independent Review, terminal `M5-001` full-repository `verify.ps1` (in `WP-05`), and Human Acceptance remain **PENDING**.
+Status: **DONE for P0 local scope** under [HD-03](adr/0005-hd03-p0-mvp-human-acceptance.md). The consolidated independent review and WP-01 live PostgreSQL receipts support the accepted local checkpoint. The [taskboard](plans/checkpoint-4.2b-tasks.md#hd-03--p0-mvp-human-acceptance--2026-11-19) records the standalone runner evidence limitation.
 
 ## Public APIs and Authorization
 

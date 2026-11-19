@@ -1,21 +1,24 @@
 ## HD-03 — P0 MVP Human Acceptance & Closure (WP-01 -> WP-05) — 2026-11-19
 
-Source: direct Maintainer decision in chat on **2026-11-19 (Asia/Bangkok)**:
+**P0 MVP and WP-01 through WP-05 are DONE** under [HD-03](adr/0005-hd03-p0-mvp-human-acceptance.md), effective
+2026-11-19 (Asia/Bangkok). The Maintainer accepted the [record of independent review p0-mvp-closure-2026-11-19-r01](reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md)
+with verdict **PASS WITH NON-BLOCKING NOTES** and the 137 deliverable subjects in its [v2 snapshot](review-snapshots/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.json).
+HD-03 ratifies local Git Recording of `ebb1465` ex post and admits the 64
+supporting evidence files. **SECURITY HOLD ACTIVE.**
 
-> Nghiệm thu chính thức P0 MVP (Human Acceptance) và tiến hành Git Commit các file thuộc WP-01 đến WP-05 (vẫn giữ SECURITY HOLD, không push remote).
+The [pre-regularization audit](plans/p0-mvp-closure-audit-handoff.md) records the
+historical authorization gap. HD-03 authorizes one local governance-regularization
+commit. The execution handoffs below are historical.
 
-- **Scope Formally Accepted:** All five P0 Work Packages (`WP-01`, `WP-02`, `WP-03`, `WP-04`, `WP-05`),
-  encompassing Phases VII through XIII Part B of the canonical Implementation Plan, the locked stack
-  (Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL, Alembic 9 revisions, `LocalArtifactStore`),
-  both domain plugins (`primary_cv` and `secondary_detection`), `WorkflowOrchestrator`, thin FastAPI routers,
-  CLI (`python -m ai_lifecycle.cli`), clean empty-DB migration proofs, 17+ live E2E scenarios, and complete defense documentation.
-- **Review Precedent:** Independent Review verdicts PASS WITH NON-BLOCKING NOTES across all waves
-  (WP-01 #9, WP-02 #31, WP-03 #48, WP-04 #62, WP-05 #72).
-- **Status:** **`ACCEPTED; DONE`** across all P0 deliverables.
-- **Git Authority:** Authorized for local Git staging and commit of specific WP-01..WP-05 delivery paths;
-  **SECURITY HOLD ACTIVE** (no remote push, no remote publication).
+<a id="hd-03-git-recording-boundary"></a>
 
-## WP-05 — Final Hardening, Clean Migration Qualification, Demo Rehearsal, Documentation, Technical Report & Terminal P3 Stop (DONE)
+The retained source r01 Markdown had five ineligible whitespace findings.
+The Maintainer authorized its canonical transcription with a separate record ID
+and the same verdict, findings and 137 subjects. The originals remain intact.
+Git admission is scoped to the exact P0 governance candidate. The repository-wide
+whitespace modes exceeded their input/object budgets during regularization.
+
+## WP-05 — Final Hardening, Clean Migration Qualification, Demo Rehearsal, Documentation, Technical Report & Terminal P3 Stop (historical)
 
 Under Maintainer Decisions `HD-01` ([ADR 0003](adr/0003-p0-local-artifactstore-rebaseline.md))
 and `HD-02` ([ADR 0004](adr/0004-hd02-continuous-swarm-execution.md)), Wave 5 hardening,

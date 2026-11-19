@@ -3,7 +3,7 @@
 - **Work Package:** [WP-03](../work-packages/product-p0/WP-03.md)
 - **Canonical Roadmap Coverage:** [Implementation Plan](../implementation-plan.md) §56 (Phase IX) & §57 (Phase X)
 - **Governing Decisions:** [ADR 0001](../decisions/ADR-001-modular-monolith.md), [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md) (`HD-01`), [ADR 0004](../adr/0004-hd02-continuous-swarm-execution.md) (`HD-02`)
-- **Status:** `READY_FOR_REVIEW` (Wave 3 implementation and verification complete across WP03-A, WP03-B, WP03-C)
+- **Status:** `DONE` under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) (2026-11-19, Asia/Bangkok).
 
 ---
 
@@ -159,7 +159,7 @@ Single cohesive Alembic revision `migrations/versions/d83e5a17c402_create_human_
 - [x] `2026-11-18`: Authored complete `WP-03` specification and ExecPlan under `HD-02`.
 - [x] Complete Wave 1 Independent Plan Review (`@reviewer`).
 - [x] Execute M1–M4 implementation and verification in Wave 3 after `WP-02` passes review (`WP03-A`, `WP03-B`, `WP03-C`).
-- [ ] Complete Wave 3 Independent Implementation Review (`@reviewer`).
+- [x] Record terminal review and Human Acceptance under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 14. Surprises & Discoveries
 
@@ -169,9 +169,9 @@ Single cohesive Alembic revision `migrations/versions/d83e5a17c402_create_human_
 ## 15. Verification Results & Review Status
 
 - **Verification status:** `VERIFIED` (`static-and-alembic.log`, `pytest-wp03-migrations.log`, `pytest-wp03-integration.log`, `db-preflight.json`, `db-postflight.json`, `governance-postflight.json`, `preservation.json`, `product-offline-pytest.log`).
-- **Review / approval status:** Wave 1 Independent Plan Review `PASS` (`@reviewer`); Wave 3 Independent Implementation Review `READY_FOR_REVIEW`; Human Acceptance reserved for P3 Terminal `READY_FOR_REVIEW` stop after `WP-05`; Git commit unauthorized (`SECURITY HOLD ACTIVE`).
+- **Review / approval status:** The [record of independent review p0-mvp-closure-2026-11-19-r01](../reviews/p0-mvp/p0-mvp-closure-2026-11-19-r01-transcription.md) issued **PASS WITH NON-BLOCKING NOTES**. The Maintainer accepted WP-03 under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
 
 ## 16. Outcomes & Retrospective / Final Handoff
 
 - **Achieved:** Complete implementation and verification of Phases IX and X across disjoint slices `WP03-A`, `WP03-B`, and `WP03-C`. All 178 integration tests pass in PostgreSQL, Alembic head `d83e5a17c402` verified with 0 leaked rows, and 100% historical data preservation confirmed.
-- **Resumption point:** `@reviewer` conducts Wave 3 Independent Implementation Review for `WP-03`. Upon qualifying `PASS`, continuous execution advances to Wave 4 (`WP-04`).
+- **Final handoff:** This package is DONE under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md).
