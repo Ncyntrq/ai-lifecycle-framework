@@ -1,0 +1,18 @@
+$ .venv\Scripts\python.exe -B -m pytest tests/integration/test_source_preprocessing.py -v --tb=short
+[target: localhost:55432/ai_lifecycle_m2_test | env: APP_ENV=test AI_LIFECYCLE_TEST_DATABASE_TARGET=localhost:55432/ai_lifecycle_m2_test AI_LIFECYCLE_M2_SERVER_ADDRESS=172.19.0.2]
+[exit 0 | elapsed 13.38s]
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe
+rootdir: E:\source\repos\ai-lifecycle-framework
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 6 items
+
+tests/integration/test_source_preprocessing.py::test_disabled_preprocessing_noop_in_postgres PASSED [ 16%]
+tests/integration/test_source_preprocessing.py::test_enabled_preprocessing_happy_path_with_nowait_lock_proof PASSED [ 33%]
+tests/integration/test_source_preprocessing.py::test_malformed_historical_config_returns_r1_option2_in_postgres PASSED [ 50%]
+tests/integration/test_source_preprocessing.py::test_concurrent_invocation_race_admits_single_runner PASSED [ 66%]
+tests/integration/test_source_preprocessing.py::test_pre_admission_disable_blocks_execution_atomically PASSED [ 83%]
+tests/integration/test_source_preprocessing.py::test_tx3_rollback_retains_published_orphan_without_official_artifact PASSED [100%]
+
+============================== 6 passed in 9.42s ==============================

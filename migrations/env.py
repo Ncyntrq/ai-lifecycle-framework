@@ -3,10 +3,13 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import create_engine, pool
 
+from ai_lifecycle.audit_provenance import models as audit_models  # noqa: F401
 from ai_lifecycle.dataset import models as dataset_models  # noqa: F401
 from ai_lifecycle.evaluation import models as evaluation_models  # noqa: F401
+from ai_lifecycle.human_review import models as human_review_models  # noqa: F401
 from ai_lifecycle.infrastructure.config import get_settings
 from ai_lifecycle.infrastructure.database import Base
+from ai_lifecycle.model_lifecycle import models as model_lifecycle_models  # noqa: F401
 from ai_lifecycle.plugin_management import models as plugin_models  # noqa: F401
 from ai_lifecycle.workflow import models as workflow_models  # noqa: F401
 

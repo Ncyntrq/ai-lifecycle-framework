@@ -1,0 +1,8 @@
+{
+  "command": "git -c core.attributesfile=NUL diff --check -- <11 modified WP-01 tracked paths> + pure-Python UTF-8/LF/trailing-ws scan (23 subject files)",
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": "",
+  "subjects_checked": 23,
+  "issues": [],
+  "status": "PASS"
+}

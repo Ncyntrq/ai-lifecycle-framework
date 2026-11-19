@@ -157,6 +157,12 @@ def test_disposable_target_still_requires_both_existing_proofs(missing: str) -> 
             "test_preprocessing_migrations.py",
             "test_disposable_migration_parity_preservation_roundtrip",
         ),
+        (
+            "test_wp02_migrations.py",
+            "test_wp02_disposable_migration_parity_preservation_roundtrip",
+        ),
+        ("test_model_lifecycle_and_training.py", "get_engine"),
+        ("test_evaluation_and_quality_gate.py", "get_engine"),
     ],
     ids=[
         "shared",
@@ -167,6 +173,9 @@ def test_disposable_target_still_requires_both_existing_proofs(missing: str) -> 
         "policy-observer",
         "M2",
         "migration",
+        "wp02-migration",
+        "wp02-training",
+        "wp02-evaluation",
     ],
 )
 def test_independent_gateway_cannot_bypass_missing_target(
@@ -212,7 +221,7 @@ class FakeEngine:
     def __init__(self, url: URL) -> None:
         self.url = url
         self.identity = (url.database, "127.0.0.1", 5432)
-        self.revisions = ["b62f4e9a730c"]
+        self.revisions = ["d83e5a17c402"]
         self.statements: list[str] = []
         self.connections = 0
         self.disposed = False
@@ -337,6 +346,14 @@ def test_direct_pytest_admission_rejects_before_fixture_or_body(
         ("test_plugin_resolver.py", None),
         ("test_quality_gate_policy_service.py", None),
         ("test_preprocessing_service.py", "test_creation_pins_flush_only_and_caller_rollback"),
+        (
+            "test_model_lifecycle_and_training.py",
+            "test_failed_training_creates_zero_model_versions_and_fails_workflow",
+        ),
+        (
+            "test_evaluation_and_quality_gate.py",
+            "test_valid_quality_gate_fail_commits_result_and_transitions_to_gate_failed",
+        ),
     ]
     nodes = []
     for filename, name in selected:

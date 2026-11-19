@@ -1,0 +1,9 @@
+$ .venv\Scripts\python.exe -B -m pytest tests/integration --ignore=tests/integration/test_source_preprocessing.py -q --tb=short
+[env: APP_ENV=test AI_LIFECYCLE_TEST_DATABASE_TARGET=localhost:55432/ai_lifecycle_m2_test AI_LIFECYCLE_M2_SERVER_ADDRESS=172.19.0.2]
+[exit 0 | elapsed 726.61s]
+........................................................................ [ 36%]
+s....................................................................... [ 73%]
+....................................................                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\test_preprocessing_migrations.py:387: M2-007 destructive scenario requires explicit new-disposable-target opt-in
+195 passed, 1 skipped in 721.25s (0:12:01)

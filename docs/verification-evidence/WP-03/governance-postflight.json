@@ -1,0 +1,669 @@
+{
+  "findings": [
+    {
+      "code": "LEGACY_FORMAT",
+      "message": "legacy Markdown binding",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-03/2026-10-15-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-04/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-B2-05/2026-10-16-r01.md",
+      "severity": "WARNING"
+    },
+    {
+      "code": "SUPPLEMENTAL_PATCH",
+      "message": "patch syntax checked only; raw-byte subject manifest is normative",
+      "path": "docs/reviews/governance-task-readiness/2026-10-16-r01.md",
+      "severity": "WARNING"
+    }
+  ],
+  "schema_version": 1,
+  "snapshots": [
+    {
+      "archive_path": "docs/review-snapshots/4.2b-M3-003-S1/m3-003-s1-2026-11-07-r01.json",
+      "archive_sha256": "b6937a2652ccc6e5e887a7537ef5d4470a6f3b6c02db526db6722cdee5514b67",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-M3-003-S1/m3-003-s1-2026-11-07-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-M4-001/m4-001-planning-supplement-2026-11-12-r01.json",
+      "archive_sha256": "25df5b7717c3a8950ecc6136e81712353c374972a6dc81f01ba17ac960d07aa1",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-M4-001/m4-001-planning-supplement-2026-11-12-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-artifactstore-plan-2026-11-08-r01.json",
+      "archive_sha256": "8543ebfedbfe7cb9132d85dadd1aa62e692ad2b722a9416373e4218ab40cb985",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-artifactstore-plan-2026-11-08-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-amendment-plan-2026-11-09-r01.json",
+      "archive_sha256": "8b0879c923e756dd01f750cc7ba0be5d342be7a20d5ad0b92698e4c300f2da7a",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-amendment-plan-2026-11-09-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-amendment-plan-2026-11-09-r02.json",
+      "archive_sha256": "962b205c3476433217b90badc8a1a9368b3e93c221dc5c88ff22989ad7b96468",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-amendment-plan-2026-11-09-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-b04-amendment-plan-2026-11-12-r01.json",
+      "archive_sha256": "1f4d3b569fc78849f5ce1109423d648f2bf80bfd499ff3d48687c8a5e6e689f9",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-b04-amendment-plan-2026-11-12-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-b04-prototype-impl-2026-11-12-r01.json",
+      "archive_sha256": "cff64bbf4820ca151bc42440a656d1e94b234cb8223644efd15d483b86aebe99",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-b04-prototype-impl-2026-11-12-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-b05-fixture-impl-2026-11-10-r01.json",
+      "archive_sha256": "c0e963d761f7508aee028b9831cca67de4ff4d19670898fbb7625169e58cbaae",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-b05-fixture-impl-2026-11-10-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-b05-fixture-plan-2026-11-10-r01.json",
+      "archive_sha256": "afad9280ae47d795c2a155ef109d466a1d229e2b02fb496a399bc857f6a715db",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-b05-fixture-plan-2026-11-10-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-amendment-plan-2026-11-12-r01.json",
+      "archive_sha256": "8caae8d50cf9ab13cbef790505eba6aab11436908d18cab8181f8c420ea9b253",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-amendment-plan-2026-11-12-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-autorelay-design-2026-11-14-r01.json",
+      "archive_sha256": "1774c8790b03b0c949401e09efde062d3fcd3d62550274d313f0354ef4923c9c",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-autorelay-design-2026-11-14-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-bootstrap-design-2026-11-15-r01.json",
+      "archive_sha256": "6786c513e2a39b7748a3096704718dafc1d32aadd802c71d20337cab746d706f",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-bootstrap-design-2026-11-15-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-cancellation-design-2026-11-13-r01.json",
+      "archive_sha256": "a76c5cffba287dfedb177353da2a1c80d194f203aef78a778d944c465a042ca5",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-cancellation-design-2026-11-13-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-fence-design-2026-11-13-r01.json",
+      "archive_sha256": "413eb3478dc95361635d2ddf138a54dd47b6f708615c35da0409745e67b84c23",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-fence-design-2026-11-13-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-owner-policy-design-2026-11-15-r01.json",
+      "archive_sha256": "54898cce31ec3033760a89a9e0d022ecedb39f9488d7996648204dacee51157a",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-owner-policy-design-2026-11-15-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-post-exit-verify-design-2026-11-14-r01.json",
+      "archive_sha256": "27ab83ca8070e903fd865e3387d13e28270e82ac639f7f8a88023eff21ffbab1",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-post-exit-verify-design-2026-11-14-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-publisher-identity-design-2026-11-15-r01.json",
+      "archive_sha256": "4df8456200d24dc8a103b3d68efaa7113c1b0f57edb77dc69efb6ec39f62d894",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-publisher-identity-design-2026-11-15-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-supervisor-design-2026-11-14-r01.json",
+      "archive_sha256": "eccbc29d25a96ec23aba4d7fa8737fe922bb34df140ca15fca0a049a06a977bd",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-supervisor-design-2026-11-14-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-witness-exit-design-2026-11-14-r01.json",
+      "archive_sha256": "12c4d91ba2f5dc2b42f46e47569d822c8bdaf05c20d3c645a94dc99ce8479e8d",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-witness-exit-design-2026-11-14-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-o1-impl-2026-11-10-r01.json",
+      "archive_sha256": "109c793a5f3644d5b5665e95a1a99233cd0834b28d2b1cdfd0343f2529f25447",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-o1-impl-2026-11-10-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/4.2b-cloud-artifactstore/cloud-offline-o2-impl-2026-11-10-r01.json",
+      "archive_sha256": "23bb1c9cdb5d57efd4deecaa32196d4ff4af88d8ad54e21b50e4f43bf97ee37e",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/4.2b-cloud-artifactstore/cloud-offline-o2-impl-2026-11-10-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r01.json",
+      "archive_sha256": "76619a1ac33ab3e33657d6d7a5c6e88568f1c7008bbfdfb3bd5ffcfa8ee7c46a",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r02.json",
+      "archive_sha256": "e1f80eff8a2f096816d45319dfcf95f9e92a3afa89951572f0016754c3301d9f",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-4.2B-02/wp-4.2b-02-impl-2026-11-08-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-4.2B-02/wp-4.2b-02-plan-2026-11-07-r01.json",
+      "archive_sha256": "834177170d21a546950fb00a587a8e325e7e28c7e6d4e58a5459bcfb3471d2c8",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-4.2B-02/wp-4.2b-02-plan-2026-11-07-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-4.2B-03/wp-4.2b-03-plan-2026-11-08-r01.json",
+      "archive_sha256": "a7e0604ec1f35f1f35c7a0f636cc452e9b12c58619cbcd61e02b9e36a5af2172",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-4.2B-03/wp-4.2b-03-plan-2026-11-08-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-4.2B-03/wp-4.2b-03-plan-2026-11-08-r02.json",
+      "archive_sha256": "ce204ce13de3952757fed8923fb3d0eb6ccc90e153dbb0eed82fd5689752f76d",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-4.2B-03/wp-4.2b-03-plan-2026-11-08-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-GOV-AI-NATIVE/wp-gov-ai-native-impl-2026-11-17-r01.json",
+      "archive_sha256": "3edbd9c8990c3bdd9626038ff368278b25ce7b31019546aeb35127d585ab1672",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-GOV-AI-NATIVE/wp-gov-ai-native-impl-2026-11-17-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-PUB-01/wp-pub-01-2026-10-26-r01.json",
+      "archive_sha256": "3ab1cdffdd67fa64905b86db5b93aa3aa07d524d084697424a04539b71670558",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-PUB-01/wp-pub-01-2026-10-26-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-PUB-04/wp-pub-04-2026-10-28-r01.json",
+      "archive_sha256": "7f097d38cc450b7c5009d9343eb5ac2d6551f016a4596a47400a9fe49a26d5c0",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-PUB-04/wp-pub-04-2026-10-28-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.json",
+      "archive_sha256": "67c47a070ea643509565e9649628e2587b023d5a92959e824774272977e1a016",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/WP-PUB-04/wp-pub-04-plan-2026-10-28-r01.md"
+    },
+    {
+      "commit": "edaca129b5b0a68a0ff27204c4f686a5e3b8ba83",
+      "kind": "historical",
+      "record": "docs/reviews/governance-B2-03/2026-10-15-r01.md"
+    },
+    {
+      "commit": "60a537afe1317724216e66e94cdbed655be721e1",
+      "kind": "historical",
+      "record": "docs/reviews/governance-B2-04/2026-10-16-r01.md"
+    },
+    {
+      "commit": "403c66c642ac5f3b7d270bcebaee18b6842a1199",
+      "kind": "historical",
+      "record": "docs/reviews/governance-B2-05/2026-10-16-r01.md"
+    },
+    {
+      "commit": "d3d91fad9df67708d42dca65c01b9d938070db6d",
+      "kind": "historical",
+      "record": "docs/reviews/governance-B2-06/2026-10-16-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-COMMIT-A/commit-a-2026-10-26-r01.json",
+      "archive_sha256": "03ac58a0bfb9bc35a14129f1877b3bd61acadae60975447929d2a5422d0b5212",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-COMMIT-A/commit-a-2026-10-26-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-COMMIT-A/commit-a-2026-10-26-r02.json",
+      "archive_sha256": "cbeca2451661cee55def4eba0d4a611a0a0d2a346e8b37b25337294ead9ff612",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-COMMIT-A/commit-a-2026-10-26-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-COMMIT-A/commit-a-2026-10-26-r03.json",
+      "archive_sha256": "e6e69d91e39b5ae741c6894a4e89e42323a9b3be051c649ffcd7dbff7c9c4285",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-COMMIT-A/commit-a-2026-10-26-r03.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-COMMIT-A/commit-a-2026-10-27-r01.json",
+      "archive_sha256": "c70de0dc7494d4e5c2b577a2c82105c173ef2db9b042fda626fe5f34b34a55c1",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-COMMIT-A/commit-a-2026-10-27-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.json",
+      "archive_sha256": "cf9b3a1fe04ba89a5dca519db1404bb99ab6a32afa4c65687266bc4caf4d604c",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-CE-001/gov-ce-001-2026-11-04-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.json",
+      "archive_sha256": "ccc71cfec0255bc1c80746ac844efa056d8b4e210a89f56edcaf0b789874557e",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-CE-001/gov-ce-001-p1-p6-integration-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.json",
+      "archive_sha256": "c5c57b87cbc671742885390c66dcea82a0443bfa499d50a7fd28f9f4412847a4",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.json",
+      "archive_sha256": "cf3a80e4eda1b577ae693eed13ffa0e1a7ba40052cc4fe1262d9ec0d46f1c415",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.json",
+      "archive_sha256": "c68ea24b03f9252bd1fa1662aea719fbe6da4464c981900a139d5b1e265499ec",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-EP-001/gov-ep-001-2026-10-22-r01.json",
+      "archive_sha256": "46f631befc35c8dbc0be9349cbb9b0bfedc47b3fc6e5b91ad0f2f951b73a3db5",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-EP-001/gov-ep-001-2026-10-22-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-EP-002/gov-ep-002-2026-10-22-r01.json",
+      "archive_sha256": "cf4a245ce5ad1960a50dd6230b7648451cd0bde27397ab19761f6cf77b786cfa",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-EP-002/gov-ep-002-2026-10-22-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-EP-003/gov-ep-003-2026-10-23-r01.json",
+      "archive_sha256": "63cebe11dea46f97406ce33d0d7543a11d3a5573afd94119fc9ce43768b75419",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-EP-003/gov-ep-003-2026-10-23-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-EP-004/gov-ep-004-2026-10-27-r01.json",
+      "archive_sha256": "fa171de6c34a0757a67b32aef14119943fd4340b03d26053757d86a31b486010",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-EP-004/gov-ep-004-2026-10-27-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-EP-004/gov-ep-004-2026-10-27-r02.json",
+      "archive_sha256": "0ecf418a8fbd170b0f139395b1962fdecc1e4e1eabd13d16b15624b9bd52780f",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-EP-004/gov-ep-004-2026-10-27-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-EP-004/gov-ep-004-2026-10-27-r03.json",
+      "archive_sha256": "f8a3a438697441967e026515b6608f7d34ce121a17fec0f40fcae95ff4efbf69",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-EP-004/gov-ep-004-2026-10-27-r03.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-EP-004/gov-ep-004-2026-10-28-r01.json",
+      "archive_sha256": "5e522e126c23eff691500b559b395f9c2e14e824dbed7bfcb0a27f1884eb2357",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-EP-004/gov-ep-004-2026-10-28-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-ISO-001/gov-iso-001-2026-10-19-r01.json",
+      "archive_sha256": "2fda92e209733d1050458da685a48f18f6b10925e246f9e1153af945ca054d73",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-19-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-ISO-001/gov-iso-001-2026-10-20-r01.json",
+      "archive_sha256": "ba70da41ba8d6083a14985624a16e98f55d4b20804bffa12d8df2b6b1e1a5415",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-20-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-ISO-001/gov-iso-001-2026-10-23-r01.json",
+      "archive_sha256": "e06b06ee3599e802ccb765ef62e5a647f0f35ac6c9c87fd190c184fc968c5221",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-23-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.json",
+      "archive_sha256": "7266f420c55067afdee306d8f249c37026ec9f3703b767faa6f02a0c40baed95",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-RB-001/gov-rb-001-2026-10-17-r02.json",
+      "archive_sha256": "6343ad45154872606a1595726c8696290029886272a401856bd70ff27538074e",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-RB-001/gov-rb-001-2026-10-17-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.json",
+      "archive_sha256": "691e65851195dfb910205064b08017e6ace62f8e6987c2a53119dec7a5a01760",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-TYP-001/gov-typ-001-2026-10-16-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.json",
+      "archive_sha256": "63ecb3ef29e9558a1b374002cccda263e9ba7e8ae1a7ba3886ee3c3dce1bef5c",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.json",
+      "archive_sha256": "b348d79a80b273daeb5bfed226277be5ea2b7cf4610a71fe59fb4300803bd41d",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-WP-001/gov-wp-001-2026-10-26-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-17-r01.json",
+      "archive_sha256": "7759aa7dd5fa93a3a24a610b0c93c9236f52a8ff6a4bba678092bc6f01b0e13b",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-17-r02.json",
+      "archive_sha256": "8d7698863f5c5626604634518ccccdc7aa7441f12174fc147bcd699345671d23",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-17-r03.json",
+      "archive_sha256": "594f2446b78d0c7c7cd3c12107ff349ef4196bf065a56def22077da1ec6361b1",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-17-r03.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-GOV-WS-001/gov-ws-001-2026-10-18-r01.json",
+      "archive_sha256": "1cfb0ce8138a58d2a886d31a57d75539fd9b73b6af35d97ddf8e8addbaf3aa13",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-GOV-WS-001/gov-ws-001-2026-10-18-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-impl-2026-11-07-r01.json",
+      "archive_sha256": "7eca198571677254029a7909a4335d19d74f3456e375f449c6054426b66c0f45",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-ai-native-orchestration/ai-native-orchestration-impl-2026-11-07-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r01.json",
+      "archive_sha256": "9c68152b2fdb6972b68217b785291d7e7ef446b5117ec1e410d237ebbd0dae1e",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r02.json",
+      "archive_sha256": "b4158834851799d70d7b59ac62139f5ab637ea1e4f734e9f5d0b7c93c902002e",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r02.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-doc-closure/gov-doc-closure-2026-10-28-r01.json",
+      "archive_sha256": "9fe9b7674b5b1fd44674a2f4699d092f5ffa1454577da6530b977724ffb5a09e",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-doc-closure/gov-doc-closure-2026-10-28-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/git-recording-admission-2026-11-06-r01.json",
+      "archive_sha256": "eeb70e63317b374a13b9255b3a1dedddbf8560eab1efa7cdf07c9bb4aaa9e57a",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/git-recording-admission-2026-11-06-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.json",
+      "archive_sha256": "f951959c5dffe5446b9be154b2a144ac275524b208cfc3bedfc40d4968b133e6",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.json",
+      "archive_sha256": "62fef115af380994c9dfe7077dca1d73bea584bd0e416fdffb065bb00604adca",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/git-recording-m2-supplement-amendment-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json",
+      "archive_sha256": "7b15bc181132ed5e4a6e39cfc5885fb265a6877d79a93d3edd80ce23206c9ba4",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.json",
+      "archive_sha256": "f1baac88bec6c71e486aae8a3cbb3ad8ba9d4fd4cfead9a2531b5c4a03d415c9",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/git-recording-retention-plan-2026-11-05-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.json",
+      "archive_sha256": "458289efa48186a5ec3fe240b0c5f404f91df57d078b333641e8681919fbcdc5",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/m2-supplement-cpm-attempt-01-2026-11-06-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.json",
+      "archive_sha256": "d6fc7192f76546a3587ac949fa7f05605ee472391b64b87779a5b63ed71f6de1",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/m2-supplement-r5-lossless-decision-2026-11-06-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.json",
+      "archive_sha256": "2f4a9bf9fa9e4196dbcd374b771d3c2653d5cd93c3060e81319e56a1953cb3fd",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/governance-git-recording-retention/m2-supplement-s0-exception-resource-plan-2026-11-06-r01.md"
+    },
+    {
+      "commit": "7e5e7c9a6cbd7dd8f6c1221feebc6d0eeb98a1ec",
+      "kind": "historical",
+      "record": "docs/reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r01.md"
+    },
+    {
+      "commit": "7e5e7c9a6cbd7dd8f6c1221feebc6d0eeb98a1ec",
+      "kind": "historical",
+      "record": "docs/reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r02.md"
+    },
+    {
+      "commit": "7e5e7c9a6cbd7dd8f6c1221feebc6d0eeb98a1ec",
+      "kind": "historical",
+      "record": "docs/reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r03.md"
+    },
+    {
+      "commit": "7e5e7c9a6cbd7dd8f6c1221feebc6d0eeb98a1ec",
+      "kind": "historical",
+      "record": "docs/reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r04.md"
+    },
+    {
+      "commit": "265ceb9d5acbb567712ad66b458e49d48ec2f269",
+      "kind": "historical",
+      "record": "docs/reviews/governance-task-readiness/2026-10-16-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/m3-010/m3-010-independent-implementation-review-2026-11-17-r01.json",
+      "archive_sha256": "8e3c7366aaa1bd656b81fc28b7e66a94f61396a6b7b92df8d5a52b8b629ede29",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/m3-010/m3-010-independent-implementation-review-2026-11-17-r01.md"
+    },
+    {
+      "commit": null,
+      "kind": "live",
+      "record": "docs/reviews/m3-010/p01-amendment-r01-independent-review-2026-11-16-r01.md"
+    },
+    {
+      "commit": null,
+      "kind": "live",
+      "record": "docs/reviews/m3-010/p01-combined-rebind-r05-independent-review-2026-11-16-r01.md"
+    },
+    {
+      "commit": null,
+      "kind": "live",
+      "record": "docs/reviews/m3-010/p01-combined-successor-r06-independent-review-2026-11-17-r01.md"
+    },
+    {
+      "commit": null,
+      "kind": "live",
+      "record": "docs/reviews/m3-010/p01-combined-successor-r07-independent-review-2026-11-17-r01.md"
+    },
+    {
+      "commit": null,
+      "kind": "live",
+      "record": "docs/reviews/m3-010/p01-db-test-role-design-2026-11-16-r01.md"
+    },
+    {
+      "commit": "4e143bb214953c659ecf931aa96f64f20ced80c1",
+      "kind": "historical",
+      "record": "docs/reviews/phase-1a-design-approval-recording/2026-10-16-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/publication-PUB-001/aud02-pub001-2026-10-18-r01.json",
+      "archive_sha256": "2bcf63b5fcab5c18e4b20c5e9de3d8c06ae2b790c73ba86a0a4369890101dab3",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/publication-PUB-001/aud02-pub001-2026-10-18-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/publication-PUB-002/aud03-pub002-2026-10-16-r01.json",
+      "archive_sha256": "9c3dc6b26d75fc2c3df697f3763a3d1abeb733d44df72f54a6ebf8aa5b24d1ba",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/publication-PUB-002/aud03-pub002-2026-10-16-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/publication-PUB-004/aud05-pub004-2026-10-29-r01.json",
+      "archive_sha256": "ddf3b1b011ca0a9b91fb5025e17e26d55a980e47f5a2c81979ad6ceccb21ddde",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/publication-PUB-004/aud05-pub004-2026-10-29-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json",
+      "archive_sha256": "9f260575bbea0b622378e12fe599a822adbc149ce7f1c33b4a60d78038ba8423",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json",
+      "archive_sha256": "2df1e2891485f5466545c79ab03af908eb254183435f22d58c046be763810ab7",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json",
+      "archive_sha256": "3e1b5ec89e6a83737c9bfe7597e96a5a1fd5a2db685ec60e5d45156af972ae03",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md"
+    },
+    {
+      "archive_path": "docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json",
+      "archive_sha256": "b152f127b8f96301fba1b9fe9dc420ff23a4fb33cca42dcf6bdb1f6f9a5f3c07",
+      "commit": null,
+      "kind": "archived",
+      "record": "docs/reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md"
+    },
+    {
+      "commit": "4e143bb214953c659ecf931aa96f64f20ced80c1",
+      "kind": "historical",
+      "record": "docs/reviews/publication-readiness-audit/2026-10-16-r01.md"
+    },
+    {
+      "commit": "d6733f42456e218a2ef92ae0b1a8d8aa12e0d395",
+      "kind": "historical",
+      "record": "docs/reviews/publication-recording-planning/2026-10-16-r01.md"
+    }
+  ],
+  "status": "PASS"
+}

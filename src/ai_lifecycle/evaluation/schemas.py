@@ -21,6 +21,25 @@ from ai_lifecycle.domain_contract import (
     QualityGateCondition,
     QualityGatePolicySpec,
 )
+from ai_lifecycle.evaluation.contracts import (
+    CompleteEvaluationCommand,
+    CreateEvaluationRunCommand,
+    EvaluatedCondition,
+    EvaluateQualityGateCommand,
+    EvaluationCompletion,
+    EvaluationErrorInfo,
+    EvaluationFailureCode,
+    EvaluationResultSnapshot,
+    EvaluationRunSnapshot,
+    EvaluationRunStatus,
+    FailEvaluationCommand,
+    MarkEvaluationRunningCommand,
+    QualityGateDecision,
+    QualityGateErrorInfo,
+    QualityGateEvaluation,
+    QualityGateFailureCode,
+    QualityGateResultSnapshot,
+)
 from ai_lifecycle.evaluation.models import QualityGatePolicyStatus
 
 _METADATA_ADAPTER = TypeAdapter(dict[str, JsonValue])
@@ -107,3 +126,26 @@ class QualityGatePolicySnapshot(_PolicyDefinition):
     status: QualityGatePolicyStatus
     created_at: datetime
     created_by: uuid.UUID
+
+
+__all__ = [
+    "CompleteEvaluationCommand",
+    "CreateEvaluationRunCommand",
+    "EvaluatedCondition",
+    "EvaluateQualityGateCommand",
+    "EvaluationCompletion",
+    "EvaluationErrorInfo",
+    "EvaluationFailureCode",
+    "EvaluationResultSnapshot",
+    "EvaluationRunSnapshot",
+    "EvaluationRunStatus",
+    "FailEvaluationCommand",
+    "MarkEvaluationRunningCommand",
+    "QualityGateDecision",
+    "QualityGateErrorInfo",
+    "QualityGateEvaluation",
+    "QualityGateFailureCode",
+    "QualityGatePolicySnapshot",
+    "QualityGateResultSnapshot",
+    "RegisterQualityGatePolicyCommand",
+]

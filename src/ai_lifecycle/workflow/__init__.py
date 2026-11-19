@@ -1,12 +1,69 @@
+from ai_lifecycle.evaluation.contracts import EvaluationFailureCode, QualityGateFailureCode
+from ai_lifecycle.human_review.contracts import (
+    ReviewDecisionType,
+    ReviewTaskErrorInfo,
+    ReviewTaskFailureCode,
+    ReviewTaskStatus,
+)
+from ai_lifecycle.model_lifecycle.contracts import (
+    ModelRegistrationFailureCode,
+    TrainingFailureCode,
+)
 from ai_lifecycle.workflow.errors import (
+    EvaluationAlreadyRecordedError,
+    EvaluationCapacityError,
+    EvaluationContextChangedError,
+    EvaluationInProgressError,
+    EvaluationNotAllowedError,
+    PreprocessingAlreadyRecordedError,
+    PreprocessingContextChangedError,
+    PreprocessingNotAllowedError,
+    QualityGateAlreadyRecordedError,
+    QualityGateNotAllowedError,
+    ReviewDecisionNotAllowedError,
+    ReviewTaskAlreadyCreatedError,
+    ReviewTaskCreationNotAllowedError,
+    ReviewTaskWorkflowMismatchError,
+    TrainingAlreadyRecordedError,
+    TrainingCapacityError,
+    TrainingContextChangedError,
+    TrainingInProgressError,
+    TrainingNotAllowedError,
     ValidationAlreadyRecordedError,
     ValidationCapacityError,
     ValidationContextChangedError,
     ValidationInProgressError,
     ValidationNotAllowedError,
     ValidationResultNotFoundError,
+    WorkflowError,
     WorkflowNotFoundError,
     WorkflowOwnershipError,
+)
+from ai_lifecycle.workflow.evaluation import ModelEvaluationCoordinator
+from ai_lifecycle.workflow.evaluation_contracts import (
+    EvaluationExecutionOutcome,
+    EvaluationInvalidConfigurationOutcome,
+    EvaluationStageOutcome,
+    QualityGateExecutionOutcome,
+)
+from ai_lifecycle.workflow.orchestrator import (
+    WorkflowOrchestrationOutcome,
+    WorkflowOrchestrator,
+)
+from ai_lifecycle.workflow.preprocessing import (
+    PreprocessingInvalidConfigurationOutcome,
+    PreprocessingStageOutcome,
+    SourcePreprocessingCoordinator,
+)
+from ai_lifecycle.workflow.preprocessing_contracts import PreprocessingExecutionOutcome
+from ai_lifecycle.workflow.review import (
+    HumanReviewCoordinator,
+    submit_review_decision_in_session,
+)
+from ai_lifecycle.workflow.review_contracts import (
+    HumanReviewDecisionOutcome,
+    ReviewTaskCreationOutcome,
+    SubmitWorkflowReviewCommand,
 )
 from ai_lifecycle.workflow.schemas import (
     CreateWorkflowCommand,
@@ -19,15 +76,72 @@ from ai_lifecycle.workflow.schemas import (
     WorkflowSnapshot,
 )
 from ai_lifecycle.workflow.service import WorkflowCommandService, WorkflowQueryService
+from ai_lifecycle.workflow.stage_projection import (
+    WorkflowDisplayStage,
+    WorkflowStageView,
+    derive_stage_from_workflow_snapshots,
+)
 from ai_lifecycle.workflow.state import InvalidWorkflowTransitionError, WorkflowState
+from ai_lifecycle.workflow.training import AssignedTrainingTarget, ModelTrainingCoordinator
+from ai_lifecycle.workflow.training_contracts import (
+    TrainingExecutionOutcome,
+    TrainingInvalidConfigurationOutcome,
+    TrainingStageOutcome,
+)
 from ai_lifecycle.workflow.validation import DomainValidationCoordinator
 
 __all__ = [
+    "AssignedTrainingTarget",
     "CreateWorkflowCommand",
     "DomainValidationCoordinator",
+    "derive_stage_from_workflow_snapshots",
+    "EvaluationAlreadyRecordedError",
+    "EvaluationCapacityError",
+    "EvaluationContextChangedError",
+    "EvaluationExecutionOutcome",
+    "EvaluationFailureCode",
+    "EvaluationInProgressError",
+    "EvaluationInvalidConfigurationOutcome",
+    "EvaluationNotAllowedError",
+    "EvaluationStageOutcome",
+    "HumanReviewCoordinator",
+    "HumanReviewDecisionOutcome",
     "InvalidWorkflowTransitionError",
     "LifecycleConfig",
+    "ModelEvaluationCoordinator",
+    "ModelRegistrationFailureCode",
+    "ModelTrainingCoordinator",
     "PreExecutionFailureCode",
+    "PreprocessingAlreadyRecordedError",
+    "PreprocessingContextChangedError",
+    "PreprocessingExecutionOutcome",
+    "PreprocessingInvalidConfigurationOutcome",
+    "PreprocessingNotAllowedError",
+    "PreprocessingStageOutcome",
+    "QualityGateAlreadyRecordedError",
+    "QualityGateExecutionOutcome",
+    "QualityGateFailureCode",
+    "QualityGateNotAllowedError",
+    "ReviewDecisionNotAllowedError",
+    "ReviewDecisionType",
+    "ReviewTaskAlreadyCreatedError",
+    "ReviewTaskCreationNotAllowedError",
+    "ReviewTaskCreationOutcome",
+    "ReviewTaskErrorInfo",
+    "ReviewTaskFailureCode",
+    "ReviewTaskStatus",
+    "ReviewTaskWorkflowMismatchError",
+    "SourcePreprocessingCoordinator",
+    "SubmitWorkflowReviewCommand",
+    "TrainingAlreadyRecordedError",
+    "TrainingCapacityError",
+    "TrainingContextChangedError",
+    "TrainingExecutionOutcome",
+    "TrainingFailureCode",
+    "TrainingInProgressError",
+    "TrainingInvalidConfigurationOutcome",
+    "TrainingNotAllowedError",
+    "TrainingStageOutcome",
     "ValidationAlreadyRecordedError",
     "ValidationCapacityError",
     "ValidationContextChangedError",
@@ -38,10 +152,16 @@ __all__ = [
     "ValidationResultNotFoundError",
     "ValidationResultSnapshot",
     "WorkflowCommandService",
+    "WorkflowDisplayStage",
+    "WorkflowError",
     "WorkflowFailureReason",
     "WorkflowNotFoundError",
+    "WorkflowOrchestrationOutcome",
+    "WorkflowOrchestrator",
     "WorkflowOwnershipError",
     "WorkflowQueryService",
     "WorkflowSnapshot",
+    "WorkflowStageView",
     "WorkflowState",
+    "submit_review_decision_in_session",
 ]

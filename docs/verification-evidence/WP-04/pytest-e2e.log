@@ -1,0 +1,33 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\source\repos\ai-lifecycle-framework
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 17 items
+
+tests/e2e/test_api_and_cli_e2e.py::test_api_e2e_full_lifecycle PASSED    [  5%]
+tests/e2e/test_api_and_cli_e2e.py::test_api_error_status_mapping PASSED  [ 11%]
+tests/e2e/test_api_and_cli_e2e.py::test_cli_e2e_workflow PASSED          [ 17%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_01_happy_path_primary_cv PASSED [ 23%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_02_human_reject PASSED [ 29%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_03_domain_validation_invalid PASSED [ 35%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_04_training_technical_failure PASSED [ 41%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_05_evaluation_technical_failure PASSED [ 47%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_06_quality_gate_fail PASSED [ 52%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_07_quality_gate_technical_failure PASSED [ 58%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_08_review_task_creation_failure PASSED [ 64%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_09_review_decision_write_failure_and_retry PASSED [ 70%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_10_plugin_disabled_after_start PASSED [ 76%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_11_terminal_workflow_cannot_reopen PASSED [ 82%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_12_dataset_split_source_equals_eval PASSED [ 88%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_13_dataset_split_source_not_equals_eval PASSED [ 94%]
+tests/e2e/test_p0_lifecycle_scenarios.py::test_scenario_14_secondary_domain_extension PASSED [100%]
+
+============================== warnings summary ===============================
+tests/e2e/test_api_and_cli_e2e.py::test_api_error_status_mapping
+  E:\source\repos\ai-lifecycle-framework\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1100: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    result = context.run(func, *args)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 17 passed, 1 warning in 37.11s ========================

@@ -1,0 +1,87 @@
+{
+  "alembic_head": "d83e5a17c402",
+  "branch": "main",
+  "git_config_sha256": "c10d9aaaa49f63d75329380a3510ae533cc22ef9841a716884acab0c4594a20a",
+  "head": "1b8c384494cf043421315e8a7e1de50e6f033283",
+  "implementation_subject": {
+    "README.md": {
+      "sha256": "c6d6536be01a5160d4438c78cbb69a8260808154f175862b798af4f3a337aba9",
+      "size": 27680
+    },
+    "docs/agent/current_stage.md": {
+      "sha256": "68edd897686a0253f16f65527429f44942508c0d744bdd224805f1b4bd0ff1a0",
+      "size": 31043
+    },
+    "docs/current.md": {
+      "sha256": "a07e5daefaf0085bb92216413b4572808ebb714104038ef4fcdfefe3c515c452",
+      "size": 338258
+    },
+    "docs/demo-guide.md": {
+      "sha256": "050c421699347a4a284d71d2cf8d72e4f9156371cf5762f561b64762d0cd89f4",
+      "size": 33443
+    },
+    "docs/plans/checkpoint-wp05-hardening-demo-report.md": {
+      "sha256": "0206a91aef31182b0142bbaef6296aaf3620ed35ecb763cec9065c42002eb75c",
+      "size": 19216
+    },
+    "docs/plans/project-roadmap.md": {
+      "sha256": "3cfcb925fcc0ac458939027dd52a1e127f297ee3060e1a10b6cddee9104dacf6",
+      "size": 27603
+    },
+    "docs/technical-report.md": {
+      "sha256": "912e1c2fc143cf29200066313cbff62c47c531da39f318f61e3d3d5ce15e5445",
+      "size": 29964
+    },
+    "docs/testing.md": {
+      "sha256": "9da96e7e2a52de14b03d276a80463779124cc566af408a2b1a617c5b3b0ed0df",
+      "size": 20851
+    },
+    "docs/work-packages/README.md": {
+      "sha256": "da804448551c4ca82fe0ff39d2aed536b68674857399729ea76e940f3a5e6fef",
+      "size": 15876
+    },
+    "docs/work-packages/product-p0/WP-05.md": {
+      "sha256": "d5cc34345ba24ac38b997c74c134f576f5a2d273f7166dfd36ab558419ff592e",
+      "size": 16702
+    },
+    "tests/integration/test_wp05_clean_migration_qualification.py": {
+      "sha256": "befc1197e7098e31bdbf198beb92f19b4861152f134a6f46bcf6cdc31c1170b6",
+      "size": 32381
+    }
+  },
+  "receipts": {
+    "docs/verification-evidence/WP-05/README.md": {
+      "sha256": "5d9f28785ff9eaf6433bbd4b8da66b00b70f2c322e30e27951e31fef1847f4e0",
+      "size": 6650
+    },
+    "docs/verification-evidence/WP-05/db-postflight.json": {
+      "sha256": "cb2e548742a017cb7fa15155ae744f38fc51ff7f59fd950d5cee04a4285bc51c",
+      "size": 1182
+    },
+    "docs/verification-evidence/WP-05/demo-rehearsal.log": {
+      "sha256": "509e134fad8869d220ebf5e5c8d723c539a3659b3a83d42abf19f7ec618684a9",
+      "size": 31309
+    },
+    "docs/verification-evidence/WP-05/governance-postflight.json": {
+      "sha256": "baaffcc8ac0b1cb0ad0aa1395f1ea3b2b351904c3a2fdac0af0d1a90166848cb",
+      "size": 32198
+    },
+    "docs/verification-evidence/WP-05/preservation.json": {
+      "sha256": "26cdb6c55b70a1422de872aee1b8d6a26da9b08cc40ddb4746651ca98cc4abb5",
+      "size": 2308
+    },
+    "docs/verification-evidence/WP-05/pytest-wp05-clean-migration-qualification.log": {
+      "sha256": "8faaa31020726396a40747f1bbdc0be753e62b3ec31fff73b577e47f5749ecba",
+      "size": 4644
+    },
+    "docs/verification-evidence/WP-05/static-and-checks.log": {
+      "sha256": "deb62d2e0e956682205f9da5b8be8f70a9e8201b8a73c7c14d81dff3aef6fa79",
+      "size": 112
+    },
+    "docs/verification-evidence/WP-05/wp05-preservation.json": {
+      "sha256": "26cdb6c55b70a1422de872aee1b8d6a26da9b08cc40ddb4746651ca98cc4abb5",
+      "size": 2308
+    }
+  },
+  "staged_diff_count": 0
+}

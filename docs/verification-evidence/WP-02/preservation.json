@@ -1,0 +1,103 @@
+{
+  "branch": "main",
+  "git_config_sha256": "c10d9aaaa49f63d75329380a3510ae533cc22ef9841a716884acab0c4594a20a",
+  "git_index_sha256": "e7f35b04f833af554bc47bf8a2f2ef8f017d49d95d4adf5bd04d4c80c2d21afe",
+  "head": "1b8c384494cf043421315e8a7e1de50e6f033283",
+  "protected_m1_untouched_7_of_8": {
+    "src/ai_lifecycle/common/immutable_json.py": {
+      "sha256": "d464c68356d127c17af1df5844064adde6b20043fd6e7bbadfaae25b0ea7fbfd",
+      "size": 1562
+    },
+    "src/ai_lifecycle/dataset/errors.py": {
+      "sha256": "7f160fdd0197999609af110cf5ce0c3171777b8a1545abde83eca201c0685146",
+      "size": 956
+    },
+    "src/ai_lifecycle/dataset/preprocessing_contracts.py": {
+      "sha256": "d2df1f1dac11fa1d6444e4d68080fca94b50d533be22e33b1c1ccd4f0deabe81",
+      "size": 9120
+    },
+    "src/ai_lifecycle/plugin_management/verification_contracts.py": {
+      "sha256": "1b78671f4b1c89e8fb07ce59df66381bda07674e81184907ee262ce5ab1c2cd7",
+      "size": 2682
+    },
+    "src/ai_lifecycle/workflow/preprocessing_contracts.py": {
+      "sha256": "9db04aed70263d140f03eac6ea6f331f4235a3f5729d2f7b73ca379f69ff5824",
+      "size": 4180
+    },
+    "tests/architecture/test_import_boundaries.py": {
+      "sha256": "4116d753c09666b3c7d1c5ca8e0ab1522e6b6476387ff663a93b0850d6af10f8",
+      "size": 5132
+    },
+    "tests/unit/test_preprocessing_contracts.py": {
+      "sha256": "852c6ae8d2e3863cffa0f419fd4149c2c55405d51d3d33e5a67520ec6c6a6f77",
+      "size": 25331
+    }
+  },
+  "protected_m3_rd_all_13": {
+    "src/ai_lifecycle/common/artifact_reference.py": {
+      "sha256": "f71a7eccb1ffc444233daaf9149de90b0b3cd8527c5e190c97cea67052f50f30",
+      "size": 4538
+    },
+    "src/ai_lifecycle/infrastructure/_artifact_store_gcs_transport.py": {
+      "sha256": "00b6daaba79a3661f52bf0ae38b78a34584915a34fe507dd4720d03356662fcd",
+      "size": 36197
+    },
+    "src/ai_lifecycle/infrastructure/_artifact_store_gcs_windows.py": {
+      "sha256": "27947c3fcbfdb7ef1a2d3945d14a2480dda5a192b0827262b8b4951a1f7fccc9",
+      "size": 38901
+    },
+    "src/ai_lifecycle/infrastructure/_artifact_store_offline.py": {
+      "sha256": "da7ede80b32e18c6ed0f3270627efc77bb4ec2c2b701813edb8eef5e31d8e443",
+      "size": 2640
+    },
+    "src/ai_lifecycle/infrastructure/artifact_store.py": {
+      "sha256": "a9b270cce8407bc3dac4676720e79d80c6f5760333213c5b6cdbf5b3378bb573",
+      "size": 2296
+    },
+    "tests/unit/test_artifact_store_gcs_offline.py": {
+      "sha256": "d2579c7e77c1debd3fe3db17955eb9f83c74ed8aad732d9975911ffab6421c35",
+      "size": 16531
+    },
+    "tests/unit/test_artifact_store_gcs_transport.py": {
+      "sha256": "23b2d7380b45bbd8a8a145469ef314d1ef47b81ba04ddaf27b5ea9f43c6810fe",
+      "size": 7795
+    },
+    "tests/unit/test_artifact_store_gcs_windows.py": {
+      "sha256": "a5f1452e4db11a6fc84c4216d79029a13ff1a8f7442b203471c385dafa4eb1a0",
+      "size": 10852
+    },
+    "tests/unit/test_artifact_store_platform.py": {
+      "sha256": "2f337ab2d26ff5159cfb342958145a07aa4397318ad0f72b597b2e812429a43d",
+      "size": 5313
+    },
+    "tests/unit/test_artifact_store_protocol.py": {
+      "sha256": "280d4444bfae454b11bc4ac4350ad560688012eef4ecb604987a7bc1a6b2d1e5",
+      "size": 1767
+    },
+    "tests/unit/test_artifact_store_references.py": {
+      "sha256": "53645f4dd1f28fd6e60f32f7796d4ee1bfedf2513880d86e77c78572af37d147",
+      "size": 11270
+    },
+    "tests/unit/test_cloud_artifact_references.py": {
+      "sha256": "a3c355dc1a7a312852cfbced30c0bfc019d11aadc7d3509a37c825ec70282263",
+      "size": 5514
+    },
+    "tests/unit/test_cloud_artifact_restart_fixture.py": {
+      "sha256": "04c0bcabdf23fbc427d77eedaa5c6f6df67b1254b4633052808e48c23df362cc",
+      "size": 13999
+    }
+  },
+  "pyproject_toml": {
+    "sha256": "d1479c92577b1eebdf46c55eb4823bacc43b28b923b9bd0ab0a92e8e124f18a5",
+    "size": 1333
+  },
+  "staged_diff_count": 0,
+  "test_preprocessing_migrations_py": {
+    "sha256": "d45c4d7ad8f31a44c9765daebb47782961b86c0b30a141bacf329924cbea23b9",
+    "size": 20784
+  },
+  "uv_lock": {
+    "sha256": "42e27fb9b3fd8cd4582be5faec653aa44a5ee08f9a846cbf0f3d4bb3cb629fbc",
+    "size": 103560
+  }
+}

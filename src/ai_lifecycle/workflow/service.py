@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import uuid
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
@@ -9,10 +12,12 @@ from ai_lifecycle.dataset.errors import DatasetVersionNotFoundError
 from ai_lifecycle.dataset.service import DatasetQueryService
 from ai_lifecycle.domain_contract import PluginCapability
 from ai_lifecycle.evaluation import (
+    EvaluationQueryService,
     QualityGatePolicyDisabledError,
     QualityGatePolicyNotFoundError,
     QualityGatePolicyQueryService,
 )
+from ai_lifecycle.model_lifecycle import ModelLifecycleQueryService
 from ai_lifecycle.plugin_management.errors import (
     PluginManagementError,
     PluginRegistrationNotFoundError,
@@ -27,6 +32,10 @@ from ai_lifecycle.workflow.errors import (
 )
 from ai_lifecycle.workflow.models import ValidationResult, Workflow
 from ai_lifecycle.workflow.repository import ValidationResultRepository, WorkflowRepository
+from ai_lifecycle.workflow.review_contracts import (
+    HumanReviewDecisionOutcome,
+    SubmitWorkflowReviewCommand,
+)
 from ai_lifecycle.workflow.schemas import (
     CreateWorkflowCommand,
     LifecycleConfig,
@@ -35,7 +44,22 @@ from ai_lifecycle.workflow.schemas import (
     WorkflowFailureReason,
     WorkflowSnapshot,
 )
-from ai_lifecycle.workflow.state import WorkflowState, require_transition
+from ai_lifecycle.workflow.stage_projection import (
+    WorkflowDisplayStage,
+    WorkflowStageView,
+    derive_stage_from_workflow_snapshots,
+)
+from ai_lifecycle.workflow.state import (
+    TERMINAL_STATES,
+    WorkflowState,
+    require_transition,
+)
+
+if TYPE_CHECKING:
+    from ai_lifecycle.workflow.orchestrator import (
+        WorkflowOrchestrationOutcome,
+        WorkflowOrchestrator,
+    )
 
 
 def _to_snapshot(workflow: Workflow) -> WorkflowSnapshot:
@@ -112,13 +136,19 @@ def _require_exact_id(actual: uuid.UUID, pinned: uuid.UUID) -> None:
 class WorkflowCommandService:
     """Persist context and authorize start; the caller owns the transaction."""
 
-    def __init__(self, session: Session, resolver: PluginResolver | None = None) -> None:
+    def __init__(
+        self,
+        session: Session,
+        resolver: PluginResolver | None = None,
+        orchestrator: WorkflowOrchestrator | None = None,
+    ) -> None:
         self._session = session
         self._repository = WorkflowRepository(session)
         self._dataset_query = DatasetQueryService(session)
         self._plugin_query = PluginRegistryQueryService(session)
         self._policy_query = QualityGatePolicyQueryService(session)
         self._resolver = resolver or PluginResolver(session)
+        self._orchestrator = orchestrator
 
     def create_workflow(
         self, command: CreateWorkflowCommand, actor: ActorContext
@@ -174,6 +204,32 @@ class WorkflowCommandService:
         workflow.started_at = datetime.now(UTC)
         self._session.flush()
         return _to_snapshot(workflow)
+
+    def submit_review_decision(
+        self, command: SubmitWorkflowReviewCommand, actor: ActorContext
+    ) -> HumanReviewDecisionOutcome:
+        from ai_lifecycle.workflow.review import submit_review_decision_in_session
+
+        return submit_review_decision_in_session(self._session, command, actor)
+
+    def orchestrate(
+        self,
+        workflow_id: uuid.UUID,
+        actor: ActorContext,
+        orchestrator: WorkflowOrchestrator | None = None,
+    ) -> WorkflowOrchestrationOutcome:
+        active_orchestrator = orchestrator or self._orchestrator
+        if active_orchestrator is None:
+            raise RuntimeError("WorkflowOrchestrator must be provided to orchestrate a workflow.")
+        return active_orchestrator.run_until_review_or_terminal(workflow_id, actor)
+
+    def orchestrate_workflow(
+        self,
+        workflow_id: uuid.UUID,
+        actor: ActorContext,
+        orchestrator: WorkflowOrchestrator | None = None,
+    ) -> WorkflowOrchestrationOutcome:
+        return self.orchestrate(workflow_id, actor, orchestrator=orchestrator)
 
     def _validate_start_context(self, workflow: Workflow) -> None:
         try:
@@ -246,6 +302,7 @@ class WorkflowCommandService:
 
 class WorkflowQueryService:
     def __init__(self, session: Session) -> None:
+        self._session = session
         self._repository = WorkflowRepository(session)
         self._validation_repository = ValidationResultRepository(session)
 
@@ -274,3 +331,80 @@ class WorkflowQueryService:
     ) -> ValidationResultSnapshot | None:
         result = self._validation_repository.find_by_workflow(workflow_id)
         return None if result is None else _validation_to_snapshot(result)
+
+    def derive_current_stage(self, workflow_id: uuid.UUID) -> WorkflowStageView:
+        workflow = self.require_workflow(workflow_id)
+
+        if workflow.state is WorkflowState.CREATED:
+            return WorkflowStageView(
+                workflow_id=workflow.id,
+                state=workflow.state,
+                display_stage=WorkflowDisplayStage.PRE_EXECUTION,
+            )
+        if workflow.state is WorkflowState.WAITING_FOR_REVIEW:
+            return WorkflowStageView(
+                workflow_id=workflow.id,
+                state=workflow.state,
+                display_stage=WorkflowDisplayStage.WAITING_FOR_REVIEW,
+            )
+        if workflow.state in TERMINAL_STATES:
+            return WorkflowStageView(
+                workflow_id=workflow.id,
+                state=workflow.state,
+                display_stage=WorkflowDisplayStage.TERMINAL,
+            )
+
+        validation_result = self.find_validation_result_by_workflow(workflow_id)
+
+        dataset_query = DatasetQueryService(self._session)
+        prep_op = dataset_query.find_preprocessing_operation_by_workflow(workflow_id)
+        prep_artifact = (
+            dataset_query.find_prepared_data_artifact_by_operation(prep_op.id)
+            if prep_op is not None
+            else None
+        )
+
+        model_query = ModelLifecycleQueryService(self._session)
+        training_run = model_query.find_training_run_by_workflow(workflow_id)
+        model_version = (
+            model_query.find_model_version_by_training_run(training_run.id)
+            if training_run is not None
+            else None
+        )
+
+        eval_query = EvaluationQueryService(self._session)
+        eval_run = eval_query.find_evaluation_run_by_workflow(workflow_id)
+        eval_result = (
+            eval_query.find_evaluation_result_by_run(eval_run.id) if eval_run is not None else None
+        )
+        gate_result = (
+            eval_query.find_quality_gate_result_by_evaluation_result(eval_result.id)
+            if eval_result is not None
+            else None
+        )
+
+        lifecycle_config = None
+        try:
+            lifecycle_config = LifecycleConfig.model_validate(workflow.lifecycle_config)
+        except Exception:
+            pass
+
+        display_stage = derive_stage_from_workflow_snapshots(
+            workflow_id=workflow.id,
+            state=workflow.state,
+            lifecycle_config=lifecycle_config,
+            validation_result=validation_result,
+            preprocessing_operation=prep_op,
+            prepared_data_artifact=prep_artifact,
+            training_run=training_run,
+            model_version=model_version,
+            evaluation_run=eval_run,
+            evaluation_result=eval_result,
+            quality_gate_result=gate_result,
+        )
+
+        return WorkflowStageView(
+            workflow_id=workflow.id,
+            state=workflow.state,
+            display_stage=display_stage,
+        )

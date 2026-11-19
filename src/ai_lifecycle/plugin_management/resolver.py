@@ -1,3 +1,4 @@
+from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from ai_lifecycle.domain_contract import PluginCapability
@@ -22,6 +23,9 @@ from ai_lifecycle.plugin_management.schemas import (
     RegisterPluginCommand,
     ResolvedCapability,
     ResolvePluginCapabilityCommand,
+)
+from ai_lifecycle.plugin_management.verification_contracts import (
+    PluginCapabilityVerificationInput,
 )
 
 
@@ -99,3 +103,41 @@ class PluginResolver:
             capability_type=command.required_capability,
             handle=handle,
         )
+
+
+def verify_capability_snapshot(
+    command: PluginCapabilityVerificationInput,
+    *,
+    validator: PluginRegistrationValidator | None = None,
+) -> ResolvedCapability:
+    """Verify and resolve a detached plugin registration snapshot without a DB Session."""
+    try:
+        checked = PluginCapabilityVerificationInput.model_validate(command)
+    except (ValidationError, ValueError, TypeError) as exc:
+        plugin_id = getattr(command, "plugin_id", "<invalid>")
+        version = getattr(command, "version", "<invalid>")
+        raise PluginResolutionError(
+            plugin_id if isinstance(plugin_id, str) else "<invalid>",
+            version if isinstance(version, str) else "<invalid>",
+            f"invalid capability verification snapshot: {exc}",
+        ) from exc
+
+    validation_command = RegisterPluginCommand(
+        plugin_id=checked.plugin_id,
+        version=checked.version,
+        name=checked.name,
+        domain_type=checked.domain_type,
+        capabilities=checked.capabilities,
+        artifact_ref=checked.artifact_ref,
+        artifact_hash=checked.artifact_hash,
+        registration_metadata=dict(checked.registration_metadata),
+    )
+    plugin = (validator or PluginRegistrationValidator()).validate(validation_command)
+    handle = build_capability_handle(plugin, checked.required_capability)
+    return ResolvedCapability(
+        plugin_registration_id=checked.plugin_registration_id,
+        plugin_id=checked.plugin_id,
+        version=checked.version,
+        capability_type=checked.required_capability,
+        handle=handle,
+    )

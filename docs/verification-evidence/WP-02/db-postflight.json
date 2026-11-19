@@ -1,0 +1,42 @@
+{
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "current_database": "ai_lifecycle_m2_test",
+  "alembic_revisions": [
+    "c41d8f20a91b"
+  ],
+  "expected_head": "c41d8f20a91b",
+  "at_expected_head": true,
+  "table_count": 13,
+  "public_tables": [
+    "dataset_versions",
+    "datasets",
+    "evaluation_results",
+    "evaluation_runs",
+    "model_versions",
+    "plugin_registrations",
+    "prepared_data_artifacts",
+    "preprocessing_operations",
+    "quality_gate_policies",
+    "quality_gate_results",
+    "training_runs",
+    "validation_results",
+    "workflows"
+  ],
+  "fixture_row_counts": {
+    "dataset_versions": 0,
+    "datasets": 0,
+    "evaluation_results": 0,
+    "evaluation_runs": 0,
+    "model_versions": 0,
+    "plugin_registrations": 0,
+    "prepared_data_artifacts": 0,
+    "preprocessing_operations": 0,
+    "quality_gate_policies": 0,
+    "quality_gate_results": 0,
+    "training_runs": 0,
+    "validation_results": 0,
+    "workflows": 0
+  },
+  "all_fixture_tables_empty": true,
+  "transaction_mode": "READ ONLY"
+}

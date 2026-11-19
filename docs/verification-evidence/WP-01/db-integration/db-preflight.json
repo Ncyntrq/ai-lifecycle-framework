@@ -1,0 +1,39 @@
+{
+  "target": "localhost:55432/ai_lifecycle_m2_test",
+  "current_database": "ai_lifecycle_m2_test",
+  "database_oid": 25246,
+  "server_addr": "172.19.0.2",
+  "expected_server_addr": "172.19.0.2",
+  "server_port": 5432,
+  "server_version_num": "170011",
+  "alembic_revisions": [
+    "b62f4e9a730c"
+  ],
+  "expected_head": "b62f4e9a730c",
+  "at_expected_head": true,
+  "public_tables": [
+    "dataset_versions",
+    "datasets",
+    "plugin_registrations",
+    "prepared_data_artifacts",
+    "preprocessing_operations",
+    "quality_gate_policies",
+    "validation_results",
+    "workflows"
+  ],
+  "fixture_row_counts": {
+    "dataset_versions": 0,
+    "datasets": 0,
+    "plugin_registrations": 0,
+    "prepared_data_artifacts": 0,
+    "preprocessing_operations": 0,
+    "quality_gate_policies": 0,
+    "validation_results": 0,
+    "workflows": 0
+  },
+  "all_fixture_tables_empty": true,
+  "transaction_mode": "READ ONLY",
+  "container_id": "fe95eaf4370e61a85ca222a490552d4b3090d0b019c745b69c8f5f6641f7d010",
+  "container_running": true,
+  "container_health": "healthy"
+}

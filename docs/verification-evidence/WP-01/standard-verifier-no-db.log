@@ -1,0 +1,46 @@
+$ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1
+[exit 2]
+Repository: E:\source\repos\ai-lifecycle-framework
+Verification scope: ordinary working tree (unless exact preflight passes below).
+Running: uv run --no-sync ruff check .
+All checks passed!
+Running: uv run --no-sync ruff format --check .
+145 files already formatted
+Running: uv run --no-sync mypy src migrations tests
+error: Failed to spawn: mypy
+  cause: An Application Control policy has blocked this file. (os error 4551)
+Running: uv run --no-sync alembic heads
+b62f4e9a730c (head)
+Running: Existing Python environment (configuration-only target safety check)
+Database target safety: configuration could not be safely read; no connection attempted
+Database safety/revision preflight failed; no database setup performed.
+Running: .venv/Scripts/python.exe -B scripts/check_git_whitespace.py --worktree
+ERROR: immutable-evidence whitespace gate (worktree); not policy adoption
+Raw Git exit: 0
+
+
+candidate input budget exceeded
+Running: .venv/Scripts/python.exe -B scripts/check_git_whitespace.py --cached
+PASS: immutable-evidence whitespace gate (cached); not policy adoption
+Raw Git exit: 0
+
+
+
+Check                          Status  ExitCode Detail                                                                 
+-----                          ------  -------- ------                                                                 
+Ruff lint                      PASS           0 uv run --no-sync ruff check .                                          
+Ruff format                    PASS           0 uv run --no-sync ruff format --check .                                 
+Mypy                           FAIL           2 uv run --no-sync mypy src migrations tests                             
+Alembic heads                  PASS           0 uv run --no-sync alembic heads                                         
+Database target safety         FAIL           2 Existing Python environment (configuration-only target safety check)   
+Alembic current                SKIPPED        0 Database target permission/safety rejected; no connection attempted.   
+Migration agreement            SKIPPED        0 Cannot determine agreement; revision read failed.                      
+Pytest full suite              SKIPPED        0 Database target safety, revision reads, and migration agreement must   
+                                                all PASS.                                                              
+Alembic metadata               SKIPPED        0 Database target safety, revision reads, and migration agreement must   
+                                                all PASS.                                                              
+Working-tree whitespace policy FAIL           2 .venv/Scripts/python.exe -B scripts/check_git_whitespace.py --worktree 
+Index whitespace policy        PASS           0 .venv/Scripts/python.exe -B scripts/check_git_whitespace.py --cached   
+
+
+Overall: FAIL (exit 2); required checks failed or were skipped.

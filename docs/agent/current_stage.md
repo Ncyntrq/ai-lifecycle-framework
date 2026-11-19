@@ -1,5 +1,270 @@
 # Current stage — convenience pointer
 
+## HD-03 — P0 MVP Human Acceptance & Closure (WP-01 -> WP-05)
+
+On 2026-11-19 (Asia/Bangkok), the Maintainer formally accepted the complete P0 MVP delivery
+(`WP-01` through `WP-05`). All work packages are formally ACCEPTED; DONE.
+Local Git recording authorized; SECURITY HOLD ACTIVE (no publication or remote push).
+
+## WP-05 — P0 MVP Hardening, Qualification & Terminal Acceptance Handoff
+
+Under Maintainer Decisions `HD-01` ([ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md))
+and `HD-02` ([ADR 0004](../adr/0004-hd02-continuous-swarm-execution.md)), the entire P0 critical
+path (`WP-01` through `WP-05`) has been continuously executed across Waves 1–5 to the single P3
+Terminal `READY_FOR_REVIEW` stop:
+- `WP-01`: Checkpoint 4.2B live DB qualification, `LocalArtifactStore` foundation. `READY_FOR_REVIEW`.
+- `WP-02`: Model lifecycle (`TrainingRun`, `ModelVersion`) & evaluation (`QualityGateResult`). Additive migration `c41d8f20a91b`. `READY_FOR_REVIEW`.
+- `WP-03`: Human review (`ReviewTask`, `ReviewDecision`) & 13-node DAG provenance. Additive migration `d83e5a17c402`. `READY_FOR_REVIEW`.
+- `WP-04`: Real stdlib `primary_cv` (classification) & `secondary_detection` (2D bounding boxes), `WorkflowOrchestrator`, thin FastAPI routes, CLI, and 17+ E2E scenarios. Code freeze at head `d83e5a17c402`. `READY_FOR_REVIEW`.
+- `WP-05`: Clean-DB `base -> head` migration proof on `ai_lifecycle_m2_migration_test`, multi-stage historical preservation, CLI/API demo rehearsals across both plugins, documentation ([README.md](../../README.md), [docs/demo-guide.md](../demo-guide.md), [docs/testing.md](../testing.md)), and defense technical report ([docs/technical-report.md](../technical-report.md)).
+- Terminal review and human acceptance: Stopped at `READY_FOR_REVIEW` for Maintainer Human Acceptance. Zero self-approval. DERIVED / NON-AUTHORITATIVE. SECURITY HOLD ACTIVE; no publication authorized.
+
+## WP-01 — HD-01 Rebaseline & 4.2B DB Target Gate
+
+Under `HD-01 — P0 Deadline Rebaseline` ([ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md),
+[WP-01](../work-packages/product-4.2b/WP-01.md)): `LocalArtifactStore` is official P0
+(`M3-011` / `M3-002` `READY_FOR_REVIEW`); `M3-005` / Linux-ext4 / Cloud Gates B-C are `DEFERRED`;
+`M4-001` is `READY_FOR_REVIEW`; `M4-004` is `IMPLEMENTED` & offline-verified; live DB integration
+(`M4-003` / `M5-001`) awaits explicit test DB target permission. DERIVED / NON-AUTHORITATIVE.
+SECURITY HOLD ACTIVE; no publication authorized.
+
+## WP-GOV-AI-NATIVE — DONE
+
+The [canonical closure](../work-packages/governance/WP-GOV-AI-NATIVE.md#human-acceptance-and-closure--2026-11-17-asiabangkok) binds the Maintainer acceptance to review r01. M3-005 remains TODO and unselected. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 done
+
+The canonical taskboard records M3-010 as DONE for the accepted offline
+scope. The [Human Acceptance](../plans/checkpoint-4.2b-tasks.md#m3-010-human-acceptance)
+binds the passing Independent Implementation Review and r07 qualification.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 successor authorized awaiting paired launch
+
+M3-010 awaits the one live paired role launch under the exact successor
+grant. The [handoff](../current.md#f-b04-05--m3-010-successor-authorized-awaiting-paired-launch)
+records the operator action and evidence boundary. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 locked successor awaiting inert preflight
+
+M3-010 is BLOCKED at live-role qualification of the one locked successor.
+The [handoff](../current.md#f-b04-05--m3-010-locked-successor-awaiting-inert-preflight)
+records the pending paired inert run. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 worker startup correction
+
+M3-010 is BLOCKED and unselected pending a separate successor drill grant.
+The [handoff](../current.md#f-b04-05--m3-010-worker-startup-correction)
+records the corrected candidate and its inert evidence. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 armed attempt stopped before go
+
+M3-010 is BLOCKED and unselected after its sole authorized offline drill.
+The [forensic handoff](../current.md#f-b04-05--m3-010-armed-attempt-stopped-before-go)
+records the verified disposition and retained reservations. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 authorized paired launch
+
+M3-010 is IN_PROGRESS within the adopted offline scope. The
+[handoff](../current.md#f-b04-05--m3-010-authorized-paired-launch)
+records the specific grant and the operator action needed under the
+two independent Standard Accounts. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 automatic relay qualification
+
+M3-010 is IN_PROGRESS within the adopted offline scope. See the
+[qualification handoff](../current.md#f-b04-05--m3-010-automatic-relay-qualification).
+The proposed effect-capable drill is gated by specific authority and
+candidate admission. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Fresh P1 PASS; real-role inert IPC pending
+
+M3-010 is executing the adopted offline scope. The
+[handoff](../current.md#f-b04-05--m3-010-fresh-p1-pass-real-role-inert-ipc-pending)
+records the real-role inert check pending. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Owner Policy adopted at Fresh P1
+
+M3-010 is BLOCKED and unselected at
+[Fresh P1](../current.md#f-b04-05--m3-010-owner-policy-adopted-at-fresh-p1).
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 SYSTEM profile-root owner amendment pending review
+
+M3-010 is BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-system-profile-root-owner-amendment-pending-review)
+records the observed owners and pending review. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 bootstrap adopted at owner gate
+
+M3-010 is BLOCKED and unselected at
+[owner diagnostics](../current.md#f-b04-05--m3-010-bootstrap-adopted-at-owner-gate).
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Fresh P1 owner check failed
+
+M3-010 is BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-fresh-p1-owner-check-failed)
+binds the owner investigation and bootstrap design gate.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher SID 1009 adopted after restart
+
+M3-010 remains BLOCKED and unselected at
+[Fresh P1](../current.md#f-b04-05--m3-010-publisher-sid-1009-adopted-after-restart).
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher SID 1009 ready for identity review
+
+M3-010 is BLOCKED and unselected. The
+[identity review handoff](../current.md#f-b04-05--m3-010-publisher-sid-1009-ready-for-identity-review)
+binds the Publisher token and profile evidence. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher SID 1009 awaits first login
+
+M3-010 remains BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-publisher-sid-1009-awaits-first-login)
+records the offline baseline preparation and first-login dependency.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher identity transition proposed
+
+M3-010 remains BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-publisher-identity-transition-proposed)
+records the proposed account and identity review gate. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 automatic relay adopted at Fresh P1 stop
+
+M3-010 remains BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-automatic-relay-adopted-at-fresh-p1-stop)
+records r04 disposition and the Publisher Standard Account blocker.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 automatic relay design pending review
+
+M3-010 remains BLOCKED. The [handoff](../current.md#f-b04-05--m3-010-automatic-relay-design-pending-review)
+records the design review gate and unresolved Witness checkpoint.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 r04 checkpoint inspection blocked on Witness
+
+M3-010 remains BLOCKED. The [r04 incident handoff](../current.md#f-b04-05--m3-010-r04-checkpoint-inspection-blocked-on-witness)
+records the allowed read-only inspection and the disposition gate.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 r04 rehearsal reconciled before arm
+
+M3-010 is BLOCKED at the [two-console handoff](../current.md#f-b04-05--m3-010-r04-rehearsal-reconciled-before-arm).
+R03 remains `AMBIGUOUS_AFTER_SPENT`. The r04 drill and combined invocation
+are unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 r04 awaits real-token relay
+
+M3-010 is BLOCKED at the [r04 operator handoff](../current.md#f-b04-05--m3-010-r04-awaits-the-two-console-relay).
+R03 is retained as `AMBIGUOUS_AFTER_SPENT`. The combined verification
+invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Dual-Path candidate awaits real-token drill
+
+M3-010 is BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-dual-path-candidate-awaits-real-token-drill)
+binds the offline wheel and the remaining real-token proof.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 post-exit pin and verification blocked
+
+M3-010 is BLOCKED and unselected after Option A fresh P1 PASS. See the
+[handoff](../current.md#f-b04-05--m3-010-post-exit-pin-and-verification-blocked).
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Witness exit design blocker
+
+M3-010 is BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-witness-exit-design-blocker)
+records fresh P1, targeted deadline verification and the required review.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 parent authorization deadline blocked
+
+M3-010 is BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-parent-authorization-deadline-blocked)
+records the deadline blocker after fresh P1 PASS. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 cancellation implementation admitted
+
+M3-010 is IN_PROGRESS after fresh P1 PASS. See the
+[handoff](../current.md#f-b04-05--m3-010-cancellation-implementation-admitted).
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 cancellation adoption and integrity blocker
+
+M3-010 is BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-cancellation-design-adopted-and-fresh-p1-blocked)
+records the adoption and review-record integrity blocker. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 transport cancellation blocked
+
+M3-010 is BLOCKED after fresh P1 and partial offline implementation. See the
+[handoff](../current.md#f-b04-05--m3-010-transport-cancellation-blocked).
+No task is selected. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 offline execution admitted
+
+M3-010 is IN_PROGRESS after replacement spool fresh P1 PASS. See the
+[handoff](../current.md#f-b04-05--m3-010-replacement-spool-admitted).
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 disposable spool pending
+
+The canonical M3-010 task remains BLOCKED. The
+[handoff](../current.md#f-b04-05--m3-010-witness-runtime-verified-and-spool-pending)
+records the verified launcher and the spool ACL conflict. No task is selected.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 witness launcher pending
+
+The canonical M3-010 task remains BLOCKED after fence design adoption.
+The [handoff](../current.md#f-b04-05--m3-010-fence-design-adopted-and-witness-launcher-pending)
+records the fresh P1 launcher prerequisite. No task is selected.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 fence handoff design review pending
+
+M3-010 remains BLOCKED and unselected. The
+[handoff](../current.md#f-b04-05--m3-010-witness-handoff-proposed-for-design-review)
+points to the proposed offline design for Independent Design Review.
+SECURITY HOLD ACTIVE.
+
+
+## F-B04-05 — M3-010 execution blocked on fence handoff
+
+The [canonical task](../plans/checkpoint-4.2b-tasks.md#m3-010--windows-offline-gcs-build-and-transport)
+is BLOCKED after fresh P1 PASS. The
+[handoff](../current.md#f-b04-05--m3-010-execution-blocked-on-fence-handoff)
+binds the remaining execution blocker. No task is selected. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Windows identity blocker
+
+The [canonical task](../plans/checkpoint-4.2b-tasks.md#m3-010--windows-offline-gcs-build-and-transport)
+is BLOCKED at fresh P1. The [handoff](../current.md#f-b04-05--m3-010-registry-inputs-verified)
+records verified offline registry inputs and the approved spool.
+No task is selected for execution. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 registered and BLOCKED
+
+The [canonical task](../plans/checkpoint-4.2b-tasks.md#m3-010--windows-offline-gcs-build-and-transport)
+records the exact adoption, bounded grant and fresh P1 blockers.
+No task is selected for execution. Follow the
+[handoff](../current.md#f-b04-05--m3-010-adopted-and-blocked-at-fresh-p1).
+M3-009 stays DONE, M3-002 TODO and Gate B/C unsatisfied. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — Windows offline amendment r01
+
+[Proposed M3-010](../plans/checkpoint-4.2b-tasks.md#proposed-m3-010--windows-offline-gcs-build-and-transport)
+is unregistered and unselected. See the [r01 handoff](../current.md#f-b04-05--windows-offline-amendment-ready-for-plan-review).
+Stop at Independent Plan Review. M3-009 stays DONE, M3-002 TODO and
+Gate B/C unsatisfied. SECURITY HOLD ACTIVE.
+
 ## B04 — M3-009 DONE
 
 [Human Acceptance](../plans/checkpoint-4.2b-tasks.md#m3-009-human-acceptance)
@@ -273,11 +538,11 @@ Any change makes the pointer stale; refresh only after authorized canonical revi
   "sources": [
     {
       "path": "docs/plans/checkpoint-4.2b-tasks.md",
-      "sha256": "410b3a7d94d20020b425578ef86a6bd3161c71d70466b25e6e4f1a5a60da4fae"
+      "sha256": "f867cd20f7fb3ca0df2cae610b396a5ddb39dd2e0ccc24ac6082f6d9e241ee89"
     },
     {
       "path": "docs/plans/checkpoint-4.2b.md",
-      "sha256": "e98d95a2b8ee648d8465e723e8ae29a2556cefa2967289a20a1235423f414613"
+      "sha256": "bc59600395461fa5ff075683825a29c8b86fd172bddab05658a0a18f2cc6128c"
     }
   ]
 }

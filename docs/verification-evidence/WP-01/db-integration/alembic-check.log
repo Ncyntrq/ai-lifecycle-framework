@@ -1,0 +1,12 @@
+$ .venv\Scripts\python.exe -B -m alembic check
+[target: localhost:55432/ai_lifecycle_m2_test | env: APP_ENV=test AI_LIFECYCLE_TEST_DATABASE_TARGET=localhost:55432/ai_lifecycle_m2_test AI_LIFECYCLE_M2_SERVER_ADDRESS=172.19.0.2]
+[exit 0 | elapsed 5.02s]
+No new upgrade operations detected.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments

@@ -1,0 +1,20 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "scripts/check_git_whitespace.py",
+    "--worktree",
+    "--json"
+  ],
+  "isolated_partition": true,
+  "selected_paths_count": 1556,
+  "input_bytes": 268072906,
+  "omitted_untracked_reason": "Pre-existing untracked docs/verification-evidence/ and docs/review-* exceed check_git_whitespace.py 256 MiB MAX_CANDIDATE_BYTES cap when combined with 267.9 MB tracked baseline.",
+  "exit_code": 0,
+  "status": "PASS",
+  "findings_count": 0,
+  "errors": [],
+  "stderr": "",
+  "seconds": 375.906,
+  "stdout_sha256": "ea3ebdf47b6a833f71d854250570af1cbd476eb2216a72e653af451a0c9020b3"
+}

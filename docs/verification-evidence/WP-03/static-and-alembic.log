@@ -1,0 +1,22 @@
+$ ruff check src migrations tests
+[exit 0]
+
+All checks passed!
+
+
+$ ruff format --check src migrations tests
+[exit 0]
+
+170 files already formatted
+
+
+$ mypy src migrations tests
+[exit 0]
+
+Success: no issues found in 170 source files
+
+
+$ alembic heads
+[exit 0]
+
+d83e5a17c402 (head)

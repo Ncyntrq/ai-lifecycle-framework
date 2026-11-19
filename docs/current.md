@@ -1,24 +1,532 @@
-## M4-001 — Planning-only adoption closed
+## HD-03 — P0 MVP Human Acceptance & Closure (WP-01 -> WP-05) — 2026-11-19
 
-The [maintainer adopted the reviewed supplement](plans/checkpoint-4.2b-tasks.md#planning-only-human-adoption-for-m4-001).
-[R1 Option 2 is preferred](plans/checkpoint-4.2b.md#m4-001--planning-only-supplement-adopted)
-pending the architecture decision and resolution of NOTE-M4-PLAN-03.
-M4-001 remains TODO and unselected. M3-002 is still the Product M3
-acceptance blocker. The next dependency on the adopted GCS path is the
-[exact-target grant checklist for Gate B qualification](plans/checkpoint-4.2b-cloud-artifactstore.md#next-package-sequence),
-including real-host B05 under separate authority. Stop at adoption closure.
-Product M3 NOT APPROVED. Cloud Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
+Source: direct Maintainer decision in chat on **2026-11-19 (Asia/Bangkok)**:
 
-## M4-001 — Planning supplement handoff
+> Nghiệm thu chính thức P0 MVP (Human Acceptance) và tiến hành Git Commit các file thuộc WP-01 đến WP-05 (vẫn giữ SECURITY HOLD, không push remote).
 
-The [M4-001 Planning-Only Admission Supplement](plans/checkpoint-4.2b.md#m4-001-planning-only-admission-supplement)
-records the R1 reporting decision still to be made, the future Tx1–Tx3
-evidence, and the planning QA and postflight. Stop at **Independent Plan
-Review** of the four-document subject in the
-[taskboard ledger](plans/checkpoint-4.2b-tasks.md#planning-only-supplement-scope-for-m4-001).
-Human Adoption is separate. M4-001 remains TODO and unselected. M3-002
-remains TODO and blocks canonical M4 execution. Product M3 NOT APPROVED.
-Real-host B05 and Cloud Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
+- **Scope Formally Accepted:** All five P0 Work Packages (`WP-01`, `WP-02`, `WP-03`, `WP-04`, `WP-05`),
+  encompassing Phases VII through XIII Part B of the canonical Implementation Plan, the locked stack
+  (Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL, Alembic 9 revisions, `LocalArtifactStore`),
+  both domain plugins (`primary_cv` and `secondary_detection`), `WorkflowOrchestrator`, thin FastAPI routers,
+  CLI (`python -m ai_lifecycle.cli`), clean empty-DB migration proofs, 17+ live E2E scenarios, and complete defense documentation.
+- **Review Precedent:** Independent Review verdicts PASS WITH NON-BLOCKING NOTES across all waves
+  (WP-01 #9, WP-02 #31, WP-03 #48, WP-04 #62, WP-05 #72).
+- **Status:** **`ACCEPTED; DONE`** across all P0 deliverables.
+- **Git Authority:** Authorized for local Git staging and commit of specific WP-01..WP-05 delivery paths;
+  **SECURITY HOLD ACTIVE** (no remote push, no remote publication).
+
+## WP-05 — Final Hardening, Clean Migration Qualification, Demo Rehearsal, Documentation, Technical Report & Terminal P3 Stop (DONE)
+
+Under Maintainer Decisions `HD-01` ([ADR 0003](adr/0003-p0-local-artifactstore-rebaseline.md))
+and `HD-02` ([ADR 0004](adr/0004-hd02-continuous-swarm-execution.md)), Wave 5 hardening,
+clean migration qualification, demo rehearsals, documentation, defense technical report,
+and whole-package P3 terminal handoff across disjoint worker slices `WP05-A..C` are complete:
+
+- **Empty-DB Migration Qualification & Multi-Revision Preservation (`WP05-A`):**
+  On disposable `localhost:55432/ai_lifecycle_m2_migration_test`, verified that an empty database
+  upgrades cleanly across the complete 9-revision Alembic chain (`base -> d83e5a17c402`) with
+  exact SQLAlchemy metadata parity (`compare_metadata == []`, `alembic check` PASS), and
+  step-by-step historical row preservation across all predecessor revisions with zero byte drift.
+- **Reproducible CLI + FastAPI HTTP API Demo Rehearsals (`WP05-A`):**
+  Executed and recorded end-to-end reproducible CLI (`seed-demo`, `run-workflow`, `list-reviews`,
+  `submit-review`, `provenance`, `verify`) and HTTP API demonstrations across both `primary_cv`
+  (image classification) and `secondary_detection` (2D bounding-box detection) against
+  `localhost:55432/ai_lifecycle_m2_test` and isolated `LocalArtifactStore` roots, covering happy
+  paths (`APPROVED`), quality gate failure (`GATE_FAILED`) + new workflow retry attempt, and human rejection (`REJECTED`).
+- **Comprehensive User, Testing & Defense Documentation (`WP05-B`, `WP05-C`):**
+  Delivered updated [README.md](../README.md), [docs/demo-guide.md](demo-guide.md),
+  [docs/testing.md](testing.md), and defense-ready academic & engineering [docs/technical-report.md](technical-report.md)
+  for SE121 Đồ án 1 defense.
+- **Canonical Handoff Navigation & Roadmap Updates (`WP05-C`):**
+  Updated [docs/work-packages/README.md](work-packages/README.md) (`WP-01..WP-05` rows at `READY_FOR_REVIEW`),
+  [docs/plans/project-roadmap.md](plans/project-roadmap.md) (`HD-02` Wave 1–5 summary), and
+  [docs/agent/current_stage.md](agent/current_stage.md) while strictly preserving
+  `agent-current-stage-binding:v1` hashes.
+- **Consolidated P3 Terminal Review & Human Acceptance Boundary:**
+  Continuous swarm execution halts at the **single P3 Terminal `READY_FOR_REVIEW` stop**
+  ([Continuous Execution Governance §Terminal review and acceptance](agent/continuous_execution.md#terminal-review-and-acceptance))
+  for Maintainer Human Acceptance. Zero self-approval (`APPROVED`/`DONE` strictly forbidden);
+  `staged_diff_count = 0`; `.git/index` and `HEAD` untouched (`1b8c384494cf043421315e8a7e1de50e6f033283`);
+  **SECURITY HOLD ACTIVE** (no publication or remote push).
+
+## WP-04 — Implementation & Full Qualification Complete (READY_FOR_REVIEW)
+
+Under Maintainer Decisions `HD-01` ([ADR 0003](adr/0003-p0-local-artifactstore-rebaseline.md))
+and `HD-02` ([ADR 0004](adr/0004-hd02-continuous-swarm-execution.md)), Wave 4 implementation
+and full qualification across disjoint worker slices `WP04-A..D` are complete:
+
+- **Phases XI & XII Domain Plugins:** Real stdlib binary PGM/PNG image classification plugin (`primary_cv`)
+  and 2D bounding-box detection plugin (`secondary_detection`) with 0 external ML wheels and 0 network downloads.
+- **Phase XIII Part A Core Services:** `LocalArtifactStore`, `WorkflowOrchestrator`, derived stage projection,
+  thin FastAPI routers & centralized error handlers (`src/ai_lifecycle/api/`), stdlib `argparse` CLI
+  (`python -m ai_lifecycle.cli`), and strict AST architecture boundaries (`tests/architecture/test_p0_full_boundaries.py`).
+- **Verification Evidence Compiled:** [docs/verification-evidence/WP-04/](verification-evidence/WP-04/README.md)
+  binds static check receipts (`ruff check`, `ruff format`, `mypy` strict across 207 files, `alembic heads`),
+  209 passed unit/contract/architecture tests (`pytest-wp04-unit-contract-arch.log`), 17 passed E2E qualification
+  scenarios (`pytest-e2e.log`), clean DB postflight (`db-postflight.json`: 16 tables at 0 rows),
+  governance postflight (`governance-postflight.json`: PASS), preservation proof (`preservation.json`),
+  and SHA-256 subject manifest (`review-subject.json`).
+- **Status:** `READY_FOR_REVIEW` for Wave 4 Independent Implementation Review by `@reviewer`.
+  `staged_diff_count = 0`. SECURITY HOLD ACTIVE.
+
+## WP-01 — HD-01 Rebaseline & Checkpoint 4.2B Offline Implementation Complete (DB Target Gate)
+
+Under Maintainer Decision `HD-01 — P0 Deadline Rebaseline` (2026-11-18,
+[ADR 0003](adr/0003-p0-local-artifactstore-rebaseline.md),
+[WP-01](work-packages/product-4.2b/WP-01.md)):
+
+- **Rebaseline canonicalized:** `LocalArtifactStore` is the official P0 `ArtifactStore`;
+  `M3-005`, Linux/ext4 qualification (`Gates B/C`), and Cloud `Gates B/C` are moved to
+  `DEFERRED / Future Work`; accepted offline M3 slices remain R&D evidence; hard code-freeze
+  is `<= 2026-12-15` (early target `2026-12-08`) with deadline `2026-12-20`.
+- **Implemented & offline-verified:** `LocalArtifactStore` (`M3-011` / `M3-002` P0 local rollup,
+  preserving protected S1 `artifact_store.py`), `LocalPreprocessingDemoPlugin`, Session-free
+  `verify_capability_snapshot`, R1 Option 2 `PreprocessingInvalidConfigurationOutcome` (`M4-001`),
+  and `SourcePreprocessingCoordinator` (`M4-004`) plus 6 new test suites (`38 passed, 1 OS-symlink skipped`
+  targeted; `685 passed, 19 skipped, 0 failed` in clean product offline suite; `1,268 passed, 24 skipped`
+  with 2 unrelated pre-existing M2 `st_nlink==5` hardlink failures in repo-wide offline suite; Ruff lint/format,
+  strict mypy across 124 files, `alembic heads`, and `--cached` whitespace PASS).
+- **Stopped at trust boundary:** Live PostgreSQL execution of `tests/integration/test_source_preprocessing.py`
+  and `verify.ps1` (`M4-003` / `M5-001`) requires explicit maintainer permission naming the
+  dedicated test DB target (`Database-test safety: explicit dedicated test target required`).
+  See [Checkpoint 4.2B Report](checkpoint-4.2b.md) and [WP-01 Evidence](verification-evidence/WP-01/README.md).
+  SECURITY HOLD ACTIVE.
+
+## WP-GOV-AI-NATIVE — DONE
+
+The Maintainer accepted the exact eight-file subject reviewed in r01. The [canonical Human Acceptance](work-packages/governance/WP-GOV-AI-NATIVE.md#human-acceptance-and-closure--2026-11-17-asiabangkok) closes the Work Package. M3-005 remains TODO and unselected. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 human acceptance
+
+M3-010 is **DONE** for the accepted F-B04-05 Windows offline scope. The
+maintainer accepted the passing Independent Implementation Review and
+the exact r07 qualification on 2026-11-17. Cloud Gates B/C remain
+unsatisfied and M3-002 stays TODO. SECURITY HOLD ACTIVE.
+[Human Acceptance](plans/checkpoint-4.2b-tasks.md#m3-010-human-acceptance)
+
+## F-B04-05 — M3-010 ready for review
+
+M3-010 reached **READY_FOR_REVIEW**. The [final r07 qualification](verification-evidence/M3-010/p01-final-qualification-r07/README.md)
+passed 328 combined tests and verified all 12 B05 cases. The maintainer's exact
+r07 authorization adopted the pinned r05 standard verifier, DB post-check and
+cleanup PASS receipts. The single r07 invocation was consumed.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 standard qualification remediation
+
+The [p01 r04 failure and cleanup evidence](verification-evidence/M3-010/p01-r04-standard-stop/README.md)
+is retained in the repository. The [remediation handoff](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-standard-qualification-remediation)
+records the bounded standard-verifier retry. The [first retry](verification-evidence/M3-010/p01-standard-remediation-r01/README.md)
+passed DB post-check and cleanup. The B05 timer correction passed all 12
+affected cases. After the authorized container start, the [full retry](verification-evidence/M3-010/p01-standard-after-container-start/README.md)
+passed Pytest with 1,473 passes and 6 skips. A
+[Docker Desktop Compose stop](verification-evidence/M3-010/p01-postgres-fast-shutdown/README.md)
+shut down PostgreSQL before Alembic metadata. The authorized [p01 restore-only recovery](verification-evidence/M3-010/p01-restore-only/README.md)
+passed cleanup and exact baseline verification. The later
+[guarded qualification](verification-evidence/M3-010/p01-standard-guarded-r02/README.md)
+restored access controls after a Docker observation failure. The retry
+stopped before provisioning because seven owned fixture rows remained.
+The authorized [fixture recovery](verification-evidence/M3-010/p01-fixture-recovery/README.md)
+deleted exactly those seven rows in one transaction and a read-only
+post-commit check found all eight fixture tables empty. The
+[r05 rebind handoff](verification-evidence/M3-010/p01-combined-rebind-r05/README.md)
+records static PASS for all nine test paths, including the two corrected pins.
+The [r05 Independent Review](reviews/m3-010/p01-combined-rebind-r05-independent-review-2026-11-16-r01.md)
+passed with non-blocking notes. The [r05 activation binding](verification-evidence/M3-010/p01-combined-activation-r05/combined-activation-binding-r05.json)
+accounts for the review record and snapshot and received exact Human
+Authorization. The
+[final qualification evidence](verification-evidence/M3-010/p01-final-qualification-r05/README.md)
+records standard verifier, DB post-check and p01 cleanup PASS. Combined r05
+then consumed the one invocation and stopped after the offline socket guard
+rejected the JUnit hostname call. Pytest progress also recorded four test
+failures. M3-010 remains BLOCKED with no combined invocation remaining.
+SECURITY HOLD ACTIVE.
+
+The [r06 Independent Review handoff](verification-evidence/M3-010/p01-combined-successor-r06/README.md)
+records targeted reproduction of the four r05 failures. All five Windows
+worker regressions passed with the corrected launcher. Inert checks passed
+for the offline socket guard, JUnit output and failure evidence preservation.
+The proposed r06 binding awaits Independent Review and a separate invocation
+grant. SECURITY HOLD ACTIVE.
+
+The r06 activation now binds the canonical review record and snapshot.
+The [resealed activation](verification-evidence/M3-010/p01-combined-activation-r06/combined-activation-binding-r06.json)
+awaits Human Authorization for one fresh invocation and explicit adoption
+of the pinned r05 qualification receipts. SECURITY HOLD ACTIVE.
+
+The maintainer authorized the exact r06 activation and accepted the pinned
+r05 PASS receipts. [Combined r06](verification-evidence/M3-010/p01-final-qualification-r06/README.md)
+reported 328 pytest passes and consumed the single invocation. The binding's
+B05 coverage check returned STOP_PRESERVE because JUnit class names were
+empty. Read-only reconciliation found all 12 expected B05 cases. M3-010
+remains BLOCKED at the activation disposition. SECURITY HOLD ACTIVE.
+
+The [r07 Independent Review handoff](verification-evidence/M3-010/p01-combined-successor-r07/README.md)
+records the B05 validator correction. Replay of the archived r06 JUnit,
+12 inert probes and a targeted run of all 12 B05 cases passed. The original
+r06 STOP_PRESERVE result and spent ledger remain bound. The proposed r07
+binding awaits Independent Review with zero invocations granted.
+SECURITY HOLD ACTIVE.
+
+The r07 Independent Review passed with non-blocking notes. The
+[resealed activation](verification-evidence/M3-010/p01-combined-activation-r07/combined-activation-binding-r07.json)
+binds the canonical review record and snapshot. It awaits Human Authorization
+for the exact activation, one fresh r07 invocation and explicit adoption
+of the pinned r05 qualification receipts. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 final qualification prepared
+
+The [final qualification handoff](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-final-qualification-prepared)
+records the standalone scope and the successor-bound combined runner.
+The standard verifier awaits Human Authorization for the exact local
+PostgreSQL test target. The single combined invocation remains unspent.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 successor offline drill PASS
+
+[Paired successor evidence](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-successor-offline-drill-pass)
+records the exact journal, terminal Witness checkpoint, one local effect
+and signed audit. The standard and combined verification gates remain.
+The single combined invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 successor authorized awaiting paired launch
+
+[Successor Human Authorization](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-successor-human-authorization)
+records the maintainer's R02 attestation, the sole authorized successor
+and the two pinned operator commands. Await live role launch and both
+receipts. The combined invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 locked successor awaiting inert preflight
+
+[Exact successor identity and preflight](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-locked-successor-and-inert-preflight)
+records one locked attempt and local qualification PASS. Both role
+receipts against the new private paths are pending. The ARM gate is
+closed. Use the r02 path-validated inert launcher for the same
+locked attempt. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 worker startup correction
+
+The [worker startup correction](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-worker-startup-correction)
+records the venv redirector failure, pinned base Python correction and
+inert verification of the exact candidate. M3-010 is BLOCKED pending
+a separate successor drill grant. Both reservations and the combined
+invocation are preserved. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 armed attempt stopped before go
+
+[Forensic disposition](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-armed-attempt-stopped-before-go)
+records an exact armed journal and an initial Witness checkpoint. The
+pinned candidate stopped before dispatch signature and worker go. The
+underlying worker startup error is absent from retained diagnostics.
+The sole drill grant is spent. Keep both reservations and the unspent
+combined invocation. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 authorized paired launch
+
+[Specific offline grant and paired launch](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-specific-offline-grant-and-paired-launch)
+bind the only authorized drill. The staged launcher awaits one invocation
+per actual role in the existing Windows consoles. Keep the combined
+verification unspent pending the exact drill and required gates.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 automatic relay qualification
+
+[Qualification evidence and drill decision](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-automatic-relay-qualification-and-offline-drill-decision)
+record both real-role inert PASS receipts, the installed-candidate
+mechanics results, and the exact proposed binding. The next effect-capable
+step requires a specific one-drill grant and live role admission for the
+installed candidate. The single combined invocation is unspent.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Fresh P1 PASS; real-role inert IPC pending
+
+[Fresh P1 receipts and inert IPC](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-fresh-p1-pass-and-live-token-inert-ipc-pending)
+records both roles, Governance PASS and the local mechanics results.
+Await the one paired real-role inert run. No attempt or arm. The
+combined verification invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Owner Policy adopted at Fresh P1
+
+[Owner Policy adoption and Fresh P1](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-owner-policy-adoption-and-fresh-p1-handoff)
+records the pinned probe and one operator handoff for both accounts.
+Fresh P1 awaits real-role results. The combined invocation is unspent.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 SYSTEM profile-root owner amendment pending review
+
+[Owner evidence and policy proposal](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-proposed-system-profile-root-owner-policy)
+record both SYSTEM-owned profile roots and the SID-owned children. The
+proposed exception is limited to the two exact profile roots. Fresh P1
+remains BLOCKED pending Independent Design Review and Human Adoption.
+The combined invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 bootstrap adopted at owner gate
+
+[Bootstrap adoption and owner diagnostics](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-bootstrap-adoption-and-owner-diagnostics)
+records the pinned read-only routine and one-time commands for both SIDs.
+Fresh P1 is BLOCKED pending real owner evidence. The combined verification
+invocation remains unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Fresh P1 owner check failed
+
+[Owner investigation and bootstrap proposal](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-fresh-p1-profile-owner-failure-and-proposed-one-time-bootstrap)
+records the Publisher profile-root mismatch, the denied external owner
+query and the proposed fixed-operation bootstrap. Fresh P1 is BLOCKED.
+Independent Design Review and Human Adoption precede a bootstrap or
+owner-policy change. The combined invocation remains unspent.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher SID 1009 adopted after restart
+
+[Publisher adoption and Fresh P1](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-publisher-sid-1009-adoption-and-post-restart-fresh-p1)
+records the LF repair and PASS, adoption of SID 1009 and PUBID-01–05,
+and remaining real-account checks. M3-010 remains BLOCKED at Fresh P1.
+The combined verification invocation remains unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher SID 1009 ready for identity review
+
+The [identity amendment](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-publisher-sid-1009-amendment-ready-for-independent-design-review)
+binds the observed Standard Account token, profile and runtime baseline.
+M3-010 is BLOCKED at Independent Design Review and supplemental Human
+Adoption, followed by fresh P1. The combined test remains unspent.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher SID 1009 awaits first login
+
+[Publisher intake](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-publisher-sid-1009-intake-and-offline-baseline)
+records the enabled local account and verified offline baseline bundle.
+The real token and profile are pending first login. Identity review,
+supplemental Human Adoption and Fresh P1 follow. M3-010 remains BLOCKED.
+The combined verification invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Publisher identity transition proposed
+
+The maintainer selected local Standard Account `AILifecyclePublisher`.
+The [transition proposal](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-proposed-publisher-identity-transition)
+has the one-time identity intake, offline environment and Fresh P1 gates.
+The actual SID, Independent Design Review and Human Adoption remain pending.
+M3-010 is BLOCKED. Evidence and the combined verification invocation are
+preserved. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 automatic relay adopted at Fresh P1 stop
+
+[R01 adoption and r04 disposition](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-automatic-relay-adoption-and-fresh-p1-stop)
+record the initial Witness checkpoint and closure before arm and dispatch.
+Fresh P1 is BLOCKED because Publisher SID 1002 is a direct Administrators
+member. Witness real-token checks remain pending. The combined verification
+invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 automatic relay design pending review
+
+The [automatic relay proposal](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-proposed-automatic-relay-for-independent-design-review)
+changes the cross-account channel and key pinning route. Independent
+Design Review and Human Adoption precede integration. R04 still requires
+read-only Witness evidence and disposition. The combined test remains
+unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 r04 checkpoint inspection blocked on Witness
+
+[R04 checkpoint investigation](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-r04-existing-witness-checkpoint-investigation)
+records the reported existing file, empty Publisher spool and how the
+original launcher could create revision 0 before arm. Await the read-only
+Witness classification. Preserve the checkpoint and r03 reservation.
+No retry, new attempt or arm. The combined test remains unspent.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 r04 rehearsal reconciled before arm
+
+The first rehearsal ended before arm. The [r04 reconciliation](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-r04-rehearsal-cutoff-and-pre-arm-reconciliation)
+records the empty spool, untouched r03 reservation, timed rehearsal fix
+and the instructions for both consoles. The real Witness must confirm
+that the r04 checkpoint is absent before the new rehearsal. The sole
+offline drill and combined test remain unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 r04 awaits the two-console relay
+
+The operator disposed r03 as `AMBIGUOUS_AFTER_SPENT`. The r03 journal
+rehash matched and its checkpoint and 20-byte reservation are retained.
+[R04 preflight](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-r03-disposition-and-r04-relay-preflight)
+records the isolated fixture, unsigned rehearsal PASS and the operator
+handoff. M3-010 awaits the real-token r04 drill. The combined verification
+invocation remains unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 r03 relay cutoff after Witness signing
+
+[R03 incident handoff](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-r03-relay-cutoff-after-witness-signing)
+records the armed reservation, the reported spent Witness checkpoint,
+and absence of a recorded fixture effect. M3-010 is BLOCKED.
+The combined verification invocation is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Dual-Path relay attempt unresolved
+
+The [incident handoff](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-dual-path-relay-attempt-unresolved)
+records preserved armed state, Publisher and worker exit evidence, and
+the pending Witness checkpoint inspection. No retry ran. The combined
+verification invocation remains unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Dual-Path candidate awaits real-token drill
+
+[Dual-Path adoption, build and verification handoff](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-dual-path-candidate-blocked-on-real-token-drill)
+records fresh P1 PASS, the exact offline wheel and the operator transfer.
+M3-010 is BLOCKED pending the real Witness session for this candidate.
+The combined verification invocation remains unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 post-exit pin and verification blocked
+
+Fresh P1 passed and the Option A one-shot relay changes passed static
+checks. The [design stop](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-blocked-at-post-exit-pin-and-verification-authorization)
+records the authority required to finish pin and verification after a
+terminal Witness exit. The combined verification invocation is unspent.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Witness Exit adopted, fresh Witness launch pending
+
+The [adoption and binding repair](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-witness-exit-adoption-and-binding-repair)
+record Governance PASS after exact LF removal. Fresh P1 remains BLOCKED
+on the current Witness launcher. The combined verification run remains
+unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Witness exit design blocker
+
+Fresh P1 and the targeted installed-wheel hard deadline rerun passed.
+The [execution stop](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-blocked-on-witness-exit-after-signing)
+records the partial implementation and the Witness exit race in the adopted
+relay. M3-010 is BLOCKED pending Independent Design Review. The combined
+affected/regression run is unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Supervisor fresh P1 PASS
+
+The [fresh P1 evidence](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-supervisor-fresh-p1-pass)
+admits offline implementation after current Witness revalidation and
+Governance PASS. M3-010 is IN_PROGRESS. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 Supervisor adopted, Witness preflight pending
+
+The [Supervisor adoption and fresh P1 evidence](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-supervisor-adoption-and-fresh-p1-witness-stop)
+records exact LF restoration, Governance PASS and the real Medium Integrity
+Publisher launcher. M3-010 remains BLOCKED and unselected pending a fresh
+Witness launch under SID ending 1008. Both newly granted verification runs
+are unspent. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 parent authorization deadline blocked
+
+Fresh P1 passed and the installed synthetic worker passed its lifecycle
+tests. The [execution stop](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-execution-blocked-on-parent-authorization-deadline)
+records the failed total deadline probe. M3-010 is BLOCKED and unselected.
+[The hard deadline proposal](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-hard-deadline-proposal-for-independent-design-review)
+is ready for Independent Design Review of the supervisor and Publisher
+lifetime boundary.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 cancellation implementation admitted
+
+The [fresh P1 record](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-cancellation-fresh-p1-pass)
+binds the restored review record and offline inputs. M3-010 is IN_PROGRESS.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 cancellation design adopted and fresh P1 blocked
+
+[Cancellation design adoption and fresh P1](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-cancellation-design-human-adoption-and-fresh-p1)
+records the five notes and the bounded offline grant. Execution is blocked
+on restoring the cancellation review record to its exact archived binding.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 worker cancellation design review pending
+
+The [worker cancellation proposal](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-proposed-worker-cancellation-boundary-for-independent-design-review)
+records the no-network parent-loss probe and the required scope decision.
+M3-010 is BLOCKED and unselected. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 transport cancellation blocked
+
+Fresh P1 passed. The optional dependency lock and multipart preparation
+were verified offline. The [execution stop](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-execution-blocked-on-owned-transport-cancellation)
+records the blocked DNS phase and the partial wheel. M3-010 is BLOCKED
+and unselected. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 replacement spool admitted
+
+The [fresh P1 receipt](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-replacement-spool-fresh-p1-pass)
+binds the private replacement spool and both real Windows tokens.
+M3-010 is IN_PROGRESS under the bounded offline grant. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 witness runtime verified and spool pending
+
+The [fresh P1 record](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-witness-runtime-verified-and-fresh-spool-blocked)
+binds the witness baseline launcher and Publisher results. The proposed
+spool inherits read access for two additional sandbox identities.
+M3-010 remains BLOCKED and unselected pending a new disposable spool
+with the reviewed inherited access boundary. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 fence design adopted and witness launcher pending
+
+[Human Adoption and fresh P1](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-fence-design-human-adoption-and-fresh-p1)
+record all four design notes and the offline input checks. M3-010 remains
+BLOCKED and unselected pending a verified witness-readable launch route.
+SECURITY HOLD ACTIVE.
+
+The maintainer authorized restoring the exact review record. The extra
+trailing LF was removed after verifying the archived hash. The offline
+runtime kit passed the Core-side smoke. The operator must transfer and
+run it under the witness token to complete launcher verification.
+
+## F-B04-05 — M3-010 witness handoff proposed for design review
+
+The [proposed offline witness handoff](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-proposed-offline-witness-handoff-for-independent-design-review)
+is ready for Independent Design Review. M3-010 remains BLOCKED and unselected
+at the fence design stop. Fresh P1 and the scratch lock/build evidence carry
+forward. SECURITY HOLD ACTIVE.
+
+
+## F-B04-05 — M3-010 execution blocked on fence handoff
+
+Fresh P1 passed for the offline Windows candidate. The
+[admission and execution record](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-fresh-p1-pass-and-execution-blocked-on-fence-handoff)
+binds the reciprocal Windows isolation checks and the offline scratch lock
+and baseline wheel. Execution stops on the missing approved route for the
+Core writer to receive authenticated, fresh witness revisions. M3-010 is
+BLOCKED and unselected. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 registry inputs verified
+
+The [resource verification](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-registry-inputs-verified-and-windows-witness-still-required)
+binds the official-PyPI scratch cache, offline lock and dependency checks,
+and the approved NTFS spool. Fresh P1 remains BLOCKED on a usable
+independent Windows identity and local execution/access for the fence
+witness and non-Core denial probe. M3-010 remains unselected for execution.
+M3-009 DONE, M3-002 TODO, Gate B/C unsatisfied and SECURITY HOLD ACTIVE.
+
+## F-B04-05 — M3-010 adopted and blocked at fresh P1
+
+The [Human Adoption and grant](plans/checkpoint-4.2b-tasks.md#m3-010-human-adoption-and-conditional-offline-grant)
+register M3-010 for the reviewed offline scope. The
+[fresh P1 record](plans/checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-human-adoption-and-fresh-p1)
+binds the Windows candidate, confirms the disposable NTFS volume and records
+the missing registry/build inputs and Windows role assignments. M3-010 is
+BLOCKED and unselected for execution. Implementation starts only after
+fresh P1 PASS. M3-009 stays DONE, M3-002 TODO and Gate B/C unsatisfied.
+SECURITY HOLD ACTIVE.
+
+## F-B04-05 — Windows offline amendment ready for Plan Review
+
+The [r01 amendment](plans/checkpoint-4.2b-cloud-b04-05-amendment.md)
+proposes [M3-010](plans/checkpoint-4.2b-tasks.md#proposed-m3-010--windows-offline-gcs-build-and-transport)
+for an optional Windows build, private GCS transport and candidate-spool
+proof. The disposable offline lock probe could not resolve
+`google-auth==2.62.2` from registry metadata. Official dependency files
+were untouched. The next gate is Independent Plan Review of r01.
+Human Adoption, a bounded grant, approved resolver inputs and exact
+Windows resources are pending. No task is selected. M3-009 remains DONE,
+M3-002 TODO and Gate B/C unsatisfied. SECURITY HOLD ACTIVE.
+
+## F-B04-05 — local qualification build prepared
+
+The [build and Gate B input handoff](plans/checkpoint-4.2b-cloud-artifactstore.md#f-b04-05--isolated-qualification-build-prepared)
+binds a fresh 12-wheel Windows build, its host and disposable NTFS spool.
+Import, native CRC32C and local spool smoke checks passed. B01 awaits the
+exact existing project/bucket, route, reader/operator and selected host
+profile, plus a separate read-only grant. M3-009 stays DONE for the accepted
+test-only scope. M3-002 is TODO, Gate B/C are unsatisfied and SECURITY HOLD ACTIVE.
 
 ## B04 — M3-009 test-only acceptance closed
 
@@ -51,6 +559,67 @@ to one isolated candidate. Accepted O2 and M3-008 are the reuse baseline.
 Prototype P1 awaits an adopted amendment, canonical mapping and bounded
 execution grant. F-B04-05, Gate B/C and M3-002 remain open.
 SECURITY HOLD ACTIVE.
+
+## B04 — offline single-dispatch JSON candidate selected
+
+[Compatibility and probe evidence](plans/checkpoint-4.2b-cloud-artifactstore.md#b04--offline-single-dispatch-json-transport-candidate)
+records a direct JSON multipart POST at 32 MB with `ifGenerationMatch=0`.
+All seven fixture cases produced one dispatch and preserved ambiguity
+on 503 and lost response. Review the exact production transport,
+credential boundary and durable recovery integration before any adapter
+grant. B04 and Cloud Gates B/C remain unsatisfied. M3-002 is TODO.
+SECURITY HOLD ACTIVE.
+
+## B04 — 32 MB JSON multipart helper retries writes
+
+[Offline compatibility evidence](plans/checkpoint-4.2b-cloud-artifactstore.md#b04--offline-32-mb-json-multipart-compatibility)
+confirms the pinned public helper forms a conditional 32 MB JSON multipart
+request and can block redirects via the test session. Its own retries replay
+the POST on 503 and after a simulated lost commit response. The next gate is
+a decision on an explicitly single-dispatch JSON transport or supported
+client API. B04 and Cloud Gates B/C remain unsatisfied. M3-002 is TODO.
+SECURITY HOLD ACTIVE.
+
+## B04/B05 — SDK pinned and Linux process probe verified
+
+[Local preparation](plans/checkpoint-4.2b-cloud-artifactstore.md#b04b05-local-preparation--pinned-sdk-and-linux-spool)
+pins GCS SDK 3.17.1 and its 20 dependency wheels for Windows Python 3.12
+and records the ext4 Docker process probe. The public SDK upload path
+attempts resumable initiation above 8 MiB. B04 needs a reviewed one-shot
+multipart path at 32 MB and a qualified transport. B05 still needs the
+exact execution host, fence and recovery evidence. Cloud Gates B/C remain
+unsatisfied. M3-002 is TODO. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## B04/B05 — Local preparation stopped at input and host blockers
+
+[Local qualification preparation](plans/checkpoint-4.2b-cloud-artifactstore.md#b04b05-local-qualification-preparation)
+fingerprinted the Windows Python build and verified a disposable NTFS
+spool and interprocess lock across termination of the test writer. B04
+needs an exact offline SDK wheel bundle. WSL and the local Docker Linux
+engine denied access. Real B04/B05 and Cloud Gates B/C remain unsatisfied.
+M3-002 is TODO. Product M3 NOT APPROVED. SECURITY HOLD ACTIVE.
+
+## M4-001 — Planning-only adoption closed
+
+The [maintainer adopted the reviewed supplement](plans/checkpoint-4.2b-tasks.md#planning-only-human-adoption-for-m4-001).
+[R1 Option 2 is preferred](plans/checkpoint-4.2b.md#m4-001--planning-only-supplement-adopted)
+pending the architecture decision and resolution of NOTE-M4-PLAN-03.
+M4-001 remains TODO and unselected. M3-002 is still the Product M3
+acceptance blocker. The next dependency on the adopted GCS path is the
+[exact-target grant checklist for Gate B qualification](plans/checkpoint-4.2b-cloud-artifactstore.md#next-package-sequence),
+including real-host B05 under separate authority. Stop at adoption closure.
+Product M3 NOT APPROVED. Cloud Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
+
+## M4-001 — Planning supplement handoff
+
+The [M4-001 Planning-Only Admission Supplement](plans/checkpoint-4.2b.md#m4-001-planning-only-admission-supplement)
+records the R1 reporting decision still to be made, the future Tx1–Tx3
+evidence, and the planning QA and postflight. Stop at **Independent Plan
+Review** of the four-document subject in the
+[taskboard ledger](plans/checkpoint-4.2b-tasks.md#planning-only-supplement-scope-for-m4-001).
+Human Adoption is separate. M4-001 remains TODO and unselected. M3-002
+remains TODO and blocks canonical M4 execution. Product M3 NOT APPROVED.
+Real-host B05 and Cloud Gates B/C NOT SATISFIED. SECURITY HOLD ACTIVE.
 
 ## M3-008 — DONE
 
@@ -288,15 +857,176 @@ and [canonical task](plans/checkpoint-4.2b-tasks.md#m3-003--implement-pure-artif
 Stop for consolidated Independent Review. S1 human acceptance remains pending.
 SECURITY HOLD ACTIVE.
 
-<!-- git-recording-local-postflight-20261106:start -->
-## Three local Git commits recorded — 2026-11-06
+<!-- ai-native-orchestration-acceptance-20261107:start -->
+## AI-native orchestration A–D accepted and closed — 2026-11-07
 
-The three exact selections were recorded on main through `1d3588bd6dc87d873311bd207827edcdbdb881b5`.
-The [execution result](verification-evidence/git-recording-retention/recording-20261106/RESULT.json)
-records the completed local recording and postflight. The entries below
-preserve the review and human acceptance as they stood before recording.
-M3 remains unopened. SECURITY HOLD ACTIVE.
-<!-- git-recording-local-postflight-20261106:end -->
+The human accepted [Independent Review r01](reviews/governance-ai-native-orchestration/ai-native-orchestration-impl-2026-11-07-r01.md) and its four
+non-blocking notes for the exact seven-file
+[archived subject](review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-impl-2026-11-07-r01.json). The mandatory offline checks, recording
+verification, and human acceptance close the approved Work Package.
+
+The immutable r01 narrative cites 61 snapshots. The successful Final Governance
+log records 62 snapshots with five historical warnings and zero errors. See
+the [acceptance and closure entry](plans/ai-native-orchestration.md#human-acceptance-and-work-package-closure--2026-11-07)
+for the LF incident, isolated Draft QA, and exact acceptance scope.
+
+Git recording is separate. SECURITY HOLD ACTIVE.
+<!-- ai-native-orchestration-acceptance-20261107:end -->
+
+<!-- ai-native-orchestration-impl-review-20261107:start -->
+## Independent review recorded: AI-native orchestration Work Package A–D implementation (`ai-native-orchestration-impl-2026-11-07-r01`) — 2026-11-07
+
+Recorded 2026-11-07T14:35:00+07:00 (Asia/Bangkok). Reviewer: Antigravity independent AI assistant session (read-only verification).
+Review recording authorized by direct human instruction ("Human Authorization: Independent Review hợp nhất A–D theo docs/plans/ai-native-orchestration.md và handoff mới nhất...").
+
+- Qualified task: **governance-ai-native-orchestration — AI-native orchestration hardening Work Package A–D implementation**.
+- Review Record: [`ai-native-orchestration-impl-2026-11-07-r01`](reviews/governance-ai-native-orchestration/ai-native-orchestration-impl-2026-11-07-r01.md).
+- Durable Snapshot: [`docs/review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-impl-2026-11-07-r01.json`](review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-impl-2026-11-07-r01.json).
+- Procedure order verified: Isolated Draft QA PASS/0 (`scripts/check_git_whitespace.py --worktree --draft-record`, 0 findings) -> Snapshot Capture PASS/0 (`scripts/capture_review_snapshot.py --record`) -> Final Governance Integrity PASS/0 (`scripts/check_agent_state.py`, 62 snapshots, 0 errors, 5 historical warnings).
+- Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 4 non-blocking notes NOTE-IMPL-01..NOTE-IMPL-04).
+- Status: **READY_FOR_HUMAN_ACCEPTANCE** (Children A–D implemented and independently reviewed; human acceptance pending).
+- Scope evaluated: Exactly 7 files (`docs/agent/evidence_orchestration.md`, `docs/current.md`, `docs/plans/ai-native-orchestration.md`, `scripts/check_agent_state.py`, `scripts/check_git_whitespace.py`, `scripts/orchestrate_evidence.py`, `tests/unit/test_orchestrate_evidence.py`).
+- Standalone candidate: `candidate-postflight.json` (SHA-256 `4338d7c5189ac914ed7558e79eddaf361cf60f713112a4e29154c915101afdf1`), 1,488 files, 253,914,726 bytes admitted within 256 MiB budget.
+- DB preflight classification: Standard runner exit 2 is an expected, safe offline refusal under the offline grant; database-dependent checks skipped cleanly.
+- Unit tests: 14/14 tests in `tests/unit/test_orchestrate_evidence.py` passed.
+- Boundaries: Review and recording completed; human acceptance pending. No staging/commit/push, no DB, no Gate 5, publication or M3. SECURITY HOLD ACTIVE.
+<!-- ai-native-orchestration-impl-review-20261107:end -->
+
+<!-- ai-native-orchestration-review-ready-20261107:start -->
+## AI-native orchestration A–D — READY_FOR_REVIEW — 2026-11-07
+
+The authorized isolated candidate passed both mandatory whitespace policies
+within the existing input limit, plus Ruff, mypy, targeted offline pytest and
+Governance Integrity. Its byte-checked overlay and private Git metadata passed
+postflight. Database-dependent runner checks were outside the offline grant.
+
+Next action is the shared Independent Review of A–D under the
+[ExecPlan](plans/ai-native-orchestration.md#isolated-verification-and-consolidated-review-handoff).
+The candidate postflight is pinned by SHA-256 4338d7c5189ac914ed7558e79eddaf361cf60f713112a4e29154c915101afdf1.
+Canonical HEAD, index, config and retained evidence passed preservation checks.
+The earlier blocked attempt and r01/r02 evidence remain below as history.
+SECURITY HOLD ACTIVE.
+<!-- ai-native-orchestration-review-ready-20261107:end -->
+
+<!-- ai-native-orchestration-implementation-20261107:start -->
+## AI-native orchestration A–D implemented — verification blocked — 2026-11-07
+
+The human lifted the pause and renewed execution under the consolidated grant
+for the [ExecPlan](plans/ai-native-orchestration.md). A–D were implemented in
+order. The 14-case targeted offline suite, Ruff, mypy and the cached whitespace
+policy passed. The mandatory working-tree whitespace policy returned FAIL/2
+because the preserved input exceeded the 256 MiB limit. Raw Git exited 0.
+DB-dependent runner checks were skipped after the offline safety preflight.
+
+The package stops before shared Independent Review. The next action is an
+authorized isolated verification candidate with private Git metadata and an
+exactly mapped implementation overlay within the gate budget. See the
+[implementation checkpoint](plans/ai-native-orchestration.md#implementation-checkpoint--2026-11-07-asiabangkok)
+and [usage notes](agent/evidence_orchestration.md). The historical r01/r02
+recording and recovery evidence follows unchanged. SECURITY HOLD ACTIVE.
+<!-- ai-native-orchestration-implementation-20261107:end -->
+
+<!-- ai-native-orchestration-recording-recovery-20261107:start -->
+## AI-native orchestration plan review recording recovery — 2026-11-07
+
+Recovery was authorized by the human instruction covering the r01 byte restoration,
+isolated Draft QA, r02 recording and grant check. The [r01 record](reviews/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r01.md) is
+retained as historical evidence. Its exact 10,617-byte transcript payload was
+restored under a one-time exception and matches the existing archive. The
+preimage with the additional LF, original bytes, archive, transcript and logs
+were retained in the local recovery packet. The historical Draft QA **FAIL/1**
+(candidate input budget exceeded) preceded Capture and remains a recording
+procedure failure. The two historical governance PASS results covered integrity.
+
+The [r02 record](reviews/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r02.md) transcribes the same Antigravity independent verdict
+**PASS WITH NON-BLOCKING NOTES** and NOTE-ORCH-01 through NOTE-ORCH-04 for the
+unchanged [ExecPlan](plans/ai-native-orchestration.md). The new [durable archive](review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r02.json) binds the
+exact draft and all reviewed bytes. The ordered results were isolated Draft QA
+**PASS/0**, canonical Capture **PASS/0**, and canonical Final Governance
+**PASS/0** (61 snapshots, 5 warnings, 0 errors). The isolated QA
+and canonical capture used identical draft bytes, ExecPlan and tool versions at
+the same base; their separate candidate metadata is recorded in the local
+recovery packet.
+
+- Draft SHA-256: 947b2455fe2d9828fd87a24a1444fff946f38b781c0188aa79f9a943f5d8f515
+- r02 archive SHA-256: b4158834851799d70d7b59ac62139f5ab637ea1e4f734e9f5d0b7c93c902002e
+- Local packet: Codex visualizations, task 01a1b45e-8612-7cf1-ae0e-bbc0a8b75a66,
+  orchestration-review-recording-recovery, journal.jsonl and SHA256SUMS.txt.
+
+**Human resume gate pending.** The original adoption and bounded A-D grant
+cover the same plan bytes, independent verdict and notes. r02 satisfies the
+recording prerequisite. The subsequent human instruction pausing A-D still
+applies. Resume requires that hold to be lifted. SECURITY HOLD ACTIVE.
+<!-- ai-native-orchestration-recording-recovery-20261107:end -->
+
+<!-- ai-native-orchestration-package-20261107:start -->
+## AI-native orchestration Work Package draft — 2026-11-07
+
+[ExecPlan](plans/ai-native-orchestration.md) groups the four closure follow-ups
+with proposed acceptance checks, dependencies and one implementation review
+boundary. Independent review [`ai-native-orchestration-plan-2026-11-07-r01`](reviews/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r01.md)
+is recorded (PASS WITH NON-BLOCKING NOTES). Next action is human adoption of the
+plan and consolidated implementation grant. No child has started.
+
+Git Recording 22 is CLOSED at `7e5e7c9a6cbd7dd8f6c1221feebc6d0eeb98a1ec`.
+The acceptance overlay below records the prior gate. Remaining evidence stays
+outside the new package. M3 remains unopened. SECURITY HOLD ACTIVE.
+<!-- ai-native-orchestration-package-20261107:end -->
+
+<!-- ai-native-orchestration-plan-review-20261107:start -->
+## Independent review recorded: AI-native orchestration Work Package ExecPlan (`ai-native-orchestration-plan-2026-11-07-r01`) — 2026-11-07
+
+Recorded 2026-11-07T11:45:00+07:00 (Asia/Bangkok). Reviewer: Antigravity independent read-only session.
+Review recording authorized by direct human instruction ("Human Authorization: Independent Review ExecPlan docs/plans/ai-native-orchestration.md theo governance hiện hành... Nếu PASS, tự ghi Review Record, snapshot và handoff đúng quy trình. Chỉ dừng tại Human Gate hoặc blocker bắt buộc. Không implementation, stage/commit/push hoặc mở M3. SECURITY HOLD ACTIVE.").
+
+- Qualified task: **governance-ai-native-orchestration — AI-native orchestration hardening Work Package ExecPlan**.
+- Review Record: [`ai-native-orchestration-plan-2026-11-07-r01`](reviews/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r01.md).
+- Durable Snapshot: [`docs/review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r01.json`](review-snapshots/governance-ai-native-orchestration/ai-native-orchestration-plan-2026-11-07-r01.json).
+- Procedure order verified: Review Record authored -> Snapshot Capture PASS/0 (`capture_review_snapshot.py`) -> Final Governance Integrity PASS/0 (`check_agent_state.py`, 57 snapshots, 0 errors, 5 historical warnings).
+- ExecPlan: [`docs/plans/ai-native-orchestration.md`](plans/ai-native-orchestration.md) (SHA-256 `3dab58d28ed4f19fb1a03ed1693edbf3fd8dec1d2b7bb62e4d99f024356e0e41`, 12,141 bytes).
+- Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 4 non-blocking notes NOTE-ORCH-01..NOTE-ORCH-04).
+- Status: **READY_FOR_HUMAN_ACCEPTANCE** (Plan reviewed; human adoption of ExecPlan and consolidated implementation grant for Children A–D pending).
+- Scope evaluated: Bounded local governance tooling, 4 improvements (Child A: Protected inspection & index lease, Child B: Enforced review recording sequence, Child C: Payload vs envelope identities, Child D: Semantic postflight and closure), testable acceptance criteria, A -> B -> C -> D gate map, and Continuous Execution P1–P6 feasibility.
+- Non-permissions: No implementation of Children A–D, no staging/commit/push, no DB, no Gate 5, publication or M3. SECURITY HOLD ACTIVE.
+<!-- ai-native-orchestration-plan-review-20261107:end -->
+
+<!-- post-recording-admission-r04-acceptance-20261107:start -->
+## Post-recording admission r04 ACCEPTED — 2026-11-07
+
+The human accepted Independent Review `post-recording-admission-2026-11-06-r04`, including
+POST-N01 through POST-N06. The [acceptance and separate Git grant](plans/git-recording-evidence-retention.md#post-recording-admission-r04-human-acceptance--2026-11-07)
+bind one local commit to the reviewed 24-path manifest after all mandatory gates.
+The reviewed projections supply the commit bytes for the two tracking documents.
+SECURITY HOLD ACTIVE. M3 remains unopened.
+<!-- post-recording-admission-r04-acceptance-20261107:end -->
+
+<!-- post-recording-admission-review-20261106:start -->
+## Independent review recorded: Post-recording admission (`post-recording-admission-20261106-r04`) — 2026-11-06
+
+Recorded 2026-11-06T23:15:00+07:00 (Asia/Bangkok). Reviewer: Antigravity independent read-only session.
+Review recording authorized by direct human instruction ("Human Authorization: Independent Review phần recovery trong `post-recording-stat-cache-recovery-20261106`, theo RESULT.json và HANDOFF.md...").
+
+- Qualified task: **governance-git-recording-retention — Independent Review of Post-Recording Candidate Admission (Candidate post-recording-stat-cache-recovery-20261106)**.
+- Review Record: [`post-recording-admission-2026-11-06-r04`](reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r04.md) (supersedes [`post-recording-admission-2026-11-06-r01`](reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r01.md), [`post-recording-admission-2026-11-06-r02`](reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r02.md), and [`post-recording-admission-2026-11-06-r03`](reviews/governance-git-recording-retention/post-recording-admission-2026-11-06-r03.md)).
+- Durable Snapshot: [`docs/review-snapshots/governance-git-recording-retention/post-recording-admission-2026-11-06-r04.json`](review-snapshots/governance-git-recording-retention/post-recording-admission-2026-11-06-r04.json).
+- Procedure order verified: Draft QA PASS/0 (exit 0, 0 findings) -> Snapshot Capture (exit 0, captured snapshot) -> Final Governance PASS/0 (exit 0, 56 archived snapshots, 0 errors, 5 historical warnings).
+- Candidate source: `post-recording-stat-cache-recovery-20261106` in Codex visualizations (`01a1aeb4-fd36-7001-b374-85f9605c3dca`).
+- Candidate handoff: [HANDOFF.md](file:///C:/Users/Nguyen/.codex/visualizations/2026/11/06/01a1aeb4-fd36-7001-b374-85f9605c3dca/post-recording-stat-cache-recovery-20261106/HANDOFF.md) and [RESULT.json](file:///C:/Users/Nguyen/.codex/visualizations/2026/11/06/01a1aeb4-fd36-7001-b374-85f9605c3dca/post-recording-stat-cache-recovery-20261106/RESULT.json).
+- Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 6 non-blocking notes POST-N01..POST-N06).
+- Status: **READY_FOR_HUMAN_ACCEPTANCE**.
+- Verified scope & candidate invariants:
+  - Delta: Exactly 24 paths (15 backlog admission & review artifacts, 7 recording execution receipts, 2 projected tracking documents `docs/current.md` and `docs/plans/git-recording-evidence-retention.md`).
+  - Lineage: Parent commit `1d3588bd6dc87d873311bd207827edcdbdb881b5` (HEAD), parent tree `33be9576b86c306269331419fb00d47358e2d6e7`.
+  - Candidate Tree: `d26b3e21f0fee9250f904ced639efd8a9feaab87` (1,472 paths total), manifest SHA-256 `262a701b2b56befefb9995cd6d896a18eefdf0dc6bd2ec57fc121170690ab475`.
+  - Raw Index SHA-256: `b3cad4cd07b742d6bf1173b5af2b04328f3c324f2f0f21def1ebed683debe1f8`.
+  - Logical Index SHA-256: `fac7e16ab7675ca66527c7925d093ba8b7c93d6d00b06b0297dd42bacac17d0d`.
+  - Index Lease Protection: Verified Windows share-read-only file lease denying write-capable opens (`r+b`) and replacements (`os.replace`). Lock-free status verified on 24 paths with `--no-optional-locks` and `GIT_OPTIONAL_LOCKS=0`.
+  - Manifest Equivalence: Verified 1,472 entries equal bit-for-bit with predecessor candidate manifest; only root path, timestamp, and absent `.git/info/attributes` absolute paths differ.
+  - Admission gates: Fresh-bytecode Preflight PASS (0), Cached Whitespace PASS (0 errors, 0 findings), Worktree Whitespace PASS (0 errors, 0 findings), Governance Integrity PASS (0 errors, 55 bindings, 5 historical warnings), Postflight Verification PASS (0), Markdown Link Audit PASS (36/36 edges).
+  - Integrity & Representation: Lossless gzip decompression of `canonical-governance.stdout.gz` restores exact 19,409 bytes and 407 CRLF sequences matching canonical governance receipt SHA-256.
+- Boundaries: Candidate admission, index protection, and technical verification only. Human acceptance and Git recording authorization remain separate, explicit and pending.
+- Non-permissions: No canonical staging/commit, push, DB, Gate 5, publication or M3. SECURITY HOLD ACTIVE.
+<!-- post-recording-admission-review-20261106:end -->
 
 <!-- git-recording-admission-human-acceptance-20261106:start -->
 ## Git Recording candidate admission ACCEPTED — 2026-11-06
@@ -378,6 +1108,39 @@ CP-M review of the pinned candidate, followed by separate human acceptance.
 No canonical staging/commit, push, database, Gate 5, publication or M3.
 SECURITY HOLD ACTIVE.
 <!-- m2-supplement-attempt-01-cpm-20261106:end -->
+
+<!-- m2-supplement-r5-admission-20261106:start -->
+## M2-SUPPLEMENT R5 admission PASS — 2026-11-06
+
+The maintainer supplied the Independent Review verdict for the six pinned
+artifacts, PASS WITH NON-BLOCKING NOTES and zero blocking findings, and
+separately adopted the exact recovery and representation scope. The
+[intent](verification-evidence/git-recording-retention/m2-supplement/r5-binding-recovery-01/intent.json)
+retains both instruction references and the reviewed pins.
+
+Exactly one final LF was removed under exclusive Windows sharing protection.
+The [done receipt](verification-evidence/git-recording-retention/m2-supplement/r5-binding-recovery-01/done.json)
+pins the 11,996-byte record and unchanged archive. Native governance PASS/0
+validated 53 bindings with the five historical warnings. Cached and worktree
+whitespace both passed with raw and policy exit 0 and no findings or errors.
+This recovery allowance is spent 1/1, separate from the older S0 allowance.
+
+The existing external root was readmitted and the two approved
+[R5 support files](verification-evidence/git-recording-retention/m2-supplement/r5-support/)
+were created and verified. The [R5 consumer and inclusion map](verification-evidence/git-recording-retention/m2-supplement/r5-binding-recovery-01/R5-consumer-map.json)
+is kept in the repository after the host denied writing that detailed internal
+map to external admission storage. It covers 109 main members, 2,897
+Markdown edges and 24 separate logical mappings. The proposed 1,264-path
+selection has no unresolved required edge in this admission. E1 must rebind
+the actual selected bytes after S1 and S2. No exact manifest has been frozen.
+
+Stop before the first S1 effect under the instruction to keep the budget
+at 0/2. M2-SUPPLEMENT-NEW started 0, spent 0/2. The next operation needs
+an explicit attempt-1 start and surviving external authority, followed by
+S1 and CP-T before S2. Preserve the existing activation receipts at the
+mandatory stop. CP-T, S1–S3 and E1–E7 have not run. No staging/commit,
+M3, Gate 5, database, remote or publication. SECURITY HOLD ACTIVE.
+<!-- m2-supplement-r5-admission-20261106:end -->
 
 <!-- m2-supplement-r5-consolidated-plan-20261106:start -->
 ## M2-SUPPLEMENT R5 consolidated recovery proposal — 2026-11-06
@@ -555,6 +1318,112 @@ Official human acceptance confirms the M2 Lossless Supplement Amendment:
 - **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
 <!-- git-recording-m2-supplement-amendment-accepted-20261105:end -->
 
+<!-- git-recording-retention-m2-long-path-recovery-01:start -->
+## M2 long-path recovery 01 — environment fixed; whitespace FAIL, 2026-11-05
+
+**M2 BLOCKED; not READY_FOR_REVIEW.** [Current evidence, complete path ledger and
+handoff](verification-evidence/git-recording-retention/m2/long-path-recovery-01/README.md). One separately authorized long-path recovery attempt spent;
+all older budgets and immutable results unchanged. SECURITY HOLD ACTIVE.
+
+Read-only diagnosis: Git 2.52.0.windows.1, longpaths unset; 17 attribute lookup
+paths caused prior errors, including 271-287 absolute-character examples.
+Invocation-only core.longpaths=true applied only to the exact raw diff --check;
+all 221 attribute absence checks, config fingerprints, byte/HEAD/index guards,
+parser, Integrity.proof, environment and native streams/exit interpretation remain
+unchanged. Six adapter regressions PASS. No helper on disk, persistent/global/
+system config or repository location changed; adapter restored after the gate.
+
+Fresh preflight PASS/0. Cached recovery eliminates stderr; raw stdout is BYTE
+IDENTICAL to the prior ERROR attempt. Thus no whitespace diagnostic was suppressed.
+Integrity PASS; new cached policy FAIL/1, raw Git exit 2: 26,715 ineligible findings
+on 37 paths, 406 eligible findings with proof, zero gate errors. The historical
+ERROR/2 remains ERROR/2; this distinct valid FAIL/1 does not rewrite that result.
+Worktree NOT RUN after mandatory cached failure; independent postflight PASS/0.
+Same frozen manifest 9cbd6b707649121256086107e2799f2b08c7cece559b1b4330595d5b29e7f901,
+1,151 files; earlier same-manifest retention/extraction and governance evidence
+remains pinned, with 629 originals and 50 review bindings. Source/candidate indexes
+preserved. Later recovery receipts/handoffs are outside the frozen subject and
+require successor admission if later selected.
+
+The 37 paths include retained COMMIT-A A3 failure artifacts and later GOV-CE
+runtime SPEC/G3/amendment/integration receipts. This grant does not authorize
+normalizing, omitting, rebinding or expanding the fixed retention/migration scope.
+Next gate: separately bounded dependency/scope disposition and applicable
+review/acceptance/authority for any further representation remedy. Do not use the
+exhausted long-path budget for evidence remediation. Long-path 1/1 spent; timeout
+1/1 spent unchanged; classification-only one remains unchanged. No independent
+review/acceptance, staging/commit, M3, Gate5, DB/S1/full runner or publication.
+<!-- git-recording-retention-m2-long-path-recovery-01:end -->
+
+<!-- git-recording-retention-m2-timeout-recovery-01:start -->
+## M2 timeout recovery 01 — preparation PASS; cached gate mandatory stop, 2026-11-05
+
+**M2 BLOCKED; not READY_FOR_REVIEW.** [Current evidence/handoff](verification-evidence/git-recording-retention/m2/timeout-recovery-01/README.md).
+Human separately authorized one technical-timeout recovery retry, up to 180s,
+without resetting any prior attempt or classification budget. Source diagnosis:
+Git.run subprocess timeout=30; no fixed 30s governance mandate found in the
+applicable contracts. No leftover Git process observed by successful read-only
+process inventory. Original delay cause remains unproven; old pack is not PASS.
+
+Six scoped adapter tests PASS. One process-local timeout adjustment applied only
+to index-pack --stdin at a fresh destination; no on-disk helper or safety contract
+change. Preparation PASS/0; index-pack native exit 0 after 2.125s, adapter restored.
+Manifest 9cbd6b707649121256086107e2799f2b08c7cece559b1b4330595d5b29e7f901
+binds 1,151 unchanged selected files. Exactly one retry spent (1/1); earlier
+budgets intact, including one unused classification-only attempt.
+
+Final gates: preflight PASS/0; aggregate retention/extraction PASS/0; governance
+PASS/0 (50 bindings, five existing warnings); cached whitespace ERROR/2, raw Git
+exit 2 with .gitattributes lookup stderr `Filename too long`; worktree whitespace
+NOT RUN after that mandatory stop; independent postflight PASS/0. Raw stderr
+(10,203 bytes) and stdout retained without suppression/reclassification. No
+inference of zero findings from the parser's early environment-error return.
+All 629 originals / 48,941,130 bytes freshly recovered exactly; 1,678 files of the
+old failed envelope remain byte-exact. Source/candidate indexes preserved.
+
+No second retry, failed-candidate repair, Git config/timeout/policy workaround or
+helper patch. Next safe operation: read-only Windows path-length/environment
+diagnosis; any shorter-root preparation/environment remedy and rerun requires
+separate exact authority. Preserve all failed and valid-but-not-admitted envelopes.
+Later operation receipts/handoffs are outside the frozen manifest; future inclusion
+needs successor admission. Independent migration review and human acceptance
+remain pending. No staging/commit, M3, Gate5, DB/S1/full runner, remote/publication.
+SECURITY HOLD ACTIVE.
+<!-- git-recording-retention-m2-timeout-recovery-01:end -->
+
+<!-- git-recording-retention-m2-reentry-01-stop:start -->
+## M2 re-entry 01 — classification fixed; mandatory preparation stop, 2026-11-05
+
+**M2 remains BLOCKED before final exact admission; not READY_FOR_REVIEW.**
+[Current durable handoff/evidence](verification-evidence/git-recording-retention/m2/reentry-01/README.md). Human granted two additional attempts
+solely for historical preserved/current.md classification. Old two spent
+corrections and three prior failures remain unchanged. Additional attempt 1
+(global attempt-04) completed the corrected link audit: 1,151 selected files,
+2,860 link/namespace ledger entries, nine exact metadata-backed historical origins.
+No prefix exemption: every real link is audited in its proven original namespace;
+unproven names remain live and corrupt copy/proof/unsafe names fail closed.
+Eleven regressions, scoped Ruff and strict helper typing PASS. One format-only
+signature layout correction and its original FAIL are retained.
+
+The unchanged GOV-ISO materializer then FAILED/native exit 2: candidate
+`git index-pack --stdin` exceeded its 30-second subprocess guard. Underlying
+cause of the delay is not established. The selected seed and partial candidate,
+preparation report, original streams and executed recipe remain intact. There
+is no valid exact manifest. All six final exact gates are NOT RUN because their
+prerequisite failed; selection/classification PASS is not full admission PASS.
+No timeout change, helper patch, implicit retry, cleanup or candidate repair.
+
+Budget: old 2 spent retained; additional 1 of 2 spent, 1 remaining ONLY for the
+authorized classification scope. It does not authorize fixing/retrying this
+new materialization failure. Next safe operation: bounded read-only timeout/
+side-effect diagnosis; any environmental/preparation remedy or fresh-envelope
+retry requires separate exact authority. Do not reinstall the fifteen references.
+Source HEAD/index, packages, originals and earlier work are preserved; final
+preservation/native handoff governance evidence is stored in the new packet.
+No independent review, acceptance, staging/commit, M3, Gate5, DB/S1/full runner,
+remote or publication. SECURITY HOLD ACTIVE.
+<!-- git-recording-retention-m2-reentry-01-stop:end -->
+
 <!-- git-recording-retention-m2-reentry-01:start -->
 ## M2 re-entry — bounded final admission remediation, 2026-11-05
 
@@ -627,32 +1496,60 @@ No M3, canonical staging/commit, branch/worktree change, DB/S1/full runner/Gate 
 remote or publication. SECURITY HOLD ACTIVE.
 <!-- git-recording-retention-m2-20261105:end -->
 
-<!-- bounded-m1-supplement-ready-20261105:start -->
-## Human acceptance: Milestone 1 (Tooling & Rehearsal) accepted — 2026-11-05 (Asia/Bangkok)
+<!-- gov-ce-runtime-pilot-g3-20261105:start -->
+## Human acceptance: GOV-CE-001 Runtime Pilot accepted at G3 — 2026-11-05 (Asia/Bangkok)
 
-[Canonical retention plan](plans/git-recording-evidence-retention.md#bounded-m1-supplement-ready-20261105),
-[Supplement handoff](verification-evidence/git-recording-retention/gov-ce-supplement/README.md),
-[Independent review record](reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md),
-and [Durable snapshot](review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json).
+[Canonical SPEC](plans/continuous-execution-runtime-pilot.md),
+[G3 runtime review evidence packet](verification-evidence/GOV-CE-001-RUNTIME-PILOT-G3-20261105/README.md),
+[Independent review record](reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.json).
 
-**MILESTONE 1 ACCEPTED: Retention Tooling, Lossless Packages, Rehearsal, and GOV-CE Supplement.**
+**RUNTIME PILOT ACCEPTED AT G3: Continuous Execution Runtime Pilot execution (GOV-CE-001-RP).**
 
 The human explicitly stated:
-> Tôi chấp thuận toàn bộ M1 theo Independent Review git-recording-retention-m1-2026-11-05-r01.
-> Ghi nhận Human Acceptance và cập nhật handoff theo repository governance.
-> Chưa M2/M3 hoặc Git recording.
-> SECURITY HOLD ACTIVE.
+> Tôi chấp thuận GOV-CE-001 Runtime Pilot tại G3 theo Independent Review vừa hoàn tất.
+> Ủy quyền ghi Review Record, Durable Snapshot và Human Acceptance theo repository governance. Bảo toàn evidence tại R, xác minh integrity và đồng bộ durable handoff.
+> Nếu có verification failure hoặc thiếu quyền, dừng báo cáo.
+> Không M2/M3, Git recording, Gate 5 hoặc publication. SECURITY HOLD ACTIVE.
 
-Official human acceptance confirms Milestone 1 of the Git Recording Evidence Retention PLAN:
-- Scope: Retention helper tooling (`scripts/check_git_recording_retention.py`, `tests/unit/test_git_recording_retention.py`), lossless preservation of all 629 original evidence artifacts (48,941,130 bytes) across four deterministic packages (`bundle-01.tar.gz`, `bundle-02.tar.gz`, `bundle-03.tar.gz`, `GOV-CE-001-originals.tar.gz`), 15 prepared references, 85 internal metadata edges, 736 active links, and complete working tree preservation — **ACCEPTED**.
-- Rehearsal verification: External attempt-04 rehearsal completed with policy exit 0 on cached whitespace gate (211 eligible RT1 findings under `Integrity.proof`, 0 ineligible, 0 errors). All 19,348 previously failing findings on five GOV-CE artifacts resolved losslessly — **ACCEPTED**.
-- Independent review: [git-recording-retention-m1-2026-11-05-r01](reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md)
-  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 3 non-blocking notes: `NOTE-M1-REV-01`, `NOTE-M1-REV-02`, `NOTE-M1-REV-03`).
-- Durable snapshot: [docs/review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json](review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json).
-- Non-permissions: This acceptance confirms completion and adoption of Milestone 1 only. It grants **NO** Milestone 2 (canonical migration), Milestone 3 (local Git recording), staging/commit, Gate 5 runner execution, canonical S1, database access, remote push, or publication.
-- Next step: Separate explicit human grant for Milestone 2 (Exact canonical migration).
-- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
-<!-- bounded-m1-supplement-ready-20261105:end -->
+Official human acceptance confirms the runtime pilot execution at Gate G3:
+- Scope: Bounded synthetic C0–C7 execution in external workspace R, verified fault/retry budgets, fresh-session resume at G2, isolated negative lanes N1/N2, complete evidence retention, and G3 stop — **ACCEPTED**.
+- Canonical SPEC: [docs/plans/continuous-execution-runtime-pilot.md](plans/continuous-execution-runtime-pilot.md) — **EXECUTION ACCEPTED**.
+- Runtime workspace: `C:\Users\Nguyen\.codex\visualizations\2026\11\05\01a1aa7b-f399-7d20-a348-0a35d763e6ca\gov-ce-runtime-pilot\run-01` (preserved).
+- G3 Packet SHA-256: `b3938ca33ef40a606f1c62db07330d3dda5b4385c4b61f4b557b661a8c8f8140`.
+- Independent review: [gov-ce-001-runtime-pilot-g3-2026-11-05-r01](reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.md) (verdict **PASS WITH NON-BLOCKING NOTES**).
+- Durable snapshot: [docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.json](review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-g3-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms the runtime pilot execution only. It grants **NO** Milestone 2 (canonical migration), Milestone 3 (local Git recording), Gate 5, canonical database access, remote push, or publication.
+- Next step: Separate explicit human decision for next operational boundary.
+- **SECURITY HOLD remains strictly ACTIVE.**
+<!-- gov-ce-runtime-pilot-g3-20261105:end -->
+
+<!-- gov-ce-runtime-pilot-spec-20261105:start -->
+## Human acceptance: GOV-CE-001 Runtime Pilot SPEC accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical SPEC](plans/continuous-execution-runtime-pilot.md),
+[Planning QA packet](verification-evidence/GOV-CE-001-RUNTIME-PILOT-SPEC-20261105/README.md),
+[Independent review record](reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.json).
+
+**SPEC ACCEPTED: Continuous Execution Runtime Pilot specification (GOV-CE-001-RP).**
+
+The human explicitly stated:
+> Tôi chấp thuận GOV-CE-001 Runtime Pilot SPEC theo Independent Review vừa hoàn tất.
+> Ghi nhận Review Record, Durable Snapshot và Human Acceptance theo repository governance. Xác minh integrity và cập nhật handoff.
+> Chưa cấp quyền runtime G0, Git recording, M2/M3 hoặc Gate 5. SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the runtime pilot specification:
+- Scope: Disposable synthetic C0–C7 package, DoR, fault/retry budgets, fresh-session interruption/resume at G2, impact/conflict analysis, and G0–G3 gate map — **ACCEPTED**.
+- Canonical SPEC: [docs/plans/continuous-execution-runtime-pilot.md](plans/continuous-execution-runtime-pilot.md) — **ACCEPTED**.
+- Independent review: [gov-ce-001-runtime-pilot-spec-2026-11-05-r01](reviews/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.md) (verdict **PASS WITH NON-BLOCKING NOTES**).
+- Durable snapshot: [docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.json](review-snapshots/governance-GOV-CE-001/gov-ce-001-runtime-pilot-spec-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms the SPEC only. It grants **NO** runtime trial root creation (`R`), runtime command execution (G0 remains blocked), Git recording (staging/commit), Milestone 2, Milestone 3, Gate 5, database access, or publication.
+- Next step: Separate explicit human grant for Gate G0 runtime admission binding exact parameters ($R, P, host/version, budgets, fresh-session resume).
+- **SECURITY HOLD remains strictly ACTIVE.**
+<!-- gov-ce-runtime-pilot-spec-20261105:end -->
+
+# Current project state
 
 <!-- gov-ce-wp-integration-20261105:start -->
 ## Human acceptance: GOV-CE-001 P1–P6 Integration accepted — 2026-11-05 (Asia/Bangkok)
@@ -681,6 +1578,91 @@ Official human acceptance confirms the completion and integration of GOV-CE-001 
 - Next step: Explicit human decision and grant for next operation (e.g., Local Git recording of accepted governance work or next canonical roadmap task).
 - **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
 <!-- gov-ce-wp-integration-20261105:end -->
+
+<!-- gov-ce-wp-amendment-20261105:start -->
+## Human acceptance: GOV-CE-001 Work Package amendment accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical amendment plan](plans/gov-ce-001-work-package-amendment.md),
+[Author QA evidence packet](verification-evidence/GOV-CE-001-WP-AMENDMENT-20261105/README.md),
+[Independent review record](reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.json).
+
+**AMENDMENT ACCEPTED: Work Package / Phase Continuous Execution Optimization.**
+
+The human explicitly stated:
+> Tôi chấp thuận GOV-CE-001 Work Package/Phase Amendment theo Independent Review vừa hoàn tất.
+> Ủy quyền ghi review record, durable snapshot và Human Acceptance theo đúng thứ tự repository governance. Xác minh governance checker hoàn tất PASS.
+> Nếu cần quyết định riêng hoặc có lỗi integrity, dừng và báo cáo.
+> Chưa triển khai P1–P6, M2/M3, Git recording hoặc Gate 5. SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the GOV-CE-001 Work Package / Phase Amendment:
+- Scope: Specification of package admission, continuous work/failures/dependencies, valid shared review checkpoints, short-prompt resume and practical orchestration limits (P1–P6) — **ACCEPTED**.
+- Canonical amendment plan: [docs/plans/gov-ce-001-work-package-amendment.md](plans/gov-ce-001-work-package-amendment.md) — **ACCEPTED**.
+- Independent review: [gov-ce-001-work-package-amendment-2026-11-05-r01](reviews/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 3 non-blocking notes: `NOTE-WP-01`, `NOTE-WP-02`, `NOTE-WP-03`).
+- Durable snapshot: [docs/review-snapshots/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.json](review-snapshots/governance-GOV-CE-001/gov-ce-001-work-package-amendment-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms adoption of the amendment text only. It grants **NO** implementation of P1–P6 integration into active governance files, Milestone 2 (canonical migration), Milestone 3 (local Git recording), Gate 5 runner execution, canonical S1, database access, remote push, or publication. P1–P6 text remains inactive pending a separate integration grant.
+- Next step: Separate explicit human grant for P1–P6 policy integration or next canonical work.
+- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
+<!-- gov-ce-wp-amendment-20261105:end -->
+
+
+
+<!-- bounded-m1-supplement-ready-20261105:start -->
+## Human acceptance: Milestone 1 (Tooling & Rehearsal) accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical retention plan](plans/git-recording-evidence-retention.md#bounded-m1-supplement-ready-20261105),
+[Supplement handoff](verification-evidence/git-recording-retention/gov-ce-supplement/README.md),
+[Independent review record](reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json).
+
+**MILESTONE 1 ACCEPTED: Retention Tooling, Lossless Packages, Rehearsal, and GOV-CE Supplement.**
+
+The human explicitly stated:
+> Tôi chấp thuận toàn bộ M1 theo Independent Review git-recording-retention-m1-2026-11-05-r01.
+> Ghi nhận Human Acceptance và cập nhật handoff theo repository governance.
+> Chưa M2/M3 hoặc Git recording.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms Milestone 1 of the Git Recording Evidence Retention PLAN:
+- Scope: Retention helper tooling (`scripts/check_git_recording_retention.py`, `tests/unit/test_git_recording_retention.py`), lossless preservation of all 629 original evidence artifacts (48,941,130 bytes) across four deterministic packages (`bundle-01.tar.gz`, `bundle-02.tar.gz`, `bundle-03.tar.gz`, `GOV-CE-001-originals.tar.gz`), 15 prepared references, 85 internal metadata edges, 736 active links, and complete working tree preservation — **ACCEPTED**.
+- Rehearsal verification: External attempt-04 rehearsal completed with policy exit 0 on cached whitespace gate (211 eligible RT1 findings under `Integrity.proof`, 0 ineligible, 0 errors). All 19,348 previously failing findings on five GOV-CE artifacts resolved losslessly — **ACCEPTED**.
+- Independent review: [git-recording-retention-m1-2026-11-05-r01](reviews/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 3 non-blocking notes: `NOTE-M1-REV-01`, `NOTE-M1-REV-02`, `NOTE-M1-REV-03`).
+- Durable snapshot: [docs/review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json](review-snapshots/governance-git-recording-retention/git-recording-retention-m1-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms completion and adoption of Milestone 1 only. It grants **NO** Milestone 2 (canonical migration), Milestone 3 (local Git recording), staging/commit, Gate 5 runner execution, canonical S1, database access, remote push, or publication.
+- Next step: Separate explicit human grant for Milestone 2 (Exact canonical migration).
+- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
+<!-- bounded-m1-supplement-ready-20261105:end -->
+<!-- git-recording-retention-disposition-20261105:start -->
+## Human acceptance: GOV-CE Evidence Amendment accepted — 2026-11-05 (Asia/Bangkok)
+
+[Canonical amendment](plans/git-recording-gov-ce-evidence-amendment.md),
+[Forensic evidence packet](verification-evidence/git-recording-retention/m1-disposition-20261105/README.md),
+[Independent review record](reviews/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.md),
+and [Durable snapshot](review-snapshots/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.json).
+
+**AMENDMENT ACCEPTED: GOV-CE Evidence Disposition and Scope Amendment.**
+
+The human explicitly stated:
+> Tôi chấp thuận GOV-CE Evidence Amendment theo Independent Review git-recording-gov-ce-evidence-amendment-2026-11-05-r01.
+> Ghi nhận Human Acceptance, đồng bộ handoff và xác minh governance theo repository governance.
+> Chưa cấp quyền triển khai M1 supplement, M2/M3 hoặc Git recording.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the GOV-CE evidence disposition and scope amendment:
+- Scope: Retention of all 31 GOV-CE-001 original artifacts (5,274,777 bytes) in a supplemental package (`retained/GOV-CE-001-originals.tar.gz`) and preparation of 6 reference entry points (5 failing paths + README), keeping 25 bundle files canonical originals and preserving base M1 598-member / 9-path contracts — **ACCEPTED**.
+- Canonical amendment plan: [docs/plans/git-recording-gov-ce-evidence-amendment.md](plans/git-recording-gov-ce-evidence-amendment.md) — **ACCEPTED**.
+- Independent review: [git-recording-gov-ce-evidence-amendment-2026-11-05-r01](reviews/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 3 non-blocking notes).
+  - Note `NOTE-AMEND-01`: Proposed scope transition to aggregate (629 originals, 15 references, 4 packages) requires separate bounded supplement grant.
+  - Note `NOTE-AMEND-02`: Historical outward path declarations and Git objects are preserved assertions, not active dependency graph.
+  - Note `NOTE-AMEND-03`: 211 RT1 review findings retain their original immutable proof under GOV-WS-001, distinct from the 19,348 ineligible findings.
+- Durable snapshot: [docs/review-snapshots/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.json](review-snapshots/governance-git-recording-retention/git-recording-gov-ce-evidence-amendment-2026-11-05-r01.json).
+- Non-permissions: This acceptance confirms completion and adoption of the amendment scope only. It grants **NO** implementation of Milestone 1 supplement (tooling/rehearsal), Milestone 2 (canonical migration), Milestone 3 (local Git recording), Gate 5 runner execution, canonical S1, database access, remote push, or publication. **M1 remains BLOCKED.**
+- Next step: Separate explicit human grant for Milestone 1 supplement implementation and rehearsal (`E:\grr01-20261105\attempt-03`).
+- **SECURITY HOLD remains strictly ACTIVE; no Gate 5, canonical S1, DB, push or publication.**
+<!-- git-recording-retention-disposition-20261105:end -->
 
 <!-- git-recording-retention-m1-20261105:start -->
 ## Git Recording Evidence Retention M1 — 2026-11-05 (Asia/Bangkok)
@@ -832,7 +1814,335 @@ SECURITY HOLD ACTIVE; no push, Gate 5 or publication. Other work preserved.
 
 <!-- gov-ce-001:end -->
 
-# Current project state
+
+## Human acceptance: PUB-V01 Pre-Gate 5 Runtime Remediation (RT1) accepted — 2026-11-04 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](plans/pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md),
+[Durable snapshot](review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json),
+[rt1-remediation evidence](verification-evidence/PUB-V01/rt1-remediation/README.md),
+and [canonical publication taskboard](plans/publication-remediation-tasks.md#human-acceptance-pub-v01-rt1-remediation-accepted--2026-11-04-asiabangkok).
+
+**PUB-V01 Pre-Gate 5 Runtime Remediation (RT1) ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp thuận PUB-V01 Runtime Remediation RT1
+> theo Independent Review pub-v01-pre-gate5-rt1-2026-11-04-r01.
+>
+> Ghi nhận Human Acceptance, xác minh governance
+> và cập nhật handoff cho bước tiếp theo.
+>
+> Chưa Gate 5, DB, canonical S1, Git recording
+> hoặc publication. SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the RT1 runtime remediation and candidate qualification:
+- Scope: Pre-Gate 5 Runtime Remediation (RT1) resolving NOTE-02 (console route interpreter isolation) under [pub-v01-pre-gate-5-remediation-plan.md](plans/pub-v01-pre-gate-5-remediation-plan.md) — **ACCEPTED**.
+- Candidate qualified: `E:\pvg5r01-20261030\r2\rt1\f\repo` at tree `98ddd3908df65dc35dd98175f4e17f15c94fc6ca`, exact manifest SHA-256 `5e08af8e1276ef3cfbea5f2f2169523cdaaf3e398656f410840fa1423aaeab2b`.
+- Canonical task: [PUB-V01](plans/publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-pre-gate5-rt1-2026-11-04-r01](reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings; 4 non-blocking notes).
+  - Note `NOTE-RT1-01`: Bounded orchestration interruption & continuation acknowledged and verified.
+  - Note `NOTE-RT1-02`: Offline launcher generation (19 console executables, distlib) and RECORD synchronization boundary confirmed.
+  - Note `NOTE-RT1-03`: Independent manifest hash delta (`root` and timestamp metadata only; 1,830 source files and tree OID identical) confirmed.
+  - Note `NOTE-RT1-04`: Scope exclusions and security invariants strictly upheld.
+- Pre-Gate 5 Missing Conditions Checklist Status:
+  1. Human Acceptance of Pre-Gate 5 PLAN: SATISFIED (2026-10-30).
+  2. Bounded Implementation & Materialization: SATISFIED (`E:\pvg5r01-20261030\r2\rt1\f\repo`).
+  3. Git Index Stat Cache Disposition (NOTE-01): SATISFIED on `rt1` candidate (`3cc67a04...` invariant across all gates).
+  4. Scoped Helper Typing Patch (NOTE-03): SATISFIED on `rt1` candidate (strict mypy 0 errors in 65 modules; 40 retention tests pass).
+  5. Runtime Isolation Resolution (NOTE-02): SATISFIED on `rt1` candidate (`uv run --no-sync mypy` executes candidate interpreter `E:\pvg5r01-20261030\r2\rt1\f\repo\.venv\Scripts\python.exe`; direct/uv probes clean).
+  6. Database Target Authorization: UNAUTHORIZED / BLOCKED (`localhost:55432/ai_lifecycle_m2_test` requires separate human grant).
+  7. Full Runner & Canonical S1 Authority: UNAUTHORIZED / BLOCKED (requires separate human grant).
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json](review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json).
+- Preservation: Canonical repository (`e51a8c16...`), canonical runtime, predecessor envelopes (`pv01-20261029`, `pvs01-20261029`), and historical r2 evidence remain 100% byte-preserved.
+- Non-permissions: This acceptance confirms completion and acceptance of RT1 runtime remediation only. It grants **NO** Gate 5 runner execution, canonical S1, database access, Git recording (staging/commit), remote push, or publication.
+- Next operational step: Resolution of Gate 5 execution prerequisites (explicit database target authorization and full runner execution grant for candidate `E:\pvg5r01-20261030\r2\rt1\f\repo`).
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+## Independent review: PUB-V01 Pre-Gate 5 Runtime Remediation (RT1) — 2026-11-04 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](plans/pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md),
+[Durable snapshot](review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.json),
+and [canonical publication taskboard](plans/publication-remediation-tasks.md#independent-review-pub-v01-rt1-remediation--2026-11-04-asiabangkok).
+
+**PUB-V01 Pre-Gate 5 Runtime Remediation (RT1): READY_FOR_HUMAN_ACCEPTANCE.**
+
+Independent review completed with verdict **PASS WITH NON-BLOCKING NOTES**:
+- Qualified scope: PUB-V01 Pre-Gate 5 Runtime Remediation RT1 resolving NOTE-02 (console route interpreter isolation).
+- Review record: [pub-v01-pre-gate5-rt1-2026-11-04-r01](reviews/publication-PUB-V01/pub-v01-pre-gate5-rt1-2026-11-04-r01.md).
+- Candidate repository: `E:\pvg5r01-20261030\r2\rt1\f\repo` at tree `98ddd3908df65dc35dd98175f4e17f15c94fc6ca`, exact manifest SHA-256 `5e08af8e1276ef3cfbea5f2f2169523cdaaf3e398656f410840fa1423aaeab2b`.
+- Runtime qualification: Offline distlib generation of 19 console launchers; `uv run --no-sync mypy` executes candidate interpreter `E:\pvg5r01-20261030\r2\rt1\f\repo\.venv\Scripts\python.exe` (native exit 0, 0 errors across 65 modules); direct and uv Python probes confirm clean executable/prefix and project namespace origins.
+- Exact admission & retention: Preflight, governance (39 snapshots), cached and worktree whitespace, postflight, and last-postflight all PASS with zero findings; candidate raw index remains preserved at `3cc67a0420b915ae1fea74bcbd2a74378f0e4886dd58949d4298ba99fb4be446`. Retention suite (40 tests) and full retention audit pass.
+- Preservation: Canonical repository (`e51a8c16...`), canonical runtime, predecessor envelopes (`pv01-20261029`, `pvs01-20261029`), and prior r2 evidence 100% byte-preserved.
+- Governance & Non-permissions: Canonical task [PUB-V01](plans/publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**. No Gate 5 execution, no runner/DB commands, no Git recording or publication.
+- Next operational step: Human Acceptance of the RT1 runtime remediation and subsequent decisions regarding Gate 5 preconditions.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+## Human acceptance: PUB-V01 Pre-Gate 5 Remediation PLAN accepted — 2026-10-30 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](plans/pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md),
+[Durable snapshot](review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json),
+and [canonical publication taskboard](plans/publication-remediation-tasks.md#human-acceptance-pub-v01-pre-gate5-plan-accepted--2026-10-30-asiabangkok).
+
+**PUB-V01 Pre-Gate 5 Remediation PLAN ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp thuận PLAN PUB-V01 Pre-Gate 5 Remediation
+> theo Independent Review pub-v01-pre-gate5-plan-2026-10-30-r01.
+>
+> Ghi nhận Human Acceptance và xác minh governance.
+> Giữ nguyên toàn bộ evidence và các điều kiện Gate 5.
+>
+> Chưa implementation, Git recording, full runner,
+> canonical S1 hoặc DB.
+>
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the Pre-Gate 5 remediation strategy:
+- Scope: [docs/plans/pub-v01-pre-gate-5-remediation-plan.md](plans/pub-v01-pre-gate-5-remediation-plan.md) — **ACCEPTED**.
+- Canonical task: [PUB-V01](plans/publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-pre-gate5-plan-2026-10-30-r01](reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings for plan scope; 3 non-blocking notes).
+  - Note `NOTE-01`: Rehearsal and procedural hygiene for stat cache on future candidate admission accepted.
+  - Note `NOTE-02`: Windows Python runtime copying script wrapper caution acknowledged.
+  - Note `NOTE-03`: Separation between plan acceptance and candidate execution authority reaffirmed.
+- Pre-Gate 5 Missing Conditions Checklist (All 6 prerequisites strictly preserved):
+  1. Human Acceptance of Pre-Gate 5 PLAN: SATISFIED by this acceptance.
+  2. Bounded Implementation Grant: PENDING / UNAUTHORIZED (creation of fresh root `E:\pvg5r01-20261030`, patch application, isolated `.venv` provisioning).
+  3. Git Index Stat Cache Disposition: REHEARSAL / PENDING on new candidate.
+  4. Runtime Isolation Resolution: PENDING qualification on new candidate `.venv`.
+  5. Database Target Authorization: UNAUTHORIZED / BLOCKED (`localhost:55432/ai_lifecycle_m2_test`).
+  6. Full Runner & Canonical S1 Authority: UNAUTHORIZED / BLOCKED.
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json](review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json).
+- Preservation: Canonical repository, predecessor candidate `E:\pv01-20261029`, and accepted candidate `E:\pvs01-20261029` remain 100% byte-preserved.
+- Non-permissions: This acceptance adopts the PLAN only. It grants **NO** implementation, candidate materialization, patch application, staging, commit, full runner execution, canonical S1, database access, remote push, or publication.
+- Next operational step: Separate explicit implementation and materialization grant for fresh candidate root `E:\pvg5r01-20261030`, applying `typing-proposal.patch`, provisioning isolated `.venv`, and executing admission gates.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+## Independent review: PUB-V01 Pre-Gate 5 Remediation PLAN — 2026-10-30 (Asia/Bangkok)
+
+[PUB-V01 Pre-Gate 5 Remediation PLAN](plans/pub-v01-pre-gate-5-remediation-plan.md),
+[Independent review record](reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md),
+[Durable snapshot](review-snapshots/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.json),
+and [canonical publication taskboard](plans/publication-remediation-tasks.md#independent-review-pub-v01-pre-gate5-plan--2026-10-30-asiabangkok).
+
+**PUB-V01 Pre-Gate 5 Remediation PLAN: READY_FOR_HUMAN_ACCEPTANCE.**
+
+Independent review completed with verdict **PASS WITH NON-BLOCKING NOTES**:
+- Qualified scope: Work Package PUB-V01 Pre-Gate 5 Remediation PLAN (addressing NOTE-01, NOTE-02, NOTE-03).
+- Review record: [pub-v01-pre-gate5-plan-2026-10-30-r01](reviews/publication-PUB-V01/pub-v01-pre-gate5-plan-2026-10-30-r01.md).
+- Findings & Notes: 3 non-blocking notes recorded (NOTE-01: Git stat-cache operational hygiene during future candidate admission; NOTE-02: Windows python runtime copying script wrapper caution; NOTE-03: clear separation between plan review and candidate execution authority).
+- 3 Pre-Gate 5 Blockers evaluated:
+  1. Git index stat-cache mutation: in-memory zero-stat reconstruction matches manifest pins 100%; strict binary index contract retained; no in-place candidate index repair; successor candidate isolation rehearsed.
+  2. Runtime isolation: physical copy of trusted Python runtime into candidate root `.venv` with candidate-local editable `.pth`; canonical `.venv` untouched; formal runtime qualification required before Gate 5.
+  3. Scoped helper typing: `typing-proposal.patch` resolves all 8 strict mypy errors without `# type: ignore` (0 errors in scratch verification); all 40 retention tests pass.
+  4. Successor candidate strategy: helper fix alters selected byte and tree hash, necessitating a newly materialized successor candidate (`E:\pvg5r01-20261030`) rather than mutating accepted candidate `E:\pvs01-20261029`.
+- Preservation: Canonical repository, predecessor candidate `E:\pv01-20261029`, and accepted candidate `E:\pvs01-20261029` remain 100% byte-preserved.
+- Governance & Non-permissions: Canonical task [PUB-V01](plans/publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**. No candidate created, no patch applied, no Gate 5 execution, no runner/DB commands, no Git recording or publication.
+- Next operational step: Human Acceptance of the Pre-Gate 5 Remediation PLAN and separate bounded implementation grant.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+## Human acceptance: PUB-V01 successor candidate Milestone 2–3 accepted — 2026-10-30 (Asia/Bangkok)
+
+[PUB-V01 successor candidate PLAN](plans/pub-v01-successor-candidate-plan.md),
+[Independent review record](reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md),
+[Durable snapshot](review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json),
+and [canonical publication taskboard](plans/publication-remediation-tasks.md#human-acceptance-pub-v01-successor-candidate-milestone-23-accepted--2026-10-30-asiabangkok).
+
+**PUB-V01 successor candidate selection remediation Milestone 2–3 ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp thuận implementation PUB-V01 Milestone 2–3
+> theo Independent Review pub-v01-m2-m3-2026-10-30-r01.
+>
+> Ghi nhận Human Acceptance và xác minh governance.
+> Giữ nguyên các blockers trước Gate 5.
+>
+> Chưa remediation, Git recording hoặc Gate 5.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms Milestone 2 (Retention & Bounded Tooling) and Milestone 3 (Successor Selection & Admission):
+- Scope: Milestone 2 & Milestone 3 implementation of [docs/plans/pub-v01-successor-candidate-plan.md](plans/pub-v01-successor-candidate-plan.md) — **ACCEPTED**.
+- Successor candidate materialized: `E:\pvs01-20261029\final\repo` at tree `7c84f6f55fb3c53bf51974449a0984c3e05f8757`, exact manifest SHA-256 `fc21f90652065887c740e15e111101b859796c7eb9e653c78367db9252623109`, selection manifest `2b93280bd6c305d035a77bd138aef40efaea7ddcaebeb6836450cd7113ae541d`.
+- Canonical task: [PUB-V01](plans/publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-m2-m3-2026-10-30-r01](reviews/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings for M2–M3 delivery scope; 4 findings with explicit separation between M2–M3 acceptance and Gate 5 blockers).
+  - Note `NOTE-01`: Raw Git index stat-cache mutation identified as Gate 5 blocker; M2–M3 acceptance confirms candidate materialization and postflight integrity.
+  - Note `NOTE-02`: Runtime isolation and editable `.pth` dependency identified as Gate 5 blocker.
+  - Note `NOTE-03`: Scoped typing errors in `scripts/check_pub_v01_retention.py` identified as Gate 5 blocker.
+  - Note `NOTE-04`: Candidate governance interruption/clean resume verified.
+- Pre-Gate 5 Missing Conditions Checklist (All 6 prerequisites strictly preserved):
+  1. Human Acceptance for M2–M3: SATISFIED by this acceptance.
+  2. Git Index Stat Cache Disposition: UNRESOLVED / BLOCKED.
+  3. Runtime Isolation Resolution: DEFECTIVE / BLOCKED (`.pth`).
+  4. Scoped Typing Remediation: UNRESOLVED / BLOCKED (8 errors).
+  5. Database Target Authorization: UNAUTHORIZED / BLOCKED (`localhost:55432/ai_lifecycle_m2_test`).
+  6. Full Runner & Canonical S1 Authority: UNAUTHORIZED / BLOCKED.
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json](review-snapshots/publication-PUB-V01/pub-v01-m2-m3-2026-10-30-r01.json).
+- Non-permissions: This acceptance adopts M2–M3 implementation only. It grants **NO** remediation, Git recording (no staging/commit), Gate 5 execution, full runner, database access, remote push, or publication.
+- Next operational step: Separate remediation grants for pre-Gate 5 blockers (typing fix for helper, stat-cache index disposition, runtime isolation resolution) and resource/execution authorizations.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+## Human acceptance: PUB-V01 successor candidate PLAN accepted — 2026-10-29 (Asia/Bangkok)
+
+[PUB-V01 successor candidate PLAN](plans/pub-v01-successor-candidate-plan.md),
+[Independent review record](reviews/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.md),
+[Durable snapshot](review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json),
+and [canonical publication taskboard](plans/publication-remediation-tasks.md#human-acceptance-pub-v01-successor-candidate-plan-accepted--2026-10-29-asiabangkok).
+
+**PUB-V01 successor candidate selection remediation PLAN ACCEPTED.**
+
+The human explicitly stated:
+> Tôi chấp nhận PLAN PUB-V01 Successor Candidate
+> theo Independent Review pub-v01-plan-2026-10-29-r01.
+>
+> Ghi nhận Human Acceptance và xác minh theo
+> repository governance.
+>
+> Chưa implementation, materialization hoặc Git recording.
+> SECURITY HOLD ACTIVE.
+
+Official human acceptance confirms the successor design and raw index disposition:
+- Scope: [docs/plans/pub-v01-successor-candidate-plan.md](plans/pub-v01-successor-candidate-plan.md) — **ACCEPTED**.
+- Canonical task: [PUB-V01](plans/publication-remediation-tasks.md#pub-v01--verify-a-stable-remediated-candidate) remains **BLOCKED**; AUD-01 remains **OPEN**.
+- Independent review: [pub-v01-plan-2026-10-29-r01](reviews/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.md)
+  - Verdict: **PASS WITH NON-BLOCKING NOTES** (0 blocking findings, 4 non-blocking notes).
+  - Note `NOTE-01`: Raw Git index discrepancy confirmed as stat-cache update (zero blob, mode, flag or tree change across 1,806 entries); disposition accepted: preserve predecessor candidate untouched as immutable evidence and enforce process-local `GIT_OPTIONAL_LOCKS=0` on successor candidate (`E:\pvs01-20261029`).
+  - Note `NOTE-02`: Runtime isolation and editable `.pth` resolution acknowledged as Gate 5 prerequisite.
+  - Note `NOTE-03`: Active consumer boundary verified; retention helper extraction required for historical raw bytes.
+  - Note `NOTE-04`: Governance integrity verified via `check_agent_state.py` PASS / exit 0 (39 review snapshots).
+- Durable snapshot: [docs/review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json](review-snapshots/publication-PUB-V01/pub-v01-plan-2026-10-29-r01.json).
+- Non-permissions: This acceptance adopts the PLAN and disposition only. It grants **NO** implementation, package creation, notice generation, candidate materialization (`E:\pvs01-20261029`), staging, commit, push, or publication.
+- Next operational step: Separate explicit implementation and materialization grant for Milestone 2 (Retention & Bounded Tooling) and Milestone 3 (Successor Selection & Admission).
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized; delivery refs empty.**
+
+
+## PUB-V01 successor candidate PLAN -- 2026-10-29 (Asia/Bangkok)
+
+**Planning deliverable: READY_FOR_REVIEW. PUB-V01 remains BLOCKED.** The human
+explicitly authorized PLAN using GOV-EP-003 lossless retention/reference notices,
+delegated baseline/manifest/verification/governance design, and required stopping
+before implementation. The [successor specification](plans/pub-v01-successor-candidate-plan.md) proposes
+295 successor-only notice substitutions, seven complete retained evidence bundles,
+a complete predecessor/new-file inclusion map and fresh GOV-ISO admission.
+Original canonical evidence and predecessor source bytes remain protected.
+
+Read-only inventory matched all 1,806 predecessor source hashes and logical index;
+287,992 raw diagnostics on 295 paths match the historical object-diff receipt.
+These counts are not an aggregate policy verdict. After a planning Git status
+read, raw candidate index differs from its manifest pin; no immediate before-copy
+exists to prove cause or stat-only drift. The plan discloses this preservation
+limitation and requires independent disposition before materialization. No old
+manifest was rebound and no index restore was attempted.
+
+Next: independent PLAN review, then human acceptance and a separate exact
+implementation/materialization grant. No packages/notices/successor created;
+no full runner, mypy, DB, install, CI, stage, commit or push. Review/acceptance and
+PUB-V01 execution/resource gates remain open. SECURITY HOLD ACTIVE; delivery
+refs remain empty. This additive entry supersedes earlier planning-next wording
+only; historical evidence, product state and publication hold are unchanged.
+
+
+## PUB-V01 exact materialization; preflight BLOCKED -- 2026-10-29 (Asia/Bangkok)
+
+The human authorized materializing the locked PUB-V01 at the absent/new
+`E:\pv01-20261029`, integrity/isolation preflight, preservation and stopping before
+execution. Accepted GOV-ISO preparation produced the independent 1,806-file
+`E:\pv01-20261029\final\repo`, HEAD `245c9ed702f9680789c4d9d1a6e13c4a630080d7`,
+tree `eedd31533364becf22dda328ce3e9e21faf1a7c4`. Exact manifest SHA-256:
+`015fc48f3097144f3268b091686ef094e5a6f1b99a06ea6ed06b4d217941a5a9`. Source/archive/blob/mode/tree matching,
+canonical/candidate governance (38 records, five historical warnings), exact
+preflight/postflight and worktree whitespace policy PASS. Before this additive
+handoff, canonical file bytes/index/HEAD/refs/remotes were unchanged. No existing
+destination, evidence or candidate bytes were overwritten or normalized.
+
+Preflight BLOCKED: raw cached diff exit 2 has 287,992 diagnostics. The full cached
+policy scan was stopped on a confirmed blocker and has no aggregate verdict.
+The selected helper's actual integrity validation PASS and proof lookup None for
+`docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/source/candidate-index-stat-diagnosis.json`,
+with raw object diff exit 2 (line 1 is hex 7b0d, CR before LF). This path is outside
+the gate's review-record/archive/recovery admission; byte retention supplies no
+exception. No repair, new selection or policy expansion is authorized/performed.
+
+[Execution gate and durable receipts](E:/pv01-20261029/execution-gate.md) retain the
+witness, commands, native exits, hashes and original failed/interrupted attempts.
+The operator started duplicate initial checker invocations while diagnosing
+latency; only completed logged checks supply PASS evidence. Static PowerShell 5.1
+parser/JUnit quoting PASS after native process-local module discovery; original
+failure retained. Runtime inventory is 4,055 files; editable .pth still points to
+canonical src, so future runtime isolation/trust remains separate.
+
+Next: obtain a separately bounded governance resolution for this locked candidate's
+whitespace-admission blocker, then a successor manifest/preflight if appropriate.
+Execution grant alone cannot bypass it. Full runner, mypy, tests/native links, DB,
+external security/advisory/license/build checks, installs and CI NOT RUN. Existing
+DB/runtime/renewed mypy/S1 grants, independent review and human acceptance remain
+pending. PUB-V01 remains BLOCKED; no VERIFIED/DONE, stage, commit, push, publication
+or hold release. SECURITY HOLD ACTIVE. This handoff postdates the frozen subject.
+
+
+## PUB-V01 Definition of Ready preparation -- 2026-10-29 (Asia/Bangkok)
+
+The human requested bounded DoR preparation and delegated candidate, manifest and
+test-condition discovery; full runner, mypy and DB still require separate grants.
+The [preparation specification](plans/pub-v01-definition-of-ready.md) resolves all eight elements,
+selects current raw source plus accepted governance overlays/evidence, and defines
+the exact DB fixture effects and remaining resource/execution grants. Initial
+governance check PASS / exit 0 (38 records, five historical warnings). Final
+selection manifest and offline QA receipts are retained under
+`docs/verification-evidence/PUB-V01/dor-20261029/`; these new outputs are excluded
+from their own candidate. A frozen selection is not a GOV-ISO runnable envelope.
+
+PUB-V01 remains BLOCKED for execution. Exact executable materialization, trusted
+runtime, renewed full-run/mypy, existing dedicated DB and specialized assurance
+permissions remain gates; native host/admin authority is conditional on capability.
+No code repair, application tests, mypy, DB, install/sync, CI, stage, commit, push
+or publication is performed. Independent review/human acceptance remain pending.
+This preparation supersedes the earlier assessment-only next step, not historical
+results or task states. SECURITY HOLD ACTIVE; delivery refs remain empty.
+
+
+## PUB-D02 human decision and PUB-V01 readiness -- 2026-10-29 (Asia/Bangkok)
+
+**PUB-D02 DONE; AUD-06 exposure/delivery decision RESOLVED for private retention only.**
+No personal information may be made public; no distribution or release is allowed.
+Existing author/committer metadata and development-path text remain internal in
+this private repository. No content redaction or history rewrite was requested
+or performed. Delivery scope is empty: no branch, tag, history or internal Codex
+ref is approved for delivery. Any future exposure/delivery change needs a new
+explicit decision and separately bounded remediation/verification if applicable.
+The immutable 2026-10-16 audit retains FAIL and its original AUD-06 observation.
+This is authorized recording of the human choice, not independent agent approval.
+
+**PUB-V01 readiness: BLOCKED for execution; specification is sufficient.**
+PUB-001/002/003/004 and PUB-D01/D02 are DONE for their recorded scopes. Accepted
+GOV-ISO-001 provides a historical isolation mechanism, not a current candidate.
+Remaining gates are (1) an exact stable final candidate and revision/diff/history/
+ref manifest incorporating intended changes while excluding unrelated dirty work;
+(2) a separate PUB-V01 execution grant, including renewed exact mypy/standard-runner
+authority covering the formerly exhausted S1 check; (3) exact existing dedicated
+development/test DB identity and permitted operations, with fixture effects checked
+before DB access; destructive migration tests need separate disposable-target
+proofs and authority; (4) identified trusted tools/sources and allowed read-only
+scope for specialized secret/advisory/license/build assurance, with unavailable
+coverage reported explicitly. Linux CI requires separate dispatch authority.
+Independent candidate readiness review and separate human acceptance remain the
+completion gates after execution. Historical runner PASS does not verify current
+bytes. This request authorizes readiness assessment only: no PUB-V01 execution,
+new candidate capture, application tests, mypy, DB, install/sync or CI dispatch.
+
+SECURITY HOLD ACTIVE. No staging, commit, push, publication, remote, branch/worktree,
+history or security-setting mutation. Product state and gates are unchanged.
+
+Offline verification PASS: governance text/JSON (38 records, five historical
+warnings), worktree/cached whitespace policy and raw Git, document/preservation
+QA. Initial sandbox temporary-object access errors were recovered with a
+process-local writable TEMP/TMP. Application/full runner, mypy, DB and CI are
+SKIPPED by this documentation-only scope. Final closure receipts and fingerprints
+are retained with the [active ExecPlan](plans/publication-remediation.md#pub-d02-human-decision-and-pub-v01-readiness----2026-10-29-asiabangkok) for executed receipts and limits.
+
 
 ## PUB-D01 and PUB-004 Local Git Recording -- 2026-10-29 (Asia/Bangkok)
 
@@ -1305,6 +2615,323 @@ recorded above. Stop here: no staging, commit, push, remote change or
 publication is authorized or performed in this closure.
 **SECURITY HOLD ACTIVE.**
 
+## Human acceptance: GOV-EP-004 / WP-GOV-02 amendment M1-RAW-BASELINE-01 adopted — 2026-10-27 (Asia/Bangkok)
+
+[GOV-EP-004 parent plan](plans/wp-pub-01-evidence-provenance-remediation.md),
+[adopted amendment M1-RAW-BASELINE-01](plans/wp-pub-01-m1-raw-baseline-amendment.md),
+and [work package registry](work-packages/README.md).
+
+**GOV-EP-004 amendment M1-RAW-BASELINE-01 ACCEPTED and ADOPTED.**
+
+The human explicitly stated "Chấp nhận amendment M1-RAW-BASELINE-01 cho GOV-EP-004 / WP-GOV-02.", granting official human acceptance for the unproven pre-baseline raw-index transition disclosure and re-baselining amendment:
+- Independent review: [docs/reviews/governance-GOV-EP-004/gov-ep-004-2026-10-27-r02.md](reviews/governance-GOV-EP-004/gov-ep-004-2026-10-27-r02.md)
+  - Verdict: **PASS** (zero blocking findings).
+- Durable snapshot: [docs/review-snapshots/governance-GOV-EP-004/gov-ep-004-2026-10-27-r02.json](review-snapshots/governance-GOV-EP-004/gov-ep-004-2026-10-27-r02.json)
+- Historical raw-index pin: `ae312aac013887e24b32e80775ad4b994fb326ca9d84377bc4b2c59110082d1d` remains strictly preserved in historical plan, review records and provenance.
+- Transition status: `ae312... -> 197099...` remains strictly **UNPROVEN**; no stat-only attribution; no causal command/actor proven.
+- New execution control point: current stable raw index `197099a92ffcd2d1fcb4a05c35ddec9f179464f7659afa8d85609fb3ceee7aac` is authorized as the new M1 execution control point upon controlled re-entry.
+- Not a continuation: this is a new control point, NOT a reconstructed continuation of the historical pin.
+- Fail-closed enforcement: every subsequent raw-index byte drift from the new control point is strictly BLOCKED and requires a new human governance decision.
+- Mandatory semantic invariants: exact 306 staged paths, complete write-tree `8d06a5e675771e51ad6eefbdda8038873161eb89`, logical index `e8549a7ff6dd1d143e0424b62794cdc47585b6cc789a53fd12a1d743105ce272`, staged binary patch `90de707978bf11252ff54dca072574efeda7df048d30bd28b491feaa4d13c22e`, staged path-list `d912ffa8a5ecbdf294168f75970edfbe6594e7e873c3fa52fce72e27fc28ffc4`, and all 298 original evidence blobs/aggregate `c68e03c651f07d313515143d8502b7312ad0b0328ee91e57b8bd5d04d1450e76` remain mandatory preconditions.
+- Historical execution preservation: the earlier M1 BLOCKED attempt remains BLOCKED evidence; it is not retroactively passed.
+- Next implementation requirement: implementation must re-enter M1 **FROM THE START** under a separate explicit grant.
+- Non-permissions: this acceptance grants NO staging, unstaging, reset, stash, commit, push, or publication.
+
+Task states and blockers:
+- Amendment M1-RAW-BASELINE-01 is **ACCEPTED and ADOPTED**.
+- GOV-EP-004 execution remains **BLOCKED at M1** pending separately authorized controlled M1 re-entry from the start.
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.**
+
+## Human acceptance: WP-GOV-01 / COMMIT-A accepted (DONE) — 2026-10-27 (Asia/Bangkok)
+
+[COMMIT-A foundation plan](plans/commit-a-accepted-foundation.md),
+[adopted A3-STAT-01 amendment](plans/commit-a-a3-stat-cache-amendment.md),
+and [work package registry](work-packages/README.md).
+
+**WP-GOV-01 / COMMIT-A ACCEPTED; execution DONE.**
+
+The human explicitly stated "Chấp nhận WP-GOV-01 / COMMIT-A.", granting official human acceptance for Work Package WP-GOV-01 and foundation commit COMMIT-A:
+- Independent review: [docs/reviews/governance-COMMIT-A/commit-a-2026-10-27-r01.md](reviews/governance-COMMIT-A/commit-a-2026-10-27-r01.md)
+  - Verdict: **PASS** (zero blocking findings).
+- Durable snapshot: [docs/review-snapshots/governance-COMMIT-A/commit-a-2026-10-27-r01.json](review-snapshots/governance-COMMIT-A/commit-a-2026-10-27-r01.json)
+- Executed local commit: `7b272538ae1a74eb3de62a042ccd9d0bd6f37b56` (tree `174191f1021616395c3ae12b545c8c4c870d39d1`, parent `d6733f42456e218a2ef92ae0b1a8d8aa12e0d395`, delta 65 paths, complete tree 194 files).
+- Bound evidence: full standard runner PASS / exit 0, 940 passed, 4 accepted skips (3 platform symlink capability + 1 destructive migration parity opt-in), 3 junction contract tests PASS, all 18 command records exit 0 at `E:\c27e1\`.
+- Preservation: all 1,742 canonical tracked and untracked files verified byte-for-byte; all 8 working-tree modified overlay/PUB-002 files preserved outside Commit A.
+
+Task states and blockers:
+- Foundation COMMIT-A is ACCEPTED and DONE (local commit recorded).
+- Canonical foundation tasks GOV-RB-001, GOV-TYP-001, GOV-WS-001, and PUB-001 are committed.
+- PUB-002 is DONE (committed in working tree / WP-PUB-01 pending Commit B).
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.**
+
+
+## COMMIT-A interrupted at A3; preservation FAIL — 2026-10-27
+
+The separately authorized new `y` envelope passed A1, path/JUnit preflights and A2
+(one native stat prime exit 0). A3 governance and worktree commands passed native
+and both guards; worktree raw/policy 0/0, zero findings/errors. A3-cached was
+interrupted with an empty run directory and no result/pre/native/post proof.
+The former session is unavailable; no original runner survives on the host.
+Termination cause is not established.
+
+Accepted A3-STAT-01 history validation rejects the missing A3-cached/result.json
+and prohibits overwrite/retry. Resume stopped fail-closed: **A3 incomplete/BLOCKED;
+A4-A7 NOT RUN; NO COMMIT.** No candidate repair, new prime, environment/pin change,
+credential reread or DB/test-runner invocation on resume.
+
+Diagnostic preservation before this additive handoff: 1,742
+canonical file identities, HEAD/branch/raw and logical index/staged patch match A1.
+Full Git metadata preservation **FAIL**: one added loose blob
+`27e1f72b99fd5c1f76f4c1ee90d723a73e441d8f`, matching unchanged working plan bytes.
+Its mtime precedes resume checks; creating actor/command unknown; object retained.
+Candidate/runtime/metadata match M1 chain; interrupted envelope and all five
+previous packages unchanged. Both blockers remain mandatory; no waiver or repair.
+Canonical governance PASS / 0. These comparisons are not formal A5/A7 evidence.
+Only plan/current receive handoffs; frozen 65-file index remains intact.
+
+Keep this envelope and its incomplete evidence intact. A new execution needs
+separate fresh direction and a new envelope. No staging/commit/remote/publication;
+**SECURITY HOLD ACTIVE.** [Exact blocker and preservation evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/26/01a178e0-b994-74b0-ad2c-061ef3d8d2e7/yr/README.md).
+
+
+## COMMIT-A A4 diagnosis: root cause proven — 2026-10-27
+
+The extra JUnit is produced by nested pytest.main in the frozen offline admission
+safety unit test. It inherits operator PYTEST_ADDOPTS containing an unquoted
+Windows backslash output path; pytest shlex parsing removes backslashes and
+turns the path into drive-relative C:UsersNguyen..., resolved inside candidate
+cwd. Outer pytest has a correct explicit JUnit override, explaining the separate
+external affected report. The original 10 expected guard errors match nested
+selection exactly. No standard runner was invoked.
+
+Five fresh-scratch diagnostic cases PASS, including bad-path reproduction,
+external forward-slash/quoted-path sinks and env-only final-report preservation.
+Zero network/DB/task-runner calls. Classification: execution output configuration
+error. Minimum fix: parser-safe absolute external JUnit output, preflight and
+freeze BEFORE M1 in a separately authorized fresh envelope. Accepted contract
+already requires this output isolation: no amendment or pinned-code/re-review
+change needed. This is diagnosis, not retry/remediation or A4 PASS.
+
+Preservation PASS before additive handoffs: 10,202 failed-package files, 1,742
+canonical files/full Git state, four prior operator scripts and accepted pins
+unchanged. Original extra artifact retained in place. **COMMIT-A remains BLOCKED
+at A4; no DB/full runner, A5-A7 or Git recording. SECURITY HOLD ACTIVE.**
+
+[Complete diagnosis and exact evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/26/01a178e0-b994-74b0-ad2c-061ef3d8d2e7/jdiag/README.md) and
+[canonical handoff](plans/commit-a-accepted-foundation.md#a4-root-cause-proven--diagnosis-only--2026-10-27-asiabangkok).
+
+
+## COMMIT-A fresh short-root retry BLOCKED at A4 — 2026-10-27
+
+A1/A2/A3 PASS on the new short-root envelope. Path budget passed before preparation
+(max selected full path 228, all planned categories <=239; hard limit 259).
+Exactly one native stat prime PASS / 0; accepted pins unchanged. Both Ruff checks
+PASS with guards. Affected pytest native PASS / 0: 462 passed, exactly the three
+accepted symlink capability skips, all junction cases PASS.
+
+**Mandatory affected-test POST-GUARD FAIL / 2:**
+`post-M1 candidate/index/runtime drift`. Read-only diff finds one extra JUnit XML
+file in candidate, no changed/removed frozen file. Extra artifact retained in
+place; no cleanup/manifest repair/retry. Native test PASS does not waive this gate.
+
+**COMMIT-A BLOCKED; no commit.** A4 DB probe/standard runner and A5-A7 NOT RUN.
+Postfailure canonical preservation PASS for all 1,742 files, HEAD/branch/raw and
+logical index/staged patch/Git metadata before this additive handoff. All previous
+failed packages/pins preserved. The credential-source pause was separately
+resolved by explicit human permission, memory-only use and non-Administrator
+execution; it is not the current blocker.
+
+[Full execution evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/26/01a178e0-b994-74b0-ad2c-061ef3d8d2e7/x/FINAL.md) and
+[canonical outcome](plans/commit-a-accepted-foundation.md#fresh-short-root-execution-blocked-at-a4-post-guard--2026-10-27-asiabangkok).
+Next action needs separate bounded human direction for diagnosis/remediation or
+fresh execution. No source/adapter/config change, DB operation, stage/commit,
+remote or publication. SECURITY HOLD ACTIVE.
+
+
+## COMMIT-A short-root retry: resource authorization BLOCKED — 2026-10-26
+
+Fresh A1 PASS; pre-materialization path budget PASS (selected paths <=228,
+runtime <=197, metadata <=163, evidence <=157, scratch/cache reservation <=239;
+hard limit 259, target 240). New independent 194-file materialization PASS / 0;
+existing trusted runtime copied without install/sync. Accepted pins unchanged.
+
+Docker API read in sandbox failed with permission denied; a separate read-only
+outside-sandbox probe confirms existing container running/healthy / exit 0.
+Automatic approval review rejected the continuation script before execution
+because reading credentials from Docker environment lacked specific source
+authorization. Explicit authority requested for memory-only POSTGRES_USER and
+POSTGRES_PASSWORD from ai-lifecycle-framework-db-1 for the approved test DB.
+No credentials read by this attempt; no workaround or database operation.
+
+**BLOCKED before A2 seed preflight/prime; A3-A7 NOT RUN; no commit.** No claim,
+I0/I1, M1/chain or native refresh attempt. Postpause preservation PASS for all
+1,742 files and HEAD/branch/raw/logical index/staged patch/Git metadata before
+these additive handoffs. Prior failed packages untouched; frozen 65-file index
+preserved. Conditional A6 authority remains inactive. SECURITY HOLD ACTIVE.
+
+[Execution evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/26/01a178e0-b994-74b0-ad2c-061ef3d8d2e7/x/README.md) and
+[canonical handoff](plans/commit-a-accepted-foundation.md#fresh-short-root-execution-blocked-at-resource-authorization--2026-10-26-asiabangkok).
+Next: explicit credential-source decision and fresh authority/preservation check;
+no automatic retry, pin/config change, remote or publication.
+
+
+## COMMIT-A A2 diagnosis: path-length root cause proven — 2026-10-26
+
+Separate diagnosis reproduces the failure with the same original index entry,
+blob/mode, Git binary and config: full paths <=259 UTF-16 units refresh PASS;
+>=260 reproduce `needs update` / exit 1. Actual failed-envelope read-only Git
+hash/diff diagnostics report `Filename too long`; byte hashing through stdin
+succeeds. Timestamp controls preserve the same boundary. OS long-path support
+is enabled and Python/Win32 can read the file; Git's effective longpaths setting
+defaults false under accepted sanitation. All 194 materialized bytes/blobs/modes
+match and all accepted pins remain unchanged.
+
+Classification: environment/execution path-budget precondition under a Git for
+Windows limitation. Minimal proposal: a NEW shorter ordinary candidate root;
+max selected relative length 133 requires root <=125 units (prefer margin and
+check other runtime/metadata/directory budgets). No adapter/code/amendment or
+config/registry/policy change is required to address this demonstrated cause.
+
+[Detailed diagnostic evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/26/01a178b3-0abd-7931-9391-47f556ad2398/COMMIT-A-A2-diagnosis-20261026/README.md) and
+[canonical diagnosis handoff](plans/commit-a-accepted-foundation.md#a2-root-cause-proven--diagnosis-only--2026-10-26-asiabangkok).
+Failed envelope/evidence remain unchanged. **COMMIT-A BLOCKED at A2; no retry,
+A3-A7, staging or commit. SECURITY HOLD ACTIVE.**
+
+
+## COMMIT-A fresh retry BLOCKED at A2 prime — 2026-10-26 (Asia/Bangkok)
+
+Under the explicit fresh A1-A7 execution grant, A1 frozen identity PASS;
+new 194-file materialization and seed preflight PASS. The accepted adapter's
+single native `git update-index --refresh` returned **1**, causing adapter
+**FAIL / exit 2** (`native prime failed; no retry`). Git reports one historical
+recovery review file `needs update`; all 194 raw bytes/blob OIDs still match.
+The reported absolute path is 267 characters; long-path handling is only a
+possible cause, not a confirmed diagnosis. No M1/chain was created.
+
+**COMMIT-A BLOCKED at A2 prime. A3-A7 NOT RUN; no commit.** Native failure cannot
+be waived by a stat-only binary delta. The accepted pins and contract are unchanged.
+Full canonical postfailure preservation PASS: HEAD/branch/raw and logical index,
+staged patch, all 1,742 file identities and Git metadata match A1 before these
+additive handoffs. No SQL/test fixture, schema change, stage/unstage, remote or
+publication operation. Failed envelope and raw evidence retained.
+
+[Canonical execution handoff](plans/commit-a-accepted-foundation.md#fresh-execution-retry-blocked-at-a2-prime--2026-10-26-asiabangkok)
+and [durable local evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/26/01a178b3-0abd-7931-9391-47f556ad2398/COMMIT-A-fresh-20261026/README.md).
+Next: resolve the native refresh failure and obtain a separate fresh retry grant;
+no automatic retry or contract relaxation. **SECURITY HOLD ACTIVE.**
+
+
+## Human acceptance: COMMIT-A A3-STAT-01 implementation & execution pins accepted — 2026-10-26 (Asia/Bangkok)
+
+[Adopted amendment](plans/commit-a-a3-stat-cache-amendment.md) and
+[canonical task](plans/commit-a-accepted-foundation.md#human-acceptance-a3-stat-01-implementation--execution-pins-accepted--2026-10-26-asiabangkok).
+
+**A3-STAT-01 IMPLEMENTATION & EXECUTION PINS ACCEPTED.**
+
+The human explicitly stated "Chấp nhận implementation và pinned hashes của A3-STAT-01 cho COMMIT-A.", granting official human acceptance for the admission adapter implementation and cryptographic execution pins:
+- Independent review: [docs/reviews/governance-COMMIT-A/commit-a-2026-10-26-r03.md](reviews/governance-COMMIT-A/commit-a-2026-10-26-r03.md)
+  - Verdict: **PASS** (zero blocking findings).
+- Durable snapshot: [docs/review-snapshots/governance-COMMIT-A/commit-a-2026-10-26-r03.json](review-snapshots/governance-COMMIT-A/commit-a-2026-10-26-r03.json)
+- Accepted execution pins:
+  - Admission adapter: `scripts/prepare_commit_a_admission.py` (`ba2e995a426a441bf70efe1dea3b585431e4ca322a39d960dc065e913edf64b7`)
+  - Synthetic test suite: `tests/unit/test_commit_a_admission.py` (`9198b5485ae633c354bae0773e64286d93081831beb4fc9be0577af0c95e8fe8`)
+  - Durable verification evidence: [docs/verification-evidence/COMMIT-A/a3-stat-01-implementation-20261026/](verification-evidence/COMMIT-A/a3-stat-01-implementation-20261026/README.md) (52/52 adapter tests PASS, zero skips, all 8 matrix categories PASS).
+
+Canonical task states and blockers:
+- A3-STAT-01 implementation and execution pins are **ACCEPTED**.
+- Fresh COMMIT-A execution attempt requires a separate explicit grant.
+- **COMMIT-A remains BLOCKED at A3; no retry, stage, commit, or publication authorized.**
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.**
+
+Next operational step: separate explicit grant for a fresh COMMIT-A execution attempt.
+
+## A3-STAT-01 adapter READY_FOR_REVIEW — 2026-10-26 (Asia/Bangkok)
+
+Under the explicit implementation/testing instruction, the
+[adopted amendment](plans/commit-a-a3-stat-cache-amendment.md#authorized-adapter-implementation--2026-10-26-asiabangkok)
+now has a completed admission adapter and synthetic tests, **READY_FOR_REVIEW**.
+[Evidence and pins](verification-evidence/COMMIT-A/a3-stat-01-implementation-20261026/README.md)
+retain the complete final 52/52 adapter matrix (zero skips), all eight adopted
+categories, exact raw execution data and candidate source hashes. Real Windows
+gates preserve I1; cached raw FAIL / 2 remains visible with exactly 58 eligible
+findings and policy/native 0. No independent verdict or human pin acceptance is
+claimed. This updates the earlier implementation-pending pointer only.
+
+Ruff repository lint/format and strict adapter/test mypy PASS. PowerShell 5.1
+standard-runner non-DB checks PASS; overall FAIL / 2 because DB authority is absent,
+with DB/full pytest rows SKIPPED and no connection attempted. Offline regression
+has 921 PASS and 5 initial platform skips; 3 targeted actual-junction tests PASS,
+closing two skips. Three actual-symlink capability skips remain by exact node ID
+in the evidence. Initial 23,202-file preservation confirms unchanged canonical
+HEAD/raw index/logical entries/staged patch, apart from authorized live handoffs.
+
+Scope is the two new adapter/test files, implementation evidence and plan/current
+handoff. Existing staged/unstaged work and frozen blobs are preserved. No retry
+of COMMIT-A, database operation, stage/unstage/commit/push or branch/worktree
+change is authorized or performed. SECURITY HOLD ACTIVE. Next: independent
+implementation review and human pin acceptance; fresh COMMIT-A execution still
+needs a separate grant. **COMMIT-A remains BLOCKED at original A3; no retry.**
+
+## Human acceptance: COMMIT-A amendment A3-STAT-01 adopted — 2026-10-26 (Asia/Bangkok)
+
+[Adopted amendment](plans/commit-a-a3-stat-cache-amendment.md) and
+[canonical task](plans/commit-a-accepted-foundation.md#human-acceptance-amendment-a3-stat-01-adopted--2026-10-26-asiabangkok).
+
+**COMMIT-A amendment A3-STAT-01 ACCEPTED and ADOPTED.**
+
+The human explicitly stated "Chấp nhận amendment A3-STAT-01 của COMMIT-A.", granting official human acceptance for the candidate stat-cache admission amendment:
+- Independent review: [docs/reviews/governance-COMMIT-A/commit-a-2026-10-26-r02.md](reviews/governance-COMMIT-A/commit-a-2026-10-26-r02.md)
+  - Verdict: **PASS** (zero blocking findings).
+- Durable snapshot: [docs/review-snapshots/governance-COMMIT-A/commit-a-2026-10-26-r02.json](review-snapshots/governance-COMMIT-A/commit-a-2026-10-26-r02.json)
+- Bound scope: candidate stat-cache prime on a newly owned disposable candidate, strict binary/semantic index delta proof, derived admission-manifest provenance, and unchanged frozen native checks.
+
+Canonical task states and blockers:
+- Specification is ADOPTED; adapter implementation (`scripts/prepare_commit_a_admission.py` and `tests/unit/test_commit_a_admission.py`) requires a separate grant.
+- **COMMIT-A remains BLOCKED at A3; no retry, stage, commit, or publication authorized.**
+- **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.**
+
+Next operational step: separate adapter implementation and testing grant, followed by an explicit fresh COMMIT-A execution attempt grant.
+
+## COMMIT-A A3-STAT-01 amendment proposed — 2026-10-26 (Asia/Bangkok)
+
+[Proposed amendment](plans/commit-a-a3-stat-cache-amendment.md) specifies a single
+stat-cache prime on a newly owned candidate, strict binary/semantic proof, derived
+admission-manifest provenance and the unchanged frozen A3/A4 native checks.
+After admission, any raw-index drift still fails. Canonical raw-index/65-blob
+pins remain mandatory; logical-index equality alone cannot waive flags/extensions.
+
+[Historical A3 evidence package](verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/README.md)
+retains 35 original files byte-for-byte, including FAIL outputs and checksums.
+Missing raw before-index bytes prevent a full retrospective stat-only proof;
+that limitation is explicit. This is documentation/planning, not implemented
+admission tooling or a new verification attempt.
+
+Next: independent amendment review and human adoption, then separately authorized
+adapter implementation/testing and an explicit fresh COMMIT-A attempt grant.
+**COMMIT-A BLOCKED at A3; no retry/commit; SECURITY HOLD ACTIVE.**
+
+## WP-GOV-01 / COMMIT-A execution BLOCKED at A3 — 2026-10-26 (Asia/Bangkok)
+
+[Canonical execution entry](plans/commit-a-accepted-foundation.md#execution-attempt--2026-10-26-asiabangkok).
+The human granted exact 65-file local commit execution plus the separate external
+scratch/runtime/full-run/mypy and guarded DB target scope. A1 frozen identity and
+A2 byte-exact 194-file materialization PASS. Candidate governance and external
+byte preflight PASS; frozen worktree whitespace policy FAIL / 2 with raw Git 0:
+`concurrent HEAD/index/path inventory drift`. Its direct raw diff refreshed only
+the disposable candidate index stat cache; logical entries/source bytes stay fixed.
+Postfailure preflight FAIL / 2 confirms raw-index drift.
+
+A3 cached mode and A4-A7 NOT RUN. No tests, mypy, full runner, DB connection,
+commit, staging/unstaging, reset/stash, remote or push. All 1,677 original canonical
+file bytes/inventory, HEAD and raw/logical index were preserved before these
+additive plan/current handoffs; original document bytes remain recoverable exactly.
+[Retained raw execution evidence](C:/Users/Nguyen/.codex/visualizations/2026/10/26/01a177ba-0aa1-7af0-a0e2-7ca03a6fb38a/COMMIT-A-20261026/README.md).
+
+Next: explicit bounded verification-route amendment/acceptance and fresh-attempt
+authority. No automatic fix/retry or replacement of frozen blobs/tooling.
+**COMMIT-A BLOCKED, not DONE; SECURITY HOLD ACTIVE.** Existing PUB-002 human
+acceptance remains unchanged; its live repair is excluded from Commit A.
+
 ## Human acceptance: WP-PUB-01 / PUB-002 accepted (DONE) — 2026-10-26 (Asia/Bangkok)
 
 [WP-PUB-01 specification](work-packages/publication/WP-PUB-01.md),
@@ -1323,6 +2950,7 @@ The human explicitly stated "Chấp nhận WP-PUB-01.", granting official human 
 Canonical task states and blockers:
 - PUB-001 is DONE; PUB-002 is DONE.
 - PUB-003, PUB-D01, PUB-004 remain open / TODO / BLOCKED.
+- Milestone M3 operations: execution of `WP-GOV-01` (COMMIT-A) and `WP-4.2B-01` await separate explicit grants.
 - **SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.**
 
 ## WP-PUB-01 READY_FOR_REVIEW — 2026-10-26 (Asia/Bangkok)
@@ -1516,6 +3144,412 @@ Next operational steps:
 2. `WP-GOV-01` (Foundation Commit A execution) remains specified and ready for local commit upon separate explicit Git grant.
 3. SECURITY HOLD remains strictly ACTIVE; no remote push or publication authorized.
 <!-- gov-wp-001-acceptance-handoff:end -->
+
+<!-- commit-a-recording-handoff:start -->
+## COMMIT-A specification recorded - 2026-10-23 (Asia/Bangkok)
+
+[COMMIT-A canonical task and frozen manifest](plans/commit-a-accepted-foundation.md)
+records the accepted-foundation local commit specification: 65 selected index
+paths, required parent d6733f42456e218a2ef92ae0b1a8d8aa12e0d395 and tree
+174191f1021616395c3ae12b545c8c4c870d39d1. Specification COMPLETE; execution BLOCKED
+pending the documented verification/resource/Git gates. A2-A7 NOT STARTED.
+The human authorized specification recording only. The new plan and this live
+handoff are outside Commit A; its frozen docs/current.md index blob is unchanged.
+Existing task acceptances, unfinished PUB-002, review/archive/recovery evidence
+and all historical entries below remain preserved. Next: consult the task's
+operation-specific gates before execution. No stage/unstage, commit or push.
+SECURITY HOLD ACTIVE; no publication authorized.
+<!-- commit-a-recording-handoff:end -->
+
+## Human acceptance and completion - 2026-10-23 (Asia/Bangkok)
+
+[Accepted review / canonical completion](plans/exact-candidate-isolation.md#human-acceptance-and-completion---2026-10-23-asiabangkok)
+
+**GOV-ISO-001 DONE; implementation IMPLEMENTED; verification PASS;
+independent review PASS; human acceptance RECEIVED; completion RECORDED.
+GOVISO-R01 and GOVISO-R02 CLOSED.**
+
+The human explicitly stated "Human acceptance: GOV-ISO-001 được chấp nhận.",
+authorized GOV-ISO-001 DONE and its corresponding handoff, requested governance
+and preservation checks, excluded staging/commit/push, and retained SECURITY HOLD.
+This acceptance/completion entry supersedes the pending/open statements in the
+historical entries below for current GOV-ISO-001 state only.
+
+Acceptance binds to independent review `gov-iso-001-2026-10-23-r01`:
+PASS with no remaining findings; record SHA-256
+`f62fa99ca88418638fdd0f655a7b95f7a3d39bd54ae9aa814a0d7767d26c0ae8`;
+v2 archive SHA-256
+`e06b06ee3599e802ccb765ef62e5a647f0f35ac6c9c87fd190c184fc968c5221`.
+Before completion edits, all 418 archived subjects other than the two previously
+authorized closure handoffs matched live bytes. Those two additive closure
+entries were already validated by governance against the retained archive.
+
+The reviewed full run `verify-20261023T032645Z-944b943bf665` completed with exit 0
+on the exact 461-file candidate: manifest SHA-256
+`97760455ae93813a7c53fdc05efc96a7ca05cf68064f00d2d892c50beafac095`,
+tree `271b537328894fddc3f99700716b94030f3bbe77`.
+Its 12 command records PASS; pytest 1081 passed, five required native link cases
+PASS, and the sole destructive migration roundtrip skip is explicitly outside
+the authorized execution scope. Preflight/postflight, DB/revision/metadata,
+Mypy/Ruff, both whitespace policy gates and preservation PASS.
+The independent review confirms ISO-AC1-5 and the verification/review portions
+of ISO-AC6; this explicit human acceptance and authorized recording complete
+ISO-AC6. These are retained execution results, not acceptance-time reruns.
+
+Acceptance-time governance preflight PASS/exit 0 with the five existing legacy
+compatibility warnings. Preservation baseline covers 1365 canonical files,
+HEAD/raw index/logical index/staged patch, immutable review/archive/evidence,
+and all 461 selected candidate files plus its manifest/index. Only this plan and
+docs/current.md receive additive completion entries; their old bytes remain
+intact. Final governance and preservation checks are reported by this recording
+operation after the edits. No application tests/full verification were rerun.
+
+Historical FAIL reviews, bindings, evidence and candidate bytes remain unchanged.
+These completion entries postdate the accepted snapshot and do not change its
+identity or represent a freshly verified publication candidate. Acceptance of
+GOV-ISO-001 does not advance PUB-V01, accept a product checkpoint, authorize
+another task or release SECURITY HOLD.
+
+Next action: consult the publication remediation taskboard for its remaining
+prerequisites and obtain the relevant operation authority before further work.
+No staging, commit or push is authorized or performed. SECURITY HOLD ACTIVE.
+
+
+## Updated independent PASS and GOVISO-R02 closure - 2026-10-23 (Asia/Bangkok)
+
+[Updated review record](reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-23-r01.md)
+
+The human explicitly authorized recording the updated PASS verdict and closing
+GOVISO-R02 while preserving all previous reviews and immutable evidence.
+The new independent review record confirms **PASS; GOVISO-R02 CLOSED at the
+reviewer-confirmed evidence level; no remaining findings in the reviewed scope**.
+GOVISO-R01 remains closed. This supersedes the earlier R02-open handoffs below
+for current finding status only; historical FAIL verdicts and evidence remain intact.
+
+The corrected review authenticates full run
+`verify-20261023T032645Z-944b943bf665` on the 461-file exact candidate:
+manifest `97760455ae93813a7c53fdc05efc96a7ca05cf68064f00d2d892c50beafac095`,
+tree `271b537328894fddc3f99700716b94030f3bbe77`.
+Full runner COMPLETED/exit 0, all 12 command records PASS, 1081 pytest cases PASS,
+five required native link cases PASS, and only the explicitly excluded destructive
+migration roundtrip SKIPPED. All 284 current overlay paths and 177 staged-base
+paths match the selected subject. Preflight/postflight, DB/revision/metadata,
+whitespace policy and preservation PASS; all 137 inspected artifact hashes match.
+This is inspected existing execution evidence, not a rerun during recording.
+
+The v2 record and complete 420-subject archive finalized after draft QA, capture
+and governance integrity PASS/exit 0. Only then were these additive closure
+handoffs written. They postdate the reviewed candidate and do not retroactively
+change its identity or historical results. Old record/archive bytes stay intact.
+
+Record SHA-256: `f62fa99ca88418638fdd0f655a7b95f7a3d39bd54ae9aa814a0d7767d26c0ae8`.
+Archive SHA-256: `e06b06ee3599e802ccb765ef62e5a647f0f35ac6c9c87fd190c184fc968c5221`.
+
+Human acceptance of GOV-ISO-001 and authorized DONE recording remain pending.
+Next: human acceptance for this reviewed scope, then separately authorized
+completion recording. No stage, commit or push; SECURITY HOLD ACTIVE.
+
+
+## GOV-EP-003 human-accepted and DONE - 2026-10-23 (Asia/Bangkok)
+
+**GOV-EP-003 DONE; implementation IMPLEMENTED; bounded verification PASS;
+independent review PASS; human acceptance RECEIVED; completion RECORDED.**
+The human accepted GOV-EP-003 and explicitly authorized DONE and this handoff
+update, with no commit/push and SECURITY HOLD ACTIVE.
+
+The [canonical completion record](plans/evidence-package-qa-gap.md#human-acceptance-and-completion---2026-10-23-asiabangkok)
+binds acceptance to independent review
+[`gov-ep-003-2026-10-23-r01`](reviews/governance-GOV-EP-003/gov-ep-003-2026-10-23-r01.md):
+PASS, no findings. All 70 subject hashes matched before completion edits.
+The accepted scope retains 31 original artifacts byte-exactly, replaces six
+entry points with recoverable references and accounts for all 454 selected
+candidate paths. Recorded review checks passed: 42 tests, Ruff lint/format,
+scoped helper Mypy, retention/extraction, governance, candidate preflight and
+both whitespace modes. No tests or full verification were rerun for acceptance.
+
+Only the task plan and this handoff change; implementation/evidence, review
+record/archive, index/staging and existing candidate bytes are preserved.
+Historical evidence keeps its original pending labels and candidate identity.
+Future authorized GOV-ISO integration must rematerialize the updated subject
+and bind a successor harness before full verification. GOVISO-R02 remains OPEN;
+GOV-EP-002 remains accepted DONE. No integration, DB/Docker access, commit or push
+occurred. SECURITY HOLD ACTIVE; no publication authorized.
+
+## GOV-ISO-001 JUnit detector repair — 2026-10-22 (Asia/Bangkok)
+
+The authorized `testcase@name` repair is IMPLEMENTED with bounded offline
+validation PASS: 79 regressions and embedded Python/PowerShell syntax checks.
+The [successor bundle](verification-evidence/GOV-ISO-001/2026-10-22/junit-name-remediation/README.md)
+records 13 source-pinned public reference spans; whole-token/URL, other fields,
+error text and encoded disclosures remain blocked. Safe XML bytes are preserved;
+actual final runner state remains distinct from the evidence verdict. Historical
+run evidence and predecessor harnesses remain unchanged.
+
+No full runner, Mypy, DB/Docker access or rematerialization was performed.
+GOV-EP-002 remains accepted DONE; its typing repair is untouched. GOVISO-R02
+remains open and independent review is pending. Existing candidate bytes are
+preserved, but the old binding does not represent the updated subject. A later
+authorized integration must rematerialize canonically and bind a successor
+harness before any full verification. HEAD/index/staging unchanged; no commit
+or push. SECURITY HOLD ACTIVE.
+
+
+## GOV-EP-002 human-accepted and DONE — 2026-10-22 (Asia/Bangkok)
+
+**GOV-EP-002 DONE; implementation IMPLEMENTED; bounded verification PASS;
+independent review PASS; human acceptance RECEIVED; completion RECORDED.** The
+human explicitly accepted GOV-EP-002, authorized its transition to DONE and the
+corresponding handoff update, excluded commit/push, and kept SECURITY HOLD ACTIVE.
+
+The canonical
+[acceptance and completion record](plans/evidence-package-test-typing.md#human-acceptance-and-canonical-completion--2026-10-22-asiabangkok)
+binds this transition to independent review
+[`gov-ep-002-2026-10-22-r01`](reviews/governance-GOV-EP-002/gov-ep-002-2026-10-22-r01.md):
+**PASS**, no blocking or non-blocking findings. The review binds target SHA-256
+`643382b34e36dc8f58ad4e9ff4a6b5bee98779a9b26fde15e25ba52e1b32f90a`,
+the retained implementation evidence and preservation identities, and records
+fresh review-time Ruff, 39-case pytest and canonical Mypy PASS.
+
+All GOV-EP-002 acceptance criteria are satisfied for this bounded typing
+follow-up. It closes only the six strict-typing diagnostics; it does not change
+GOV-EP-001 history, fix the separate JUnit detector issue or close GOVISO-R02.
+Later authorized GOV-ISO integration must rematerialize updated bytes and satisfy
+its own verification/review gates. No reviewed source/evidence bytes, index or
+staging changed during completion recording. No commit or push occurred. SECURITY
+HOLD ACTIVE; no publication authorized.
+
+## GOV-EP-002 implemented and verified — 2026-10-22 (Asia/Bangkok)
+
+The instruction `Làm GOV-EP-002.` supplied the bounded implementation and fresh
+canonical Mypy authority required by the
+[GOV-EP-002 plan](plans/evidence-package-test-typing.md). The sole implementation
+file, `tests/unit/test_evidence_package.py`, now uses precise test-local
+`TypedDict` structures and a shared `Bundle` alias; no test behavior, production
+API, configuration or suppression changed. Verified target SHA-256:
+`643382b34e36dc8f58ad4e9ff4a6b5bee98779a9b26fde15e25ba52e1b32f90a`.
+
+Final bounded checks all passed: Ruff lint exit 0, Ruff format exit 0, 39/39
+selected tests exit 0, and canonical `uv run --no-sync mypy src migrations tests`
+exit 0 (`95 source files`). The count increased from the frozen 94-file diagnosis
+only because the current worktree contains unrelated
+`tests/unit/test_preexecution_diagnostics.py`; the selection was not narrowed.
+[Retained evidence](verification-evidence/GOV-EP-002/2026-10-22-implementation/)
+includes raw stdout/stderr, command outcomes, source identity and preservation
+proof. Earlier sandbox/format/inference failures remain recorded and are not
+relabeled as PASS.
+
+HEAD, raw index, staged diff, `pyproject.toml` and the frozen GOV-ISO candidate
+manifest remain at their pinned identities. No staging, candidate rematerialization,
+full runner, DB access, commit or push occurred. Status is IMPLEMENTED / VERIFIED,
+independent review pending; human acceptance and DONE are separate. SECURITY HOLD
+ACTIVE; no publication authorized.
+
+## GOV-EP-002 typing follow-up specified — 2026-10-22 (Asia/Bangkok)
+
+The planning-only request created [GOV-EP-002](plans/evidence-package-test-typing.md),
+an execution-ready specification for six `[type-arg]` errors in
+`tests/unit/test_evidence_package.py` observed in full run
+`verify-20261022T081215Z-e6124718f0f5`. The full runner completed with native exit 1
+at Mypy; wrapper exit 2 is distinct. The separate JUnit secret-detector false
+positive is outside this follow-up. Historical run evidence remains unchanged.
+
+GOV-EP-002 is PENDING bounded implementation and fresh canonical Mypy authority;
+no code or verification rerun is authorized by task creation. Its scope, precise
+baseline, offline checks, preservation and independent review/acceptance gates
+are in the new plan. GOV-EP-001 retains its accepted DONE scope; GOVISO-R02 remains
+open. This handoff changes frozen subject documentation, not existing candidate
+bytes: later GOV-ISO integration requires canonical rematerialization before
+using an updated subject. No rematerialization was performed here.
+
+No code, policy, index/staging, commit or push change. SECURITY HOLD ACTIVE.
+
+## GOV-EP-001 human-accepted and DONE — 2026-10-22 (Asia/Bangkok)
+
+**GOV-EP-001 DONE; implementation IMPLEMENTED; bounded verification PASS;
+independent review PASS; human acceptance RECEIVED; completion RECORDED.** The
+human explicitly accepted GOV-EP-001, authorized its transition to DONE, excluded
+commit/push, and kept SECURITY HOLD ACTIVE.
+
+The canonical
+[acceptance and completion record](plans/evidence-provenance-remediation.md#human-acceptance-and-canonical-completion--2026-10-22-asiabangkok)
+binds this transition to independent review
+[`gov-ep-001-2026-10-22-r01`](reviews/governance-GOV-EP-001/gov-ep-001-2026-10-22-r01.md):
+**PASS**, no findings. The review covers the deterministic lossless package,
+provenance and successor references, additive erratum, strict validator and tests,
+journaled migration, exact-candidate gates, old/new finding accounting and
+preservation evidence. Its record and retained archive remain immutable.
+
+All GOV-EP-001 completion gates are satisfied for this bounded governance task.
+The original ten objects remain byte-exact in the retained package; all 7,119 old
+ineligible findings are accounted for; the final cached gate retains 58 eligible
+and zero ineligible findings; 39 targeted tests and scoped Ruff checks passed.
+The accepted limitations remain: no full runner, mypy, native-link suite or
+DB/Docker/Alembic operation was part of GOV-EP-001.
+
+Only the canonical task plan and this handoff receive completion-state updates.
+No implementation/evidence/review byte, index entry or unrelated work is changed.
+GOV-ISO-001/R02 remains open, and the historical full-run FAIL remains unchanged.
+No staging, commit or push occurred. **SECURITY HOLD remains ACTIVE.** No further
+GOV-EP-001 completion action is pending; Git recording remains separate.
+
+## GOV-ISO-001 host harness secret-detector remediation — 2026-10-21
+
+The user authorized repairing the classified SECRET_OUTPUT_DETECTED false
+positive without weakening protection; full verification is expressly NOT RUN.
+The host run `verify-20261021T053854Z-9f00162371e4` reached a read-only SQL probe
+with exit 0/PASS and matching revision, but substring scanning collided with a
+public database identifier. Overall DB preflight remained incomplete; R02 OPEN.
+
+The [new operator bundle](verification-evidence/GOV-ISO-001/2026-10-21/secret-detector-remediation/README.md)
+uses field-bound public JSON provenance from independent constants/static query
+and the pre-credential preservation baseline. Unknown fields/values, stderr,
+unstructured logs, whole-token secrets and full URLs remain fail-closed. Final
+console output uses the same sanitized bytes as result.json. Only synthetic,
+DB-independent targeted tests and static parsing are executed for this repair.
+Historical harnesses and run evidence remain unchanged; no credential was read.
+
+These handoff updates change two frozen subject documents. The existing candidate
+bytes remain intact but cannot represent the updated subject; use the new bundle's
+canonical rematerialization mechanism before a future authorized verification.
+No automatic rematerialization, full verification, DB/Docker operation, elevation,
+stage, commit or push. SECURITY HOLD ACTIVE; independent review remains separate.
+
+
+## GOV-ISO-001 native evidence accepted; Docker preflight BLOCKED — 2026-10-20
+
+The user authorized DB preflight and exact-candidate full verification after the
+Administrator native run. Its retained bundle was hash-verified: exactly five
+native cases PASS, preflight/postflight PASS, preservation PASS. Live candidate
+and canonical Git fingerprints still match that native-run snapshot.
+
+Fresh governance and exact-candidate preflight PASS. At 13:30:52 UTC (20:30:52
+Asia/Bangkok), `docker version --format {{.Server.Version}}` exited **1**:
+`dockerDesktopLinuxEngine` named pipe could not be found in this execution context.
+Execution stopped at that prerequisite. TCP, container identity, PostgreSQL
+identity/revision, and full verification were **NOT RUN**; no actual DB revision
+is inferred from prior results or the user's earlier Docker health report.
+This observation does not establish the daemon's state outside this context.
+
+[Durable evidence](verification-evidence/GOV-ISO-001/2026-10-20/full-20261020T132807Z-ef833663/README.md)
+contains raw streams/exits, manifest, native evidence validation and preservation.
+Migration opt-in was unset in every child; no URL/password was retrieved or saved.
+No implementation edit, elevation, execution-policy change, DB mutation, staging,
+commit or push occurred. R02 remains OPEN/BLOCKED; SECURITY HOLD ACTIVE.
+Next: an authorized context that can access the Docker engine, then fresh actual
+DB/server/revision preflight before the already-authorized full runner.
+
+## GOV-ISO-001 environment diagnostics BLOCKED — 2026-10-20 (Asia/Bangkok)
+
+The latest narrow grant authorizes process-scoped PowerShell Bypass only after
+five actual native cases and DB preflight PASS. The
+[canonical ExecPlan](plans/exact-candidate-isolation.md#environment-unblock-grant-and-executed-stop--2026-10-20-asiabangkok)
+records the grant and executed stop. Real native operations still failed: three
+symlink cases raised OSError/WinError 1314 (required privilege not held); both
+`mklink /J` calls exited 1 with `Access is denied.` All five tests SKIPPED.
+Docker's Linux engine pipe was unavailable; loopback TCP raised WinError 10013;
+candidate-process DB safety configuration was absent. No PostgreSQL connection
+or actual revision observation occurred.
+
+[Raw diagnostics and preservation evidence](verification-evidence/GOV-ISO-001/2026-10-20/environment-unblock/README.md)
+retain exact errors, streams and candidate identity. Full verification and its
+Bypass invocation were NOT RUN because their prerequisites failed. No implementation
+repair, standalone mypy rerun, policy/security change, DB setup, stage, commit or
+push occurred. R02 remains OPEN/BLOCKED; SECURITY HOLD ACTIVE.
+
+The later [typing-remediation bundle](verification-evidence/GOV-ISO-001/2026-10-20/typing-remediation/README.md)
+already superseded the mypy-stop narrative below: canonical mypy PASS (94 files),
+32 candidate tests PASS and candidate preparation PASS. Those historical results
+are preserved. Next: capable authorized native-link/DB execution context and
+complete safety configuration, then satisfy the conditional full-run gate.
+
+## GOV-ISO-001 authorized verification stopped - 2026-10-20 (Asia/Bangkok)
+
+The user granted canonical mypy, five missing native link cases, exact-candidate
+full verification and DB/Alembic only on `localhost:55432/ai_lifecycle_m2_test`,
+with an explicit stop before repairing any new implementation defect.
+Canonical mypy FAIL/1: five errors in `tests/unit/test_exact_candidate.py`, at
+lines 16 and 169. Verification stopped; implementation was not repaired.
+The five native symlink/junction cases all SKIPPED in this context and remain
+missing evidence. Full verification and DB/Alembic were not run; no DB revision
+or exact-candidate manifest is claimed. Current DB connection configuration is
+absent, and selecting reviewed bytes into a disposable candidate needs resolution
+because the canonical index lacks the current untracked/unstaged GOV-ISO-001 work.
+
+[Durable raw logs and preservation evidence](verification-evidence/GOV-ISO-001/2026-10-20/verification/README.md)
+and the [active ExecPlan](plans/exact-candidate-isolation.md) retain the exact scope,
+results and blockers. The [recorded review](reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-20-r01.md)
+remains immutable FAIL with R01 closed on its snapshot and R02 open.
+Next: bounded remediation authorization for the mypy errors, followed by fresh
+verification. No VERIFIED/DONE, staging, commit or publication. SECURITY HOLD ACTIVE.
+Earlier missing-grant and pending-review narratives below are historical.
+
+## GOV-ISO-001 r01 remediation — 2026-10-19 (Asia/Bangkok)
+
+The direct request “Sửa theo review” authorizes bounded remediation of
+[gov-iso-001-2026-10-19-r01](reviews/governance-GOV-ISO-001/gov-iso-001-2026-10-19-r01.md),
+whose immutable verdict is FAIL. GOVISO-R01 has been repaired by isolating bytecode
+reads before every exact-mode process, disabling writes and requiring effective
+isolation in preflight. The [ExecPlan](plans/exact-candidate-isolation.md) owns the
+repair evidence and remaining gates. Affected checks: 31 candidate tests PASS,
+then the final 4 runner cases PASS after adding a cache-write negative case and
+correcting its fixture's evidence lookup; scoped Ruff lint/format PASS.
+The [remediation evidence](verification-evidence/GOV-ISO-001/2026-10-19/r01-remediation/README.md)
+preserves commands, logs, input bindings and the failed fixture run. The earlier
+ready-for-review narrative below is historical; independent re-review is pending.
+
+GOVISO-R02 remains BLOCKED: the user explicitly preserves separate full-verification
+authorization, and full-run, renewed mypy and exact DB grants remain absent. The
+five native link skips remain unclosed. No full runner, canonical mypy, DB/Alembic,
+stage, commit or publication is authorized by this remediation. SECURITY HOLD ACTIVE.
+
+## GOV-ISO-001 implementation and targeted verification — 2026-10-19 (Asia/Bangkok)
+
+The direct request “Làm GOV-ISO-001.” supplies the bounded implementation grant
+recorded in its [canonical ExecPlan](plans/exact-candidate-isolation.md).
+Implementation now includes exact index-byte preparation into a new independent
+repository, pinned-manifest preflight/postflight, isolated object comparisons for
+cached and tracked-worktree diagnostics, EOL-independent synthetic helpers and
+encoding-safe output. The runner records per-check command/exit/log hashes and
+retains raw whitespace diagnostics as base64 in exact-mode JSON logs.
+
+The [implementation evidence bundle](verification-evidence/GOV-ISO-001/2026-10-19/implementation/README.md)
+retains the broad run (271 passed, 2 failed, 5 platform skips), both subsequent
+repairs and the final affected rerun (**32 passed**). The full whitespace suite
+from CRLF helper/test source passed (**141 passed, 2 platform skips**); original
+evidence payloads retain exact bytes. Ruff lint/format PASS. Governance and both
+real gate reports retain per-run input/log hashes; cached native FAIL/2 with 58
+eligible findings remains distinct from policy PASS/0. Native symlink/junction
+coverage limitations are explicitly retained; no failing result is relabeled.
+
+Implementation is ready for independent review of this bounded scope. Full verification
+is BLOCKED on separate exact-candidate/full-run, renewed mypy and exact DB grants;
+independent review and human acceptance remain pending. No VERIFIED/DONE or
+PUB-V01 advancement is claimed. The canonical index, original failed candidate,
+historical evidence and unrelated work stay protected; no stage, commit, push or
+publication. SECURITY HOLD ACTIVE. This entry supersedes only the earlier
+GOV-ISO-001 awaiting-implementation-grant narrative below.
+
+## Exact-candidate FAIL and GOV-ISO-001 follow-up — 2026-10-19 (Asia/Bangkok)
+
+The exact staged tree `174191f1021616395c3ae12b545c8c4c870d39d1` has a
+hash-verified historical full-run **FAIL / VERIFY_EXIT=1**: pytest 17 failed,
+923 passed, 4 skipped; worktree archive binding mismatch; cached text output
+crashed under cp1252. The [durable evidence and diagnosis](verification-evidence/GOV-ISO-001/2026-10-19/README.md)
+retain the supplied raw log and manifest without alteration. Post-run comparison
+finds 171 candidate worktree/index EOL divergences and nine archive record
+bindings valid in index but invalid in the converted worktree. Cached JSON
+diagnosis also exposes a diagnostic/source mismatch; Unicode is secondary.
+
+[GOV-ISO-001 canonical task/ExecPlan](plans/exact-candidate-isolation.md) now
+specifies byte-exact preparation/preflight, cached isolation, fixture regression
+coverage and encoding-safe rendering. All eight readiness elements are resolved;
+implementation remains PENDING and needs a separate grant. No implementation,
+full-run retry, index/staging, commit or push is authorized by this planning work.
+PUB-V01 remains BLOCKED; prior accepted GOV-WS-001/GOV-RB-001/PUB-001 scopes and
+their historical evidence are unchanged. SECURITY HOLD ACTIVE.
+
+This entry supersedes earlier next-action narrative only for this new follow-up;
+the derived current_stage pointer remains historical and is not refreshed here.
 
 ## AUD-02 / PUB-001 human-accepted and DONE — 2026-10-18 (Asia/Bangkok)
 

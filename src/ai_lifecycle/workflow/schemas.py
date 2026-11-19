@@ -24,6 +24,22 @@ from ai_lifecycle.dataset.preprocessing_contracts import (
     PreprocessingFailureCode,
 )
 from ai_lifecycle.domain_contract import PluginCapability
+from ai_lifecycle.evaluation.contracts import (
+    EvaluationErrorInfo,
+    EvaluationFailureCode,
+    QualityGateErrorInfo,
+    QualityGateFailureCode,
+)
+from ai_lifecycle.human_review.contracts import (
+    ReviewTaskErrorInfo,
+    ReviewTaskFailureCode,
+)
+from ai_lifecycle.model_lifecycle.contracts import (
+    ModelRegistrationErrorInfo,
+    ModelRegistrationFailureCode,
+    TrainingErrorInfo,
+    TrainingFailureCode,
+)
 from ai_lifecycle.workflow.state import WorkflowState
 
 _JSON_OBJECT = TypeAdapter(dict[str, JsonValue])
@@ -132,8 +148,26 @@ class ValidationFailureCode(StrEnum):
 
 
 class WorkflowFailureReason(_WorkflowDTO):
-    code: PreExecutionFailureCode | ValidationFailureCode | PreprocessingFailureCode
-    stage: Literal["PRE_EXECUTION", "VALIDATION", "PREPROCESSING"] = "PRE_EXECUTION"
+    code: (
+        PreExecutionFailureCode
+        | ValidationFailureCode
+        | PreprocessingFailureCode
+        | TrainingFailureCode
+        | ModelRegistrationFailureCode
+        | EvaluationFailureCode
+        | QualityGateFailureCode
+        | ReviewTaskFailureCode
+    )
+    stage: Literal[
+        "PRE_EXECUTION",
+        "VALIDATION",
+        "PREPROCESSING",
+        "TRAINING",
+        "MODEL_REGISTRATION",
+        "EVALUATION",
+        "QUALITY_GATE",
+        "REVIEW_TASK_CREATION",
+    ] = "PRE_EXECUTION"
     message: str
     required_capability: PluginCapability | None = None
 
@@ -144,12 +178,32 @@ class WorkflowFailureReason(_WorkflowDTO):
             if isinstance(self.code, ValidationFailureCode)
             else "PREPROCESSING"
             if isinstance(self.code, PreprocessingFailureCode)
+            else "TRAINING"
+            if isinstance(self.code, TrainingFailureCode)
+            else "MODEL_REGISTRATION"
+            if isinstance(self.code, ModelRegistrationFailureCode)
+            else "EVALUATION"
+            if isinstance(self.code, EvaluationFailureCode)
+            else "QUALITY_GATE"
+            if isinstance(self.code, QualityGateFailureCode)
+            else "REVIEW_TASK_CREATION"
+            if isinstance(self.code, ReviewTaskFailureCode)
             else "PRE_EXECUTION"
         )
         if self.stage != expected_stage:
             raise ValueError("Failure code must belong to its execution stage")
         if isinstance(self.code, PreprocessingFailureCode):
             PreprocessingErrorInfo(code=self.code, message=self.message)
+        elif isinstance(self.code, TrainingFailureCode):
+            TrainingErrorInfo(code=self.code, message=self.message)
+        elif isinstance(self.code, ModelRegistrationFailureCode):
+            ModelRegistrationErrorInfo(code=self.code, message=self.message)
+        elif isinstance(self.code, EvaluationFailureCode):
+            EvaluationErrorInfo(code=self.code, message=self.message)
+        elif isinstance(self.code, QualityGateFailureCode):
+            QualityGateErrorInfo(code=self.code, message=self.message)
+        elif isinstance(self.code, ReviewTaskFailureCode):
+            ReviewTaskErrorInfo(code=self.code, message=self.message)
         return self
 
 

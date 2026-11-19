@@ -1,5 +1,32 @@
 # Checkpoint 4.2B — Optional source preprocessing
 
+## HD-01 — P0 Deadline Rebaseline and WP-01 Execution — 2026-11-18
+
+Under Maintainer Decision `HD-01 — P0 Deadline Rebaseline` (2026-11-18,
+[ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md), and
+[WP-01](../work-packages/product-4.2b/WP-01.md)):
+
+- **`LocalArtifactStore` official P0 adoption:** `src/ai_lifecycle/infrastructure/local_artifact_store.py`
+  implements `ArtifactStore` (`put`/`get`/`exists`/`verify` across `datasets`, `prepared`, `models`,
+  `evaluations`, `plugins`) and 4.2B Q1/D1 controlled preprocessing staging & exclusive sealed local
+  publication (`allocate_preprocessing_staging`, `publish_prepared_artifact`), reusing S1's byte-pinned
+  `artifact_store.py` helpers unchanged (`M3-011`).
+- **Scope deferrals (`DEFERRED / Future Work`):** `M3-005` (S3 Linux-native primitives), Linux/ext4
+  qualification (`Gates B/C`), and Cloud `Gates B/C` are formally deferred post-P0; all accepted offline
+  deliverables (`M3-003`, `M3-004`, `M3-006`–`M3-010`) and `ADR 0002` remain intact as R&D evidence.
+- **M4 architecture resolution:** Adopts **R1 Option 2** (`PreprocessingInvalidConfigurationOutcome`
+  with anti-bypass `LifecycleConfig` validator in `src/ai_lifecycle/workflow/preprocessing.py`) and closes
+  `NOTE-M4-PLAN-03` via Tx1 lookup error mapping (`workflow`-only `FAILED` when FK missing; atomic
+  `CREATED -> FAILED` once both FKs exist), detached `ArtifactStoreError -> PREPARATION_FAILED`, and
+  Session-free `verify_capability_snapshot` exported in `src/ai_lifecycle/plugin_management/__init__.py`.
+- **Execution & DB trust boundary:** `LocalArtifactStore` (`M3-011`), `M3-002` (P0 local rollup),
+  `M4-001`, `LocalPreprocessingDemoPlugin`, `verify_capability_snapshot`, `SourcePreprocessingCoordinator`
+  (`M4-004`), and `tests/integration/test_source_preprocessing.py` are implemented and verified against
+  static checks and DB-independent suites. Live PostgreSQL integration verification (`M4-003` / `M5-001`)
+  is stopped cleanly at the `Database target safety` trust boundary pending explicit maintainer permission
+  for a dedicated test database target (e.g. `localhost:55432/ai_lifecycle_m2_test`).
+- **SECURITY HOLD ACTIVE:** No remote push, cloud access, or publication occurred.
+
 ## M4-001 — Planning-only supplement adopted
 
 The maintainer adopted the [planning-only supplement](#m4-001-planning-only-admission-supplement)

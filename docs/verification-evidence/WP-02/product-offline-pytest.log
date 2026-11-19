@@ -1,0 +1,27 @@
+$ python -B -m pytest tests/unit tests/contract tests/architecture (product + contract + architecture suites)
+[exit 0]
+................................................ss.....ssss............. [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+.......ssssssssssss..................................................... [ 43%]
+............................................s........................... [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 86%]
+........................................................................ [ 95%]
+........................................                                 [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:35: could not import 'google_crc32c': No module named 'google_crc32c'
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:55: could not import 'google_crc32c': No module named 'google_crc32c'
+SKIPPED [3] tests\unit\test_artifact_store_gcs_transport.py:151: Requires the pinned Windows installed-wheel launcher
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:176: Requires the pinned Windows installed-wheel launcher
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:284: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:292: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:299: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [4] tests\unit\test_cloud_artifact_restart_fixture.py:315: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:339: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [4] tests\unit\test_cloud_artifact_restart_fixture.py:347: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_local_artifact_store.py:282: Host does not permit creating filesystem symlinks without elevation
+813 passed, 19 skipped in 14.25s

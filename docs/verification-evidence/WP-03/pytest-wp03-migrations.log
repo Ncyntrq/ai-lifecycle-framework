@@ -1,0 +1,104 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe
+rootdir: E:\source\repos\ai-lifecycle-framework
+configfile: pyproject.toml
+plugins: anyio-4.15.1, cov-7.1.0
+collecting ... collected 1 item
+
+tests/integration/test_wp03_migrations.py::test_wp03_disposable_migration_parity_preservation_roundtrip INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 2c8c464e7661, baseline
+INFO  [alembic.runtime.migration] Running upgrade 2c8c464e7661 -> f633438c4c6e, create dataset tables
+INFO  [alembic.runtime.migration] Running upgrade f633438c4c6e -> 41ca12d774db, create plugin registrations
+INFO  [alembic.runtime.migration] Running upgrade 41ca12d774db -> 8bd742c93e10, create quality gate policies
+INFO  [alembic.runtime.migration] Running upgrade 8bd742c93e10 -> ca6f9e2b3104, create workflows
+INFO  [alembic.runtime.migration] Running upgrade ca6f9e2b3104 -> e72a9c418b06, create validation results
+INFO  [alembic.runtime.migration] Running upgrade e72a9c418b06 -> b62f4e9a730c, create preprocessing tables
+INFO  [alembic.runtime.migration] Running upgrade b62f4e9a730c -> c41d8f20a91b, create training and evaluation tables
+INFO  [alembic.runtime.migration] Running upgrade c41d8f20a91b -> d83e5a17c402, create human review and audit tables
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+d83e5a17c402 (head)
+No new upgrade operations detected.
+WP03_MIGRATION_PHASE_A_PASS
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade d83e5a17c402 -> c41d8f20a91b, create human review and audit tables
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+c41d8f20a91b
+WP03_MIGRATION_PHASE_B_PASS
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade c41d8f20a91b -> d83e5a17c402, create human review and audit tables
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+d83e5a17c402 (head)
+No new upgrade operations detected.
+WP03_MIGRATION_PHASE_C_PASS
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade d83e5a17c402 -> c41d8f20a91b, create human review and audit tables
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade c41d8f20a91b -> d83e5a17c402, create human review and audit tables
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+c41d8f20a91b
+d83e5a17c402 (head)
+No new upgrade operations detected.
+WP03_MIGRATION_PHASE_D_PASS
+WP03_MIGRATION_EVIDENCE {"baseline_sha256": "05e2d9bb15058572cf79061034cc5ca5395197017c91f2732b37bf2badbbce58", "final_revision": "d83e5a17c402", "historical_counts": {"dataset_versions": 2, "datasets": 1, "evaluation_results": 1, "evaluation_runs": 1, "model_versions": 1, "plugin_registrations": 1, "prepared_data_artifacts": 1, "preprocessing_operations": 1, "quality_gate_policies": 1, "quality_gate_results": 1, "training_runs": 1, "validation_results": 2, "workflows": 2}, "new_rows_after_reupgrade": 0, "new_tables_verified": ["audit_events", "review_decisions", "review_tasks"], "oid": 58382, "owner_oid": 10, "phases": {"A": "PASS", "B": "PASS", "C": "PASS", "D": "PASS"}, "predecessor_revision": "c41d8f20a91b", "target": "ai_lifecycle_m2_migration_test"}
+PASSED
+
+======================== 1 passed in 123.22s (0:02:03) ========================

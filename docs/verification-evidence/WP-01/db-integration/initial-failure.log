@@ -1,0 +1,79 @@
+$ .venv\Scripts\python.exe -B -m pytest tests/integration/test_source_preprocessing.py -q --tb=short
+[env: APP_ENV=test AI_LIFECYCLE_TEST_DATABASE_TARGET=localhost:55432/ai_lifecycle_m2_test AI_LIFECYCLE_M2_SERVER_ADDRESS=172.19.0.2]
+[exit 1 | elapsed 39.86s]
+EEEEEE                                                                   [100%]
+=================================== ERRORS ====================================
+_______ ERROR at setup of test_disabled_preprocessing_noop_in_postgres ________
+tests\integration\test_source_preprocessing.py:191: in disabled_case
+    case = _create_started_validated_workflow(preprocessing_config=None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_source_preprocessing.py:125: in _create_started_validated_workflow
+    plugin = PluginRegistryCommandService(session).register_plugin(
+src\ai_lifecycle\plugin_management\service.py:77: in register_plugin
+    self._validator.validate(command)
+src\ai_lifecycle\plugin_management\registration_validation.py:71: in validate
+    raise InvalidPluginRegistrationError(
+E   ai_lifecycle.plugin_management.errors.InvalidPluginRegistrationError: Invalid plugin registration: loaded plugin metadata does not match registration command: plugin_id
+_ ERROR at setup of test_enabled_preprocessing_happy_path_with_nowait_lock_proof _
+tests\integration\test_source_preprocessing.py:177: in enabled_case
+    case = _create_started_validated_workflow(preprocessing_config={"resize": [64, 64]})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_source_preprocessing.py:125: in _create_started_validated_workflow
+    plugin = PluginRegistryCommandService(session).register_plugin(
+src\ai_lifecycle\plugin_management\service.py:77: in register_plugin
+    self._validator.validate(command)
+src\ai_lifecycle\plugin_management\registration_validation.py:71: in validate
+    raise InvalidPluginRegistrationError(
+E   ai_lifecycle.plugin_management.errors.InvalidPluginRegistrationError: Invalid plugin registration: loaded plugin metadata does not match registration command: plugin_id
+_ ERROR at setup of test_malformed_historical_config_returns_r1_option2_in_postgres _
+tests\integration\test_source_preprocessing.py:177: in enabled_case
+    case = _create_started_validated_workflow(preprocessing_config={"resize": [64, 64]})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_source_preprocessing.py:125: in _create_started_validated_workflow
+    plugin = PluginRegistryCommandService(session).register_plugin(
+src\ai_lifecycle\plugin_management\service.py:77: in register_plugin
+    self._validator.validate(command)
+src\ai_lifecycle\plugin_management\registration_validation.py:71: in validate
+    raise InvalidPluginRegistrationError(
+E   ai_lifecycle.plugin_management.errors.InvalidPluginRegistrationError: Invalid plugin registration: loaded plugin metadata does not match registration command: plugin_id
+___ ERROR at setup of test_concurrent_invocation_race_admits_single_runner ____
+tests\integration\test_source_preprocessing.py:177: in enabled_case
+    case = _create_started_validated_workflow(preprocessing_config={"resize": [64, 64]})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_source_preprocessing.py:125: in _create_started_validated_workflow
+    plugin = PluginRegistryCommandService(session).register_plugin(
+src\ai_lifecycle\plugin_management\service.py:77: in register_plugin
+    self._validator.validate(command)
+src\ai_lifecycle\plugin_management\registration_validation.py:71: in validate
+    raise InvalidPluginRegistrationError(
+E   ai_lifecycle.plugin_management.errors.InvalidPluginRegistrationError: Invalid plugin registration: loaded plugin metadata does not match registration command: plugin_id
+__ ERROR at setup of test_pre_admission_disable_blocks_execution_atomically ___
+tests\integration\test_source_preprocessing.py:177: in enabled_case
+    case = _create_started_validated_workflow(preprocessing_config={"resize": [64, 64]})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_source_preprocessing.py:125: in _create_started_validated_workflow
+    plugin = PluginRegistryCommandService(session).register_plugin(
+src\ai_lifecycle\plugin_management\service.py:77: in register_plugin
+    self._validator.validate(command)
+src\ai_lifecycle\plugin_management\registration_validation.py:71: in validate
+    raise InvalidPluginRegistrationError(
+E   ai_lifecycle.plugin_management.errors.InvalidPluginRegistrationError: Invalid plugin registration: loaded plugin metadata does not match registration command: plugin_id
+_ ERROR at setup of test_tx3_rollback_retains_published_orphan_without_official_artifact _
+tests\integration\test_source_preprocessing.py:177: in enabled_case
+    case = _create_started_validated_workflow(preprocessing_config={"resize": [64, 64]})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_source_preprocessing.py:125: in _create_started_validated_workflow
+    plugin = PluginRegistryCommandService(session).register_plugin(
+src\ai_lifecycle\plugin_management\service.py:77: in register_plugin
+    self._validator.validate(command)
+src\ai_lifecycle\plugin_management\registration_validation.py:71: in validate
+    raise InvalidPluginRegistrationError(
+E   ai_lifecycle.plugin_management.errors.InvalidPluginRegistrationError: Invalid plugin registration: loaded plugin metadata does not match registration command: plugin_id
+=========================== short test summary info ===========================
+ERROR tests/integration/test_source_preprocessing.py::test_disabled_preprocessing_noop_in_postgres
+ERROR tests/integration/test_source_preprocessing.py::test_enabled_preprocessing_happy_path_with_nowait_lock_proof
+ERROR tests/integration/test_source_preprocessing.py::test_malformed_historical_config_returns_r1_option2_in_postgres
+ERROR tests/integration/test_source_preprocessing.py::test_concurrent_invocation_race_admits_single_runner
+ERROR tests/integration/test_source_preprocessing.py::test_pre_admission_disable_blocks_execution_atomically
+ERROR tests/integration/test_source_preprocessing.py::test_tx3_rollback_retains_published_orphan_without_official_artifact
+6 errors in 8.74s

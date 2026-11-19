@@ -9,6 +9,10 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 
 ## Current selection and milestone rollup
 
+- Current P0 Rebaseline / WP-01 status (**2026-11-18**): **HD-01 — P0 Deadline Rebaseline** adopted ([ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md), [WP-01](../work-packages/product-4.2b/WP-01.md)). `LocalArtifactStore` (`M3-011`) and `M3-002` P0 local rollup are **READY_FOR_REVIEW**; `M3-005` (S3 Linux-native), Linux/ext4 qualification (Gates B/C), and Cloud Gates B/C are **DEFERRED / Future Work** (offline M3-003, M3-004, M3-006–M3-010 retained as R&D evidence). `M4-001` is **READY_FOR_REVIEW** (R1 Option 2 + `NOTE-M4-PLAN-03` closed). `M4-004` (`verify_capability_snapshot` + `SourcePreprocessingCoordinator` + `tests/integration/test_source_preprocessing.py`) is **IMPLEMENTED** and offline-verified (`ruff`, `mypy`, `alembic heads`, unit/contract/architecture suites PASS); live PostgreSQL integration execution (`M4-003` / `M5-001`) is **BLOCKED** at the `Database target safety` trust boundary pending explicit maintainer permission for a dedicated test DB target (e.g., `localhost:55432/ai_lifecycle_m2_test`). SECURITY HOLD ACTIVE.
+
+- Current B04 selection: none. **M3-010 DONE** for the accepted F-B04-05 offline scope. **M3-009 DONE** for the accepted test-only scope.
+
 - Current Cloud offline selection: no task selected. **M3-006 / O1 DONE**, **M3-007 / O2 DONE**, and **M3-008 DONE** for the [accepted test-only offline scope](#m3-008-human-acceptance). The dated entries below preserve prior lane history.
 
 - Current selection (2026-11-08): No task selected. **M3-004 S2 DONE** and **WP-4.2B-02 closed for Category W/offline** under [human acceptance](#wp-42b-02-s2-human-acceptance--received-2026-11-08). M3-003 S1 DONE. Gate A APPROVED — CONDITIONAL.
@@ -25,11 +29,136 @@ must never be renumbered or reused; append new IDs with a reason if scope change
 | M1 Pure Contracts | APPROVED by Decision B for eight unchanged reviewed fingerprints; independent of Q2 |
 | M2 Dataset Persistence | Formally APPROVED on 2026-10-11 for exact M2-008 verified contents; all M2-001–M2-008 DONE; no whole-checkpoint approval |
 | Q2 Platform Decision | Gate A APPROVED — CONDITIONAL; Q2-001/002/003 DONE. Actual support/conformance unverified: Gates B/C NOT SATISFIED; Windows publication DEFERRED; deployment UNDECIDED |
-| M3 ArtifactStore | BLOCKED / NOT APPROVED; M3-001 planning DONE, M3-003 S1 DONE. M3-002 TODO, M3-004 S2 DONE (Category W/offline), M3-005 S3 TODO (plan adopted, implementation unauthorized), S4–S8 unauthorized/PENDING. B/C NOT SATISFIED |
-| M4 Workflow Coordination | PENDING; necessary M2 and M3 capabilities required; malformed historical-config reporting remains open |
-| M5 Verification/Handoff | PENDING; requires implemented pipeline, authorized DB/migration verification and human acceptance |
+| M3 ArtifactStore | **READY_FOR_REVIEW** (P0 local scope under HD-01); M3-001, M3-003, M3-004, M3-006–M3-010 DONE (offline R&D retained); **M3-011** (`LocalArtifactStore`) VERIFIED / READY_FOR_REVIEW; **M3-002** rollup READY_FOR_REVIEW; **M3-005** / Linux-ext4 Gates B–C / Cloud Gates B–C **DEFERRED / Future Work** |
+| M4 Workflow Coordination | **IN_PROGRESS**; `M4-001` READY_FOR_REVIEW (R1 Option 2 + `NOTE-M4-PLAN-03` resolved); **M4-004** (`verify_capability_snapshot` + `SourcePreprocessingCoordinator`) IMPLEMENTED & offline-verified; `M4-002` / `M4-003` live PostgreSQL verification BLOCKED on explicit test DB target grant |
+| M5 Verification/Handoff | **IN_PROGRESS / BLOCKED at DB target grant**; static checks, `alembic heads`, and DB-independent suites verified; `M5-001` (`verify.ps1 -DevelopmentTestDatabaseTarget`) & `M5-002` Human Acceptance pending explicit DB target permission |
 
 ## Authorization ledger and shared task constraints
+
+### HD-01 — P0 Deadline Rebaseline and WP-01 execution — 2026-11-18
+
+Source: direct maintainer instruction on **2026-11-18 (Asia/Bangkok)**:
+
+> Tôi phê duyệt `HD-01 — P0 Deadline Rebaseline`. Cho P0/Đồ án 1: `LocalArtifactStore` là ArtifactStore chính thức; M3-005, Linux/ext4 qualification và Cloud Gates B/C chuyển sang `DEFERRED / Future Work`; giữ toàn bộ kết quả offline đã nghiệm thu làm R&D evidence; deadline 20/12/2026; code freeze không muộn hơn 15/12/2026. Canonicalize quyết định rebaseline này và thực hiện trọn `WP-01: Checkpoint 4.2B Closure & LocalArtifactStore Foundation`.
+
+Canonically materialized in [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md), [WP-01](../work-packages/product-4.2b/WP-01.md), and the [Checkpoint 4.2B Report](../checkpoint-4.2b.md). Protected M1/S1/R&D baselines and all three frozen `checkpoint-4.2b.md` sections remain unchanged. Because `HD-01` did not name an explicit PostgreSQL test target under `.agent/PLANS.md`, implementation and all offline/static verification completed cleanly and execution stopped before PostgreSQL integration tests (`M4-003` / `M5-001`) at the `Database target safety` boundary. SECURITY HOLD ACTIVE.
+
+### M3-010 Owner Policy Human Adoption
+
+The maintainer adopts [Owner Policy Design Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-owner-policy-design-2026-11-15-r01.md)
+and NOTE-M3010-OWNER-01 through 05. [Adoption and Fresh P1](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-owner-policy-adoption-and-fresh-p1-handoff)
+bind the two exact SYSTEM-owned profile roots and the unchanged private
+role ownership and access requirements. M3-010 remains BLOCKED pending
+real role results. The combined invocation is unspent. SECURITY HOLD ACTIVE.
+
+### M3-010 Bootstrap Human Adoption
+
+The maintainer adopts [Bootstrap Design Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-bootstrap-design-2026-11-15-r01.md)
+and NOTE-M3010-BOOTSTRAP-01 through 05. [Owner diagnostics](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-bootstrap-adoption-and-owner-diagnostics)
+are prepared and tested locally. Fresh P1 remains BLOCKED pending the
+real receipt and any required owner-policy amendment. The combined
+verification invocation remains unspent. SECURITY HOLD ACTIVE.
+
+### M3-010 Publisher Identity Human Adoption
+
+The maintainer adopts [Publisher Identity Design Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-publisher-identity-design-2026-11-15-r01.md)
+for SID 1009 and NOTE-M3010-PUBID-01 through 05.
+[Adoption and Fresh P1](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-publisher-sid-1009-adoption-and-post-restart-fresh-p1)
+record the checked restoration and remaining real-role proofs. M3-010
+is BLOCKED and unselected. The combined verification invocation remains
+unspent. SECURITY HOLD ACTIVE.
+
+### M3-010 Automatic Relay Human Adoption
+
+The maintainer adopts [Independent Design Review r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-autorelay-design-2026-11-14-r01.md)
+and NOTE-M3010-AUTORELAY-01 through 05. [Adoption and Fresh P1](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-automatic-relay-adoption-and-fresh-p1-stop)
+record r04 disposition and the Publisher Standard Account blocker.
+Implementation and rehearsal remain BLOCKED and unselected. A new
+effect-capable drill requires its own specific grant. The combined
+verification invocation remains unspent. SECURITY HOLD ACTIVE.
+
+### M3-010 r03 disposition and one fresh drill
+
+The maintainer disposed r03 as `AMBIGUOUS_AFTER_SPENT`. Preserve its
+journal, checkpoint and 20-byte reservation. At most one fresh offline
+drill is granted within the adopted scope and with new identities,
+spool and Witness key. [R04 relay preflight](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-r03-disposition-and-r04-relay-preflight)
+records the operator gate. Use the remaining combined verification only
+after r04 PASS. Stop at Independent Implementation Review or a mandatory
+blocker. SECURITY HOLD ACTIVE.
+
+### M3-010 Post-Witness-Exit design Human Adoption
+
+The maintainer adopted [Dual-Path Readback and NOTE-M3010-VER-01–05](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-dual-path-readback-human-adoption-and-fresh-p1).
+Fresh P1 passed. The final combined verification invocation remains unspent.
+
+### M3-010 Witness Exit design Human Adoption
+
+The maintainer adopted [Option A and all five review notes](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-witness-exit-adoption-and-binding-repair).
+[Fresh P1 passed](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-witness-exit-fresh-p1-pass).
+One combined verification invocation remains unspent.
+
+### M3-010 Supervisor design Human Adoption
+
+The maintainer adopted the [Supervisor design and five review notes](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-supervisor-adoption-and-fresh-p1-witness-stop)
+with one hard deadline probe rerun and one combined affected/regression
+run after candidate completion. [Fresh P1 passed](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-supervisor-fresh-p1-pass).
+Stop at consolidated Independent Implementation Review or a mandatory blocker.
+
+### M3-010 cancellation design Human Adoption
+
+The maintainer adopted cloud-offline-f-b04-05-cancellation-design-2026-11-13-r01 and all five non-blocking notes.
+[The adopted offline scope and fresh P1 record](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-cancellation-design-human-adoption-and-fresh-p1)
+bind the process owner, verification notes and review-record blocker.
+Execution remains BLOCKED and unselected pending fresh P1. SECURITY HOLD ACTIVE.
+
+### M3-010 fence design Human Adoption
+
+The maintainer adopted [Independent Design Review cloud-offline-f-b04-05-fence-design-2026-11-13-r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-fence-design-2026-11-13-r01.md)
+with NOTE-M3010-DES-01–04 and continued the existing offline Work Package
+grant subject to fresh P1. [Adoption and fresh P1](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-fence-design-human-adoption-and-fresh-p1)
+records the exact design and the unverified witness launcher. M3-010
+remains BLOCKED and unselected. SECURITY HOLD ACTIVE.
+
+### M3-010 PyPI input and spool authorization
+
+The maintainer authorized fetching only the r01 registry/build inputs from
+official PyPI into isolated scratch and approved the existing NTFS spool for
+test use. Read-only identity discovery was authorized. See the
+[resource verification](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-registry-inputs-verified-and-windows-witness-still-required).
+The registry inputs passed offline verification. Fresh P1 remains BLOCKED
+at the independent Windows witness and non-Core access test. SECURITY HOLD ACTIVE.
+
+### M3-010 Human Adoption and conditional offline grant
+
+The maintainer adopts F-B04-05 amendment r01 and its M3-010 mapping with
+[Independent Plan Review cloud-offline-f-b04-05-amendment-plan-2026-11-12-r01](../reviews/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-amendment-plan-2026-11-12-r01.md),
+**PASS WITH NON-BLOCKING NOTES**, NOTE-F05-PLAN-01–04, and the
+[exact four archived subjects](../review-snapshots/4.2b-cloud-artifactstore/cloud-offline-f-b04-05-amendment-plan-2026-11-12-r01.json).
+The maintainer grants one offline Work Package after fresh P1 PASS, within
+the exact optional dependency/build, two private Infrastructure modules,
+three test paths and evidence/navigation limits of the
+[adopted plan](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-human-adoption-and-fresh-p1).
+The grant carries one affected rerun after an ordinary correction and a stop
+at one Independent Implementation Review or a mandatory blocker. Registry
+access and Windows security changes require their own authority.
+
+M3-010 is registered and **BLOCKED** at fresh P1. Execution is unselected.
+No implementation or product verification began. SECURITY HOLD ACTIVE.
+
+### F-B04-05 Windows offline amendment proposal
+
+Historical review-time proposal. The adoption above records the current grant.
+
+The maintainer requested planning and permitted local checks for a Windows
+candidate. The [r01 amendment](checkpoint-4.2b-cloud-b04-05-amendment.md)
+proposes an offline sequence exception for dependency/build admission, a
+private transport and candidate-host proof. It requests a future bounded
+execution grant. [Proposed M3-010](#proposed-m3-010--windows-offline-gcs-build-and-transport)
+is unregistered and unselected pending Independent Plan Review and Human
+Adoption. Fresh P1 requires approved offline registry inputs and the exact
+Windows scratch and identities. No runtime or dependency grant is active.
+M3-009 stays DONE, M3-002 stays TODO, and SECURITY HOLD ACTIVE.
 
 ### M3-009 human acceptance
 
@@ -1005,14 +1134,14 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 
 - Objective: deliver reviewed artifact capabilities after concrete tasks are approved.
 - Dependencies: M3-001.
-- Allowed scope: TBD / REQUIRES PLANNING; replace this broad placeholder with appended atomic IDs before any code, retain this as their rollup acceptance gate.
-- Expected files/components: proposed artifact store, deterministic test plugin and unit/file tests; exact paths/API/protocol deferred to approved design.
-- Acceptance: all appended tasks DONE, real-byte hash/safety/durability/failure evidence and explicit M3 acceptance; no descriptor-only substitute or automatic cleanup/retry.
-- Verification: supported-platform tests/protocol review, actual publication checks and outside-transaction proof; exact commands TBD in approved decomposition, not fake metadata tests.
-- Status: **TODO**.
-- Evidence/results: NOT STARTED; placeholder cannot itself be selected for implementation.
-- Blockers: Q2/design/decomposition/execution authority.
-- Human approval required: **YES**, design/task scope and milestone acceptance; retain M3 BLOCKED until Q2 truly resolved.
+- Allowed scope: P0 local scope under HD-01 ([ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md)) appends `M3-011` (`LocalArtifactStore`) and moves `M3-005`/Cloud Gates B-C to `DEFERRED / Future Work`.
+- Expected files/components: `src/ai_lifecycle/infrastructure/local_artifact_store.py`, `src/ai_lifecycle/infrastructure/__init__.py`, `tests/unit/test_local_artifact_store.py`, `src/ai_lifecycle_plugins/preprocessing_demo/__init__.py`, `tests/contract/test_local_preprocessing_demo.py`.
+- Acceptance: all active appended P0 tasks verified (`M3-003`, `M3-004`, `M3-006`–`M3-010` DONE; `M3-011` VERIFIED offline), real-byte hash/safety/local durability/failure evidence, and explicit M3 Human Acceptance; `M3-005` & Cloud Gates B/C deferred.
+- Verification: offline unit, contract, architecture, Ruff, and strict mypy checks PASS; M3-002 is **DB-independent**.
+- Status: **READY_FOR_REVIEW** (P0 LocalArtifactStore scope under HD-01; pending Independent Review and Human Acceptance).
+- Evidence/results: `M3-011` offline unit/contract/architecture/static checks PASS; `artifact_store.py` (S1) preserved unchanged; `M3-005` deferred.
+- Blockers: Independent Review and Human Acceptance of WP-01.
+- Human approval required: **YES**, WP-01 Human Acceptance closes M3-002 for P0.
 
 ### M3-003 — Implement Pure Artifact Reference Validation and Typed Errors (S1)
 
@@ -1048,74 +1177,74 @@ BLOCKED; offline authoring alone never completes their integration criteria.
 - Expected files/components: the [three adopted proposed source/test paths](checkpoint-4.2b-s3.md#scope-and-interfaces), including the DB-independent `tests/native/test_artifact_store_linux.py` path.
 - Acceptance: component proof of C3-01–C3-10 on one reviewed ABI/build and disposable native Linux/local ext4 fixture, with independent native ABI/security review and explicit S3 acceptance.
 - Verification: the [adopted verification route](checkpoint-4.2b-s3.md#verification) covers scoped offline/static and native component checks under separate authority.
-- Status: **TODO**. Unselected. Implementation DoR **INCOMPLETE**.
-- Evidence/results: the maintainer adopted the exact six-subject plan, r02 verdict and NOTE-PLAN-01–04. Implementation and native verification are pending.
-- Blockers: see the [next-grant checklist](checkpoint-4.2b-s3.md#next-grant-checklist) for ABI/build, fixture, permissions and P1.
+- Status: **DEFERRED / Future Work** (under `HD-01 — P0 Deadline Rebaseline`, 2026-11-18; [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md)). Adopted S3 planning artifacts preserved unchanged.
+- Evidence/results: the maintainer adopted the exact six-subject plan, r02 verdict and NOTE-PLAN-01–04; HD-01 explicitly deferred M3-005 and Linux-native ext4 qualification post-P0.
+- Blockers: deferred out of P0 scope under HD-01.
 - Human approval required: plan and mapping adoption satisfied. Separate implementation/native grants and later S3 acceptance remain required.
 
 ### M4-001 — Resolve reporting boundary and approve coordinator task design
 
 - Objective: resolve malformed historical-config outcome handling and map approved capabilities to the existing Tx1/Tx2/Tx3 design.
-- Dependencies: M2-008, M3-002; separate M4 planning/implementation authority.
-- Allowed scope: TBD / REQUIRES PLANNING; no unapproved new outcome type or existing Workflow snapshot change.
-- Expected files/components: M4 ExecPlan contracts/decision and appended task definitions.
-- Acceptance: human-reviewed reporting boundary, necessary verified M2/M3 capabilities, public Session-free verifier plan, auth/evidence/pin/recheck and failure boundaries covered.
-- Verification: architecture/contract/source review; exact implementation check plan established before coding.
-- Status: **TODO**.
-- Evidence/results: NOT STARTED; R1 observation remains open, no coordinator exists.
-- Blockers: dependencies, reporting decision and scoped authority.
-- Human approval required: **YES** for open architecture boundary and M4 execution scope.
+- Dependencies: M2-008, M3-002 (P0 local scope unblocked by HD-01); HD-01 WP-01 grant.
+- Allowed scope: [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md) and [WP-01](../work-packages/product-4.2b/WP-01.md) adopt R1 Option 2 (`PreprocessingInvalidConfigurationOutcome`) and close `NOTE-M4-PLAN-03`; map execution to appended `M4-004`.
+- Expected files/components: ADR 0003, WP-01 specification, `M4-004` task mapping.
+- Acceptance: R1 Option 2 anti-bypass contract, Tx1-Tx3 lock/session rules, `NOTE-M4-PLAN-03` failure classification, and verification plan specified cleanly.
+- Verification: unit/contract/architecture/static checks PASS; PostgreSQL integration tests authored in `tests/integration/test_source_preprocessing.py`.
+- Status: **READY_FOR_REVIEW** (materialized and verified under WP-01; pending Independent Review and Human Acceptance).
+- Evidence/results: R1 Option 2 + `NOTE-M4-PLAN-03` materialized in ADR 0003, WP-01, and `workflow/preprocessing.py`.
+- Blockers: WP-01 Independent Review and Human Acceptance.
+- Human approval required: **YES**, bound to WP-01 Human Acceptance.
 
 ### M4-002 — Workflow integration implementation placeholder
 
 - Objective: deliver the bounded optional stage coordinator without a full orchestrator.
 - Dependencies: M4-001.
-- Allowed scope: TBD / REQUIRES PLANNING; append atomic tasks before coding, then retain this ID as integration rollup.
-- Expected files/components: proposed workflow/preprocessing.py, public Plugin Management Session-free verifier, coordinator integration tests; exact APIs/tests approved in decomposition.
+- Allowed scope: materialized through appended atomic task `M4-004`; this ID remains the M4 integration rollup placeholder.
+- Expected files/components: `src/ai_lifecycle/workflow/preprocessing.py`, `src/ai_lifecycle/plugin_management/resolver.py` (`verify_capability_snapshot`), `tests/unit/test_source_preprocessing_coordinator.py`, `tests/integration/test_source_preprocessing.py`.
 - Acceptance: disabled/true-success/technical-failure paths, owner/role/prerequisite/pins, acknowledged admission, no long transaction, no completion after failed/unsupported publication, no distributed exactly-once/retry claims.
-- Verification: real M2/M3 integration, transaction/admission/concurrency/rollback/ambiguity tests, malformed-config case; commands TBD after design, no synthetic publication success proof.
-- Status: **TODO**.
-- Evidence/results: NOT STARTED; not an executable implementation task yet.
-- Blockers: dependencies and atomic decomposition/authorization.
-- Human approval required: scope under M4-001 and later M4-003 acceptance; architecture deviations stop.
+- Verification: offline coordinator + snapshot-verifier tests PASS; live PostgreSQL integration tests in `tests/integration/test_source_preprocessing.py` awaiting explicit DB target grant.
+- Status: **IN_PROGRESS** (`M4-004` implemented & offline verified; live DB execution pending).
+- Evidence/results: see `M4-004` and `docs/verification-evidence/WP-01/`.
+- Blockers: explicit PostgreSQL test target authorization (`-DevelopmentTestDatabaseTarget`) to execute `tests/integration/test_source_preprocessing.py`.
+- Human approval required: WP-01 Human Acceptance after live DB verification and Independent Review.
 
 ### M4-003 — Coordinator technical review and human acceptance placeholder
 
 - Objective: review integrated stage behavior and hand off a verified pipeline to M5.
-- Dependencies: M4-002.
-- Allowed scope: future authorized checks/review/evidence only; no training/evaluation/API/CLI or automatic Git write.
-- Expected files/components: M4 diff/tests and ExecPlan/taskboard/current evidence.
-- Acceptance: required stage checks pass with no unresolved critical finding and explicit human M4 acceptance; technical review and DB authority separate.
-- Verification: checkpoint-verification/architecture-review, approved targeted integration and static checks; exact command inventory from M4-001 design.
-- Status: **TODO**.
-- Evidence/results: NOT STARTED.
-- Blockers: implementation, verification targets and human acceptance.
-- Human approval required: **YES**, milestone gate; READY_FOR_REVIEW until acceptance.
+- Dependencies: M4-002 (`M4-004`).
+- Allowed scope: WP-01 terminal Independent Review and Human Acceptance after permitted verification.
+- Expected files/components: M4 diff/tests and WP-01/ExecPlan/taskboard/current evidence.
+- Acceptance: required stage checks (including authorized PostgreSQL integration) pass with no unresolved critical finding and explicit human acceptance.
+- Verification: checkpoint-verification/architecture-review, approved targeted integration (`tests/integration/test_source_preprocessing.py`) and static checks.
+- Status: **BLOCKED** (on explicit PostgreSQL test target permission for `test_source_preprocessing.py`).
+- Evidence/results: offline static/unit/contract/architecture suites PASS; DB guard preflight confirmed fail-closed behavior.
+- Blockers: explicit `-DevelopmentTestDatabaseTarget` grant.
+- Human approval required: **YES**, WP-01 Human Acceptance.
 
 ### M5-001 — Full checkpoint verification and architecture review placeholder
 
 - Objective: verify the completed preprocessing pipeline and preserve existing 4.2A behavior.
-- Dependencies: M2-008, M3-002, M4-003; separate M5 verification authority.
-- Allowed scope: future approved verification, migration evidence review and docs; not feature expansion or unauthorized DB setup.
-- Expected files/components: full affected source/tests/revision, ExecPlan verification matrix and future checkpoint report if authorized.
-- Acceptance: every 4.2B DoD item has executed appropriate proof; full unit/integration/contract/architecture/static checks and authorized migrations pass; no required skip or critical unresolved finding.
-- Verification: standard verify.ps1 with exact authorized migrated DB target, M2 preservation/roundtrip evidence and real M3/M4 tests; identify contents/exits/counts. Current 259/312 historical counts cannot substitute.
-- Status: **TODO**.
-- Evidence/results: NOT STARTED; pipeline does not exist.
-- Blockers: dependencies, exact DB/verification authority and complete required evidence.
-- Human approval required: separate verification scope/targets; checkpoint acceptance belongs to M5-002.
+- Dependencies: M2-008, M3-002, M4-003; separate explicit DB target authorization for `verify.ps1`.
+- Allowed scope: WP-01 verification, static/whitespace/governance checks, and `verify.ps1` once DB target is granted.
+- Expected files/components: full affected source/tests, `docs/checkpoint-4.2b.md`, `docs/verification-evidence/WP-01/`.
+- Acceptance: every 4.2B P0 DoD item has executed appropriate proof; full `verify.ps1 -DevelopmentTestDatabaseTarget ...` passes without required skips or critical findings.
+- Verification: standard `verify.ps1` without target refused DB checks cleanly (exit 2); full DB-independent suite, Ruff, strict mypy across 124 files, `alembic heads`, whitespace policy gates, and `check_agent_state.py` executed.
+- Status: **BLOCKED** (on explicit `-DevelopmentTestDatabaseTarget` authorization for `verify.ps1`).
+- Evidence/results: see `docs/verification-evidence/WP-01/`.
+- Blockers: explicit `-DevelopmentTestDatabaseTarget` authorization.
+- Human approval required: DB target authorization and M5-002 Human Acceptance.
 
 ### M5-002 — Human checkpoint acceptance and final handoff placeholder
 
 - Objective: obtain explicit 4.2B acceptance with accurate remaining risks and next checkpoint planning pointer.
 - Dependencies: M5-001.
-- Allowed scope: review/report/handoff only; no invented future checkpoint ID, commit/push or next implementation milestone.
-- Expected files/components: future docs/checkpoint-4.2b.md if authorized, ExecPlan/taskboard/current and derived roadmap.
-- Acceptance: actual human checkpoint decision recorded; remaining limitations/exclusions explicit; statuses agree and no pending work falsely complete; Git authorization remains separate.
-- Verification: evidence-to-DoD review, document/link/Git QA and explicit human decision on identified contents.
-- Status: **TODO**.
-- Evidence/results: NOT STARTED; no checkpoint acceptance implied by setup.
-- Blockers: full verification and human acceptance; READY_FOR_REVIEW until decision.
+- Allowed scope: WP-01 closure, [Checkpoint 4.2B report](../checkpoint-4.2b.md), ExecPlan/taskboard/current and roadmap.
+- Expected files/components: `docs/checkpoint-4.2b.md`, `docs/work-packages/product-4.2b/WP-01.md`, ExecPlan/taskboard/current/roadmap.
+- Acceptance: actual human checkpoint decision recorded; remaining deferrals explicit; statuses agree; Git authorization remains separate.
+- Verification: evidence-to-DoD review, document/link/Git QA, governance checker PASS, and explicit human decision after `M5-001`.
+- Status: **TODO** (awaiting `M5-001` live DB pass, Independent Review, and Human Acceptance).
+- Evidence/results: report `docs/checkpoint-4.2b.md` authored for review.
+- Blockers: `M5-001` DB target verification and WP-01 Independent Review.
 - Human approval required: **YES**, checkpoint acceptance; stage/commit/push remain separate even afterward.
 
 ## Evidence inventory, counts and setup handoff
@@ -1204,3 +1333,72 @@ separate resource/permission condition is satisfied.
 - Selection: unselected after [Human Acceptance](#m3-009-human-acceptance).
 - Evidence: [B04 handoff](../current.md#b04--m3-009-adoption-and-execution).
 - Closure: F-B04-05, real B04/B05, Cloud Gate B/C and M3-002 remain open. SECURITY HOLD ACTIVE.
+
+### Proposed M3-010 — Windows offline GCS build and transport
+
+- **Proposed identity** is 4.2B / M3-010, one F-B04-05 Windows offline
+  qualification candidate. This proposal reserves no task state or selection.
+- **Direct prerequisite** is M3-009 DONE for its accepted test-only scope.
+  O1, O2 and M3-008 are accepted transitive prerequisites. Cloud Gate A
+  remains APPROVED — CONDITIONAL.
+- **Scope and DoR** are in the [r01 amendment](checkpoint-4.2b-cloud-b04-05-amendment.md#proposed-mapping-and-readiness).
+  It proposes four optional Windows pins, two private Infrastructure modules,
+  three test paths and an exact offline spool/build verification boundary.
+- **Admission and closure** require independent plan review, Human Adoption,
+  a scoped execution grant and fresh P1, followed by one Independent
+  Implementation Review and scoped Human Acceptance. Real Gate B/C,
+  M3-002 and Product M3 acceptance stay open.
+
+### M3-010 — Windows offline GCS build and transport
+
+- Objective: one offline Windows qualification build with private GCS
+  transport and candidate NTFS spool/fencing proof for F-B04-05.
+- Requirements and scope: [adopted r01](checkpoint-4.2b-cloud-b04-05-amendment.md#m3-010-human-adoption-and-fresh-p1),
+  [exact paths](checkpoint-4.2b-cloud-b04-05-amendment.md#exact-proposed-change-boundary),
+  and NOTE-F05-PLAN-01–04.
+- Direct task prerequisite: M3-009 DONE. O1, O2 and M3-008 are accepted
+  transitively. Cloud Gate A remains APPROVED — CONDITIONAL.
+- Authorization: [recorded human grant](#m3-010-human-adoption-and-conditional-offline-grant)
+  is conditional on fresh P1. Independent Implementation Review and scoped
+  Human Acceptance follow the exact verified offline candidate.
+- Status: **DONE** under [scoped Human Acceptance](#m3-010-human-acceptance)
+  for the reviewed F-B04-05 offline candidate. Preserve the reservations,
+  drill evidence and consumed combined ledgers.
+  M3-009 DONE, M3-002 TODO, Gate B/C unsatisfied and SECURITY HOLD ACTIVE.
+
+### M3-010 Human Acceptance
+
+On 2026-11-17, the maintainer accepted the M3-010 offline scope and directed
+the transition **READY_FOR_REVIEW → DONE**. The
+[Independent Implementation Review](../reviews/m3-010/m3-010-independent-implementation-review-2026-11-17-r01.md)
+passed with non-blocking notes and binds the
+[25 reviewed subjects](../review-snapshots/m3-010/m3-010-independent-implementation-review-2026-11-17-r01.json).
+The [Human Acceptance receipt](../verification-evidence/M3-010/p01-final-qualification-r07/human-acceptance.json)
+pins that review and the final r07 qualification. Cloud Gates B/C remain
+unsatisfied and M3-002 stays TODO. SECURITY HOLD ACTIVE.
+
+## P0 LocalArtifactStore & M4 Rebaseline Tasks (Appended under HD-01 — 2026-11-18)
+
+### M3-011 — LocalArtifactStore P0 implementation and D1 local publication
+
+- Objective: deliver `LocalArtifactStore` (`put`/`get`/`exists`/`verify` plus controlled preprocessing staging and sealed atomic publication) as the official P0 `ArtifactStore` without modifying protected S1 `artifact_store.py`.
+- Dependencies: M3-001, M3-003 (S1 DONE), HD-01 / [ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md).
+- Allowed scope: `src/ai_lifecycle/infrastructure/local_artifact_store.py`, `src/ai_lifecycle/infrastructure/__init__.py`, `src/ai_lifecycle_plugins/preprocessing_demo/__init__.py`, `tests/unit/test_local_artifact_store.py`, `tests/contract/test_local_preprocessing_demo.py`, `tests/architecture/test_preprocessing_boundaries.py`.
+- Acceptance: path confinement, symlink/junction rejection, `.seal.<uuid>.bin` copy + stability checks, actual SHA-256 verification, `os.fsync`, exclusive no-overwrite publish, reopen/rehash verification, deterministic local demo plugin contract pass, zero DB/persistence imports.
+- Verification: `tests/unit/test_local_artifact_store.py`, `tests/contract/test_local_preprocessing_demo.py`, `tests/architecture/test_preprocessing_boundaries.py`, Ruff, and strict mypy PASS.
+- Status: **READY_FOR_REVIEW** (VERIFIED offline; awaits WP-01 Independent Review and Human Acceptance).
+- Evidence/results: see `docs/verification-evidence/WP-01/`.
+- Blockers: WP-01 Independent Review and Human Acceptance.
+- Human approval required: **YES**, bound to WP-01 Human Acceptance (closes M3-002 rollup for P0).
+
+### M4-004 — Session-free plugin snapshot verifier and SourcePreprocessingCoordinator implementation
+
+- Objective: implement Session-free `verify_capability_snapshot`, R1 Option 2 `PreprocessingInvalidConfigurationOutcome`, and `SourcePreprocessingCoordinator` across independent short `Tx1`/`Tx2`/`Tx3` transactions, plus unit and PostgreSQL integration suites.
+- Dependencies: M2-008, M3-011 / M3-002 (P0 local scope), M4-001.
+- Allowed scope: `src/ai_lifecycle/plugin_management/resolver.py`, `src/ai_lifecycle/plugin_management/__init__.py`, `src/ai_lifecycle/workflow/errors.py`, `src/ai_lifecycle/workflow/preprocessing.py`, `src/ai_lifecycle/workflow/__init__.py`, `tests/unit/test_plugin_snapshot_verification.py`, `tests/unit/test_source_preprocessing_coordinator.py`, `tests/architecture/test_preprocessing_boundaries.py`, `tests/integration/test_source_preprocessing.py`.
+- Acceptance: Session-free verifier supports all 5 capabilities with entry revalidation; Tx1/Tx2/Tx3 enforce owner/role/pin/lock order and zero open transaction across staging/verifier/invocation/publication; R1 Option 2 anti-bypass verified; Tx3 rollback retains published orphan bytes; PostgreSQL integration tests pass under explicit target grant.
+- Verification: offline unit/contract/architecture suites, Ruff, strict mypy PASS; live PostgreSQL execution of `tests/integration/test_source_preprocessing.py` awaits explicit `-DevelopmentTestDatabaseTarget` permission.
+- Status: **IMPLEMENTED** (offline verified; live PostgreSQL integration **BLOCKED** at `Database target safety` trust boundary).
+- Evidence/results: offline suites and static checks PASS; `db-guard-preflight.log` proved fail-closed DB guard; see `docs/verification-evidence/WP-01/`.
+- Blockers: explicit PostgreSQL test target authorization (`-DevelopmentTestDatabaseTarget`) before executing `tests/integration/test_source_preprocessing.py`.
+- Human approval required: explicit test DB target permission for live integration run, followed by WP-01 Independent Review and Human Acceptance.

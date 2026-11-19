@@ -1,0 +1,18 @@
+$ python -B -m ruff check src migrations tests
+[exit 0]
+All checks passed!
+
+
+$ python -B -m ruff format --check src migrations tests
+[exit 0]
+148 files already formatted
+
+
+$ python -B -m mypy src migrations tests
+[exit 0]
+Success: no issues found in 148 source files
+
+
+$ python -B -m alembic heads
+[exit 0]
+c41d8f20a91b (head)

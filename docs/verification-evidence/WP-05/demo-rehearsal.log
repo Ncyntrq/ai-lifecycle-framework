@@ -1,0 +1,814 @@
+================================================================================
+AI LIFECYCLE MANAGEMENT FRAMEWORK — CLI & REST API DEMO REHEARSAL
+Timestamp: 2026-11-19T00:54:03.467577+00:00
+Target DB: localhost:55432/ai_lifecycle_m2_test
+================================================================================
+
+[Preflight DB Check] All 16 tables verified empty: True
+
+------------------------------------------------------------
+PART 1: CLI Diagnostic Health Verification (verify)
+------------------------------------------------------------
+Exit Code: 0
+Output:
+{
+  "status": "PASS",
+  "diagnostics": {
+    "artifact_root": "var\\artifacts",
+    "artifact_root_accessible": true,
+    "database_connected": true,
+    "alembic_head": "d83e5a17c402",
+    "primary_cv_loaded": true,
+    "secondary_detection_loaded": true
+  }
+}
+
+------------------------------------------------------------
+PART 2: Seed Demo Datasets, Plugins & Policies (seed-demo --domain both)
+------------------------------------------------------------
+Exit Code: 0
+Output:
+{
+  "status": "SUCCESS",
+  "seeded": {
+    "primary_cv": {
+      "domain": "primary-cv",
+      "dataset_id": "96b3bdb2-a075-4f23-bc17-4cd0fa2702fa",
+      "dataset_version_id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+      "plugin_registration_id": "8041c4c6-9d82-4ec9-a2fe-2704f8700dfe",
+      "quality_gate_policy_id": "31c159a6-c1a8-46f3-9835-fb39b37be640",
+      "workflow_id": "1bf4009c-333f-4d3a-a09f-57f3bebef275"
+    },
+    "secondary_detection": {
+      "domain": "secondary-detection",
+      "dataset_id": "0b922670-0736-4ee2-a87a-b7e2143d4d37",
+      "dataset_version_id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+      "plugin_registration_id": "e8506f65-0295-438f-bd5f-e98561c2246c",
+      "quality_gate_policy_id": "78c316a8-801f-439c-8020-bcc901ffafdd",
+      "workflow_id": "dd7977e5-0f30-4cbd-8bb3-ef314bc4af65"
+    }
+  }
+}
+
+Seeded Primary CV Workflow ID: 1bf4009c-333f-4d3a-a09f-57f3bebef275
+Seeded Secondary Detection Workflow ID: dd7977e5-0f30-4cbd-8bb3-ef314bc4af65
+
+------------------------------------------------------------
+PART 3: Primary Computer Vision Lifecycle (Image Classification)
+------------------------------------------------------------
+
+>>> Running Primary CV Workflow: 1bf4009c-333f-4d3a-a09f-57f3bebef275
+Exit Code: 0
+Output:
+{
+  "workflow_id": "1bf4009c-333f-4d3a-a09f-57f3bebef275",
+  "final_state": "WAITING_FOR_REVIEW",
+  "stage_reached": "WAITING_FOR_REVIEW",
+  "error_info": null
+}
+
+>>> Listing Pending Review Tasks
+Exit Code: 0
+Output:
+{
+  "pending_reviews_count": 1,
+  "reviews": [
+    {
+      "id": "97cdb1b2-7252-4930-b40f-4b6aabec6094",
+      "quality_gate_result_id": "7c63a3de-ee93-4221-884e-4f0351abdd79",
+      "status": "PENDING",
+      "created_at": "2026-11-19T00:54:05.397710+00:00",
+      "metadata": {}
+    }
+  ]
+}
+Identified Primary ReviewTask ID: 97cdb1b2-7252-4930-b40f-4b6aabec6094
+
+>>> Submitting Review Decision: APPROVE for Task 97cdb1b2-7252-4930-b40f-4b6aabec6094
+Exit Code: 0
+Output:
+{
+  "status": "SUCCESS",
+  "workflow_id": "1bf4009c-333f-4d3a-a09f-57f3bebef275",
+  "workflow_state": "APPROVED",
+  "review_task_id": "97cdb1b2-7252-4930-b40f-4b6aabec6094",
+  "decision": "APPROVE",
+  "decided_at": "2026-11-19T00:54:05.611541+00:00"
+}
+
+>>> Querying Full 13-Node Provenance DAG for Workflow: 1bf4009c-333f-4d3a-a09f-57f3bebef275
+Exit Code: 0
+Output:
+{
+  "workflow": {
+    "source_dataset_version_id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+    "evaluation_dataset_version_id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+    "plugin_registration_id": "8041c4c6-9d82-4ec9-a2fe-2704f8700dfe",
+    "quality_gate_policy_id": "31c159a6-c1a8-46f3-9835-fb39b37be640",
+    "metadata": {
+      "demo": "primary-cv"
+    },
+    "id": "1bf4009c-333f-4d3a-a09f-57f3bebef275",
+    "lifecycle_config": {
+      "training_config": {},
+      "evaluation_config": {},
+      "validation_config": {},
+      "preprocessing_config": {}
+    },
+    "initiated_by": "11111111-1111-1111-1111-111111111111",
+    "state": "APPROVED",
+    "created_at": "2026-11-19T00:54:03.635633Z",
+    "started_at": "2026-11-19T00:54:04.004748Z",
+    "completed_at": "2026-11-19T00:54:05.611541Z",
+    "failure_reason": null
+  },
+  "source_dataset_version": {
+    "id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+    "dataset_id": "96b3bdb2-a075-4f23-bc17-4cd0fa2702fa",
+    "version": 1,
+    "manifest_ref": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\datasets\\primary_cv\\manifest.json",
+    "content_identity": "d71d94266ae9db5a4dc6c1345866003529c49b0a673e3411c1a732f93fc558f1",
+    "created_at": "2026-11-19T00:54:03.635633Z",
+    "created_by": "11111111-1111-1111-1111-111111111111",
+    "metadata": {
+      "samples_count": 2
+    }
+  },
+  "evaluation_dataset_version": {
+    "id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+    "dataset_id": "96b3bdb2-a075-4f23-bc17-4cd0fa2702fa",
+    "version": 1,
+    "manifest_ref": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\datasets\\primary_cv\\manifest.json",
+    "content_identity": "d71d94266ae9db5a4dc6c1345866003529c49b0a673e3411c1a732f93fc558f1",
+    "created_at": "2026-11-19T00:54:03.635633Z",
+    "created_by": "11111111-1111-1111-1111-111111111111",
+    "metadata": {
+      "samples_count": 2
+    }
+  },
+  "plugin_registration": {
+    "id": "8041c4c6-9d82-4ec9-a2fe-2704f8700dfe",
+    "plugin_id": "primary-cv-classifier",
+    "version": "1.0.0",
+    "name": "Primary CV Classifier Plugin",
+    "domain_type": "computer_vision_classification",
+    "capabilities": [
+      "TRAINING",
+      "EVALUATION",
+      "VALIDATION",
+      "QUALITY_GATE_POLICY",
+      "PREPROCESSING"
+    ],
+    "artifact_ref": "python://ai_lifecycle_plugins.primary_cv:plugin",
+    "artifact_hash": "sha256:39fcd0f77ba752eb0b0e126e5d24ac9adea05bd93fe20f3a3292de1ee70f8e36",
+    "registration_metadata": {
+      "author": "AI Lifecycle Team"
+    },
+    "validation_status": "VALID",
+    "status": "ACTIVE",
+    "registered_at": "2026-11-19T00:54:03.635633Z",
+    "registered_by": "11111111-1111-1111-1111-111111111111"
+  },
+  "quality_gate_policy": {
+    "policy_key": "primary-cv-default-gate",
+    "version": "1.0.0",
+    "source_plugin_registration_id": "8041c4c6-9d82-4ec9-a2fe-2704f8700dfe",
+    "conditions": [
+      {
+        "metric": "accuracy",
+        "operator": "GREATER_THAN_OR_EQUAL",
+        "threshold": 0.8
+      },
+      {
+        "metric": "macro_f1",
+        "operator": "GREATER_THAN_OR_EQUAL",
+        "threshold": 0.8
+      }
+    ],
+    "combination_rule": "ALL",
+    "metadata": {
+      "default": true
+    },
+    "id": "31c159a6-c1a8-46f3-9835-fb39b37be640",
+    "status": "ACTIVE",
+    "created_at": "2026-11-19T00:54:03.635633Z",
+    "created_by": "11111111-1111-1111-1111-111111111111"
+  },
+  "validation_result": {
+    "valid": true,
+    "violations": [],
+    "warnings": [],
+    "summary": "Validation passed.",
+    "metadata": {
+      "plugin_id": "primary-cv-classifier",
+      "sample_count": 2
+    },
+    "id": "12330d4f-4601-4504-85e0-c90fa3a72c41",
+    "workflow_id": "1bf4009c-333f-4d3a-a09f-57f3bebef275",
+    "created_at": "2026-11-19T00:54:04.072273Z"
+  },
+  "preprocessing_operation": {
+    "workflow_id": "1bf4009c-333f-4d3a-a09f-57f3bebef275",
+    "source_dataset_version_id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+    "plugin_registration_id": "8041c4c6-9d82-4ec9-a2fe-2704f8700dfe",
+    "preprocessing_config": {},
+    "metadata": {
+      "completion": {
+        "applied_config": {
+          "target_width": 16,
+          "target_height": 16
+        },
+        "schema_version": 1,
+        "output_metadata": {
+          "plugin_id": "primary-cv-classifier"
+        },
+        "preprocessing_summary": "Extracted features for 2 sample(s)."
+      }
+    },
+    "id": "3fa111da-49c3-48e9-9181-0d5c066f7c8f",
+    "status": "SUCCEEDED",
+    "started_at": "2026-11-19T00:54:04.259289Z",
+    "completed_at": "2026-11-19T00:54:04.405513Z",
+    "error_info": null,
+    "preprocessing_summary": "Extracted features for 2 sample(s).",
+    "applied_config": {
+      "target_width": 16,
+      "target_height": 16
+    },
+    "output_metadata": {
+      "plugin_id": "primary-cv-classifier"
+    }
+  },
+  "prepared_data_artifact": {
+    "artifact_ref": "local://prepared/1bf4009c-333f-4d3a-a09f-57f3bebef275/3fa111da-49c3-48e9-9181-0d5c066f7c8f/747f86bf-c3d0-40c5-bc70-f19b9034a7c7/artifact.bin",
+    "artifact_hash": "sha256:d9c1b530ed16350c28fbf34935f8de3fe8df5e829d6ea2bea7b7aef55f646814",
+    "metadata": {
+      "schema": "primary-cv-features-v1",
+      "byte_length": 1034,
+      "sample_count": 2
+    },
+    "id": "b05b2099-ca93-4191-b00a-93d2e44fa68d",
+    "preprocessing_operation_id": "3fa111da-49c3-48e9-9181-0d5c066f7c8f",
+    "created_at": "2026-11-19T00:54:04.405513Z"
+  },
+  "training_run": {
+    "id": "0ec2b258-cdcf-4941-8499-9a72ecc59049",
+    "workflow_id": "1bf4009c-333f-4d3a-a09f-57f3bebef275",
+    "source_dataset_version_id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+    "prepared_data_artifact_id": "b05b2099-ca93-4191-b00a-93d2e44fa68d",
+    "plugin_registration_id": "8041c4c6-9d82-4ec9-a2fe-2704f8700dfe",
+    "training_config": {},
+    "status": "SUCCEEDED",
+    "started_at": "2026-11-19T00:54:04.609997Z",
+    "completed_at": "2026-11-19T00:54:04.716541Z",
+    "error_info": null,
+    "metadata": {
+      "completion": {
+        "schema_version": 1,
+        "output_metadata": {
+          "plugin_id": "primary-cv-classifier"
+        },
+        "training_metrics": {
+          "loss": 0.1277928785939143,
+          "train_accuracy": 1.0
+        },
+        "training_summary": "Trained linear classifier: 2 classes, 2 samples, 50 epochs.",
+        "produced_model_artifact": {
+          "metadata": {
+            "n_classes": 2,
+            "n_features": 40,
+            "byte_length": 1383
+          },
+          "artifact_ref": "local://staging/1bf4009c-333f-4d3a-a09f-57f3bebef275/0ec2b258-cdcf-4941-8499-9a72ecc59049/942b1f08-d881-4ffd-818f-809672eed507/model.bin",
+          "artifact_hash": "sha256:a98e9e956057675d2bd614169bd3d794f6ab8830b219ef4d39d7cb3984ae4668"
+        }
+      }
+    },
+    "training_summary": "Trained linear classifier: 2 classes, 2 samples, 50 epochs.",
+    "training_metrics": {
+      "loss": 0.1277928785939143,
+      "train_accuracy": 1.0
+    },
+    "output_metadata": {
+      "plugin_id": "primary-cv-classifier"
+    },
+    "produced_model_artifact": {
+      "artifact_ref": "local://staging/1bf4009c-333f-4d3a-a09f-57f3bebef275/0ec2b258-cdcf-4941-8499-9a72ecc59049/942b1f08-d881-4ffd-818f-809672eed507/model.bin",
+      "artifact_hash": "sha256:a98e9e956057675d2bd614169bd3d794f6ab8830b219ef4d39d7cb3984ae4668",
+      "metadata": {
+        "n_classes": 2,
+        "n_features": 40,
+        "byte_length": 1383
+      }
+    }
+  },
+  "model_version": {
+    "id": "13b7afc9-0311-4399-ae2e-a644993697ac",
+    "training_run_id": "0ec2b258-cdcf-4941-8499-9a72ecc59049",
+    "model_artifact_ref": "local://models/1bf4009c-333f-4d3a-a09f-57f3bebef275/0ec2b258-cdcf-4941-8499-9a72ecc59049/a08d0163-bb4d-47c4-b633-7bc2ae643017/model.bin",
+    "model_artifact_hash": "sha256:a98e9e956057675d2bd614169bd3d794f6ab8830b219ef4d39d7cb3984ae4668",
+    "created_at": "2026-11-19T00:54:04.816231Z",
+    "metadata": {
+      "n_classes": 2,
+      "n_features": 40,
+      "byte_length": 1383
+    }
+  },
+  "evaluation_run": {
+    "workflow_id": "1bf4009c-333f-4d3a-a09f-57f3bebef275",
+    "model_version_id": "13b7afc9-0311-4399-ae2e-a644993697ac",
+    "evaluation_dataset_version_id": "2cb2639e-2501-4f92-979f-2bffb22d31e3",
+    "prepared_data_artifact_id": "b05b2099-ca93-4191-b00a-93d2e44fa68d",
+    "plugin_registration_id": "8041c4c6-9d82-4ec9-a2fe-2704f8700dfe",
+    "evaluation_config": {},
+    "metadata": {},
+    "id": "7d0111c3-f4a9-4110-9576-a54eb7e00042",
+    "status": "SUCCEEDED",
+    "started_at": "2026-11-19T00:54:05.153164Z",
+    "completed_at": "2026-11-19T00:54:05.197398Z",
+    "error_info": null
+  },
+  "evaluation_result": {
+    "id": "20c2f30b-fda6-428b-9fd0-d95b73803ace",
+    "evaluation_run_id": "7d0111c3-f4a9-4110-9576-a54eb7e00042",
+    "metrics": {
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": 1.0
+    },
+    "summary": "Evaluated 2 sample(s): accuracy=1.0000, macro_f1=1.0000.",
+    "artifact_refs": [],
+    "created_at": "2026-11-19T00:54:05.197398Z",
+    "metadata": {
+      "plugin_id": "primary-cv-classifier"
+    }
+  },
+  "quality_gate_result": {
+    "id": "7c63a3de-ee93-4221-884e-4f0351abdd79",
+    "evaluation_result_id": "20c2f30b-fda6-428b-9fd0-d95b73803ace",
+    "quality_gate_policy_id": "31c159a6-c1a8-46f3-9835-fb39b37be640",
+    "decision": "PASS",
+    "evaluated_conditions": [
+      {
+        "metric": "accuracy",
+        "operator": "GREATER_THAN_OR_EQUAL",
+        "threshold": 0.8,
+        "observed_value": 1.0,
+        "passed": true
+      },
+      {
+        "metric": "macro_f1",
+        "operator": "GREATER_THAN_OR_EQUAL",
+        "threshold": 0.8,
+        "observed_value": 1.0,
+        "passed": true
+      }
+    ],
+    "created_at": "2026-11-19T00:54:05.281388Z",
+    "metadata": {}
+  },
+  "review_task": {
+    "id": "97cdb1b2-7252-4930-b40f-4b6aabec6094",
+    "quality_gate_result_id": "7c63a3de-ee93-4221-884e-4f0351abdd79",
+    "status": "COMPLETED",
+    "created_at": "2026-11-19T00:54:05.397710Z",
+    "completed_at": "2026-11-19T00:54:05.611541Z",
+    "metadata": {}
+  },
+  "review_decision": {
+    "id": "9a76817c-fe69-4bc5-a53c-511e4a3374e8",
+    "review_task_id": "97cdb1b2-7252-4930-b40f-4b6aabec6094",
+    "decision": "APPROVE",
+    "reviewer_id": "22222222-2222-2222-2222-222222222222",
+    "decided_at": "2026-11-19T00:54:05.611541Z",
+    "comment": "Approved primary CV classifier model for production deployment.",
+    "metadata": {}
+  }
+}
+
+Extracted Primary ModelVersion ID: 13b7afc9-0311-4399-ae2e-a644993697ac
+Extracted Primary ReviewDecision ID: 9a76817c-fe69-4bc5-a53c-511e4a3374e8
+
+>>> Querying Provenance from ModelVersion Root: 13b7afc9-0311-4399-ae2e-a644993697ac
+Exit Code: 0
+Output (sample):
+{
+  "model_version": {
+    "id": "13b7afc9-0311-4399-ae2e-a644993697ac",
+    "training_run_id": "0ec2b258-cdcf-4941-8499-9a72ecc59049",
+    "model_artifact_ref": "local://models/1bf4009c-333f-4d3a-a09f-57f3bebef275/0ec2b258-cdcf-4941-8499-9a72ecc59049/a08d0163-bb4d-47c4-b633-7bc2ae643017/model.bin",...
+
+>>> Querying Provenance from ReviewDecision Root: 9a76817c-fe69-4bc5-a53c-511e4a3374e8
+Exit Code: 0
+Output (sample):
+{
+  "review_decision": {
+    "id": "9a76817c-fe69-4bc5-a53c-511e4a3374e8",
+    "review_task_id": "97cdb1b2-7252-4930-b40f-4b6aabec6094",
+    "decision": "APPROVE",
+    "reviewer_id": "22222222-2222-2222-2222-222222222222",
+    "decided_at": "2026-11-19T00:54:05.611541Z",
+    "comment": "Approved pri...
+
+------------------------------------------------------------
+PART 4: Secondary Detection Lifecycle (2D Bounding-Box Localization)
+------------------------------------------------------------
+
+>>> Running Seeded Secondary Detection Workflow: dd7977e5-0f30-4cbd-8bb3-ef314bc4af65
+Exit Code: 0
+Output:
+{
+  "workflow_id": "dd7977e5-0f30-4cbd-8bb3-ef314bc4af65",
+  "final_state": "GATE_FAILED",
+  "stage_reached": "EVALUATION",
+  "error_info": null
+}
+Seeded Secondary Workflow Final State: GATE_FAILED
+
+>>> Calibrated Secondary Detection Workflow (threshold mean_iou >= 0.50)
+Calibrated Policy Creation: HTTP 201
+Calibrated Workflow Creation: HTTP 201
+Run Calibrated Secondary Workflow Exit Code: 0
+Output:
+{
+  "workflow_id": "ada1f757-9db2-4d40-b144-c59e334b74a6",
+  "final_state": "WAITING_FOR_REVIEW",
+  "stage_reached": "WAITING_FOR_REVIEW",
+  "error_info": null
+}
+Identified Secondary ReviewTask ID: 68c4fa46-9f93-4f1d-8069-eca3e98d821b
+
+>>> Submitting Review Decision: APPROVE for Task 68c4fa46-9f93-4f1d-8069-eca3e98d821b
+Exit Code: 0
+Output:
+{
+  "status": "SUCCESS",
+  "workflow_id": "ada1f757-9db2-4d40-b144-c59e334b74a6",
+  "workflow_state": "APPROVED",
+  "review_task_id": "68c4fa46-9f93-4f1d-8069-eca3e98d821b",
+  "decision": "APPROVE",
+  "decided_at": "2026-11-19T00:54:09.898883+00:00"
+}
+
+>>> Querying Full Provenance DAG for Calibrated Secondary Detection Workflow: ada1f757-9db2-4d40-b144-c59e334b74a6
+Exit Code: 0
+Output:
+{
+  "workflow": {
+    "source_dataset_version_id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+    "evaluation_dataset_version_id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+    "plugin_registration_id": "e8506f65-0295-438f-bd5f-e98561c2246c",
+    "quality_gate_policy_id": "da1d1fd6-0d08-402f-a523-42413e668df5",
+    "metadata": {
+      "demo": "secondary-detection-calibrated"
+    },
+    "id": "ada1f757-9db2-4d40-b144-c59e334b74a6",
+    "lifecycle_config": {
+      "training_config": {},
+      "evaluation_config": {},
+      "validation_config": {},
+      "preprocessing_config": {}
+    },
+    "initiated_by": "11111111-1111-1111-1111-111111111111",
+    "state": "APPROVED",
+    "created_at": "2026-11-19T00:54:08.012374Z",
+    "started_at": "2026-11-19T00:54:08.163199Z",
+    "completed_at": "2026-11-19T00:54:09.898883Z",
+    "failure_reason": null
+  },
+  "source_dataset_version": {
+    "id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+    "dataset_id": "0b922670-0736-4ee2-a87a-b7e2143d4d37",
+    "version": 1,
+    "manifest_ref": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\datasets\\secondary_detection\\manifest.json",
+    "content_identity": "9892cbd19d6eed970047ff7ae20e1ad4d5c44fb03a76d4a7b82597cdc5312d23",
+    "created_at": "2026-11-19T00:54:03.635633Z",
+    "created_by": "11111111-1111-1111-1111-111111111111",
+    "metadata": {
+      "samples_count": 2
+    }
+  },
+  "evaluation_dataset_version": {
+    "id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+    "dataset_id": "0b922670-0736-4ee2-a87a-b7e2143d4d37",
+    "version": 1,
+    "manifest_ref": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\datasets\\secondary_detection\\manifest.json",
+    "content_identity": "9892cbd19d6eed970047ff7ae20e1ad4d5c44fb03a76d4a7b82597cdc5312d23",
+    "created_at": "2026-11-19T00:54:03.635633Z",
+    "created_by": "11111111-1111-1111-1111-111111111111",
+    "metadata": {
+      "samples_count": 2
+    }
+  },
+  "plugin_registration": {
+    "id": "e8506f65-0295-438f-bd5f-e98561c2246c",
+    "plugin_id": "secondary-bbox-detector",
+    "version": "1.0.0",
+    "name": "Secondary 2D Bounding-Box Detector",
+    "domain_type": "object_detection_2d",
+    "capabilities": [
+      "TRAINING",
+      "EVALUATION",
+      "VALIDATION",
+      "QUALITY_GATE_POLICY",
+      "PREPROCESSING"
+    ],
+    "artifact_ref": "python://ai_lifecycle_plugins.secondary_detection:plugin",
+    "artifact_hash": "sha256:d830ef15e581e596c98151467bd71c3fbba041bba1bee8c64023712433474e46",
+    "registration_metadata": {
+      "author": "AI Lifecycle Team"
+    },
+    "validation_status": "VALID",
+    "status": "ACTIVE",
+    "registered_at": "2026-11-19T00:54:03.635633Z",
+    "registered_by": "11111111-1111-1111-1111-111111111111"
+  },
+  "quality_gate_policy": {
+    "policy_key": "secondary-detection-calibrated-gate",
+    "version": "1.0.0",
+    "source_plugin_registration_id": "e8506f65-0295-438f-bd5f-e98561c2246c",
+    "conditions": [
+      {
+        "metric": "mean_iou",
+        "operator": "GREATER_THAN_OR_EQUAL",
+        "threshold": 0.5
+      }
+    ],
+    "combination_rule": "ALL",
+    "metadata": {},
+    "id": "da1d1fd6-0d08-402f-a523-42413e668df5",
+    "status": "ACTIVE",
+    "created_at": "2026-11-19T00:54:07.955486Z",
+    "created_by": "11111111-1111-1111-1111-111111111111"
+  },
+  "validation_result": {
+    "valid": true,
+    "violations": [],
+    "warnings": [],
+    "summary": "Validation passed.",
+    "metadata": {
+      "sample_count": 2
+    },
+    "id": "a6ad57b4-9b7d-46a5-91bd-daa6e9ce4b3c",
+    "workflow_id": "ada1f757-9db2-4d40-b144-c59e334b74a6",
+    "created_at": "2026-11-19T00:54:08.285531Z"
+  },
+  "preprocessing_operation": {
+    "workflow_id": "ada1f757-9db2-4d40-b144-c59e334b74a6",
+    "source_dataset_version_id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+    "plugin_registration_id": "e8506f65-0295-438f-bd5f-e98561c2246c",
+    "preprocessing_config": {},
+    "metadata": {
+      "completion": {
+        "applied_config": {},
+        "schema_version": 1,
+        "output_metadata": {
+          "format": "secondary-detection-prepared-v1"
+        },
+        "preprocessing_summary": "Resized 2 samples to 64x64 and scaled bounding boxes."
+      }
+    },
+    "id": "5c45a902-9d3c-453d-b75b-178965894a32",
+    "status": "SUCCEEDED",
+    "started_at": "2026-11-19T00:54:08.497932Z",
+    "completed_at": "2026-11-19T00:54:08.659436Z",
+    "error_info": null,
+    "preprocessing_summary": "Resized 2 samples to 64x64 and scaled bounding boxes.",
+    "applied_config": {},
+    "output_metadata": {
+      "format": "secondary-detection-prepared-v1"
+    }
+  },
+  "prepared_data_artifact": {
+    "artifact_ref": "local://prepared/ada1f757-9db2-4d40-b144-c59e334b74a6/5c45a902-9d3c-453d-b75b-178965894a32/cb822c91-b763-4b2c-b3c5-468ce02863d8/artifact.bin",
+    "artifact_hash": "sha256:2d57d9fd1718dfbb7588097c76603a49be90781fa5ab5689b6cd8aa8cac8545a",
+    "metadata": {
+      "local_path": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\staging\\ada1f757-9db2-4d40-b144-c59e334b74a6\\5c45a902-9d3c-453d-b75b-178965894a32\\42dfa1f3-4c00-4039-9cb3-b7b8d2c0bf34\\output.bin",
+      "sample_count": 2,
+      "target_width": 64,
+      "target_height": 64
+    },
+    "id": "5a72d4c9-d806-484b-8149-7caf000a673c",
+    "preprocessing_operation_id": "5c45a902-9d3c-453d-b75b-178965894a32",
+    "created_at": "2026-11-19T00:54:08.659436Z"
+  },
+  "training_run": {
+    "id": "64f4ea01-37a1-4590-a400-27b6aab8ff6b",
+    "workflow_id": "ada1f757-9db2-4d40-b144-c59e334b74a6",
+    "source_dataset_version_id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+    "prepared_data_artifact_id": "5a72d4c9-d806-484b-8149-7caf000a673c",
+    "plugin_registration_id": "e8506f65-0295-438f-bd5f-e98561c2246c",
+    "training_config": {},
+    "status": "SUCCEEDED",
+    "started_at": "2026-11-19T00:54:08.958068Z",
+    "completed_at": "2026-11-19T00:54:09.050467Z",
+    "error_info": null,
+    "metadata": {
+      "completion": {
+        "schema_version": 1,
+        "output_metadata": {
+          "format": "secondary-bbox-detector-v1"
+        },
+        "training_metrics": {
+          "n_classes": 1.0,
+          "sample_count": 2.0,
+          "total_gt_boxes": 2.0
+        },
+        "training_summary": "Trained BBoxDetector on 2 samples, 2 GT boxes, 1 class(es).",
+        "produced_model_artifact": {
+          "metadata": {
+            "schema": "secondary-bbox-detector-v1",
+            "n_classes": 1,
+            "image_width": 64,
+            "image_height": 64,
+            "weights_path": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\staging\\ada1f757-9db2-4d40-b144-c59e334b74a6\\64f4ea01-37a1-4590-a400-27b6aab8ff6b\\6c0304a1-20b0-452d-b9f7-e29ea4af358b\\model.bin"
+          },
+          "artifact_ref": "local://staging/ada1f757-9db2-4d40-b144-c59e334b74a6/64f4ea01-37a1-4590-a400-27b6aab8ff6b/6c0304a1-20b0-452d-b9f7-e29ea4af358b/model.bin",
+          "artifact_hash": "sha256:4a084c9d99b2e12520d6fb2c2d07e8fa6c30b34955b59dce15fcae775fda5b88"
+        }
+      }
+    },
+    "training_summary": "Trained BBoxDetector on 2 samples, 2 GT boxes, 1 class(es).",
+    "training_metrics": {
+      "n_classes": 1.0,
+      "sample_count": 2.0,
+      "total_gt_boxes": 2.0
+    },
+    "output_metadata": {
+      "format": "secondary-bbox-detector-v1"
+    },
+    "produced_model_artifact": {
+      "artifact_ref": "local://staging/ada1f757-9db2-4d40-b144-c59e334b74a6/64f4ea01-37a1-4590-a400-27b6aab8ff6b/6c0304a1-20b0-452d-b9f7-e29ea4af358b/model.bin",
+      "artifact_hash": "sha256:4a084c9d99b2e12520d6fb2c2d07e8fa6c30b34955b59dce15fcae775fda5b88",
+      "metadata": {
+        "schema": "secondary-bbox-detector-v1",
+        "n_classes": 1,
+        "image_width": 64,
+        "image_height": 64,
+        "weights_path": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\staging\\ada1f757-9db2-4d40-b144-c59e334b74a6\\64f4ea01-37a1-4590-a400-27b6aab8ff6b\\6c0304a1-20b0-452d-b9f7-e29ea4af358b\\model.bin"
+      }
+    }
+  },
+  "model_version": {
+    "id": "2ffa4c2b-2328-4f3d-8f70-e05857482f24",
+    "training_run_id": "64f4ea01-37a1-4590-a400-27b6aab8ff6b",
+    "model_artifact_ref": "local://models/ada1f757-9db2-4d40-b144-c59e334b74a6/64f4ea01-37a1-4590-a400-27b6aab8ff6b/c754baa3-1280-406b-9245-fbbbbe77c54c/model.bin",
+    "model_artifact_hash": "sha256:4a084c9d99b2e12520d6fb2c2d07e8fa6c30b34955b59dce15fcae775fda5b88",
+    "created_at": "2026-11-19T00:54:09.137260Z",
+    "metadata": {
+      "schema": "secondary-bbox-detector-v1",
+      "n_classes": 1,
+      "image_width": 64,
+      "image_height": 64,
+      "weights_path": "E:\\source\\repos\\ai-lifecycle-framework\\var\\artifacts\\staging\\ada1f757-9db2-4d40-b144-c59e334b74a6\\64f4ea01-37a1-4590-a400-27b6aab8ff6b\\6c0304a1-20b0-452d-b9f7-e29ea4af358b\\model.bin"
+    }
+  },
+  "evaluation_run": {
+    "workflow_id": "ada1f757-9db2-4d40-b144-c59e334b74a6",
+    "model_version_id": "2ffa4c2b-2328-4f3d-8f70-e05857482f24",
+    "evaluation_dataset_version_id": "7038a6e8-69fb-471b-97c5-917195f70c4c",
+    "prepared_data_artifact_id": "5a72d4c9-d806-484b-8149-7caf000a673c",
+    "plugin_registration_id": "e8506f65-0295-438f-bd5f-e98561c2246c",
+    "evaluation_config": {},
+    "metadata": {},
+    "id": "02a9bbc1-3aaa-4218-b78e-e99892b48597",
+    "status": "SUCCEEDED",
+    "started_at": "2026-11-19T00:54:09.451825Z",
+    "completed_at": "2026-11-19T00:54:09.526594Z",
+    "error_info": null
+  },
+  "evaluation_result": {
+    "id": "dabec83f-aba6-40fb-ab23-0c3b43ecd88a",
+    "evaluation_run_id": "02a9bbc1-3aaa-4218-b78e-e99892b48597",
+    "metrics": {
+      "recall": 0.5,
+      "mean_iou": 0.597173,
+      "precision": 0.058824,
+      "detection_f1": 0.105263
+    },
+    "summary": "Evaluated 2 samples. mean_iou=0.5972, precision=0.0588, recall=0.5000, detection_f1=0.1053.",
+    "artifact_refs": [],
+    "created_at": "2026-11-19T00:54:09.526594Z",
+    "metadata": {
+      "iou_threshold": 0.5,
+      "nms_threshold": 0.4
+    }
+  },
+  "quality_gate_result": {
+    "id": "be2d9f6d-aced-4c41-a4ea-55586c57e9ab",
+    "evaluation_result_id": "dabec83f-aba6-40fb-ab23-0c3b43ecd88a",
+    "quality_gate_policy_id": "da1d1fd6-0d08-402f-a523-42413e668df5",
+    "decision": "PASS",
+    "evaluated_conditions": [
+      {
+        "metric": "mean_iou",
+        "operator": "GREATER_THAN_OR_EQUAL",
+        "threshold": 0.5,
+        "observed_value": 0.597173,
+        "passed": true
+      }
+    ],
+    "created_at": "2026-11-19T00:54:09.611750Z",
+    "metadata": {}
+  },
+  "review_task": {
+    "id": "68c4fa46-9f93-4f1d-8069-eca3e98d821b",
+    "quality_gate_result_id": "be2d9f6d-aced-4c41-a4ea-55586c57e9ab",
+    "status": "COMPLETED",
+    "created_at": "2026-11-19T00:54:09.725197Z",
+    "completed_at": "2026-11-19T00:54:09.898883Z",
+    "metadata": {}
+  },
+  "review_decision": {
+    "id": "889c2883-8fce-499a-918f-7f6efd58f387",
+    "review_task_id": "68c4fa46-9f93-4f1d-8069-eca3e98d821b",
+    "decision": "APPROVE",
+    "reviewer_id": "22222222-2222-2222-2222-222222222222",
+    "decided_at": "2026-11-19T00:54:09.898883Z",
+    "comment": "Approved secondary template object detector for defense evaluation.",
+    "metadata": {}
+  }
+}
+
+------------------------------------------------------------
+PART 5: Negative Business Outcomes & State Machine Invariants
+------------------------------------------------------------
+
+>>> Scenario A: Strict Quality Gate Rejection (GATE_FAILED)
+Strict Policy Creation: HTTP 201
+Strict Workflow Creation: HTTP 201
+Run Strict Workflow Exit Code: 0
+Output:
+{
+  "workflow_id": "4c830063-c962-4d8a-bdb1-16642f7c6b5f",
+  "final_state": "GATE_FAILED",
+  "stage_reached": "EVALUATION",
+  "error_info": null
+}
+Verified Invariant: Terminal GATE_FAILED reached; zero ReviewTask created.
+
+>>> Scenario B: Human Reviewer Rejection (REJECTED)
+Run Standard Workflow Exit Code: 0
+Output:
+{
+  "workflow_id": "4b286dd6-f1a3-455e-a3c1-72aff0829a83",
+  "final_state": "WAITING_FOR_REVIEW",
+  "stage_reached": "WAITING_FOR_REVIEW",
+  "error_info": null
+}
+Submit REJECT Exit Code: 0
+Output:
+{
+  "status": "SUCCESS",
+  "workflow_id": "4b286dd6-f1a3-455e-a3c1-72aff0829a83",
+  "workflow_state": "REJECTED",
+  "review_task_id": "6f04f07c-4d51-4ed1-b0cb-333542bc2cd6",
+  "decision": "REJECT",
+  "decided_at": "2026-11-19T00:54:13.403912+00:00"
+}
+Verified Invariant: Workflow successfully reached terminal REJECTED state.
+
+------------------------------------------------------------
+PART 6: FastAPI REST API HTTP Rehearsal (ASGI / HTTP)
+------------------------------------------------------------
+GET /health -> HTTP 200: {'status': 'ok', 'environment': 'test'}
+GET /datasets -> HTTP 200 (2 datasets)
+GET /plugins -> HTTP 200 (2 plugins)
+GET /quality-gate-policies -> HTTP 200 (4 policies)
+GET /workflows/1bf4009c-333f-4d3a-a09f-57f3bebef275 -> HTTP 200
+GET /workflows/1bf4009c-333f-4d3a-a09f-57f3bebef275/stage -> HTTP 200: {'workflow_id': '1bf4009c-333f-4d3a-a09f-57f3bebef275', 'state': 'APPROVED', 'display_stage': 'TERMINAL'}
+GET /review-tasks -> HTTP 200 (0 pending tasks)
+GET /provenance/workflows/1bf4009c-333f-4d3a-a09f-57f3bebef275 -> HTTP 200
+GET /provenance/models/13b7afc9-0311-4399-ae2e-a644993697ac -> HTTP 200
+GET /provenance/review-decisions/9a76817c-fe69-4bc5-a53c-511e4a3374e8 -> HTTP 200
+GET /provenance/audit-events -> HTTP 200 (41 events)
+
+>>> Demonstrating Structured HTTP Error Status Codes:
+POST /workflows (Reviewer role only) -> HTTP 403 (Expected 403 Forbidden)
+GET /workflows/nonexistent -> HTTP 404 (Expected 404 Not Found)
+POST /workflows/1bf4009c-333f-4d3a-a09f-57f3bebef275/run (Already APPROVED) -> HTTP 409 (Expected 409 Conflict)
+POST /datasets (Invalid blank name) -> HTTP 422 (Expected 422 Unprocessable Entity)
+
+------------------------------------------------------------
+PART 7: Postflight Cleanup & Database Integrity Check
+------------------------------------------------------------
+Post-rehearsal row counts across all 16 tables:
+  audit_events: 0
+  dataset_versions: 0
+  datasets: 0
+  evaluation_results: 0
+  evaluation_runs: 0
+  model_versions: 0
+  plugin_registrations: 0
+  prepared_data_artifacts: 0
+  preprocessing_operations: 0
+  quality_gate_policies: 0
+  quality_gate_results: 0
+  review_decisions: 0
+  review_tasks: 0
+  training_runs: 0
+  validation_results: 0
+  workflows: 0
+
+ALL DEMO REHEARSALS SUCCEEDED AND ALL 16 TABLES CONFIRMED AT 0 ROWS.

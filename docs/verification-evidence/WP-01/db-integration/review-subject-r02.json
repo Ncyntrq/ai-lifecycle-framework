@@ -1,0 +1,205 @@
+{
+  "branch": "main",
+  "git_config_sha256": "c10d9aaaa49f63d75329380a3510ae533cc22ef9841a716884acab0c4594a20a",
+  "head": "1b8c384494cf043421315e8a7e1de50e6f033283",
+  "implementation_subject": {
+    "docs/adr/0003-p0-local-artifactstore-rebaseline.md": {
+      "sha256": "10d9720398de3d785f7397583bae1a6295bfcf9bfa75c8ba43d65f1ab2aa965e",
+      "size": 7289
+    },
+    "docs/agent/current_stage.md": {
+      "sha256": "c9b7d10a244e1ff392ecdf7f6721dbbffbaf8592869db786435bb9b3153529a9",
+      "size": 29441
+    },
+    "docs/checkpoint-4.2b.md": {
+      "sha256": "b28f90298317bbf9b8035025caa3c51be51ed2d3c7d855381c07be9b04ae3ec6",
+      "size": 8205
+    },
+    "docs/current.md": {
+      "sha256": "4535ae5e6d5d4900d17da8fc5daef5aea823d84661260084538e63336d29432e",
+      "size": 333804
+    },
+    "docs/plans/checkpoint-4.2b-tasks.md": {
+      "sha256": "f867cd20f7fb3ca0df2cae610b396a5ddb39dd2e0ccc24ac6082f6d9e241ee89",
+      "size": 119521
+    },
+    "docs/plans/checkpoint-4.2b.md": {
+      "sha256": "bc59600395461fa5ff075683825a29c8b86fd172bddab05658a0a18f2cc6128c",
+      "size": 529626
+    },
+    "docs/plans/project-roadmap.md": {
+      "sha256": "ff551fa034db0bf18a280cc72ec6181ab24e798eb5cd9294b660bb49426136da",
+      "size": 25558
+    },
+    "docs/work-packages/README.md": {
+      "sha256": "2eeae67a33d6b56c2f5664472aa748f5374d48e95878936fce6908216ae55138",
+      "size": 13958
+    },
+    "docs/work-packages/product-4.2b/WP-01.md": {
+      "sha256": "13ac6d8da003ddde2a4d1dfa5fb0ca6d48048e3ce85d4a1c311cab1b0d3774da",
+      "size": 17433
+    },
+    "src/ai_lifecycle/infrastructure/__init__.py": {
+      "sha256": "92079cd289ae36b2a09ea2a347aa40cc8767fca1957da515665bd8d34e71fd52",
+      "size": 737
+    },
+    "src/ai_lifecycle/infrastructure/local_artifact_store.py": {
+      "sha256": "db78f83d2b9ce62b6a7be6ab6f12150343e20c0d6d0b167bc7c18735cdd5ce21",
+      "size": 28042
+    },
+    "src/ai_lifecycle/plugin_management/__init__.py": {
+      "sha256": "fc8abd7d89ba8c80ccb5a79f78a520429405953b86ec65333965cd068e28472e",
+      "size": 712
+    },
+    "src/ai_lifecycle/plugin_management/resolver.py": {
+      "sha256": "2cbdbc3cc07c0e4a450292ea6a8cadf49a0ba2b598ce2dfd0f83138d85e7b451",
+      "size": 5030
+    },
+    "src/ai_lifecycle/workflow/__init__.py": {
+      "sha256": "2f59ab18db9076887675865aaa95698548eb8e603a8a9bc17fa3f168963ba76d",
+      "size": 2107
+    },
+    "src/ai_lifecycle/workflow/errors.py": {
+      "sha256": "a047df520daf4cc41645b4a7fcf1f9b8612af8039faf129da5e76fa9f3273c7e",
+      "size": 1651
+    },
+    "src/ai_lifecycle/workflow/preprocessing.py": {
+      "sha256": "6939732f59befb513d43f9ce49b6541c18c9725b5ef72271a093057005a91ce2",
+      "size": 27977
+    },
+    "src/ai_lifecycle_plugins/preprocessing_demo/__init__.py": {
+      "sha256": "12ddcd8066f4a95d1b5fc612b46704a1220e2b3935d0cca5ad70108c0bafef28",
+      "size": 5250
+    },
+    "tests/architecture/test_preprocessing_boundaries.py": {
+      "sha256": "056d8a664c3a862a886466be44ef6894368db8324d8cf8b9fbbeecaa5265923a",
+      "size": 2769
+    },
+    "tests/contract/test_local_preprocessing_demo.py": {
+      "sha256": "14ac23ff40e59ba70a78bc9d5ce6fa9558651f58f11e96be874c06f67ea01f04",
+      "size": 2053
+    },
+    "tests/integration/test_source_preprocessing.py": {
+      "sha256": "76cf26a1f45adf183f70d1531c496167677a6db59fe6bc318a0988fd71977ea9",
+      "size": 16822
+    },
+    "tests/unit/test_local_artifact_store.py": {
+      "sha256": "7a516f41c087b84e4789dfc23e73ff5a5d8e00c4439bc68ee6b283629faaafcc",
+      "size": 10862
+    },
+    "tests/unit/test_plugin_snapshot_verification.py": {
+      "sha256": "83dc2451a64c3c9e984f81abf3c8ff5232585fba785b1523c69ffa00b1fabf26",
+      "size": 4745
+    },
+    "tests/unit/test_source_preprocessing_coordinator.py": {
+      "sha256": "734409e5bcf159538b3e21181c46f955de2ed13700b5596e32493b73179b25d9",
+      "size": 35626
+    }
+  },
+  "index_sha256": "e7f35b04f833af554bc47bf8a2f2ef8f017d49d95d4adf5bd04d4c80c2d21afe",
+  "prior_review_subject": {
+    "sha256": "fcd5aaaaa52672da9896c577fe7ee1ecd4b7e532efbcf0d451976b0138816c76",
+    "size": 6688
+  },
+  "protected_baseline": {
+    "path": "docs/verification-evidence/WP-01/preflight.json",
+    "sha256": "50cc325f95091c198e4bfbbd788212fc64828d058162dbe97f24504e6d8b1154",
+    "size": 7590
+  },
+  "revision": "r02",
+  "status": "READY_FOR_REVIEW",
+  "terminal_handoff": {
+    "db_target_gate": "SATISFIED on localhost:55432/ai_lifecycle_m2_test under HD-02 (M5-001 full verify.ps1 scheduled in WP-05)",
+    "implementation_acceptance": "PENDING",
+    "review_recording": "Authorized under HD-02 swarm review",
+    "role": "independent reviewer",
+    "security_hold": "ACTIVE"
+  },
+  "verification_evidence": {
+    "docs/verification-evidence/WP-01/README.md": {
+      "sha256": "0fb05555a1d89995b03112ceab8c61224b34ec076ef3b6bb2f6fea1a22ece54c",
+      "size": 5153
+    },
+    "docs/verification-evidence/WP-01/db-guard-preflight.log": {
+      "sha256": "bd3a21c8c680b0ba2e1f8c97e5cad563dd056b680bba70c25422a3aa77ef17dd",
+      "size": 2794
+    },
+    "docs/verification-evidence/WP-01/db-integration/README.md": {
+      "sha256": "5f3c501057a9d355103ba6ae19f59e80b28f21c7d6c8f499a661970664cd5f76",
+      "size": 4511
+    },
+    "docs/verification-evidence/WP-01/db-integration/alembic-check.log": {
+      "sha256": "ec7f642ae55111a7f4e7e4488427870669d0c5bdeefa5435105820598edbfe80",
+      "size": 971
+    },
+    "docs/verification-evidence/WP-01/db-integration/alembic-current.log": {
+      "sha256": "a1668ab4aea87e4a0e963330999830fd725ffda35d3c9e0d6e2d1a571d6ba3c8",
+      "size": 402
+    },
+    "docs/verification-evidence/WP-01/db-integration/db-postflight.json": {
+      "sha256": "16eb72c5ff265da7f5a0bccca527faed468644c29f4cd83a63706900c0b4b35a",
+      "size": 1070
+    },
+    "docs/verification-evidence/WP-01/db-integration/db-preflight.json": {
+      "sha256": "16eb72c5ff265da7f5a0bccca527faed468644c29f4cd83a63706900c0b4b35a",
+      "size": 1070
+    },
+    "docs/verification-evidence/WP-01/db-integration/initial-failure.log": {
+      "sha256": "fd7358b6f8d0585acfea508cc46cd20c1bf04fafbefc978f2e643e062c5a6390",
+      "size": 6482
+    },
+    "docs/verification-evidence/WP-01/db-integration/pytest-existing-integration.log": {
+      "sha256": "888d3a6ac8aea43e1fff9e898df2dbeb2f346d591748219c2fd58015c7b277ba",
+      "size": 794
+    },
+    "docs/verification-evidence/WP-01/db-integration/pytest-source-preprocessing.log": {
+      "sha256": "574ec6a1c247dda853761a5175e05065cef59dadc2846793c2b8c01ec7f3ab69",
+      "size": 1457
+    },
+    "docs/verification-evidence/WP-01/db-integration/static-remediation.log": {
+      "sha256": "093486b7ea23f26f515a8fa6a3e98cfcb1d4a8be5324f752f299a1f68098acb1",
+      "size": 445
+    },
+    "docs/verification-evidence/WP-01/governance-postflight.json": {
+      "sha256": "baaffcc8ac0b1cb0ad0aa1395f1ea3b2b351904c3a2fdac0af0d1a90166848cb",
+      "size": 32198
+    },
+    "docs/verification-evidence/WP-01/offline-pytest.log": {
+      "sha256": "78c5ec487cc295c1e0e222b5d9db187110499552923f9d099437563753ece310",
+      "size": 5646
+    },
+    "docs/verification-evidence/WP-01/preflight.json": {
+      "sha256": "50cc325f95091c198e4bfbbd788212fc64828d058162dbe97f24504e6d8b1154",
+      "size": 7590
+    },
+    "docs/verification-evidence/WP-01/preservation.json": {
+      "sha256": "22fb89fd0f7bfa4203b5853ba35372e7d0c193a3342c09991c6139da869bb84d",
+      "size": 931
+    },
+    "docs/verification-evidence/WP-01/product-offline-pytest.log": {
+      "sha256": "f2577c70c76cbe990c4d358d1ac65169576e2376661f52730dd9b276e34f30f3",
+      "size": 3035
+    },
+    "docs/verification-evidence/WP-01/scoped-whitespace.json": {
+      "sha256": "a5976415a818d32c2ab1fc2846495e0eb6765471c846e0358a1fb6baa56659ae",
+      "size": 280
+    },
+    "docs/verification-evidence/WP-01/standard-verifier-no-db.log": {
+      "sha256": "cac74ea73111d8d1d9a9057eb9bf5277943d39fd0da86ea422d4704f14dfb1e6",
+      "size": 3047
+    },
+    "docs/verification-evidence/WP-01/static-and-alembic.log": {
+      "sha256": "91aef9971dbb5b94c2658c983a768d2095d8871ac06c14442626fd9d1c51d3ce",
+      "size": 581
+    },
+    "docs/verification-evidence/WP-01/whitespace-cached.json": {
+      "sha256": "370dfdfed591708691f962a4be556acf2e3b298c85cfb5f91b1e8f136b84a3c6",
+      "size": 334
+    },
+    "docs/verification-evidence/WP-01/whitespace-worktree.json": {
+      "sha256": "056a64a956a36f64c657c34fc7d35fba8f748908537d986915184b83e1655912",
+      "size": 638
+    }
+  },
+  "work_package": "WP-01"
+}

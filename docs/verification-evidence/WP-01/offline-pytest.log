@@ -1,0 +1,64 @@
+$ E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe -B -m pytest tests/unit tests/contract tests/architecture --ignore=tests/unit/test_artifact_store_gcs_windows.py -p no:cacheprovider --basetemp .pytest_cache/wp01-bt -q --tb=short
+[exit 1]
+...................................................s.................... [  5%]
+................................................................ss.....s [ 11%]
+sss..................................................................... [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+.......................ssssssssssss..................................... [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+..............................FF........................................ [ 50%]
+...................................s.................................... [ 55%]
+........................................................s............... [ 61%]
+...............................................s........................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+..........s............................................................. [ 89%]
+........................................................................ [ 94%]
+.................................................s....................   [100%]
+================================== FAILURES ===================================
+___________________ test_fixed_m2_scope_and_support_routes ____________________
+tests\unit\test_git_recording_retention.py:83: in test_fixed_m2_scope_and_support_routes
+    contract = g.m2_supplement_contract(root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\check_git_recording_retention.py:665: in m2_supplement_contract
+    scope = decoded(m2_pinned(root, M2_SCOPE, M2_SCOPE_PIN, selected))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\check_git_recording_retention.py:658: in m2_pinned
+    need(path.stat().st_nlink == 1, "hardlinked M2 input: " + name)
+scripts\check_git_recording_retention.py:64: in need
+    raise InvalidRetention(message)
+E   git_recording_retention.InvalidRetention: hardlinked M2 input: docs/verification-evidence/git-recording-m2-supplement-plan-20261105/scope-lock.json
+____ test_m2_exact_selection_rejects_missing_store_and_physical_raw_alias _____
+tests\unit\test_git_recording_retention.py:107: in test_m2_exact_selection_rejects_missing_store_and_physical_raw_alias
+    aux = g.m2_support(root, checker, selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\check_git_recording_retention.py:755: in m2_support
+    m2_pinned(
+scripts\check_git_recording_retention.py:658: in m2_pinned
+    need(path.stat().st_nlink == 1, "hardlinked M2 input: " + name)
+scripts\check_git_recording_retention.py:64: in need
+    raise InvalidRetention(message)
+E   git_recording_retention.InvalidRetention: hardlinked M2 input: docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/representations.json
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_agent_state.py:252: platform does not permit test symlink creation
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:35: could not import 'google_crc32c': No module named 'google_crc32c'
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:55: could not import 'google_crc32c': No module named 'google_crc32c'
+SKIPPED [3] tests\unit\test_artifact_store_gcs_transport.py:151: Requires the pinned Windows installed-wheel launcher
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:176: Requires the pinned Windows installed-wheel launcher
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:284: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:292: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:299: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [4] tests\unit\test_cloud_artifact_restart_fixture.py:315: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:339: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [4] tests\unit\test_cloud_artifact_restart_fixture.py:347: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_git_recording_retention.py:614: actual symlink creation unavailable; simulated reparse detection tested separately
+SKIPPED [1] tests\unit\test_git_whitespace.py:669: actual symlink creation unavailable on this platform
+SKIPPED [1] tests\unit\test_local_artifact_store.py:282: Host does not permit creating filesystem symlinks without elevation
+SKIPPED [1] tests\unit\test_review_snapshot.py:626: platform cannot create archive symlink
+SKIPPED [1] tests\unit\test_wp_pub_evidence_package.py:486: native symlink capability unavailable: 1314
+FAILED tests/unit/test_git_recording_retention.py::test_fixed_m2_scope_and_support_routes
+FAILED tests/unit/test_git_recording_retention.py::test_m2_exact_selection_rejects_missing_store_and_physical_raw_alias
+2 failed, 1268 passed, 24 skipped in 4138.06s (1:08:58)

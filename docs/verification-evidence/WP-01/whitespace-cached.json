@@ -1,0 +1,16 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "scripts/check_git_whitespace.py",
+    "--cached",
+    "--json"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "findings_count": 0,
+  "errors": [],
+  "stderr": "",
+  "seconds": 51.375,
+  "stdout_sha256": "0247c1d1eca09d05a4dda09329caba41ab84dfbb22f45425693d9387c39706ff"
+}

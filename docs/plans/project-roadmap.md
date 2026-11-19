@@ -287,3 +287,46 @@ See the [recording QA and handoff](checkpoint-4.2b.md#q2-003-gate-a-acceptance-h
 Seven delivery checkpoint records and thirteen phase-coverage rows remain distinct
 counts; no future checkpoint ID, platform or infrastructure is introduced. STOP
 at the recorded permission gate; follow the [current handoff](../current.md).
+
+## HD-01 — P0 Deadline Rebaseline and Optimized 5-WP Critical Path (2026-11-18)
+
+Recorded **2026-11-18 (Asia/Bangkok)** under Maintainer Decision
+`HD-01 — P0 Deadline Rebaseline` and
+[ADR 0003](../adr/0003-p0-local-artifactstore-rebaseline.md).
+Mandatory P0 / Đồ án 1 deadline: **2026-12-20**. Hard code-freeze: **<= 2026-12-15**
+(early target freeze **2026-12-08**). SECURITY HOLD ACTIVE.
+
+### Rebaseline scope disposition
+
+- **Official P0 `ArtifactStore`:** `LocalArtifactStore` (`src/ai_lifecycle/infrastructure/local_artifact_store.py`, rooted at `var/artifacts/`) implementing `put`/`get`/`exists`/`verify` plus 4.2B Q1/D1 local staging & sealed publication.
+- **`DEFERRED / Future Work`:** `M3-005` (Linux-native S3 primitives), Linux/ext4 qualification (`Gates B/C`), and Cloud `Gates B/C` (live GCS/S3 provisioning, credentials, token relay).
+- **Retained R&D Evidence:** Accepted offline deliverables (`M3-003` S1, `M3-004` S2, `M3-006` O1, `M3-007` O2, `M3-008` B05, `M3-009` B04, `M3-010` F-B04-05) and `ADR 0002` remain intact byte-for-byte.
+
+### Consolidated 5-WP Critical Path
+
+| WP | Included Phases / Checkpoints | Target Window | Gate / Freeze |
+| --- | --- | --- | --- |
+| `WP-01` | Checkpoint 4.2B Closure (`M3-011`, `M3-002` P0 local rollup, `M4-001`, `M4-004`, `M4-003`/`M5-001` verification) | 2026-11-18 – 2026-11-20 | Offline checks PASS; DB integration awaits explicit target grant; then 1 review + 1 Human Acceptance |
+| `WP-02` | Phase VII (`model_lifecycle`: `TrainingRun`, `ModelVersion`) + Phase VIII (`evaluation`: `EvaluationRun`, `EvaluationResult`, `QualityGateResult`) | 2026-11-21 – 2026-11-26 | 1 execution + 1 review + 1 Human Acceptance (1 cohesive migration) |
+| `WP-03` | Phase IX (`human_review`: `ReviewTask`, atomic `ReviewDecision`) + Phase X (`audit_provenance`: `AuditEvent`, DAG lineage queries) | 2026-11-27 – 2026-12-01 | 1 execution + 1 review + 1 Human Acceptance (1 cohesive migration) |
+| `WP-04` | Phase XI (CPU-deterministic Real CV Plugin) + Phase XII (Secondary Extensibility Plugin) + Phase XIII Part A (`WorkflowOrchestrator`, thin API routes, CLI, 11 E2E scenarios) | 2026-12-02 – 2026-12-06 | 1 execution + 1 review + 1 Human Acceptance; **Early Code Freeze 2026-12-08** (hard cap <= 2026-12-15) |
+| `WP-05` | Phase XIII Part B (Clean-clone verification, reproducible demo rehearsal, final technical report) | 2026-12-09 – 2026-12-18 | **Defense / P0 Acceptance 2026-12-20** |
+
+## HD-02 — Continuous Swarm Execution Summary (Waves 1–5 Complete, Terminal READY_FOR_REVIEW)
+
+Recorded **2026-11-18 (Asia/Bangkok)** under Maintainer Decision
+`HD-02 — Continuous Swarm Execution` ([ADR 0004](../adr/0004-hd02-continuous-swarm-execution.md)).
+Continuous swarm execution proceeded through Waves 1 to 5, completing the entire P0 critical path:
+
+- **Wave 1 (`WP-01`):** Checkpoint 4.2B live DB qualification on `localhost:55432/ai_lifecycle_m2_test` and planning adoption for `WP-02..WP-05`. Independent Plan & Implementation Reviews PASS.
+- **Wave 2 (`WP-02`):** Model lifecycle (`training_runs`, `model_versions`) and evaluation & quality gate (`evaluation_runs`, `evaluation_results`, `quality_gate_results`) implemented with cohesive additive Alembic revision `c41d8f20a91b`. Independent Implementation Review PASS.
+- **Wave 3 (`WP-03`):** Human review (`review_tasks`, `review_decisions`) and audit & provenance (`audit_events`, 13-node DAG query reconstruction) implemented with cohesive additive Alembic revision `d83e5a17c402`. Independent Implementation Review PASS.
+- **Wave 4 (`WP-04`):** Real stdlib CV plugin (`primary_cv`), 2D bounding-box detection plugin (`secondary_detection`), `WorkflowOrchestrator`, thin FastAPI routes, CLI, and 17+ E2E lifecycle scenarios. Code frozen at head `d83e5a17c402`. Independent Implementation Review PASS.
+- **Wave 5 (`WP-05`):** Clean empty-DB `base -> head` migration qualification on `localhost:55432/ai_lifecycle_m2_migration_test`, multi-stage historical data preservation proof, CLI & API reproducible demo rehearsals across both plugins, user & testing documentation (`README.md`, `docs/demo-guide.md`, `docs/testing.md`), and comprehensive defense-ready technical report (`docs/technical-report.md`).
+- **Terminal Review & Handoff Boundary:** Continuous execution terminates at the **single P3 Terminal `READY_FOR_REVIEW` stop** for Maintainer Human Acceptance. Zero self-approval; `staged_diff_count = 0`; `.git/index` and `HEAD` untouched; **SECURITY HOLD ACTIVE**.
+
+## HD-03 — P0 MVP Human Acceptance & Closure — 2026-11-19
+
+On **2026-11-19 (Asia/Bangkok)**, following qualifying Independent Review verdicts across all waves,
+the Maintainer officially issued Human Acceptance for the entire P0 MVP package (`WP-01` through `WP-05`).
+All five work packages are formally **ACCEPTED; DONE**. Local Git recording authorized; **SECURITY HOLD ACTIVE** (no remote push).

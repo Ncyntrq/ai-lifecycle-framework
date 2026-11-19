@@ -1,0 +1,15 @@
+$ E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe -B -m ruff check src migrations tests
+[exit 0]
+All checks passed!
+
+$ E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe -B -m ruff format --check src migrations tests
+[exit 0]
+124 files already formatted
+
+$ E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe -B -m mypy --cache-dir .mypy_cache/wp01 src migrations tests
+[exit 0]
+Success: no issues found in 124 source files
+
+$ E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe -B -m alembic heads
+[exit 0]
+b62f4e9a730c (head)

@@ -1,0 +1,61 @@
+{
+  "branch": "main",
+  "head": "1b8c384494cf043421315e8a7e1de50e6f033283",
+  "git_index_sha256": "e7f35b04f833af554bc47bf8a2f2ef8f017d49d95d4adf5bd04d4c80c2d21afe",
+  "git_config_sha256": "c10d9aaaa49f63d75329380a3510ae533cc22ef9841a716884acab0c4594a20a",
+  "staged_diff_count": 0,
+  "pyproject_toml": {
+    "sha256": "d1479c92577b1eebdf46c55eb4823bacc43b28b923b9bd0ab0a92e8e124f18a5",
+    "size": 1333
+  },
+  "uv_lock": {
+    "sha256": "42e27fb9b3fd8cd4582be5faec653aa44a5ee08f9a846cbf0f3d4bb3cb629fbc",
+    "size": 103560
+  },
+  "test_preprocessing_migrations_py": {
+    "sha256": "d45c4d7ad8f31a44c9765daebb47782961b86c0b30a141bacf329924cbea23b9",
+    "size": 20784
+  },
+  "test_wp02_migrations_py": {
+    "sha256": "e0fe7370eb26a9dbc75de6df3b3823f4d3ae40dc29e6bd68488b1a9ad4890c90",
+    "size": 25444
+  },
+  "test_wp03_migrations_py": {
+    "sha256": "f5fe5219dfb7d7a8b920f834f2ba802c4d41c276b023ee7bf56fb31931df1565",
+    "size": 27734
+  },
+  "test_wp05_clean_migration_qualification_py": {
+    "sha256": "befc1197e7098e31bdbf198beb92f19b4861152f134a6f46bcf6cdc31c1170b6",
+    "size": 32381
+  },
+  "protected_m1_untouched_7_of_8": {
+    "src/ai_lifecycle/common/immutable_json.py": {
+      "sha256": "d464c68356d127c17af1df5844064adde6b20043fd6e7bbadfaae25b0ea7fbfd",
+      "size": 1562
+    },
+    "src/ai_lifecycle/dataset/errors.py": {
+      "sha256": "7f160fdd0197999609af110cf5ce0c3171777b8a1545abde83eca201c0685146",
+      "size": 956
+    },
+    "src/ai_lifecycle/dataset/preprocessing_contracts.py": {
+      "sha256": "d2df1f1dac11fa1d6444e4d68080fca94b50d533be22e33b1c1ccd4f0deabe81",
+      "size": 9120
+    },
+    "src/ai_lifecycle/plugin_management/verification_contracts.py": {
+      "sha256": "1b78671f4b1c89e8fb07ce59df66381bda07674e81184907ee262ce5ab1c2cd7",
+      "size": 2682
+    },
+    "src/ai_lifecycle/workflow/preprocessing_contracts.py": {
+      "sha256": "9db04aed70263d140f03eac6ea6f331f4235a3f5729d2f7b73ca379f69ff5824",
+      "size": 4180
+    },
+    "tests/architecture/test_import_boundaries.py": {
+      "sha256": "4116d753c09666b3c7d1c5ca8e0ab1522e6b6476387ff663a93b0850d6af10f8",
+      "size": 5132
+    },
+    "tests/unit/test_preprocessing_contracts.py": {
+      "sha256": "852c6ae8d2e3863cffa0f419fd4149c2c55405d51d3d33e5a67520ec6c6a6f77",
+      "size": 25331
+    }
+  }
+}

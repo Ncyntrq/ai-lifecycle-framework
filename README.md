@@ -1,130 +1,452 @@
-# AI Lifecycle Framework
+# Domain-Extensible AI Lifecycle Management Framework
 
-## Capabilities and development entrypoint
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
+[![SQLAlchemy 2.0](https://img.shields.io/badge/SQLAlchemy-2.0-red.svg)](https://www.sqlalchemy.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791.svg)](https://www.postgresql.org/)
+[![Alembic](https://img.shields.io/badge/Alembic-1.14+-orange.svg)](https://alembic.sqlalchemy.org/)
+[![Pydantic v2](https://img.shields.io/badge/Pydantic-v2-e92063.svg)](https://docs.pydantic.dev/)
 
-Implemented Python services include Dataset registration/version lookup, Plugin
-Management registration and exact-version resolution, and Workflow creation,
-start and validation-result lookup. These are internal typed service boundaries;
-the current HTTP application exposes only the health endpoint. See
-[src/ai_lifecycle](src/ai_lifecycle) and the
-[canonical checkpoint state](docs/plans/checkpoint-4.2b-tasks.md).
+> **Graduation Project SE121 (Đồ án 1 - Software Engineering)**
+> **Topic:** Domain-Extensible AI Lifecycle Management Framework for Computer Vision & Beyond
+> **Status:** Unreleased development snapshot — Core & P0 Features Complete, Defense Ready
+> **Notice:** Private repository. Individual copyright ownership. `SECURITY HOLD ACTIVE` — No public distribution or external publication is authorized.
 
-Optional source preprocessing is partially implemented under Checkpoint 4.2B.
-ArtifactStore completion, the complete preprocessing orchestration, training,
-evaluation execution, quality-gate execution, human review lifecycle and full
-lifecycle API/CLI remain deferred. Existing models or contracts do not establish
-an operational end-to-end pipeline. This is an Unreleased development snapshot,
-not a production-ready service or a published release.
+---
 
-For an authorized local development setup, use Python 3.12 and the committed
-uv.lock. From the repository root, these are setup/run instructions, not commands
-executed by this documentation change:
+## 1. Project Overview
 
-```powershell
-uv sync --locked --group dev
-uv run --no-sync uvicorn ai_lifecycle.api.main:app --host 127.0.0.1 --port 8000
+The **Domain-Extensible AI Lifecycle Management Framework** is an enterprise-grade, defense-ready MLOps platform engineered to bring rigor, immutability, auditability, and domain extensibility to artificial intelligence systems.
+
+### The Core Problem in Machine Learning Lifecycle Management
+Traditional machine learning workflows suffer from pervasive fragmentation:
+- **Ad-hoc glue code:** Scripts arbitrarily interleave data download, ad-hoc transformations, model training, and unversioned file dumps.
+- **Silent quality regressions:** Models are promoted to downstream use without deterministic quality gates, verifiable evaluation metrics, or mandatory human governance.
+- **Lost provenance:** When a production model misbehaves, organizations frequently cannot reconstruct the exact dataset version, preprocessing parameters, training code snapshot, and human approval chain that yielded that model artifact.
+- **Coupled domain logic:** Frameworks often hardcode domain-specific assumptions (e.g., assuming tabular data or specific deep learning libraries), preventing clean architectural reuse across disparate modalities.
+
+### The Architectural Solution
+This framework resolves these challenges through a strict **Modular Monolith** architecture governed by one non-negotiable lifecycle invariant:
+
+> **"One Workflow = One End-to-End Lifecycle Attempt"**
+> Every lifecycle attempt is modeled as an immutable `Workflow` entity. If validation fails, if a quality gate misses its threshold, or if a human reviewer rejects a model candidate, that workflow terminates in an explicit, immutable negative business state (`VALIDATION_FAILED`, `GATE_FAILED`, or `REJECTED`). Retries require creating a *new* workflow instance, preserving 100% of the historical audit trail and provenance graph.
+
+---
+
+## 2. System Architecture
+
+The repository enforces strict architectural separation between **Core Framework Engine** and **Domain Plugins**. Core contains zero domain-specific branching, zero machine learning framework dependencies, and zero knowledge of image formats or bounding boxes. All domain-specific intelligence resides exclusively in isolated plugins communicating via typed protocols.
+
+```
++-----------------------------------------------------------------------------------+
+|                                 Presentation Layer                                 |
+|          FastAPI REST API (src/ai_lifecycle/api)        Argparse CLI (src/ai_lifecycle/cli)       |
++-----------------------------------------------------------------------------------+
+                                         |
+                                         v
++-----------------------------------------------------------------------------------+
+|                           Workflow Orchestrator & Services                         |
+|     Workflow State Machine (8 States)  *  Short Transactions (Tx1..Tx4)            |
++-----------------------------------------------------------------------------------+
+       |                  |                  |                  |                  |
+       v                  v                  v                  v                  v
++--------------+   +--------------+   +--------------+   +--------------+   +---------------+
+|   Dataset    |   |    Plugin    |   |    Model     |   |  Evaluation  |   | Human Review  |
+|  Management  |   |  Management  |   |  Lifecycle   |   | & Qual. Gate |   | & Governance  |
++--------------+   +--------------+   +--------------+   +--------------+   +---------------+
+       |                  |                  |                  |                  |
+       +------------------+------------------+------------------+------------------+
+                                         |
+                                         v
++-----------------------------------------------------------------------------------+
+|                        Domain Contract Protocol Boundary                          |
+|    ValidationProtocol * PreprocessingProtocol * TrainingProtocol * Evaluation     |
++-----------------------------------------------------------------------------------+
+       |                                                                   |
+       v                                                                   v
++------------------------------------+             +------------------------------------+
+|  Primary CV Plugin (Classification)|             | Secondary Detection Plugin (2D BBox)
+|  * PGM/PNG binary image parsing    |             | * 2D bounding-box spatial parsing  |
+|  * Pixel normalization & features  |             | * IoU computation & NMS algorithms |
+|  * Linear classifier training      |             | * Template detector training       |
+|  * Accuracy / Macro-F1 evaluation  |             | * Mean IoU & Detection-F1 gate     |
++------------------------------------+             +------------------------------------+
+                                         |
+                                         v
++-----------------------------------------------------------------------------------+
+|                           Infrastructure & Persistence                            |
+|    SQLAlchemy 2.0 (16 Relational Tables)  *  PostgreSQL 17  *  LocalArtifactStore (SHA-256) |
++-----------------------------------------------------------------------------------+
 ```
 
-`uv sync --locked` installs the locked environment and rejects a stale lockfile;
-obtain the necessary local installation/network authorization before running it.
-Configure privately as described below. Do not start or migrate a database as
-part of checking the HTTP entrypoint.
+### The 7 Core Lifecycle Modules
+1. **`dataset`** ([src/ai_lifecycle/dataset](src/ai_lifecycle/dataset)): Registers datasets and creates immutable `DatasetVersion` records identified by cryptographically sealed SHA-256 content hashes.
+2. **`plugin_management`** ([src/ai_lifecycle/plugin_management](src/ai_lifecycle/plugin_management)): Handles plugin registration, exact release version pinning, runtime dynamic loading, and artifact integrity hashing (`LocalPluginArtifactHasher`).
+3. **`domain_contract`** ([src/ai_lifecycle/domain_contract](src/ai_lifecycle/domain_contract)): Defines frozen Python protocols and DTOs (`ValidationInput`/`Output`, `PreprocessingInput`/`Output`, `TrainingInput`/`Output`, `EvaluationInput`/`Output`, `QualityGatePolicySpec`).
+4. **`model_lifecycle`** ([src/ai_lifecycle/model_lifecycle](src/ai_lifecycle/model_lifecycle)): Records `TrainingRun` executions and registers immutable `ModelVersion` records referencing sealed binary artifacts.
+5. **`evaluation`** ([src/ai_lifecycle/evaluation](src/ai_lifecycle/evaluation)): Manages `EvaluationRun` executions, records evaluation metric dictionaries, registers declarative `QualityGatePolicy` specifications, and deterministically computes `QualityGateResult`.
+6. **`human_review`** ([src/ai_lifecycle/human_review](src/ai_lifecycle/human_review)): Generates pending `ReviewTask` records upon quality gate passage and atomically records human reviewer decisions (`APPROVE` or `REJECT`) under optimistic locking.
+7. **`audit_provenance`** ([src/ai_lifecycle/audit_provenance](src/ai_lifecycle/audit_provenance)): Maintains an append-only `AuditEvent` log and reconstructs the complete 13-node directed acyclic graph (DAG) provenance tree for any workflow, model version, or review decision.
 
-`GET http://127.0.0.1:8000/health` returns HTTP 200 with
-`{"status":"ok","environment":"development"}` under default settings.
-The environment value follows APP_ENV; the handler does not query PostgreSQL or
-verify plugin availability, storage readiness or the complete lifecycle.
-The entrypoint is defined in [main.py](src/ai_lifecycle/api/main.py), with settings
-in [config.py](src/ai_lifecycle/infrastructure/config.py).
+Supporting layers:
+- **`workflow`** ([src/ai_lifecycle/workflow](src/ai_lifecycle/workflow)): 8-state coarse-grained state machine orchestrating end-to-end execution across validation, preprocessing, training, evaluation, quality gate, and human review using short database transactions (`Tx1`..`Tx4`).
+- **`infrastructure`** ([src/ai_lifecycle/infrastructure](src/ai_lifecycle/infrastructure)): Application configuration, database connection pooling, and `LocalArtifactStore` two-phase atomic write/publish protocol.
+- **`api`** ([src/ai_lifecycle/api](src/ai_lifecycle/api)): Thin FastAPI presentation layer with centralized error handlers and typed schemas.
+- **`cli`** ([src/ai_lifecycle/cli](src/ai_lifecycle/cli)): Pure Python standard-library CLI entrypoint for administration, seeding, workflow orchestration, review submission, and DAG inspection.
 
-## Access, contributions and security
+---
 
-The maintainer has declared individual copyright ownership. The project remains
-private: public distribution or reuse is not permitted and no public license is
-granted. See the recorded
-[PUB-D01 decision](docs/plans/publication-remediation-tasks.md#pub-d01-human-decision--2026-10-29).
+## 3. Technology Stack
 
-Authorized collaborators should follow [CONTRIBUTING.md](CONTRIBUTING.md).
-[SECURITY.md](SECURITY.md) states the current reporting-support limits;
-[CHANGELOG.md](CHANGELOG.md) records the Unreleased development snapshot.
-SECURITY HOLD ACTIVE; no publication is authorized.
+| Component | Technology | Rationale & Invariants |
+| :--- | :--- | :--- |
+| **Language** | Python 3.12 | Modern type hinting, `StrEnum`, strict static typing with `mypy`. |
+| **Web API** | FastAPI 0.115+ | High-performance ASGI interface, auto-generated OpenAPI/Swagger documentation, dependency injection. |
+| **ORM / Core** | SQLAlchemy 2.0 | Explicit session scopes, typed mappings, 16 relational tables, strict boundary separation. |
+| **Database** | PostgreSQL 17 | Relational ACID transactions, foreign key integrity, row-level locking (`SELECT ... FOR UPDATE`). |
+| **Schema Migrations** | Alembic 1.14+ | 9 sequential linear revisions (`base -> d83e5a17c402`), verified clean-DB zero drift. |
+| **Validation / DTOs** | Pydantic v2 | Frozen immutable data transfer objects (`extra="forbid"`), strict validation. |
+| **Artifact Storage** | `LocalArtifactStore` | Two-phase `.seal.<uuid>.bin` write, `fstat`/`lstat` stability checks, `os.fsync`, SHA-256 verification. |
+| **Package Management**| uv | Deterministic, locked environment resolution via `uv.lock`. |
+| **Quality & QA** | pytest, Ruff, mypy | 5-layer test pyramid, AST import boundary enforcement, strict Ruff linting and formatting. |
 
-## Development snapshot and provenance
+---
 
-This repository contains a development-stage snapshot of the AI Lifecycle
-Framework; the MVP and Checkpoint 4.2B are not complete. The canonical clean
-root is `8d0a4571496e4c945e430abc1220984853463d70` (2026-10-15), followed by
-later local commits on `main`; the 2026-10-28 reconciliation baseline is
-`e987e6b810e187f143912cd80562c349635c4501`. Pre-root development SHA references
-belong to separately preserved legacy history. Historical verification and
-acceptance apply only to their identified contents and scopes.
-See [the current handoff](docs/current.md#pub-003-implementation-handoff--2026-10-28)
-for Git/review evidence, acceptance gates and protected uncommitted work.
-**SECURITY HOLD ACTIVE; no publication authorized.**
+## 4. Environment Variables & Configuration
 
-Direct integration tests require explicit process-local
-`AI_LIFECYCLE_TEST_DATABASE_TARGET` (the exact approved host:port/database),
-`DATABASE_URL`, `APP_ENV=test` and the existing `AI_LIFECYCLE_M2_SERVER_ADDRESS`.
-The test-only guard retains the existing M2 dedicated-target constraints and
-checks actual server identity read-only before yielding an engine. Destructive
-migration tests retain their additional disposable-target proofs and separate
-authorization. Configuration is not permission to access any database.
+Configuration is managed via Pydantic `BaseSettings` reading from the environment or `.env` file ([src/ai_lifecycle/infrastructure/config.py](src/ai_lifecycle/infrastructure/config.py)).
 
-## Local development configuration
+| Variable | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `DATABASE_URL` | String | *(Required)* | PostgreSQL connection URL using the `postgresql+pg8000` driver. |
+| `ARTIFACT_ROOT` | Path | `./artifacts` | Directory root where sealed binary artifacts and manifests are stored. |
+| `APP_ENV` | String | `development` | Runtime environment: `development`, `test`, or `production`. |
+| `LOG_LEVEL` | String | `INFO` | Logging verbosity: `DEBUG`, `INFO`, `WARNING`, or `ERROR`. |
+| `APP_NAME` | String | `AI Lifecycle Framework` | Service title exposed in health and OpenAPI documentation. |
 
-Use Python 3.12, uv for the project's locked Python dependencies, and Docker
-Engine or Docker Desktop with Docker Compose v2 for the local PostgreSQL service.
-The Compose service uses PostgreSQL 17. These instructions configure development;
-they do not provision or verify a running environment.
+### Test-Specific Target Guard Variables
+When executing integration, migration, or E2E tests, the fail-closed database guard ([tests/integration/database_target_guard.py](tests/integration/database_target_guard.py)) requires explicit process-local authorization:
+- `AI_LIFECYCLE_TEST_DATABASE_TARGET`: Must match `localhost:55432/ai_lifecycle_m2_test` (or `ai_lifecycle_m2_migration_test`).
+- `AI_LIFECYCLE_M2_SERVER_ADDRESS`: Must match `127.0.0.1`.
+- `AI_LIFECYCLE_M2_MIGRATION_OPT_IN`: Set to `ai_lifecycle_m2_migration_test` for destructive migration qualification.
 
-For a new local setup, copy `.env.example` to `.env` and edit it privately.
-If `.env` already exists, review it rather than overwriting it.
-The local `.env` is ignored by Git. Never commit real credentials, and do not
-paste them into shell commands, command history, logs or issue reports.
+---
 
-Configure the following deliberately before using database-backed commands:
+## 5. Getting Started & Setup
 
-- `POSTGRES_USER` and `POSTGRES_DB` identify the intended local role and database.
-- `POSTGRES_PASSWORD` must be your own local password. The example leaves it
-  blank, and Compose rejects an unset or empty value instead of providing a default.
-  Use a credential dedicated to this development environment, not a shared account.
-- `POSTGRES_PORT` controls the published host port; its default is `55432`.
-  PostgreSQL's container port remains `5432`.
-- `DATABASE_URL` must be configured separately for the application. Use the
-  `postgresql+pg8000` driver, host `127.0.0.1`, the chosen host port, and
-  the matching database, username and password. URL-encode credential components
-  where required and follow dotenv quoting rules. No populated URL is provided.
+### Prerequisites
+- Python 3.12 installed on your system.
+- [uv](https://github.com/astral-sh/uv) fast Python package installer.
+- PostgreSQL 17 running locally (e.g. via Docker Compose on port `55432`).
 
-Both blank settings in the example are intentionally unconfigured.
-An empty `DATABASE_URL` is not a working connection string; do not leave it blank
-for database access. Application Settings, Alembic and integration fixtures use
-this URL. They do not construct it from the `POSTGRES_*` variables or automatically
-synchronize it when the Compose password changes. Real integration tests also
-require separate authorization for the exact dedicated test target; this
-development template does not provide that permission.
+### 1. Installation
+Clone the repository and synchronize locked virtual environment dependencies:
 
-## Local network boundary
+```powershell
+# Synchronize locked dependencies without modifying uv.lock
+uv sync --locked --group dev
+```
 
-The published PostgreSQL port binds only to IPv4 loopback (`127.0.0.1`).
-Host-side clients must use that address and the configured host port.
-The mapping does not provide IPv6-only or remote-client access. Shared or external
-deployments require separate security and network configuration; do not broaden
-this development binding to make them work.
+### 2. Environment Configuration
+Copy the template configuration and set your local database password:
 
-## Existing persistent databases
+```powershell
+Copy-Item .env.example .env
+```
 
-The named `postgres_data` volume remains mounted at
-`/var/lib/postgresql/data`. A new, empty PostgreSQL volume is initialized using
-the configured initialization settings. An already initialized volume retains its
-stored database and role credentials: changing `POSTGRES_PASSWORD` in `.env` or
-Compose does not rotate that role's password. Changing `DATABASE_URL` only changes
-the client's connection configuration.
+Ensure `.env` contains valid credentials:
+```ini
+APP_ENV=development
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=your_secure_password
+POSTGRES_PORT=55432
+POSTGRES_DB=ai_lifecycle
+DATABASE_URL=postgresql+pg8000://postgres:your_secure_password@127.0.0.1:55432/ai_lifecycle
+ARTIFACT_ROOT=./artifacts
+LOG_LEVEL=INFO
+```
 
-If the configured credentials do not match an existing database, stop and obtain
-a separately authorized operational plan from its owner. Do not delete or reset
-the volume to resolve authentication. Credential rotation and coordinated client
-updates are separate operations; these configuration instructions perform neither.
+### 3. Database Schema Migration
+Apply all 9 Alembic migrations to upgrade the schema to `head` (`d83e5a17c402`):
 
-Editing these files also does not reconfigure an existing running container.
-Applying configuration to an existing service requires a separately approved
-operation. Keep existing data and authentication state intact until then.
+```powershell
+uv run --no-sync alembic upgrade head
+```
+
+### 4. Verify System Readiness
+Run the built-in diagnostic health check to confirm database connectivity, schema revision, and domain plugin loading:
+
+```powershell
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli verify
+```
+
+Expected output:
+```json
+{
+  "status": "PASS",
+  "diagnostics": {
+    "artifact_root": "E:\\source\\repos\\ai-lifecycle-framework\\artifacts",
+    "artifact_root_accessible": true,
+    "database_connected": true,
+    "alembic_head": "d83e5a17c402",
+    "primary_cv_loaded": true,
+    "secondary_detection_loaded": true
+  }
+}
+```
+
+---
+
+## 6. Command Line Interface (CLI)
+
+The framework exposes a unified, stdlib-based command-line interface ([src/ai_lifecycle/cli/main.py](src/ai_lifecycle/cli/main.py)):
+
+### 1. `seed-demo`
+Generates real binary PGM datasets, registers dataset versions, registers plugins, configures default quality gate policies, and initializes workflow attempts.
+
+```powershell
+# Seed both Primary CV and Secondary Detection demo environments
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain both
+
+# Or seed a specific domain:
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain primary-cv
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain secondary-detection
+```
+
+### 2. `run-workflow`
+Executes the coarse-grained `WorkflowOrchestrator` sequentially through validation, preprocessing, model training, evaluation, and quality gate assessment until a terminal state or `WAITING_FOR_REVIEW` is reached.
+
+```powershell
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli run-workflow <workflow-uuid>
+```
+
+Output:
+```json
+{
+  "workflow_id": "c1f7b53a-4e2a-43f1-b92c-63b72c9182a4",
+  "final_state": "WAITING_FOR_REVIEW",
+  "stage_reached": "WAITING_FOR_REVIEW",
+  "error_info": null
+}
+```
+
+### 3. `list-reviews`
+Lists all pending human review tasks currently awaiting governance evaluation.
+
+```powershell
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli list-reviews
+```
+
+### 4. `submit-review`
+Submits an atomic human review decision (`APPROVE` or `REJECT`) to finalize the workflow attempt.
+
+```powershell
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli submit-review <review-task-uuid> --decision APPROVE --comment "Validation accuracy verified for staging deployment."
+```
+
+### 5. `provenance`
+Reconstructs the full 13-node immutable lifecycle DAG from any entity root.
+
+```powershell
+# Query complete lifecycle graph by Workflow UUID:
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --workflow-id <workflow-uuid>
+
+# Query by ModelVersion UUID:
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --model-version-id <model-version-uuid>
+
+# Query by ReviewDecision UUID:
+.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --review-decision-id <review-decision-uuid>
+```
+
+---
+
+## 7. HTTP REST API
+
+The FastAPI service exposes a comprehensive RESTful interface ([src/ai_lifecycle/api](src/ai_lifecycle/api)):
+
+### Starting the Server
+```powershell
+uv run --no-sync uvicorn ai_lifecycle.api.main:app --host 127.0.0.1 --port 8000 --reload
+```
+Interactive OpenAPI documentation is available at `http://127.0.0.1:8000/docs`.
+
+### Authentication & Authorization Headers
+Protected endpoints require authenticated caller identity passed via HTTP headers:
+- `X-Actor-Id`: UUID of the authenticated actor (e.g. `11111111-1111-1111-1111-111111111111`).
+- `X-Actor-Roles`: Comma-separated roles assigned to the actor: `ml_engineer`, `admin`, `reviewer`, `auditor`.
+
+### API Routes Catalog
+
+| Method | Endpoint | Description | Status Code |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/health` | Diagnostic system health and active environment | `200 OK` |
+| `POST`| `/datasets` | Register a new dataset resource | `201 Created` |
+| `GET` | `/datasets` | List all registered datasets | `200 OK` |
+| `GET` | `/datasets/{id}` | Get dataset details by ID | `200 OK` |
+| `POST`| `/dataset-versions` | Create an immutable version for a dataset | `201 Created` |
+| `GET` | `/dataset-versions/{id}` | Get dataset version details by ID | `200 OK` |
+| `POST`| `/plugins` | Register a new domain plugin artifact | `201 Created` |
+| `GET` | `/plugins` | List registered plugins | `200 OK` |
+| `GET` | `/plugins/{id}` | Get plugin registration by ID | `200 OK` |
+| `POST`| `/plugins/{id}/enable` | Enable a disabled plugin | `200 OK` |
+| `POST`| `/plugins/{id}/disable` | Disable an active plugin | `200 OK` |
+| `POST`| `/quality-gate-policies`| Register a declarative quality gate policy | `201 Created` |
+| `GET` | `/quality-gate-policies`| List quality gate policies | `200 OK` |
+| `GET` | `/quality-gate-policies/{id}`| Get quality gate policy by ID | `200 OK` |
+| `POST`| `/workflows` | Create a new workflow instance | `201 Created` |
+| `GET` | `/workflows/{id}` | Get workflow state and snapshots | `200 OK` |
+| `POST`| `/workflows/{id}/start` | Transition workflow from CREATED to IN_PROGRESS | `200 OK` |
+| `POST`| `/workflows/{id}/run` | Execute orchestrator until review or terminal | `200 OK` |
+| `GET` | `/workflows/{id}/stage` | Derive observable display stage projection | `200 OK` |
+| `GET` | `/review-tasks` | List pending review tasks awaiting decision | `200 OK` |
+| `GET` | `/review-tasks/{id}` | Get review task details by ID | `200 OK` |
+| `POST`| `/review-tasks/{id}/decisions` | Submit human review decision (APPROVE/REJECT)| `200 OK` |
+| `GET` | `/provenance/workflows/{id}` | Reconstruct full 13-node DAG by workflow ID | `200 OK` |
+| `GET` | `/provenance/models/{id}` | Reconstruct producing DAG by model version ID | `200 OK` |
+| `GET` | `/provenance/review-decisions/{id}` | Reconstruct DAG by review decision ID | `200 OK` |
+| `GET` | `/provenance/audit-events` | List append-only audit trail events | `200 OK` |
+
+---
+
+## 8. Domain Plugins Catalog
+
+The repository ships with two production-grade, zero-dependency reference plugins implementing the `DomainPlugin` and `QualityGatePolicyProvider` protocols:
+
+### 1. Primary CV Plugin (`primary-cv-classifier` v1.0.0)
+- **Domain:** `computer_vision_classification` ([src/ai_lifecycle_plugins/primary_cv](src/ai_lifecycle_plugins/primary_cv))
+- **Entrypoint:** `python://ai_lifecycle_plugins.primary_cv:plugin`
+- **Capabilities:** Binary PGM and PNG image decoding, resolution validation, aspect ratio checks, pixel luminance normalization, grid spatial feature extraction, multi-class linear classifier training, and macro-averaged precision/recall/F1 evaluation.
+- **Quality Gate Policy:** Requires `accuracy >= 0.80` AND `macro_f1 >= 0.80` under `CombinationRule.ALL`.
+
+### 2. Secondary Detection Plugin (`secondary-bbox-detector` v1.0.0)
+- **Domain:** `object_detection_2d` ([src/ai_lifecycle_plugins/secondary_detection](src/ai_lifecycle_plugins/secondary_detection))
+- **Entrypoint:** `python://ai_lifecycle_plugins.secondary_detection:plugin`
+- **Capabilities:** 2D bounding-box spatial geometry parsing, intersection-over-union (IoU) computation, Non-Maximum Suppression (NMS) algorithm, multi-scale template detector training, and bounding-box precision/recall/mean-IoU evaluation.
+- **Quality Gate Policy:** Requires `mean_iou >= 0.65` AND `detection_f1 >= 0.75` under `CombinationRule.ALL`.
+
+---
+
+## 9. Testing & Quality Assurance
+
+The codebase enforces a rigorous **5-Layer Test Pyramid** ([docs/testing.md](docs/testing.md)):
+
+```
+          / \
+         / E2E \          Layer 5: End-to-End Scenarios (CLI & FastAPI)
+        /-------\
+       /  Integ  \        Layer 4: PostgreSQL Integration & Migrations
+      /-----------\
+     / Architecture\      Layer 3: AST Import Boundary Enforcement
+    /---------------\
+   /    Contract     \    Layer 2: Domain Plugin Protocol Conformance
+  /-------------------\
+ /        Unit         \  Layer 1: Pure Functions, State Machine, ArtifactStore
+/-----------------------\
+```
+
+### Running Test Suites
+```powershell
+# 1. Unit Tests (Isolated, fast, zero DB)
+uv run --no-sync python -m pytest tests/unit -q --tb=short
+
+# 2. Contract Tests (Domain plugin protocol validation)
+uv run --no-sync python -m pytest tests/contract -q --tb=short
+
+# 3. Architecture Boundary Tests (AST import hierarchy)
+uv run --no-sync python -m pytest tests/architecture -q --tb=short
+
+# 4. Integration Tests (Requires dedicated test database)
+$env:APP_ENV="test"
+$env:AI_LIFECYCLE_TEST_DATABASE_TARGET="localhost:55432/ai_lifecycle_m2_test"
+$env:AI_LIFECYCLE_M2_SERVER_ADDRESS="127.0.0.1"
+uv run --no-sync python -m pytest tests/integration -q --tb=short
+
+# 5. E2E Scenarios
+uv run --no-sync python -m pytest tests/e2e -q --tb=short
+```
+
+### Standard PowerShell Verification Runner
+To run static analysis, typing, migrations, full pytest suite, and whitespace checks through the official runner:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
+```
+
+---
+
+## 10. Repository Structure
+
+```
+ai-lifecycle-framework/
+├── .agent/                             # Agent planning rules and verification standards
+├── .agents/skills/                     # Project skills (checkpoint-implementation, verification, etc.)
+├── docs/
+│   ├── adr/                            # Architectural Decision Records (ADR 0001 - 0004)
+│   ├── plans/                          # Execution plans and roadmap
+│   ├── work-packages/                  # Detailed work package specifications (WP-01 - WP-05)
+│   ├── architecture.md                 # System architecture specification
+│   ├── demo-guide.md                   # Step-by-step reproducible demonstration guide
+│   ├── domain-contract.md              # Domain Plugin Protocol interface design
+│   ├── implementation-plan.md          # 13-phase master implementation roadmap
+│   ├── lifecycle-data-model.md         # PostgreSQL 16-table relational schema specification
+│   ├── technical-report.md             # Defense-ready academic and engineering technical report
+│   ├── testing.md                      # Comprehensive 5-layer testing strategy guide
+│   └── workflow-state-model.md         # 8-state Workflow state machine and transitions
+├── migrations/                         # Alembic database migrations (9 revisions: base -> d83e5a17c402)
+│   ├── versions/                       # Migration scripts
+│   └── env.py                          # Migration environment with reflection safety
+├── scripts/
+│   ├── check_agent_state.py            # Governance and phase-binding integrity checker
+│   ├── check_git_whitespace.py         # GOV-WS-001 whitespace policy gate
+│   └── verify.ps1                      # Windows PowerShell 5.1 verification pipeline runner
+├── src/
+│   ├── ai_lifecycle/                   # Core Framework Engine (7 Core modules + API + CLI)
+│   │   ├── api/                        # FastAPI presentation layer, routers, and dependencies
+│   │   ├── audit_provenance/           # Append-only audit logging & 13-node DAG reconstruction
+│   │   ├── cli/                        # Pure stdlib argparse CLI commands
+│   │   ├── common/                     # Authorization context, roles, and immutable JSON
+│   │   ├── dataset/                    # Dataset & immutable DatasetVersion registration
+│   │   ├── domain_contract/            # Typed protocols, DTOs, and policy specifications
+│   │   ├── evaluation/                 # Evaluation runs, metrics, and quality gate evaluator
+│   │   ├── human_review/               # Review tasks, decisions, and optimistic locking
+│   │   ├── infrastructure/             # Configuration, DB sessions, and LocalArtifactStore
+│   │   ├── model_lifecycle/            # Training runs and immutable ModelVersion records
+│   │   ├── plugin_management/          # Dynamic plugin loader, registry, and SHA-256 hasher
+│   │   └── workflow/                   # 8-state orchestrator, coordinators, and stage projection
+│   └── ai_lifecycle_plugins/           # Zero-dependency reference domain plugins
+│       ├── primary_cv/                 # Image classification plugin (PGM/PNG, linear classifier)
+│       └── secondary_detection/        # 2D object detection plugin (bounding boxes, IoU/NMS)
+├── tests/
+│   ├── architecture/                   # Layer 3: AST import boundary tests
+│   ├── contract/                       # Layer 2: Plugin protocol contract conformance tests
+│   ├── e2e/                            # Layer 5: End-to-end CLI & FastAPI scenarios
+│   ├── integration/                    # Layer 4: PostgreSQL integration & migration tests
+│   └── unit/                           # Layer 1: Unit tests for state, schemas, and components
+├── .env.example                        # Template environment configuration
+├── pyproject.toml                      # Project metadata and tool configurations
+├── uv.lock                             # Locked dependency graph
+├── CONTRIBUTING.md                     # Collaborator guidelines
+├── SECURITY.md                         # Security reporting limits
+└── CHANGELOG.md                        # Project milestone history
+```
+
+---
+
+## 11. Authoritative Documentation References
+
+- [Architecture Design](docs/architecture.md): Deep dive into the Modular Monolith, module boundaries, and dependency invariants.
+- [Workflow State Model](docs/workflow-state-model.md): Detailed specification of the 8 workflow states, valid transitions, and short transaction boundaries.
+- [Domain Contract Interface](docs/domain-contract.md): Specifications for `DomainPlugin`, `QualityGatePolicyProvider`, and capability protocols.
+- [Lifecycle Data Model](docs/lifecycle-data-model.md): Detailed schema of all 16 PostgreSQL tables, foreign key constraints, and indices.
+- [Reproducible Demo Guide](docs/demo-guide.md): Copy-pasteable step-by-step PowerShell guide demonstrating CLI and REST API workflows.
+- [Testing Strategy Guide](docs/testing.md): Guide to the 5-layer test pyramid, database target safety guards, and verification runner.
+- [Technical Report](docs/technical-report.md): Complete graduation project defense report detailing engineering achievements and empirical results.
+
+---
+
+## 12. Security Notice & Access Limits
+
+This repository is maintained as a private graduation project under individual copyright ownership.
+
+> **`SECURITY HOLD ACTIVE`**
+> Public distribution, external packaging, or remote pushing is strictly prohibited without explicit written authorization from the project maintainer. Consult [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for details.

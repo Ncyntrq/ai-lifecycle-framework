@@ -1,0 +1,38 @@
+$ python -B -m alembic upgrade head (on localhost:55432/ai_lifecycle_m2_test)
+[exit 0]
+
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade c41d8f20a91b -> d83e5a17c402, create human review and audit tables
+
+
+$ python -B -m alembic current
+[exit 0]
+
+d83e5a17c402 (head)
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+
+$ python -B -m alembic heads
+[exit 0]
+
+d83e5a17c402 (head)
+
+
+
+$ python -B -m alembic check
+[exit 0]
+
+No new upgrade operations detected.
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments

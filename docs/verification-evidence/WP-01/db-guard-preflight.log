@@ -1,0 +1,42 @@
+$ E:\source\repos\ai-lifecycle-framework\.venv\Scripts\python.exe -B -m pytest tests/integration/test_source_preprocessing.py -p no:cacheprovider --basetemp .pytest_cache/wp01-dbguard -q --tb=short
+[exit 1]
+EEEEEE                                                                   [100%]
+=================================== ERRORS ====================================
+_______ ERROR at setup of test_disabled_preprocessing_noop_in_postgres ________
+Database-test safety: explicit dedicated test target required
+
+During handling of the above exception, another exception occurred:
+Database-test safety: explicit dedicated test target required
+_ ERROR at setup of test_enabled_preprocessing_happy_path_with_nowait_lock_proof _
+Database-test safety: explicit dedicated test target required
+
+During handling of the above exception, another exception occurred:
+Database-test safety: explicit dedicated test target required
+_ ERROR at setup of test_malformed_historical_config_returns_r1_option2_in_postgres _
+Database-test safety: explicit dedicated test target required
+
+During handling of the above exception, another exception occurred:
+Database-test safety: explicit dedicated test target required
+___ ERROR at setup of test_concurrent_invocation_race_admits_single_runner ____
+Database-test safety: explicit dedicated test target required
+
+During handling of the above exception, another exception occurred:
+Database-test safety: explicit dedicated test target required
+__ ERROR at setup of test_pre_admission_disable_blocks_execution_atomically ___
+Database-test safety: explicit dedicated test target required
+
+During handling of the above exception, another exception occurred:
+Database-test safety: explicit dedicated test target required
+_ ERROR at setup of test_tx3_rollback_retains_published_orphan_without_official_artifact _
+Database-test safety: explicit dedicated test target required
+
+During handling of the above exception, another exception occurred:
+Database-test safety: explicit dedicated test target required
+=========================== short test summary info ===========================
+ERROR tests/integration/test_source_preprocessing.py::test_disabled_preprocessing_noop_in_postgres
+ERROR tests/integration/test_source_preprocessing.py::test_enabled_preprocessing_happy_path_with_nowait_lock_proof
+ERROR tests/integration/test_source_preprocessing.py::test_malformed_historical_config_returns_r1_option2_in_postgres
+ERROR tests/integration/test_source_preprocessing.py::test_concurrent_invocation_race_admits_single_runner
+ERROR tests/integration/test_source_preprocessing.py::test_pre_admission_disable_blocks_execution_atomically
+ERROR tests/integration/test_source_preprocessing.py::test_tx3_rollback_retains_published_orphan_without_official_artifact
+6 errors in 0.46s

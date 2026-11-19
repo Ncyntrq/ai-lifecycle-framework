@@ -1,0 +1,40 @@
+$ python -B -m pytest tests/unit tests/contract tests/architecture --ignore=tests/unit/test_artifact_store_gcs_windows.py -k "not git_recording_retention" -q --tb=short
+...................................................s.................... [  5%]
+................................................................ss.....s [ 10%]
+sss..................................................................... [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+........................................ssssssssssss.................... [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 46%]
+........................................................................ [ 52%]
+..................................s..................................... [ 57%]
+.........................................s.............................. [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+.............s.......................................................... [ 88%]
+........................................................................ [ 93%]
+....................................................s................... [ 99%]
+...........                                                              [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_agent_state.py:252: platform does not permit test symlink creation
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:35: could not import 'google_crc32c': No module named 'google_crc32c'
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:55: could not import 'google_crc32c': No module named 'google_crc32c'
+SKIPPED [3] tests\unit\test_artifact_store_gcs_transport.py:151: Requires the pinned Windows installed-wheel launcher
+SKIPPED [1] tests\unit\test_artifact_store_gcs_transport.py:176: Requires the pinned Windows installed-wheel launcher
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:284: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:292: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:299: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [4] tests\unit\test_cloud_artifact_restart_fixture.py:315: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_cloud_artifact_restart_fixture.py:339: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [4] tests\unit\test_cloud_artifact_restart_fixture.py:347: M3-008 requires its admitted fresh workspace-local --basetemp
+SKIPPED [1] tests\unit\test_git_whitespace.py:669: actual symlink creation unavailable on this platform
+SKIPPED [1] tests\unit\test_local_artifact_store.py:282: Host does not permit creating filesystem symlinks without elevation
+SKIPPED [1] tests\unit\test_review_snapshot.py:626: platform cannot create archive symlink
+SKIPPED [1] tests\unit\test_wp_pub_evidence_package.py:486: native symlink capability unavailable: 1314
+1356 passed, 23 skipped, 81 deselected in 2861.16s (0:47:41)
+
+[exit 0]

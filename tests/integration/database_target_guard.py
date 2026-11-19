@@ -104,7 +104,7 @@ def _verify_engine(engine: Engine, target: TestDatabaseTarget) -> None:
                 _reject("actual test server identity mismatch")
             if not target.migration and connection.execute(
                 text("SELECT version_num FROM alembic_version")
-            ).scalars().all() != ["b62f4e9a730c"]:
+            ).scalars().all() != ["d83e5a17c402"]:
                 _reject("test migration revision mismatch")
     except UnsafeTestDatabaseTarget:
         raise

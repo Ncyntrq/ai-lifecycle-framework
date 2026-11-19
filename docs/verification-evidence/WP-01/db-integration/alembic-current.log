@@ -1,0 +1,6 @@
+$ .venv\Scripts\python.exe -B -m alembic current
+[target: localhost:55432/ai_lifecycle_m2_test | env: APP_ENV=test AI_LIFECYCLE_TEST_DATABASE_TARGET=localhost:55432/ai_lifecycle_m2_test AI_LIFECYCLE_M2_SERVER_ADDRESS=172.19.0.2]
+[exit 0 | elapsed 6.23s]
+b62f4e9a730c (head)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
