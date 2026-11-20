@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import logging
+from http import HTTPStatus
 from typing import Any
 
 from fastapi import FastAPI, Request, status
@@ -156,7 +157,7 @@ async def handle_validation_error(request: Request, exc: Exception) -> JSONRespo
     else:
         errors = str(exc)
     return _make_error_response(
-        status.HTTP_422_UNPROCESSABLE_ENTITY,
+        HTTPStatus.UNPROCESSABLE_ENTITY,
         errors,
         exc.__class__.__name__,
     )

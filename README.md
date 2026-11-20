@@ -177,7 +177,7 @@ uv run --no-sync alembic upgrade head
 Run the built-in diagnostic health check to confirm database connectivity, schema revision, and domain plugin loading:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli verify
+uv run --no-sync python -m ai_lifecycle.cli verify
 ```
 
 Expected output:
@@ -206,18 +206,18 @@ Generates real binary PGM datasets, registers dataset versions, registers plugin
 
 ```powershell
 # Seed both Primary CV and Secondary Detection demo environments
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain both
+uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain both
 
 # Or seed a specific domain:
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain primary-cv
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain secondary-detection
+uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain primary-cv
+uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain secondary-detection
 ```
 
 ### 2. `run-workflow`
 Executes the coarse-grained `WorkflowOrchestrator` sequentially through validation, preprocessing, model training, evaluation, and quality gate assessment until a terminal state or `WAITING_FOR_REVIEW` is reached.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli run-workflow <workflow-uuid>
+uv run --no-sync python -m ai_lifecycle.cli run-workflow <workflow-uuid>
 ```
 
 Output:
@@ -234,14 +234,14 @@ Output:
 Lists all pending human review tasks currently awaiting governance evaluation.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli list-reviews
+uv run --no-sync python -m ai_lifecycle.cli list-reviews
 ```
 
 ### 4. `submit-review`
 Submits an atomic human review decision (`APPROVE` or `REJECT`) to finalize the workflow attempt.
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli submit-review <review-task-uuid> --decision APPROVE --comment "Validation accuracy verified for staging deployment."
+uv run --no-sync python -m ai_lifecycle.cli submit-review <review-task-uuid> --decision APPROVE --comment "Validation accuracy verified for staging deployment."
 ```
 
 ### 5. `provenance`
@@ -249,13 +249,13 @@ Reconstructs the full 13-node immutable lifecycle DAG from any entity root.
 
 ```powershell
 # Query complete lifecycle graph by Workflow UUID:
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --workflow-id <workflow-uuid>
+uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id <workflow-uuid>
 
 # Query by ModelVersion UUID:
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --model-version-id <model-version-uuid>
+uv run --no-sync python -m ai_lifecycle.cli provenance --model-version-id <model-version-uuid>
 
 # Query by ReviewDecision UUID:
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --review-decision-id <review-decision-uuid>
+uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id <review-decision-uuid>
 ```
 
 ---
@@ -271,9 +271,12 @@ uv run --no-sync uvicorn ai_lifecycle.api.main:app --host 127.0.0.1 --port 8000 
 Interactive OpenAPI documentation is available at `http://127.0.0.1:8000/docs`.
 
 ### Authentication & Authorization Headers
-Protected endpoints require authenticated caller identity passed via HTTP headers:
-- `X-Actor-Id`: UUID of the authenticated actor (e.g. `11111111-1111-1111-1111-111111111111`).
-- `X-Actor-Roles`: Comma-separated roles assigned to the actor: `ml_engineer`, `admin`, `reviewer`, `auditor`.
+Routes that require an actor read identity and roles from headers supplied by a trusted gateway.
+
+- `X-Actor-Id` holds the authenticated actor UUID.
+- `X-Actor-Roles` holds a comma-separated list of case-sensitive roles (`ML_ENGINEER`, `ADMIN`, `REVIEWER`).
+
+The loopback demo sets these headers directly. See the [gateway trust boundary and Core authorization](docs/technical-report.md#24-gateway-authentication-offloading-and-domain-rbac).
 
 ### API Routes Catalog
 

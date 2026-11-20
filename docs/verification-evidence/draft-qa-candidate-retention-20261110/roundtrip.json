@@ -1,0 +1,49 @@
+{
+  "proof": [
+    {
+      "candidate": "cloud-offline-o1-review-recording-20261110",
+      "current_directories": 573,
+      "current_files": 5074,
+      "historical_index": "8d8732e63fc085e67caa8c1d0d34584a4f71ba4a6339edba873ebf47f59f6d96",
+      "historical_inputs": 1523,
+      "original_qa_status": "PASS",
+      "receipt_sha256": "ea9dd489bcc86b6b739a47fa9d64c9ef080bfc4ad10ee207829b1ad7bd98d068",
+      "replay_stdout_sha256": "ea9dd489bcc86b6b739a47fa9d64c9ef080bfc4ad10ee207829b1ad7bd98d068",
+      "replayed_report_json_exact": true
+    },
+    {
+      "candidate": "cloud-offline-o2-review-recording-20261110",
+      "current_directories": 573,
+      "current_files": 5090,
+      "historical_index": "8d8732e63fc085e67caa8c1d0d34584a4f71ba4a6339edba873ebf47f59f6d96",
+      "historical_inputs": 1527,
+      "original_qa_status": "PASS",
+      "receipt_sha256": "1b4ff337850052d5b33ba4eabd37bb27771c647a78b87c5bd77f7ab1699386e1",
+      "replay_stdout_sha256": "1b4ff337850052d5b33ba4eabd37bb27771c647a78b87c5bd77f7ab1699386e1",
+      "replayed_report_json_exact": true
+    },
+    {
+      "candidate": "cloud-offline-b05-fixture-plan-recording-20261110",
+      "current_directories": 573,
+      "current_files": 5092,
+      "historical_index": "8d8732e63fc085e67caa8c1d0d34584a4f71ba4a6339edba873ebf47f59f6d96",
+      "historical_inputs": 1529,
+      "original_qa_status": "PASS",
+      "receipt_sha256": "7328bf286b8d5e87e6b1af5ff7b4b53f6ceaffd2c45599549be3ded837e0fcbb",
+      "replay_stdout_sha256": "7328bf286b8d5e87e6b1af5ff7b4b53f6ceaffd2c45599549be3ded837e0fcbb",
+      "replayed_report_json_exact": true
+    },
+    {
+      "candidate": "cloud-offline-b05-fixture-impl-recording-20261110",
+      "current_directories": 573,
+      "current_files": 5096,
+      "historical_index": "8d8732e63fc085e67caa8c1d0d34584a4f71ba4a6339edba873ebf47f59f6d96",
+      "historical_inputs": 1533,
+      "original_qa_status": "PASS",
+      "receipt_sha256": "490410deaf25e48f9da5631c92036a1c41bf3192c600babf2a977052e44a0c14",
+      "replay_stdout_sha256": "490410deaf25e48f9da5631c92036a1c41bf3192c600babf2a977052e44a0c14",
+      "replayed_report_json_exact": true
+    }
+  ],
+  "status": "PASS"
+}

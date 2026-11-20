@@ -18,6 +18,117 @@ and the same verdict, findings and 137 subjects. The originals remain intact.
 Git admission is scoped to the exact P0 governance candidate. The repository-wide
 whitespace modes exceeded their input/object budgets during regularization.
 
+## P0 pre-submission audit hardening — 2026-11-20
+
+The Windows GCS qualification test skips on unsupported hosts and when optional
+`cryptography` is absent. Its subprocess test also requires the existing
+qualification interpreter setting. The [demo guide](demo-guide.md) and
+[README](../README.md) use `uv run --no-sync python` for demo commands. API error
+handling still returns HTTP 422 and uses Python's standard status enum.
+The [technical report](technical-report.md#24-gateway-authentication-offloading-and-domain-rbac)
+describes the gateway trust boundary and where Core enforces roles and ownership.
+
+P0 unit, contract, and architecture checks passed with deprecations treated as
+errors (236 passed, 2 skipped for optional `cryptography` and symlink permissions).
+Ruff lint and format, strict mypy, and byte hygiene for the seven touched paths
+passed. The Alembic module reported the single head `d83e5a17c402`. Governance
+postflight passed across 97 snapshots with five historical warnings. HEAD and
+index entries matched the preflight.
+
+Default pytest stopped at the dedicated PostgreSQL target guard (40 passed,
+1 skipped, 1 setup error with `--maxfail=1`). E2E collected all 17 scenarios.
+Live qualification requires explicit permission for
+`localhost:55432/ai_lifecycle_m2_test`. The full PowerShell 5.1 runner also
+encountered Windows Application Control on the Alembic executable shim and
+repository-wide whitespace admission limits. SECURITY HOLD ACTIVE.
+
+## P0 submission and defense readiness verification — 2026-11-20
+
+The Maintainer authorized live verification on `localhost:55432/ai_lifecycle_m2_test`.
+Read-only preflight confirmed database OID `25246`, revision `d83e5a17c402`,
+and zero rows in 16 application tables. Live E2E passed **17/17**. Alembic
+`heads`, `current`, and `check` passed through `python -m alembic` after Windows
+Application Control blocked the direct launcher (OS error 4551). Metadata
+comparison reported no new upgrade operations. Ruff lint, format, and mypy passed.
+
+The first integration invocation was interrupted while quiet progress output was
+between lines. A retry preserved the resulting seven linked M2 fixture rows and
+reported 19 assertions against those rows, 209 passes, and four disposable-target
+skips. The normal E2E setup in the unfiltered default run cleared the test fixture
+data and all 17 E2E and 228 ordinary integration cases passed. PostgreSQL returned
+to the original zero-row baseline. A Windows access violation (`0xC0000005`)
+ended that default run during the native Commit A governance tests while the
+diagnostic stack dump was active. A clean unfiltered retry with standard pytest
+diagnostics passed that case and ran to 100%. It completed with **1,852 passed,
+29 skipped, and 2 failed** (exit 1). The live database phases in that retry passed
+all **17 E2E** and **228 integration** cases. Four additional integration cases
+require an independently authorized disposable migration database. Final
+read-only DB postflight exactly matched original identity, revision and all 16
+zero-row counts.
+
+Both failures are existing M2 evidence checks in
+`tests/unit/test_git_recording_retention.py`.
+`test_fixed_m2_scope_and_support_routes` rejects `scope-lock.json`, and
+`test_m2_exact_selection_rejects_missing_store_and_physical_raw_alias` rejects
+`representations.json`. Each has NTFS `st_nlink = 5`. The same failures appear in
+the [WP-01 offline receipt](verification-evidence/WP-01/README.md#check-summary).
+They are outside P0 hardening and block a clean default-pytest result. Whitespace
+verification uses the exact seven hardening subjects because the whole-repository
+checker exceeded its input budget. Governance postflight passed across 97
+snapshots with five historical warnings and zero errors. HEAD and the index
+matched the preflight byte checks. **SECURITY HOLD ACTIVE.**
+
+## Draft QA candidate retention migration — 2026-11-20
+
+The [canonical retention package](verification-evidence/draft-qa-candidate-retention-20261110/README.md)
+preserves the four O1, O2, B05 plan and B05 implementation candidate trees and
+their journal inputs. A fresh, independent restoration matched every path,
+size and SHA-256 across 20,352 files. The retained historical overlays supplied
+49 exact versions from review snapshots and local Git objects. All four
+historical Draft QA replays reproduced the complete JSON reports, including raw
+Git index SHA-256 `8d8732e63fc085e67caa8c1d0d34584a4f71ba4a6339edba873ebf47f59f6d96`.
+
+After round-trip and source-preservation checks passed, the four original
+candidate directories were removed. Both canonical M2 files still match
+`HEAD` byte for byte, with the original SHA-256 and NTFS `st_nlink = 1`.
+The two targeted tests cleared hardlink admission. One passed and the other
+reported `source membership drift` on the unchanged COMMIT-A evidence prefix
+`docs/verification-evidence/COMMIT-A/20261026-a3-stat-cache-failure/`.
+Its 38 actual paths include 20 pre-existing untracked files outside the 18
+pinned selections. The migration did not modify that prefix.
+
+The first broad pytest attempt exposed a Windows path-length error from the
+verification temp path. The fresh unfiltered run with a shorter temp path
+passed that Windows case and completed at 100% with **1,853 passed, 29 skipped
+and 1 failed** (exit 1). The only failure was
+`test_fixed_m2_scope_and_support_routes` with the COMMIT-A membership drift
+above.
+
+The final blocker identified by independent audit was confirmed as a test defect in
+`tests/unit/test_git_recording_retention.py::test_fixed_m2_scope_and_support_routes`:
+the source workspace retains all 38 historical COMMIT-A files while R5 `selected_physical`
+pins 18 paths for isolated candidate materialization. Calling retention validation on the source
+workspace with `selected=selected` filtered expected membership to 18 paths,
+causing a false `source membership drift` failure against the 38 on-disk originals.
+The test semantic was minimally updated to validate source retention without the selection filter,
+while independently verifying that the 18 COMMIT-A selected paths form an exact subset of the
+38 validated payloads and M2 provenance.
+
+After the minimal test fix:
+- Targeted failing test: **PASS** (1 passed in 6.11s)
+- Full retention suite `test_git_recording_retention.py`: **PASS** (80 passed, 1 skipped in 33.14s)
+- Broad unfiltered default pytest: **100% PASS** (1,854 passed, 29 skipped, 0 failed in 4214.62s)
+  including all 17 E2E lifecycle scenarios and 228 PostgreSQL integration cases.
+- Ruff lint (`ruff check .`) and format (`ruff format --check .`): **PASS**
+- Strict mypy (`mypy src migrations tests`): **PASS** (208 source files)
+- Alembic `heads`, `current`, and `check`: **PASS** (`d83e5a17c402 (head)`, no new upgrade operations)
+- Governance postflight (`scripts/check_agent_state.py`): **PASS** across 97 snapshots (0 errors, 5 historical warnings)
+- Exact-scope whitespace (`git diff --check`): **PASS** (0 findings)
+- Database postflight on `localhost:55432/ai_lifecycle_m2_test`: **PASS** (OID 25246, revision `d83e5a17c402`, 0 rows across all 16 application tables)
+
+All checks PASS. Worktree status: **READY FOR SUBMISSION/DEFENSE**.
+**SECURITY HOLD ACTIVE; no publication authorized.**
+
 ## WP-05 — Final Hardening, Clean Migration Qualification, Demo Rehearsal, Documentation, Technical Report & Terminal P3 Stop (historical)
 
 Under Maintainer Decisions `HD-01` ([ADR 0003](adr/0003-p0-local-artifactstore-rebaseline.md))

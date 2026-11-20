@@ -154,3 +154,16 @@ Note: `WP05-B` and `WP05-C` author documentation concurrently while `WP05-A` exe
 - **Final handoff:** P0 MVP and WP-01 through WP-05 are DONE. [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md) ratifies `ebb1465` ex post and authorizes one local governance-regularization commit. SECURITY HOLD ACTIVE.
 - **Git recording boundary:** HD-03 authorizes one local governance follow-up, including the accepted review transcription and snapshot. The [current handoff](../current.md#hd-03-git-recording-boundary) records the scope and source evidence.
 - **Verification boundary:** The migration, demo, static and governance receipts support the accepted terminal qualification. The retained evidence does not contain a standalone DB-enabled `verify.ps1` PASS receipt.
+
+## 17. Post-HD-03 Submission/Defense Hardening handoff
+
+The [2026-11-20 Maintainer decision](../adr/0006-p0-submission-defense-hardening-acceptance.md)
+accepts the 12 subjects bound by
+[Independent Review r02](../reviews/p0-mvp/p0-defense-hardening-2026-11-20-r02.md),
+with verdict **PASS WITH NON-BLOCKING NOTES**. The review and the exact
+[readiness handoff](../current.md#draft-qa-candidate-retention-migration--2026-11-20)
+retain the executed qualification and Draft-QA round-trip evidence.
+
+**P0 MVP = DONE.** **SUBMISSION/DEFENSE HARDENING = ACCEPTED.** The local
+hardening commit is the P0 MVP code freeze baseline upon passing final
+postflight. **SECURITY HOLD ACTIVE.**

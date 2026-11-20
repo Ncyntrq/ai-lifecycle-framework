@@ -1,5 +1,14 @@
 # Current stage — convenience pointer
 
+## P0 MVP Submission/Defense Hardening — Human Acceptance
+
+**P0 MVP = DONE.** **SUBMISSION/DEFENSE HARDENING = ACCEPTED.**
+The [Maintainer decision](../adr/0006-p0-submission-defense-hardening-acceptance.md)
+accepts all 12 deliverable subjects in
+[Independent Review r02](../reviews/p0-mvp/p0-defense-hardening-2026-11-20-r02.md).
+**CODE FREEZE = ACTIVE** upon local Git recording and passing final postflight.
+DERIVED / NON-AUTHORITATIVE. **SECURITY HOLD ACTIVE.**
+
 ## HD-03 — P0 MVP Human Acceptance and Closure
 
 **P0 MVP and WP-01 through WP-05 are DONE** under [HD-03](../adr/0005-hd03-p0-mvp-human-acceptance.md), effective

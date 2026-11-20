@@ -9,9 +9,10 @@ from __future__ import annotations
 import uuid
 from collections.abc import Iterator
 from functools import lru_cache
+from http import HTTPStatus
 from typing import Annotated
 
-from fastapi import Depends, Header, HTTPException, status
+from fastapi import Depends, Header, HTTPException
 from sqlalchemy.orm import Session
 
 from ai_lifecycle.audit_provenance.provenance import ProvenanceQueryService
@@ -52,7 +53,7 @@ def get_current_actor(
     """Parse authenticated actor context from request headers."""
     if not x_actor_id or not x_actor_roles:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
             detail="Missing required authentication headers: X-Actor-Id, X-Actor-Roles",
         )
 
@@ -60,7 +61,7 @@ def get_current_actor(
         actor_uuid = uuid.UUID(x_actor_id.strip())
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
             detail=f"Invalid UUID in X-Actor-Id header: {x_actor_id}",
         ) from exc
 
@@ -73,13 +74,13 @@ def get_current_actor(
             roles.add(Role(normalized))
         except ValueError as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
                 detail=f"Invalid role in X-Actor-Roles header: {role_name}",
             ) from exc
 
     if not roles:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
             detail="At least one valid Role is required in X-Actor-Roles",
         )
 

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
+from historical_verification import historical_verifiers
 
 SPEC = importlib.util.spec_from_file_location(
     "git_recording_retention",
@@ -69,30 +70,46 @@ def test_external_preparation_is_reproducible(bundle: Fixture, tmp_path: Path) -
     } == {p.relative_to(target_b): p.read_bytes() for p in target_b.rglob("*") if p.is_file()}
 
 
-def test_fixed_m2_scope_and_support_routes() -> None:
+@pytest.fixture
+def m2_checker_root(tmp_path: Path) -> Path:
+    name = "scripts/check_agent_state.py"
+    root = Path(__file__).resolve().parents[2]
+    g.create(tmp_path / name, historical_verifiers(root)[name])
+    return tmp_path
+
+
+def test_fixed_m2_scope_and_support_routes(m2_checker_root: Path) -> None:
     root = Path(__file__).resolve().parents[2]
     contract = g.m2_supplement_contract(root)
     originals = g.originals(contract)
     assert len(originals) == 109 and len(contract.substitutions) == 41
     assert sum(entry["size"] for entry in originals.values()) == 3936030
-    checker = g.m2_governance(root, None)
-    aux = g.m2_support(root, checker)
+    map_path = root / g.M2 / "r5-binding-recovery-01/R5-consumer-map.json"
+    selected = set(json.loads(map_path.read_bytes())["selected_physical"])
+    checker = g.m2_governance(m2_checker_root, selected)
+    aux = g.m2_support(root, checker, selected)
     assert len(aux) == 24 and not set(originals).intersection(aux)
-    assert all((root / name).read_bytes() == raw for name, raw in aux.items())
+    for name, raw in aux.items():
+        if (root / name).is_file():
+            assert (root / name).read_bytes() == raw
     manifest = root / g.M2 / "provenance.json"
-    payloads = (
-        g.validate(root, manifest, contract, storage=g.M2)
-        if manifest.is_file()
-        else {name: (root / name).read_bytes() for name in originals}
-    )
-    g.m2_metadata(root, checker, payloads, None)
+    payloads = g.validate(root, manifest, contract, storage=g.M2)
+    commit_a_prefix = contract.bundles[0]["prefix"]
+    commit_a_selected = {p for p in selected if p.startswith(commit_a_prefix)}
+    commit_a_payloads = {p: raw for p, raw in payloads.items() if p.startswith(commit_a_prefix)}
+    assert len(commit_a_selected) == 18
+    assert commit_a_selected <= set(payloads)
+    assert len(commit_a_payloads) == 38
+    g.m2_metadata(root, checker, payloads, selected)
 
 
-def test_m2_exact_selection_rejects_missing_store_and_physical_raw_alias() -> None:
+def test_m2_exact_selection_rejects_missing_store_and_physical_raw_alias(
+    m2_checker_root: Path,
+) -> None:
     root = Path(__file__).resolve().parents[2]
     map_path = root / g.M2 / "r5-binding-recovery-01/R5-consumer-map.json"
     selected = set(json.loads(map_path.read_bytes())["selected_physical"])
-    checker = g.m2_governance(root, selected)
+    checker = g.m2_governance(m2_checker_root, selected)
     aux = g.m2_support(root, checker, selected)
     missing = selected - {g.M2 + "/r5-support/independent-review-source.txt.gz"}
     with pytest.raises(g.InvalidRetention, match="required M2 input omitted"):

@@ -28,7 +28,9 @@ This guide provides end-to-end, reproducible procedures to demonstrate:
 
 ## 2. Prerequisites & Environment Setup
 
-All commands are tailored for Windows PowerShell 5.1 and PowerShell 7. Open a PowerShell terminal at the repository root `E:\source\repos\ai-lifecycle-framework`.
+Open PowerShell 5.1 or PowerShell 7 at the repository root and complete the
+[installation steps](../README.md#1-installation) so `uv run --no-sync` can use the
+installed project environment.
 
 ### Step 2.1: Configure Environment Variables
 Set the required process-local environment variables:
@@ -65,7 +67,7 @@ uv run --no-sync alembic upgrade head
 Run the built-in diagnostic health check:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli verify
+uv run --no-sync python -m ai_lifecycle.cli verify
 ```
 
 Expected Output:
@@ -93,7 +95,7 @@ This walkthrough exercises the Primary CV classification domain plugin ([src/ai_
 Run the `seed-demo` command for `primary-cv`:
 
 ```powershell
-$seedJson = .\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain primary-cv
+$seedJson = uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain primary-cv
 $seed = $seedJson | ConvertFrom-Json
 $seed.seeded.primary_cv | Format-List
 ```
@@ -125,7 +127,7 @@ Write-Host "Primary CV Workflow ID: $primaryWfId"
 Execute the coarse-grained `WorkflowOrchestrator`:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli run-workflow $primaryWfId
+uv run --no-sync python -m ai_lifecycle.cli run-workflow $primaryWfId
 ```
 
 Expected Output:
@@ -151,7 +153,7 @@ During this single execution, the orchestrator performed four short, isolated da
 Query pending human governance reviews:
 
 ```powershell
-$reviewsJson = .\.venv\Scripts\python.exe -m ai_lifecycle.cli list-reviews
+$reviewsJson = uv run --no-sync python -m ai_lifecycle.cli list-reviews
 $reviews = $reviewsJson | ConvertFrom-Json
 $reviews.reviews | Format-Table id, quality_gate_result_id, status, created_at
 ```
@@ -167,7 +169,7 @@ Write-Host "Review Task ID: $reviewTaskId"
 Submit a human review decision with an audit comment:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli submit-review $reviewTaskId --decision APPROVE --comment "Classifier accuracy and macro F1 validated for production candidate."
+uv run --no-sync python -m ai_lifecycle.cli submit-review $reviewTaskId --decision APPROVE --comment "Classifier accuracy and macro F1 validated for production candidate."
 ```
 
 Expected Output:
@@ -188,7 +190,7 @@ The workflow state has atomically transitioned to terminal **`APPROVED`**.
 Query the immutable provenance DAG starting from the workflow root:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --workflow-id $primaryWfId
+uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $primaryWfId
 ```
 
 The output contains the full 13-node graph structure:
@@ -211,8 +213,8 @@ The output contains the full 13-node graph structure:
 You can also reconstruct the provenance DAG starting from the ModelVersion or ReviewDecision:
 ```powershell
 # Reconstruct by Review Decision:
-$decisionId = (.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --workflow-id $primaryWfId | ConvertFrom-Json).review_decision.id
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --review-decision-id $decisionId
+$decisionId = (uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $primaryWfId | ConvertFrom-Json).review_decision.id
+uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id $decisionId
 ```
 
 ---
@@ -223,7 +225,7 @@ This walkthrough proves the **Domain-Extensible** capability of the framework by
 
 ### Step 4.1: Seed Secondary Detection Environment
 ```powershell
-$seedDetJson = .\.venv\Scripts\python.exe -m ai_lifecycle.cli seed-demo --domain secondary-detection
+$seedDetJson = uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain secondary-detection
 $seedDet = $seedDetJson | ConvertFrom-Json
 $detWfId = $seedDet.seeded.secondary_detection.workflow_id
 Write-Host "Secondary Detection Workflow ID: $detWfId"
@@ -244,7 +246,7 @@ The seeded dataset contains 32x32 binary PGM images annotated with spatial bound
 Run the workflow orchestrator on the object detection workflow:
 
 ```powershell
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli run-workflow $detWfId
+uv run --no-sync python -m ai_lifecycle.cli run-workflow $detWfId
 ```
 
 Expected Output:
@@ -268,14 +270,14 @@ Expected Output:
 ### Step 4.3: Submit Approval & Inspect Provenance
 ```powershell
 # List reviews and pick the detection review task
-$detReviews = (.\.venv\Scripts\python.exe -m ai_lifecycle.cli list-reviews | ConvertFrom-Json).reviews
+$detReviews = (uv run --no-sync python -m ai_lifecycle.cli list-reviews | ConvertFrom-Json).reviews
 $detReviewTaskId = ($detReviews | Select-Object -First 1).id
 
 # Submit approval
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli submit-review $detReviewTaskId --decision APPROVE --comment "2D BBox detector Mean IoU meets production requirements."
+uv run --no-sync python -m ai_lifecycle.cli submit-review $detReviewTaskId --decision APPROVE --comment "2D BBox detector Mean IoU meets production requirements."
 
 # Inspect complete DAG
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli provenance --workflow-id $detWfId
+uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $detWfId
 ```
 
 ---
@@ -295,7 +297,7 @@ What happens when a trained model fails the quality gate?
 Run the following PowerShell one-liner to register a strict policy (`accuracy >= 0.999`), create a workflow, run it, observe `GATE_FAILED`, and create a new workflow to retry:
 
 ```powershell
-.\.venv\Scripts\python.exe -B -c @"
+@'
 import uuid, sys
 from ai_lifecycle.infrastructure.database import get_session_factory
 from ai_lifecycle.infrastructure.local_artifact_store import LocalArtifactStore
@@ -384,7 +386,7 @@ outcome_retry = orchestrator.run_until_review_or_terminal(retry_wf_id, actor)
 print(f'Attempt 2 Final State: {outcome_retry.final_state.value} (Expected: WAITING_FOR_REVIEW)')
 assert outcome_retry.final_state == WorkflowState.WAITING_FOR_REVIEW
 print('SUCCESS: Demonstrated GATE_FAILED and Immutable New-Attempt Invariant!')
-"@
+'@ | uv run --no-sync python -B -
 ```
 
 Expected Output:
@@ -399,11 +401,11 @@ When a model passes the quality gate, human reviewers maintain ultimate deployme
 
 ```powershell
 # Pick the retry workflow created above in WAITING_FOR_REVIEW
-$reviewJson = .\.venv\Scripts\python.exe -m ai_lifecycle.cli list-reviews
+$reviewJson = uv run --no-sync python -m ai_lifecycle.cli list-reviews
 $reviewTaskId = ($reviewJson | ConvertFrom-Json).reviews[0].id
 
 # Submit REJECT decision
-.\.venv\Scripts\python.exe -m ai_lifecycle.cli submit-review $reviewTaskId --decision REJECT --comment "Model rejected due to out-of-distribution distribution shift observed in canary evaluation."
+uv run --no-sync python -m ai_lifecycle.cli submit-review $reviewTaskId --decision REJECT --comment "Model rejected due to out-of-distribution distribution shift observed in canary evaluation."
 ```
 
 Expected Output:
@@ -424,7 +426,7 @@ The workflow transitions to terminal **`REJECTED`**. The rejection is permanentl
 If raw input data violates domain constraints (e.g. malformed PGM header, missing required classes, corrupted raster bytes):
 
 ```powershell
-.\.venv\Scripts\python.exe -B -c @"
+@'
 import uuid, json, hashlib
 from pathlib import Path
 from ai_lifecycle.infrastructure.database import get_session_factory
@@ -504,7 +506,7 @@ print(f'Corrupt Data Outcome: {outcome.final_state.value} (Expected: VALIDATION_
 print(f'Validation Error Details: {outcome.error_info}')
 assert outcome.final_state == WorkflowState.VALIDATION_FAILED
 print('SUCCESS: Demonstrated VALIDATION_FAILED Invariant!')
-"@
+'@ | uv run --no-sync python -B -
 ```
 
 Expected Output:
@@ -545,12 +547,15 @@ Expected Output:
 ### Step 6.2: Complete HTTP REST API Lifecycle Script
 Run the following PowerShell script to execute registration, dataset versioning, plugin setup, workflow execution, stage derivation, review submission, and provenance retrieval purely via HTTP:
 
+The loopback demo supplies test identities directly. A deployed API receives these
+headers from the trusted gateway described in the [technical report](technical-report.md#24-gateway-authentication-offloading-and-domain-rbac).
+
 ```powershell
 $baseUrl = "http://127.0.0.1:8000"
 $headers = @{
     "Content-Type" = "application/json"
     "X-Actor-Id" = "11111111-1111-1111-1111-111111111111"
-    "X-Actor-Roles" = "ml_engineer,admin,reviewer"
+    "X-Actor-Roles" = "ML_ENGINEER,ADMIN,REVIEWER"
 }
 
 # 1. Register Dataset
@@ -672,7 +677,7 @@ $env:AI_LIFECYCLE_M2_SERVER_ADDRESS = "127.0.0.1"
 
 ### Issue: `Missing required authentication headers: X-Actor-Id, X-Actor-Roles`
 **Cause:** FastAPI endpoints are protected by the `get_current_actor` dependency.
-**Resolution:** Add `-Headers @{ "X-Actor-Id" = "..."; "X-Actor-Roles" = "ml_engineer,admin,reviewer" }` to your HTTP requests.
+**Resolution:** Add `-Headers @{ "X-Actor-Id" = "..."; "X-Actor-Roles" = "ML_ENGINEER,ADMIN,REVIEWER" }` to your HTTP requests.
 
 ### Issue: `Cannot connect to PostgreSQL at localhost:55432`
 **Cause:** Local Docker container or PostgreSQL service is stopped.

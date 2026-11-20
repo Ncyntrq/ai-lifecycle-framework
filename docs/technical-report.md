@@ -86,6 +86,27 @@ The architecture enforces seven immutable dependency invariants (`AR-01`..`AR-07
 - **`AR-06` (Short Transaction Boundary):** No database transaction or row lock may be held during plugin execution or artifact disk I/O.
 - **`AR-07` (Strict State Invariants):** State machine transitions require valid preconditions, immutable event recording, and verified authorization roles.
 
+### 2.4 Gateway Authentication Offloading and Domain RBAC
+
+With **Gateway Authentication Offloading**, a trusted gateway authenticates the caller
+against an identity provider, replaces any caller-supplied actor headers, and forwards
+the verified identity and roles as `X-Actor-Id` and `X-Actor-Roles`. The API must be
+reachable only through that gateway in this deployment. Gateway and identity-provider
+integration are deployment prerequisites.
+
+The P0 API converts those headers to an `ActorContext`. It validates UUID and role
+syntax and returns HTTP 422 for invalid or missing headers on routes that require
+an actor. The loopback demo supplies test identities directly. [API actor dependency](../src/ai_lifecycle/api/dependencies.py)
+
+**Domain RBAC** is enforced by Core services and coordinators. `ML_ENGINEER` can register
+datasets and create or run authorized workflows. `REVIEWER` can submit human review
+decisions. `ADMIN` can manage plugin registration and quality-gate policies. Core also
+checks resource ownership where required, such as when starting a workflow. The API maps
+role and workflow ownership denials to HTTP 403. The same Core role checks apply across
+registered domains, and a P0 actor can hold multiple roles. Domain plugins provide the
+capability implementations. [Architecture §23](architecture.md#23-authorization-boundary)
+and [Module Interface Design §§100–101](module-interface-design.md#100-authorization-location).
+
 ---
 
 ## 3. Capability-Oriented Domain Contract & In-Process Plugin Runtime

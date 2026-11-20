@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "deleted_roots": [
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\cloud-offline-o1-review-recording-20261110\\candidate",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\cloud-offline-o2-review-recording-20261110\\candidate",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\cloud-offline-b05-fixture-plan-recording-20261110\\candidate",
+    "E:\\source\\repos\\ai-lifecycle-framework\\.tmp\\cloud-offline-b05-fixture-impl-recording-20261110\\candidate"
+  ],
+  "canonical": [
+    {
+      "st_nlink": 1,
+      "sha256": "b15bf9e60b61de8d7e2eb4be22cc2008388502c8afe7329dae2453b7697ceb74",
+      "byte_identical_to_head": true,
+      "path": "docs/verification-evidence/git-recording-m2-supplement-plan-20261105/scope-lock.json"
+    },
+    {
+      "st_nlink": 1,
+      "sha256": "9928aa5cb222aaa77503e008103c70d799e396699cb030e44ff14eee599a52db",
+      "byte_identical_to_head": true,
+      "path": "docs/verification-evidence/git-recording-retention/m2-supplement/r5-support/representations.json"
+    }
+  ],
+  "head": "91c0f93bb45c42a6fb883d90a431a34def34ead0",
+  "recorded_at": "2026-11-20T03:11:04.4890503Z"
+}
