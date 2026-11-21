@@ -1,0 +1,479 @@
+{
+  "status": "READY_FOR_EXCEPTION_REVIEW",
+  "candidate_inventory": {
+    "baseline": "078e37925965637febb64ae86214e6a2811dff26",
+    "tracked_base_paths": 1727,
+    "candidate_paths": 1727,
+    "source_index_sha256": "c860c91b550f2acdad46fefbd4f8ce01016db3e331d16d3ebcffe6569f345ed4",
+    "staged_delta": [],
+    "unexpected_paths": [],
+    "checked_paths_except_subjects_match_git_blobs": true,
+    "added_test_sha256_equals_old_tracked_and_reviewed_bytes": "5fcd8c54cef361e13449af7030edfe181f4967e3297e55a75836d3281f527a4c",
+    "subjects": {
+      "docs/testing.md": "af91d81686214b1d4e74d037259020ed6fbfac645f066c1acd8c0dc78fab0317",
+      "pyproject.toml": "ce5ee7a876ce49fb46bc86707c3d4e4b7124e53b10817cf4d52ea4b44572a20e",
+      "tests/unit/test_git_recording_retention.py": "46402614fa0a501a5dc393924a097a347f64d4780f6da60603bc4aff7b1d303b",
+      "tests/unit/test_commit_a_admission.py": "2b52f5b4a17c79b7e5a5940be042aa536838a2813dcf8a1c742191e0f1669a59",
+      "qualification/deferred/windows_gcs/test_artifact_store_gcs_windows.py": "5fcd8c54cef361e13449af7030edfe181f4967e3297e55a75836d3281f527a4c"
+    },
+    "deleted_paths": [
+      "tests/unit/test_artifact_store_gcs_windows.py"
+    ]
+  },
+  "qualification_environment": {
+    "python": "3.12.10",
+    "zlib": "1.3.1",
+    "deps": {
+      "ruff": "0.16.10",
+      "mypy": "2.4.0",
+      "pytest": "9.1.1",
+      "alembic": "1.20.0"
+    },
+    "ps_module_path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\Modules"
+  },
+  "dependency_install": "uv sync --locked --offline --group dev --no-python-downloads --python <direct CPython 3.12.10 path>",
+  "windows_powershell_utility": [
+    "5.1.26100.9818",
+    "3.1.0.0"
+  ],
+  "pytest": {
+    "passed": 1847,
+    "skipped": 22,
+    "failed": 0,
+    "junit_sha256": "5c50d77db5c7c22f8b1de7daf439b85f9bed8c739df3cb31f2d75ff61814f2d2",
+    "groups": {
+      "architecture": {
+        "passed": 23,
+        "skipped": 0
+      },
+      "contract": {
+        "passed": 17,
+        "skipped": 0
+      },
+      "e2e": {
+        "passed": 17,
+        "skipped": 0
+      },
+      "integration": {
+        "passed": 228,
+        "skipped": 4
+      },
+      "unit": {
+        "passed": 1562,
+        "skipped": 18
+      },
+      "test_git_recording_retention": {
+        "passed": 80,
+        "skipped": 1
+      },
+      "test_commit_a_admission": {
+        "passed": 52,
+        "skipped": 0
+      },
+      "test_exact_candidate": {
+        "passed": 32,
+        "skipped": 0
+      },
+      "test_wp_pub_evidence_package": {
+        "passed": 71,
+        "skipped": 1
+      }
+    }
+  },
+  "governance": {
+    "status": "PASS",
+    "snapshots": 80,
+    "warnings": 5
+  },
+  "production_and_test_invariants": [
+    "ba2e995a426a441bf70efe1dea3b585431e4ca322a39d960dc065e913edf64b7 scripts/prepare_commit_a_admission.py",
+    "3e4286dc2870b4f09c828d712409f406a09ab265221c8d98d6589911acccd7b8 scripts/check_git_whitespace.py",
+    "4660cf484e38c5f1d263ea24209068f3d5bdcb91b3094bf2f91712714bc9ca8d scripts/check_agent_state.py",
+    "b3ffb9ff22a07101dbb4cbcba64dafc160fab56404339b2309a9ac4378553152 scripts/verify.ps1",
+    "a4285024013e3a8baabcf32a1fc61eff528eba2686aad12a12719e98692d4c68 uv.lock",
+    "Unchanged COMMIT-A test functions and assertions: 14"
+  ],
+  "database_target": "localhost:55432/ai_lifecycle_m2_test",
+  "db_inventory_equal_before_after": {
+    "counts": {
+      "audit_events": 0,
+      "dataset_versions": 0,
+      "datasets": 0,
+      "evaluation_results": 0,
+      "evaluation_runs": 0,
+      "model_versions": 0,
+      "plugin_registrations": 0,
+      "prepared_data_artifacts": 0,
+      "preprocessing_operations": 0,
+      "quality_gate_policies": 0,
+      "quality_gate_results": 0,
+      "review_decisions": 0,
+      "review_tasks": 0,
+      "training_runs": 0,
+      "validation_results": 0,
+      "workflows": 0
+    },
+    "database": "ai_lifecycle_m2_test",
+    "oid": 25246,
+    "port": 5432,
+    "revisions": [
+      "d83e5a17c402"
+    ],
+    "server": "172.19.0.2"
+  },
+  "notes": [
+    "Windows Application Control blocked the mypy and Alembic launcher shims. Both tools passed via their Python modules.",
+    "The standard runner exited nonzero after whole-repository whitespace admission hit its existing size budgets. Exact-scope whitespace passed separately.",
+    "The deferred test retains the original reviewed bytes. Explicit discovery reached its existing cryptography prerequisite. The deferred runtime was outside this P0 qualification."
+  ],
+  "checks": {
+    "runtime": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import json,os,platform,zlib,importlib.metadata as m,importlib.util as u; from pathlib import Path;import ai_lifecycle;assert Path(ai_lifecycle.__file__).is_relative_to(Path.cwd()/'src');assert platform.python_version()=='3.12.10' and zlib.ZLIB_VERSION == zlib.ZLIB_RUNTIME_VERSION == '1.3.1';assert not u.find_spec('ai_lifecycle.infrastructure._artifact_store_gcs_windows');print(json.dumps({'python':platform.python_version(),'zlib':zlib.ZLIB_RUNTIME_VERSION,'deps':{x:m.version(x) for x in ('ruff','mypy','pytest','alembic')},'ps_module_path':os.environ['PSModulePath']}))"
+      ],
+      "exit_code": 0,
+      "seconds": 2.59,
+      "log_sha256": "54a12ce7a8cd0f918b13f08c05d11fc43e707c158c09d3fdbb97cbbb4570556d"
+    },
+    "ps-utility": {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "Import-Module Microsoft.PowerShell.Utility; $PSVersionTable.PSVersion.ToString(); (Get-Module Microsoft.PowerShell.Utility).Version.ToString(); (Get-Command Get-FileHash).Name"
+      ],
+      "exit_code": 0,
+      "seconds": 1.03,
+      "log_sha256": "65bdb708d98c11bb64c9658ed3a562f7ca1ff146c8a46a7e5cf401a87053e233"
+    },
+    "uv-version": {
+      "command": [
+        "uv",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.25,
+      "log_sha256": "50d519b09dba7f197d062f91522b3cceb0ac0d5d4e79a2d99bd4b56042d57cac"
+    },
+    "lock-check": {
+      "command": [
+        "uv",
+        "sync",
+        "--check",
+        "--locked",
+        "--offline",
+        "--group",
+        "dev",
+        "--no-python-downloads"
+      ],
+      "exit_code": 0,
+      "seconds": 1.14,
+      "log_sha256": "22862f9b9b57fe77dd577d43d847f8f6a0b567fc02a291e070cefc9125652971"
+    },
+    "ruff": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 1.17,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 0.83,
+      "log_sha256": "1c0028d26b0eb2bbffd35e8f3ea2957a6a46019184711c82fa05404d700618f4"
+    },
+    "mypy": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "mypy",
+        "src",
+        "migrations",
+        "tests"
+      ],
+      "exit_code": 0,
+      "seconds": 77.61,
+      "log_sha256": "eb099b4d48d8a2f2d8f896bf890c3dcbca05c0174dd42d186e73b63c188ed5b4"
+    },
+    "heads": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "alembic",
+        "heads"
+      ],
+      "exit_code": 0,
+      "seconds": 9.55,
+      "log_sha256": "1a19dd01adb150b0d1130993d313d17c04fdb6d9299ef67b783b05a360604e12"
+    },
+    "current": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "alembic",
+        "current"
+      ],
+      "exit_code": 0,
+      "seconds": 12.89,
+      "log_sha256": "14e77f770b9d29e8a4dcd54b22e49eb8dc0e9054db4c9af280f351b79be7d721"
+    },
+    "schema-check": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "alembic",
+        "check"
+      ],
+      "exit_code": 0,
+      "seconds": 21.25,
+      "log_sha256": "54371131047361e3f1cc9688d8de2235fefd852c7ef4503977b8f9f878fc4f92"
+    },
+    "collect-default": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "--collect-only",
+        "-q"
+      ],
+      "exit_code": 0,
+      "seconds": 28.86,
+      "log_sha256": "d7c62f9dc2232efaba742e86afd26165287cea6a6662b09aa22c2eeb37093dc5"
+    },
+    "collect-unit": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "--collect-only",
+        "-q"
+      ],
+      "exit_code": 0,
+      "seconds": 23.95,
+      "log_sha256": "ae274a7756574b45ca665a50ea0bbcd53b314277d4862b4a034dd1554f572e26"
+    },
+    "architecture-contract": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/architecture",
+        "tests/contract"
+      ],
+      "exit_code": 0,
+      "seconds": 39.7,
+      "log_sha256": "80735751cb08a3e1af2b1eb39a242cb495551e7cef36a5eedefd5b293ec9a275"
+    },
+    "retention": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_git_recording_retention.py"
+      ],
+      "exit_code": 0,
+      "seconds": 77.75,
+      "log_sha256": "d19849d4b0c2dbdd761314c51e6830b77863e6715170965c50888de4fcf2a2d6"
+    },
+    "exact-candidate": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_exact_candidate.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "seconds": 300.39,
+      "log_sha256": "7e34f35667ef800b3ae2e43177fde419ca4d875c5c70d6dc1c1a72f2f244f294"
+    },
+    "commit-a-probe": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_commit_a_admission.py::test_real_windows_refresh_frozen_gates_m1_and_preservation",
+        "-vv"
+      ],
+      "exit_code": 0,
+      "seconds": 469.05,
+      "log_sha256": "d42367fce3114a688318e7ca5e77d84b16c52f8d4feff4daee76f55f662094b7"
+    },
+    "governance": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/check_agent_state.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "seconds": 587.06,
+      "log_sha256": "5fb350914551e89ab7d468ec96dd1c70dc4eec58584cc5f2be82affff9923999"
+    },
+    "scope-whitespace": {
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--check",
+        "--",
+        "tests/unit/test_git_recording_retention.py",
+        "tests/unit/test_commit_a_admission.py",
+        "docs/testing.md",
+        "pyproject.toml",
+        "tests/unit/test_artifact_store_gcs_windows.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.12,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "moved-whitespace": {
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "protocol.allow=never",
+        "-c",
+        "core.fsmonitor=false",
+        "diff",
+        "--no-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--check",
+        "${QUALIFICATION_DIR}\\original-reviewed-gcs-test.py",
+        "qualification/deferred/windows_gcs/test_artifact_store_gcs_windows.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test-provenance": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${QUALIFICATION_DIR}\\probe_provenance.py"
+      ],
+      "exit_code": 0,
+      "seconds": 6.94,
+      "log_sha256": "baebc436213c8c1eaa0d829f77cb1c9502da0ef372395e5e49cab998ec274743"
+    },
+    "test-invariant-ast": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${QUALIFICATION_DIR}\\verify_test_invariants.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.17,
+      "log_sha256": "bde520f154e5a27ff8e24cc01ea60ccc9947affc6d32da360212c084f7e2c4ec"
+    },
+    "db-preflight": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${QUALIFICATION_DIR}\\qualify.py",
+        "probe-db"
+      ],
+      "exit_code": 0,
+      "seconds": 12.3,
+      "log_sha256": "f9f16ca6b700d7fef29009095c345ad61aa5a4a2096989f2420517b7c2315990"
+    },
+    "db-pre-fallback": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${QUALIFICATION_DIR}\\qualify.py",
+        "probe-db"
+      ],
+      "exit_code": 0,
+      "seconds": 7.12,
+      "log_sha256": "f9f16ca6b700d7fef29009095c345ad61aa5a4a2096989f2420517b7c2315990"
+    },
+    "default-module": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "--junitxml=${QUALIFICATION_DIR}\\logs\\full.junit.xml",
+        "-q",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "seconds": 3347.48,
+      "log_sha256": "671931d8e33d98f089898b374061684ebf0917da9e6c67bb184cb494a0a5da66"
+    },
+    "db-postflight": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${QUALIFICATION_DIR}\\qualify.py",
+        "probe-db"
+      ],
+      "exit_code": 0,
+      "seconds": 4.97,
+      "log_sha256": "f9f16ca6b700d7fef29009095c345ad61aa5a4a2096989f2420517b7c2315990"
+    },
+    "standard-runner": {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "& .\\scripts\\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'"
+      ],
+      "exit_code": 1,
+      "seconds": 152.19,
+      "log_sha256": "cf03d60337db39b8906f93feb2cc6e31097f378be51744fe3f6db43df9c813b0"
+    },
+    "deferred-explicit-path": {
+      "command": [
+        "${QUALIFICATION_DIR}\\q\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "qualification/deferred/windows_gcs/test_artifact_store_gcs_windows.py",
+        "--collect-only",
+        "-q",
+        "-rs"
+      ],
+      "exit_code": 5,
+      "seconds": 6.81,
+      "log_sha256": "f61195dd3d79773b229485635c223b9f659ee371dbac3e25a77b00cd26eaf14b"
+    }
+  }
+}

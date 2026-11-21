@@ -68,6 +68,27 @@ Unit tests provide microsecond-level feedback on pure domain logic, state machin
 uv run --no-sync python -m pytest tests/unit -q --tb=short
 ```
 
+### Deferred Windows GCS qualification
+
+[ADR 0003](adr/0003-p0-local-artifactstore-rebaseline.md) places the Windows GCS
+qualification in the deferred lane. Its original test is preserved byte-for-byte
+under [`qualification/deferred/windows_gcs/`](../qualification/deferred/windows_gcs/test_artifact_store_gcs_windows.py).
+Default pytest collects from `tests/`. The P0 Ruff scope also excludes this
+qualification directory. The [original review snapshot](review-snapshots/p0-mvp/p0-defense-hardening-2026-11-20-r02.json)
+binds the test at its original path.
+
+Run the explicit qualification from an authorized Windows/NTFS checkout that
+contains the approved M3-010 adapter at
+`src/ai_lifecycle/infrastructure/_artifact_store_gcs_windows.py`. Place the worker
+`_artifact_store_gcs_windows_worker.py` from the same candidate beside the test.
+Use that candidate's qualification environment with `pytest`, `cryptography`,
+and its declared dependencies installed. Set `M3010_BASE_PYTHON` to the absolute
+path of the approved Windows worker interpreter.
+
+```powershell
+& .\.venv\Scripts\python.exe -m pytest qualification/deferred/windows_gcs/test_artifact_store_gcs_windows.py -q --tb=short
+```
+
 ---
 
 ## 3. Layer 2: Contract Tests (`tests/contract/`)

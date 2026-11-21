@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import base64
 import copy
 import gzip
+import hashlib
 import importlib.util
 import io
 import json
@@ -14,7 +16,6 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-from historical_verification import historical_verifiers
 
 SPEC = importlib.util.spec_from_file_location(
     "git_recording_retention",
@@ -72,9 +73,32 @@ def test_external_preparation_is_reproducible(bundle: Fixture, tmp_path: Path) -
 
 @pytest.fixture
 def m2_checker_root(tmp_path: Path) -> Path:
-    name = "scripts/check_agent_state.py"
     root = Path(__file__).resolve().parents[2]
-    g.create(tmp_path / name, historical_verifiers(root)[name])
+    snapshot_path = (
+        root / "docs/review-snapshots/governance-GOV-EP-001/gov-ep-001-2026-10-22-r01.json"
+    )
+    snapshot = json.loads(snapshot_path.read_bytes())
+    assert snapshot["schema_version"] == 1
+
+    # Preserve both historical verifier pins before materializing the M2 checker.
+    checker_path = "scripts/check_agent_state.py"
+    pins = {
+        checker_path: "17dcf6b53e78a3db31cfb05468727a373e83ed8766b8b775f8b4be54f42346d5",
+        "scripts/check_git_whitespace.py": (
+            "8ba955f4953e1aef78669010e3df13de43056a11c29549ca886364caf1a9794e"
+        ),
+    }
+    verifiers: dict[str, bytes] = {}
+    for subject in snapshot["subjects"]:
+        path = subject["path"]
+        if path in pins:
+            raw = base64.b64decode(subject["content_base64"], validate=True)
+            assert path not in verifiers
+            assert len(raw) == subject["size"]
+            assert hashlib.sha256(raw).hexdigest() == subject["sha256"] == pins[path]
+            verifiers[path] = raw
+    assert verifiers.keys() == pins.keys()
+    g.create(tmp_path / checker_path, verifiers[checker_path])
     return tmp_path
 
 
@@ -85,7 +109,12 @@ def test_fixed_m2_scope_and_support_routes(m2_checker_root: Path) -> None:
     assert len(originals) == 109 and len(contract.substitutions) == 41
     assert sum(entry["size"] for entry in originals.values()) == 3936030
     map_path = root / g.M2 / "r5-binding-recovery-01/R5-consumer-map.json"
-    selected = set(json.loads(map_path.read_bytes())["selected_physical"])
+    # The accepted M2 CP-M review pins the physical selection independently.
+    map_raw = map_path.read_bytes()
+    assert hashlib.sha256(map_raw).hexdigest() == (
+        "bbfdcdfd66d576a10c8f59320812d917ee25566589958dc54d38b072f604523a"
+    )
+    selected = set(json.loads(map_raw)["selected_physical"])
     checker = g.m2_governance(m2_checker_root, selected)
     aux = g.m2_support(root, checker, selected)
     assert len(aux) == 24 and not set(originals).intersection(aux)
@@ -93,7 +122,12 @@ def test_fixed_m2_scope_and_support_routes(m2_checker_root: Path) -> None:
         if (root / name).is_file():
             assert (root / name).read_bytes() == raw
     manifest = root / g.M2 / "provenance.json"
-    payloads = g.validate(root, manifest, contract, storage=g.M2)
+    # The selected checkout omits duplicate historical originals. The checker still
+    # validates every archived original and compares any live copies against it.
+    present_originals = {name for name in originals if (root / name).exists()}
+    payloads = g.validate(
+        root, manifest, contract, storage=g.M2, selected=selected | present_originals
+    )
     commit_a_prefix = contract.bundles[0]["prefix"]
     commit_a_selected = {p for p in selected if p.startswith(commit_a_prefix)}
     commit_a_payloads = {p: raw for p, raw in payloads.items() if p.startswith(commit_a_prefix)}

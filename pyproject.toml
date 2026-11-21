@@ -34,7 +34,7 @@ pythonpath = ["src"]
 addopts = "-ra"
 
 [tool.ruff]
-extend-exclude = ["docs"]
+extend-exclude = ["docs", "qualification/deferred/windows_gcs"]
 target-version = "py312"
 line-length = 100
 src = ["src", "tests"]

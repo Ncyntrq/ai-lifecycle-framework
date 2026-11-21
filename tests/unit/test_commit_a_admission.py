@@ -6,6 +6,7 @@ index update, COMMIT-A execution, database access or Git recording is exercised.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import importlib.util
 import json
@@ -207,12 +208,36 @@ def test_semantic_and_malformed_rejected(files: dict[str, Any], defect: str) -> 
         adapter.classify(before, after, files, 194)
 
 
+def historical_verifiers() -> dict[str, bytes]:
+    repo = SCRIPT.parents[1]
+    snapshot_path = (
+        repo / "docs/review-snapshots/governance-GOV-EP-001/gov-ep-001-2026-10-22-r01.json"
+    )
+    snapshot = json.loads(snapshot_path.read_bytes())
+    assert snapshot["schema_version"] == 1
+    pins = {
+        "scripts/check_agent_state.py": (
+            "17dcf6b53e78a3db31cfb05468727a373e83ed8766b8b775f8b4be54f42346d5"
+        ),
+        "scripts/check_git_whitespace.py": adapter.PINS[str(adapter.TRANSPORT)],
+    }
+    verifiers: dict[str, bytes] = {}
+    for subject in snapshot["subjects"]:
+        path = subject["path"]
+        if path in pins:
+            raw = base64.b64decode(subject["content_base64"], validate=True)
+            assert path not in verifiers
+            assert len(raw) == subject["size"]
+            assert hashlib.sha256(raw).hexdigest() == subject["sha256"] == pins[path]
+            verifiers[path] = raw
+    assert verifiers.keys() == pins.keys()
+    return verifiers
+
+
 def make_synthetic(root: Path, base: str, ending: bytes = b"\n\n") -> None:
     """Exactly 58 retained eligible findings, with the OWN frozen native gate."""
     simple(root, base, ending)
-    canonical = SCRIPT.parents[1]
-    for path in ("scripts/check_git_whitespace.py", "scripts/check_agent_state.py"):
-        raw = subprocess.check_output(["git", "-C", str(canonical), "show", ":" + path])
+    for path, raw in historical_verifiers().items():
         write(root, path, raw)
     prefix = "docs/review-snapshot-recovery/example/capture"
     copies = {
@@ -274,6 +299,12 @@ def seed(
     # bytes; this change affects only the positive compatibility row.
     ending = b"\n" if request.node.name.startswith("test_real_windows_") else b"\n\n"
     make_synthetic(source, base, ending)
+    # Bind the fixture transport path to the same production digest.
+    transport = source / "scripts/check_git_whitespace.py"
+    pins = dict(adapter.PINS)
+    pins[str(transport)] = pins.pop(str(adapter.TRANSPORT))
+    monkeypatch.setattr(adapter, "TRANSPORT", transport)
+    monkeypatch.setattr(adapter, "PINS", pins)
     # All external state belongs to this pytest fixture.
     cache = tmp_path / "bytecode"
     cache.mkdir()

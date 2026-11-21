@@ -1,5 +1,14 @@
 # Current stage — convenience pointer
 
+## P0 Code-Freeze Exception — Human Acceptance
+
+**P0 MVP = DONE. SUBMISSION/DEFENSE HARDENING = ACCEPTED.
+CODE-FREEZE EXCEPTION = ACCEPTED.** The
+[Maintainer decision](../adr/0007-p0-code-freeze-exception-acceptance.md) accepts Independent Review r01.
+**CODE FREEZE = ACTIVE** at the corrective commit upon passing final postflight.
+See the [handoff](../current.md#p0-code-freeze-exception--human-acceptance--2026-11-21-asiabangkok).
+DERIVED / NON-AUTHORITATIVE. **SECURITY HOLD ACTIVE.**
+
 ## P0 MVP Submission/Defense Hardening — Human Acceptance
 
 **P0 MVP = DONE.** **SUBMISSION/DEFENSE HARDENING = ACCEPTED.**

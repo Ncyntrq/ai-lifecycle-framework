@@ -1,3 +1,17 @@
+## P0 Code-Freeze Exception — Human Acceptance — 2026-11-21 (Asia/Bangkok)
+
+The [Maintainer decision](adr/0007-p0-code-freeze-exception-acceptance.md) accepts the six subjects in
+[Independent Review 2026-11-21-r01](reviews/p0-code-freeze-exception/2026-11-21-r01.md) with verdict
+**PASS WITH NON-BLOCKING NOTES**. The
+[qualification receipt](verification-evidence/P0-CODE-FREEZE-EXCEPTION/2026-11-21/qualification.json) retains the full qualification on the
+prior freeze baseline, including 1,847 default pytest passes and 22 skips.
+The Windows GCS qualification stays in the deferred lane.
+
+**P0 MVP = DONE. SUBMISSION/DEFENSE HARDENING = ACCEPTED.
+CODE-FREEZE EXCEPTION = ACCEPTED.** On successful local recording and final
+postflight, **CODE FREEZE = ACTIVE** at the corrective commit. No P0 work is
+selected. **SECURITY HOLD ACTIVE.**
+
 ## HD-03 — P0 MVP Human Acceptance & Closure (WP-01 -> WP-05) — 2026-11-19
 
 **P0 MVP and WP-01 through WP-05 are DONE** under [HD-03](adr/0005-hd03-p0-mvp-human-acceptance.md), effective
