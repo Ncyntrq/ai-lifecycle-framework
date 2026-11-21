@@ -1,5 +1,15 @@
 # Current stage — convenience pointer
 
+## P0 Documentation Freeze Exception — Human Acceptance
+
+**P0 MVP = DONE. SUBMISSION/DEFENSE HARDENING = ACCEPTED.
+CODE-FREEZE EXCEPTION = ACCEPTED. DOCUMENTATION FREEZE EXCEPTION = ACCEPTED.
+CODE FREEZE = ACTIVE.** The
+[Maintainer decision](../adr/0008-p0-documentation-freeze-exception-acceptance.md)
+accepts Independent Review r02. See the
+[handoff](../current.md#p0-documentation-freeze-exception--human-acceptance--2026-11-21-asiabangkok).
+DERIVED / NON-AUTHORITATIVE. **SECURITY HOLD ACTIVE; no publication authorized.**
+
 ## P0 Code-Freeze Exception — Human Acceptance
 
 **P0 MVP = DONE. SUBMISSION/DEFENSE HARDENING = ACCEPTED.

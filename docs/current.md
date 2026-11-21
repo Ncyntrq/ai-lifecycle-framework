@@ -1,3 +1,24 @@
+## P0 Documentation Freeze Exception — Human Acceptance — 2026-11-21 (Asia/Bangkok)
+
+The [Maintainer decision](adr/0008-p0-documentation-freeze-exception-acceptance.md)
+accepts the [r02 Independent Review](reviews/p0-code-freeze-exception/2026-11-21-r02.md)
+with **PASS WITH NON-BLOCKING NOTES**. The
+[durable snapshot](review-snapshots/p0-code-freeze-exception/2026-11-21-r02.json)
+binds the exact README and demo guide bytes to
+5957d64874ec7d282bdba206157f536dd6972199. The documentation correction
+covers evaluator setup and the Detection, strict-gate retry, and REST walkthroughs.
+
+The single local corrective commit containing this entry becomes the freeze
+baseline upon passing postflight. The earlier approval under ADR 0007 remains
+part of the freeze history. No P0 work is selected.
+
+- **P0 MVP = DONE**
+- **SUBMISSION/DEFENSE HARDENING = ACCEPTED**
+- **CODE-FREEZE EXCEPTION = ACCEPTED**
+- **DOCUMENTATION FREEZE EXCEPTION = ACCEPTED**
+- **CODE FREEZE = ACTIVE**
+- **SECURITY HOLD ACTIVE.**
+
 ## P0 Code-Freeze Exception — Human Acceptance — 2026-11-21 (Asia/Bangkok)
 
 The [Maintainer decision](adr/0007-p0-code-freeze-exception-acceptance.md) accepts the six subjects in

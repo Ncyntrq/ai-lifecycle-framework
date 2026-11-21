@@ -137,41 +137,74 @@ When executing integration, migration, or E2E tests, the fail-closed database gu
 ### Prerequisites
 - Python 3.12 installed on your system.
 - [uv](https://github.com/astral-sh/uv) fast Python package installer.
-- PostgreSQL 17 running locally (e.g. via Docker Compose on port `55432`).
+- Docker with Compose v2 for the PostgreSQL 17 service in `docker-compose.yml`.
+- PowerShell 5.1 or 7. Run the setup commands from the repository root.
 
 ### 1. Installation
 Clone the repository and synchronize locked virtual environment dependencies:
 
 ```powershell
-# Synchronize locked dependencies without modifying uv.lock
+$ErrorActionPreference = 'Stop'
 uv sync --locked --group dev
+if ($LASTEXITCODE -ne 0) { throw 'Locked dependency setup failed.' }
 ```
 
-### 2. Environment Configuration
-Copy the template configuration and set your local database password:
+### 2. Configure a fresh demo database
+
+Use a checkout without a local `.env`. If port 55433 is occupied, set
+`$demoPort` to a free loopback port. Run setup and the guide in one
+PowerShell session so the Compose project name and workflow IDs stay available.
+The shell should have no process overrides for `DATABASE_URL`, `APP_ENV`,
+`ARTIFACT_ROOT`, or `POSTGRES_*`.
 
 ```powershell
+if (Test-Path -LiteralPath .env) { throw "Use a clean checkout without an existing .env for this demo." }
+$composeProject = "ailf-demo-$([Guid]::NewGuid().ToString('N').Substring(0,8))"
+$demoPort = 55433
+$demoPassword = [Guid]::NewGuid().ToString('N')
 Copy-Item .env.example .env
-```
-
-Ensure `.env` contains valid credentials:
-```ini
-APP_ENV=development
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=your_secure_password
-POSTGRES_PORT=55432
-POSTGRES_DB=ai_lifecycle
-DATABASE_URL=postgresql+pg8000://postgres:your_secure_password@127.0.0.1:55432/ai_lifecycle
-ARTIFACT_ROOT=./artifacts
+@"
+APP_ENV=test
+POSTGRES_USER=ai_lifecycle
+POSTGRES_PASSWORD=$demoPassword
+POSTGRES_PORT=$demoPort
+POSTGRES_DB=ai_lifecycle_demo
+DATABASE_URL=postgresql+pg8000://ai_lifecycle:$demoPassword@127.0.0.1:$demoPort/ai_lifecycle_demo
+ARTIFACT_ROOT=var/artifacts
 LOG_LEVEL=INFO
+"@ | Set-Content -LiteralPath .env -Encoding ASCII
+Remove-Variable demoPassword
 ```
 
-### 3. Database Schema Migration
-Apply all 9 Alembic migrations to upgrade the schema to `head` (`d83e5a17c402`):
+Compose and the application use the same ignored `.env`. The unique
+Compose project creates a new, empty database volume.
+
+### 3. Start PostgreSQL and migrate
 
 ```powershell
-uv run --no-sync alembic upgrade head
+docker compose -p $composeProject up -d --wait --wait-timeout 60
+if ($LASTEXITCODE -ne 0) { throw "The demo database did not become healthy." }
+
+for ($attempt = 0; $attempt -lt 30; $attempt++) {
+    docker compose -p $composeProject exec -T db pg_isready -q -h 127.0.0.1 -t 1 -U ai_lifecycle -d ai_lifecycle_demo
+    if ($LASTEXITCODE -eq 0) { break }
+    Start-Sleep -Milliseconds 500
+}
+if ($LASTEXITCODE -ne 0) { throw "PostgreSQL did not accept TCP connections for the demo database." }
 ```
+
+Apply all nine Alembic revisions and verify schema parity.
+
+```powershell
+uv run --no-sync python -m alembic upgrade head
+if ($LASTEXITCODE -ne 0) { throw "Demo database migration failed." }
+uv run --no-sync python -m alembic current
+if ($LASTEXITCODE -ne 0) { throw "Could not read the demo database revision." }
+uv run --no-sync python -m alembic check
+if ($LASTEXITCODE -ne 0) { throw "The demo schema check failed." }
+```
+
+Expect `d83e5a17c402 (head)` and `No new upgrade operations detected.`
 
 ### 4. Verify System Readiness
 Run the built-in diagnostic health check to confirm database connectivity, schema revision, and domain plugin loading:
@@ -185,7 +218,7 @@ Expected output:
 {
   "status": "PASS",
   "diagnostics": {
-    "artifact_root": "E:\\source\\repos\\ai-lifecycle-framework\\artifacts",
+    "artifact_root": "var\\artifacts",
     "artifact_root_accessible": true,
     "database_connected": true,
     "alembic_head": "d83e5a17c402",
@@ -194,6 +227,8 @@ Expected output:
   }
 }
 ```
+
+Continue with the [demo guide](docs/demo-guide.md#2-prerequisites--environment-setup).
 
 ---
 

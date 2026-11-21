@@ -28,45 +28,18 @@ This guide provides end-to-end, reproducible procedures to demonstrate:
 
 ## 2. Prerequisites & Environment Setup
 
-Open PowerShell 5.1 or PowerShell 7 at the repository root and complete the
-[installation steps](../README.md#1-installation) so `uv run --no-sync` can use the
-installed project environment.
+Open a fresh PowerShell 5.1 or 7 session on Windows at the repository root. Follow
+[README setup](../README.md#5-getting-started--setup) through schema parity,
+including the isolated Compose project and its new database volume.
+Keep this shell open and run sections 2–6 in order. Later steps reuse IDs and
+the manifest from the earlier steps. Use the same `.env` for the CLI and API.
+Process-local values for `DATABASE_URL`, `APP_ENV`, or `ARTIFACT_ROOT` override
+the file. The manual walkthrough does not require pytest target guard variables.
 
-### Step 2.1: Configure Environment Variables
-Set the required process-local environment variables:
-
-```powershell
-# Set application environment to test mode
-$env:APP_ENV = "test"
-
-# Dedicated test database URL (PostgreSQL 17 on port 55432)
-$env:DATABASE_URL = "postgresql+pg8000://postgres:postgres@localhost:55432/ai_lifecycle_m2_test"
-
-# Dedicated isolated artifact root for demonstration files
-$env:ARTIFACT_ROOT = Join-Path $PWD "demo_artifacts"
-if (-not (Test-Path $env:ARTIFACT_ROOT)) {
-    New-Item -ItemType Directory -Path $env:ARTIFACT_ROOT | Out-Null
-}
-
-# Fail-closed test target guard authorization
-$env:AI_LIFECYCLE_TEST_DATABASE_TARGET = "localhost:55432/ai_lifecycle_m2_test"
-$env:AI_LIFECYCLE_M2_SERVER_ADDRESS = "127.0.0.1"
-
-# Logging verbosity
-$env:LOG_LEVEL = "INFO"
-```
-
-### Step 2.2: Apply Database Schema Migrations
-Verify the database schema is upgraded to the latest Alembic revision (`d83e5a17c402`):
+### Check the CLI and configured environment
 
 ```powershell
-uv run --no-sync alembic upgrade head
-```
-
-### Step 2.3: Execute CLI Diagnostic Verification
-Run the built-in diagnostic health check:
-
-```powershell
+uv run --no-sync python -m ai_lifecycle.cli --help
 uv run --no-sync python -m ai_lifecycle.cli verify
 ```
 
@@ -75,7 +48,7 @@ Expected Output:
 {
   "status": "PASS",
   "diagnostics": {
-    "artifact_root": "E:\\source\\repos\\ai-lifecycle-framework\\demo_artifacts",
+    "artifact_root": "var\\artifacts",
     "artifact_root_accessible": true,
     "database_connected": true,
     "alembic_head": "d83e5a17c402",
@@ -158,10 +131,11 @@ $reviews = $reviewsJson | ConvertFrom-Json
 $reviews.reviews | Format-Table id, quality_gate_result_id, status, created_at
 ```
 
-Find the review task associated with our primary CV workflow:
+Find the pending task for this workflow by its provenance ID:
 ```powershell
-$reviewTask = $reviews.reviews | Select-Object -First 1
-$reviewTaskId = $reviewTask.id
+$pendingDag = uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $primaryWfId | ConvertFrom-Json
+$reviewTaskId = ($reviews.reviews | Where-Object id -eq $pendingDag.review_task.id).id
+if (-not $reviewTaskId) { throw "No pending review task for $primaryWfId" }
 Write-Host "Review Task ID: $reviewTaskId"
 ```
 
@@ -242,7 +216,7 @@ The seeded dataset contains 32x32 binary PGM images annotated with spatial bound
 }
 ```
 
-### Step 4.2: Execute Detection Workflow
+### Step 4.2: Run Detection With the Default Policy
 Run the workflow orchestrator on the object detection workflow:
 
 ```powershell
@@ -253,8 +227,8 @@ Expected Output:
 ```json
 {
   "workflow_id": "b328741e-355a-4e20-80a6-f28ca7b963e7",
-  "final_state": "WAITING_FOR_REVIEW",
-  "stage_reached": "WAITING_FOR_REVIEW",
+  "final_state": "GATE_FAILED",
+  "stage_reached": "EVALUATION",
   "error_info": null
 }
 ```
@@ -264,21 +238,85 @@ Expected Output:
 2. **Preprocessing:** Resizes images to standardized detector dimension, normalizes bounding-box coordinates to relative ratios `[0.0, 1.0]`. Writes sealed prepared dataset artifact.
 3. **Training:** Fits 2D template detector, learns anchor box dimensions and class confidence thresholds. Seals trained detector artifact (`LocalArtifactStore`).
 4. **Evaluation:** Computes bounding-box Intersection-over-Union (IoU) across test samples, applies Non-Maximum Suppression (NMS) to eliminate duplicate detections, and calculates `mean_iou` and `detection_f1`.
-5. **Quality Gate:** Evaluates detection policy conditions (`mean_iou >= 0.65`, `detection_f1 >= 0.75`). Result: `PASSED`.
-6. **Governance:** Creates pending review task, workflow reaches `WAITING_FOR_REVIEW`.
+5. **Quality Gate:** The two seeded samples produce `mean_iou = 0.597173` and
+   `detection_f1 = 0.105263` against default thresholds `0.65` and `0.75`.
+6. **Governance:** The default attempt ends at `GATE_FAILED` with no review task.
 
-### Step 4.3: Submit Approval & Inspect Provenance
+### Step 4.3: Create a New Detection Attempt for the Review Demo
+
+The final clean-checkout rehearsal verified a separate `mean_iou >= 0.50` demo policy. This policy
+demonstrates the review mechanics using the two synthetic samples.
+
 ```powershell
-# List reviews and pick the detection review task
-$detReviews = (uv run --no-sync python -m ai_lifecycle.cli list-reviews | ConvertFrom-Json).reviews
-$detReviewTaskId = ($detReviews | Select-Object -First 1).id
+$defaultDetDag = uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $detWfId | ConvertFrom-Json
+if ($defaultDetDag.workflow.state -ne "GATE_FAILED" -or $defaultDetDag.review_task) {
+    throw "Expected the default detection attempt to fail the gate with no review task."
+}
 
-# Submit approval
-uv run --no-sync python -m ai_lifecycle.cli submit-review $detReviewTaskId --decision APPROVE --comment "2D BBox detector Mean IoU meets production requirements."
+$detReviewWfId = (@'
+import sys
+from uuid import UUID
 
-# Inspect complete DAG
-uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $detWfId
+from ai_lifecycle.cli.seed import DEFAULT_SEEDED_ACTOR
+from ai_lifecycle.domain_contract import ComparisonOperator, QualityGateCondition
+from ai_lifecycle.evaluation.schemas import RegisterQualityGatePolicyCommand
+from ai_lifecycle.evaluation.service import QualityGatePolicyCommandService
+from ai_lifecycle.infrastructure.database import get_session_factory
+from ai_lifecycle.workflow.schemas import CreateWorkflowCommand, LifecycleConfig
+from ai_lifecycle.workflow.service import WorkflowCommandService
+
+dataset_id, plugin_id, prior_id = map(UUID, sys.argv[1:])
+with get_session_factory()() as session, session.begin():
+    policy = QualityGatePolicyCommandService(session).register_policy(
+        RegisterQualityGatePolicyCommand(
+            policy_key="secondary-detection-defense-demo",
+            version="1.0.0",
+            source_plugin_registration_id=plugin_id,
+            conditions=(QualityGateCondition(
+                metric="mean_iou",
+                operator=ComparisonOperator.GREATER_THAN_OR_EQUAL,
+                threshold=0.50,
+            ),),
+        ),
+        DEFAULT_SEEDED_ACTOR,
+    )
+    workflow = WorkflowCommandService(session).create_workflow(
+        CreateWorkflowCommand(
+            source_dataset_version_id=dataset_id,
+            evaluation_dataset_version_id=dataset_id,
+            plugin_registration_id=plugin_id,
+            quality_gate_policy_id=policy.id,
+            lifecycle_config=LifecycleConfig(
+                validation_config={}, preprocessing_config={},
+                training_config={}, evaluation_config={},
+            ),
+            metadata={"prior_failed_workflow_id": str(prior_id)},
+        ),
+        DEFAULT_SEEDED_ACTOR,
+    )
+    workflow_id = workflow.id
+print(workflow_id)
+'@ | uv run --no-sync python -B - $seedDet.seeded.secondary_detection.dataset_version_id $seedDet.seeded.secondary_detection.plugin_registration_id $detWfId)
+if ($LASTEXITCODE -ne 0 -or -not $detReviewWfId) { throw "Could not create the detection demo attempt." }
+
+$detRun = uv run --no-sync python -m ai_lifecycle.cli run-workflow $detReviewWfId | ConvertFrom-Json
+$detRun
+if ($detRun.final_state -ne "WAITING_FOR_REVIEW") { throw "Detection demo attempt did not reach review." }
 ```
+
+#### Submit Approval and Inspect Provenance
+
+```powershell
+$detPending = uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $detReviewWfId | ConvertFrom-Json
+$detReviewTaskId = $detPending.review_task.id
+if (-not $detReviewTaskId) { throw "No pending detection review task." }
+
+uv run --no-sync python -m ai_lifecycle.cli submit-review $detReviewTaskId --decision APPROVE --comment "Detector meets the synthetic demo policy."
+
+uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $detReviewWfId
+```
+
+Expect `APPROVED` and `review_decision.decision = APPROVE` for `$detReviewWfId`.
 
 ---
 
@@ -294,11 +332,15 @@ What happens when a trained model fails the quality gate?
 - **Immutability Invariant:** Once in `GATE_FAILED`, the workflow cannot be restarted or mutated. A *new* workflow instance must be registered.
 
 #### Executing the Rehearsal via Python SDK
-Run the following PowerShell one-liner to register a strict policy (`accuracy >= 0.999`), create a workflow, run it, observe `GATE_FAILED`, and create a new workflow to retry:
+Run the following block with the dataset and plugin from step 3.1. The policy
+requires `accuracy > 1.0`, so the seeded classifier's perfect score still fails
+the gate. The retry pins the standard policy from step 3.1.
 
 ```powershell
-@'
-import uuid, sys
+$caseA = (@'
+import json
+import sys
+import uuid
 from ai_lifecycle.infrastructure.database import get_session_factory
 from ai_lifecycle.infrastructure.local_artifact_store import LocalArtifactStore
 from ai_lifecycle.infrastructure.config import get_settings
@@ -310,32 +352,28 @@ from ai_lifecycle.workflow.training import ModelTrainingCoordinator
 from ai_lifecycle.workflow.evaluation import ModelEvaluationCoordinator
 from ai_lifecycle.workflow.review import HumanReviewCoordinator
 from ai_lifecycle.audit_provenance.service import AuditCommandService
+from ai_lifecycle.audit_provenance.provenance import ProvenanceQueryService
 from ai_lifecycle.workflow.service import WorkflowCommandService
 from ai_lifecycle.workflow.schemas import CreateWorkflowCommand, LifecycleConfig, WorkflowState
 from ai_lifecycle.evaluation.service import QualityGatePolicyCommandService
 from ai_lifecycle.evaluation.schemas import RegisterQualityGatePolicyCommand
 from ai_lifecycle.domain_contract import QualityGateCondition, ComparisonOperator, CombinationRule
-from ai_lifecycle.cli.seed import seed_demo
 
 settings = get_settings()
 store = LocalArtifactStore(settings.artifact_root)
 factory = get_session_factory()
 actor = ActorContext(actor_id=uuid.UUID('11111111-1111-1111-1111-111111111111'), roles=frozenset({Role.ML_ENGINEER, Role.ADMIN}))
 
-# 1. Seed base data
-with factory() as session, session.begin():
-    seed = seed_demo('primary-cv', session, store, actor)['primary_cv']
-    reg_id = uuid.UUID(seed['plugin_registration_id'])
-    ver_id = uuid.UUID(seed['dataset_version_id'])
+ver_id, reg_id, std_policy_id = map(uuid.UUID, sys.argv[1:])
 
-# 2. Register strict impossible policy (accuracy >= 0.999 on 2 samples)
+# Register an impossible threshold for accuracy on a scale from 0 to 1.
 with factory() as session, session.begin():
     policy_svc = QualityGatePolicyCommandService(session)
     strict_policy = policy_svc.register_policy(RegisterQualityGatePolicyCommand(
         policy_key='strict-impossible-gate',
-        version=f'1.0.{uuid.uuid4().hex[:6]}',
+        version='1.0.0',
         source_plugin_registration_id=reg_id,
-        conditions=(QualityGateCondition(metric='accuracy', operator=ComparisonOperator.GREATER_THAN, threshold=0.999),),
+        conditions=(QualityGateCondition(metric='accuracy', operator=ComparisonOperator.GREATER_THAN, threshold=1.0),),
         combination_rule=CombinationRule.ALL,
         metadata={'purpose': 'demo-gate-fail'},
     ), actor)
@@ -365,13 +403,13 @@ orchestrator = WorkflowOrchestrator(
 )
 
 outcome = orchestrator.run_until_review_or_terminal(strict_wf_id, actor)
-print(f'Attempt 1 Final State: {outcome.final_state.value} (Expected: GATE_FAILED)')
 assert outcome.final_state == WorkflowState.GATE_FAILED, f'Expected GATE_FAILED, got {outcome.final_state}'
+with factory() as session:
+    assert ProvenanceQueryService(session).get_workflow_provenance(strict_wf_id).review_task is None
 
 # 5. RETRY: Create a NEW Workflow Attempt (One Workflow = One Attempt)
 with factory() as session, session.begin():
     wf_svc = WorkflowCommandService(session)
-    std_policy_id = uuid.UUID(seed['quality_gate_policy_id'])
     wf_retry = wf_svc.create_workflow(CreateWorkflowCommand(
         source_dataset_version_id=ver_id,
         evaluation_dataset_version_id=ver_id,
@@ -383,26 +421,30 @@ with factory() as session, session.begin():
     retry_wf_id = wf_retry.id
 
 outcome_retry = orchestrator.run_until_review_or_terminal(retry_wf_id, actor)
-print(f'Attempt 2 Final State: {outcome_retry.final_state.value} (Expected: WAITING_FOR_REVIEW)')
 assert outcome_retry.final_state == WorkflowState.WAITING_FOR_REVIEW
-print('SUCCESS: Demonstrated GATE_FAILED and Immutable New-Attempt Invariant!')
-'@ | uv run --no-sync python -B -
+assert retry_wf_id != strict_wf_id
+print(json.dumps({
+    "first_workflow_id": str(strict_wf_id),
+    "first_state": outcome.final_state.value,
+    "retry_workflow_id": str(retry_wf_id),
+    "retry_state": outcome_retry.final_state.value,
+}))
+'@ | uv run --no-sync python -B - $seed.seeded.primary_cv.dataset_version_id $seed.seeded.primary_cv.plugin_registration_id $seed.seeded.primary_cv.quality_gate_policy_id) | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or -not $caseA.retry_workflow_id) { throw "Case A failed." }
+$caseA
 ```
 
-Expected Output:
-```text
-Attempt 1 Final State: GATE_FAILED (Expected: GATE_FAILED)
-Attempt 2 Final State: WAITING_FOR_REVIEW (Expected: WAITING_FOR_REVIEW)
-SUCCESS: Demonstrated GATE_FAILED and Immutable New-Attempt Invariant!
-```
+Expect `first_state = GATE_FAILED`, `retry_state = WAITING_FOR_REVIEW`, and
+different workflow IDs.
 
 ### Case B: Human Review Rejection (`REJECTED`)
 When a model passes the quality gate, human reviewers maintain ultimate deployment authority. If the reviewer rejects the model candidate:
 
 ```powershell
 # Pick the retry workflow created above in WAITING_FOR_REVIEW
-$reviewJson = uv run --no-sync python -m ai_lifecycle.cli list-reviews
-$reviewTaskId = ($reviewJson | ConvertFrom-Json).reviews[0].id
+$retryDag = uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $caseA.retry_workflow_id | ConvertFrom-Json
+$reviewTaskId = $retryDag.review_task.id
+if (-not $reviewTaskId) { throw "No pending review task for the retry workflow." }
 
 # Submit REJECT decision
 uv run --no-sync python -m ai_lifecycle.cli submit-review $reviewTaskId --decision REJECT --comment "Model rejected due to out-of-distribution distribution shift observed in canary evaluation."
@@ -426,9 +468,8 @@ The workflow transitions to terminal **`REJECTED`**. The rejection is permanentl
 If raw input data violates domain constraints (e.g. malformed PGM header, missing required classes, corrupted raster bytes):
 
 ```powershell
-@'
-import uuid, json, hashlib
-from pathlib import Path
+$corruptCase = (@'
+import uuid, json, hashlib, sys
 from ai_lifecycle.infrastructure.database import get_session_factory
 from ai_lifecycle.infrastructure.local_artifact_store import LocalArtifactStore
 from ai_lifecycle.infrastructure.config import get_settings
@@ -444,18 +485,13 @@ from ai_lifecycle.workflow.training import ModelTrainingCoordinator
 from ai_lifecycle.workflow.evaluation import ModelEvaluationCoordinator
 from ai_lifecycle.workflow.review import HumanReviewCoordinator
 from ai_lifecycle.audit_provenance.service import AuditCommandService
-from ai_lifecycle.cli.seed import seed_demo
 
 settings = get_settings()
 store = LocalArtifactStore(settings.artifact_root)
 factory = get_session_factory()
 actor = ActorContext(actor_id=uuid.UUID('11111111-1111-1111-1111-111111111111'), roles=frozenset({Role.ML_ENGINEER, Role.ADMIN}))
 
-# 1. Seed base plugin and policy
-with factory() as session, session.begin():
-    base_seed = seed_demo('primary-cv', session, store, actor)['primary_cv']
-    plugin_reg_id = uuid.UUID(base_seed['plugin_registration_id'])
-    policy_id = uuid.UUID(base_seed['quality_gate_policy_id'])
+plugin_reg_id, policy_id = map(uuid.UUID, sys.argv[1:])
 
 # 2. Write an intentionally corrupted PGM dataset (invalid magic bytes 'XX')
 corrupt_dir = store.root / 'datasets' / 'corrupt_demo'
@@ -502,19 +538,22 @@ orchestrator = WorkflowOrchestrator(
 )
 
 outcome = orchestrator.run_until_review_or_terminal(corrupt_wf_id, actor)
-print(f'Corrupt Data Outcome: {outcome.final_state.value} (Expected: VALIDATION_FAILED)')
-print(f'Validation Error Details: {outcome.error_info}')
 assert outcome.final_state == WorkflowState.VALIDATION_FAILED
-print('SUCCESS: Demonstrated VALIDATION_FAILED Invariant!')
-'@ | uv run --no-sync python -B -
+print(json.dumps({'workflow_id': str(corrupt_wf_id), 'state': outcome.final_state.value}))
+'@ | uv run --no-sync python -B - $seed.seeded.primary_cv.plugin_registration_id $seed.seeded.primary_cv.quality_gate_policy_id) | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $corruptCase.state -ne 'VALIDATION_FAILED') { throw 'Corrupt input did not fail validation.' }
+$corruptDag = uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $corruptCase.workflow_id | ConvertFrom-Json
+if ($corruptDag.validation_result.valid -ne $false -or -not $corruptDag.validation_result.violations -or $corruptDag.training_run -or $corruptDag.review_task) {
+    throw 'Unexpected provenance for corrupt input.'
+}
+$corruptCase
+$corruptDag.validation_result.violations
 ```
 
-Expected Output:
-```text
-Corrupt Data Outcome: VALIDATION_FAILED (Expected: VALIDATION_FAILED)
-Validation Error Details: {'validation_errors': ['Image bad.pgm has invalid magic header...']}
-SUCCESS: Demonstrated VALIDATION_FAILED Invariant!
-```
+Expect `VALIDATION_FAILED` and at least one recorded validation violation.
+
+The workflow's provenance records the PGM decode failure under
+`validation_result.violations`. Training, evaluation, and review are absent.
 
 ---
 
@@ -523,17 +562,31 @@ SUCCESS: Demonstrated VALIDATION_FAILED Invariant!
 In this section, you will start the FastAPI HTTP server and execute the entire lifecycle using standard HTTP requests.
 
 ### Step 6.1: Start the FastAPI Server in a Background Process
-In your terminal, start `uvicorn`:
+Use this block in the same shell after the CLI walkthroughs. If port `8000`
+is in use, set `$apiPort = 18080` before running the block and use a free port.
 
 ```powershell
-$serverProcess = Start-Process -FilePath "uv" -ArgumentList "run", "--no-sync", "uvicorn", "ai_lifecycle.api.main:app", "--host", "127.0.0.1", "--port", "8000" -PassThru
-Start-Sleep -Seconds 3
-Write-Host "FastAPI server running with PID: $($serverProcess.Id)"
-```
-
-Test the health endpoint:
-```powershell
-Invoke-RestMethod -Uri "http://127.0.0.1:8000/health" -Method Get
+if (-not $apiPort) { $apiPort = 8000 }
+$baseUrl = "http://127.0.0.1:$apiPort"
+$artifactRoot = uv run --no-sync python -c "from ai_lifecycle.infrastructure.config import get_settings; print(get_settings().artifact_root.resolve())"
+$python = (Resolve-Path ".venv\Scripts\python.exe").Path
+$serverLog = Join-Path $artifactRoot "uvicorn.stderr.log"
+$serverProcess = Start-Process -FilePath $python -WindowStyle Hidden -PassThru `
+    -ArgumentList "-m", "uvicorn", "ai_lifecycle.api.main:app", "--host", "127.0.0.1", "--port", "$apiPort" `
+    -RedirectStandardError $serverLog -RedirectStandardOutput (Join-Path $artifactRoot "uvicorn.stdout.log")
+$health = $null
+for ($attempt = 0; $attempt -lt 30 -and -not $health; $attempt++) {
+    if ($serverProcess.HasExited) { throw "Uvicorn exited. See $serverLog" }
+    try {
+        $health = Invoke-RestMethod -Uri "$baseUrl/health" -TimeoutSec 2 -ErrorAction Stop
+    } catch {
+        Start-Sleep -Seconds 1
+    }
+}
+if ($serverProcess.HasExited -or $health.status -ne "ok" -or $health.environment -ne "test") {
+    throw "The test API is not ready. See $serverLog"
+}
+$health | ConvertTo-Json
 ```
 
 Expected Output:
@@ -547,11 +600,43 @@ Expected Output:
 ### Step 6.2: Complete HTTP REST API Lifecycle Script
 Run the following PowerShell script to execute registration, dataset versioning, plugin setup, workflow execution, stage derivation, review submission, and provenance retrieval purely via HTTP:
 
+The readiness checks make this walkthrough deterministic on the current
+environment. After HTTP 201, a GET must confirm the new resource before
+a dependent request runs. The poll window is ten seconds and each GET has
+a two-second timeout. The probe retries HTTP 404 and stops on other HTTP errors.
+
 The loopback demo supplies test identities directly. A deployed API receives these
 headers from the trusted gateway described in the [technical report](technical-report.md#24-gateway-authentication-offloading-and-domain-rbac).
 
 ```powershell
-$baseUrl = "http://127.0.0.1:8000"
+function Wait-DemoResource {
+    param(
+        [Parameter(Mandatory = $true)][string]$Uri,
+        [Parameter(Mandatory = $true)][string]$ExpectedId,
+        [Parameter(Mandatory = $true)][hashtable]$Headers,
+        [string]$ExpectedState,
+        [int]$TimeoutSeconds = 10
+    )
+
+    $timer = [System.Diagnostics.Stopwatch]::StartNew()
+    while ($timer.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
+        try {
+            $resource = Invoke-RestMethod -Uri $Uri -Method Get -Headers $Headers -TimeoutSec 2 -ErrorAction Stop
+        } catch {
+            $response = $_.Exception.Response
+            if ($null -eq $response -or [int]$response.StatusCode -ne 404) { throw }
+            Start-Sleep -Milliseconds 200
+            continue
+        }
+
+        if ($resource.id -ne $ExpectedId) { throw "GET $Uri returned an unexpected resource ID." }
+        if (-not $ExpectedState -or $resource.state -eq $ExpectedState) { return $resource }
+        Start-Sleep -Milliseconds 200
+    }
+
+    throw "Timed out after $TimeoutSeconds seconds waiting for $Uri (ID $ExpectedId, state '$ExpectedState')."
+}
+
 $headers = @{
     "Content-Type" = "application/json"
     "X-Actor-Id" = "11111111-1111-1111-1111-111111111111"
@@ -566,17 +651,19 @@ $datasetBody = @{
 } | ConvertTo-Json
 
 $dataset = Invoke-RestMethod -Uri "$baseUrl/datasets" -Method Post -Headers $headers -Body $datasetBody
+$null = Wait-DemoResource -Uri "$baseUrl/datasets/$($dataset.id)" -ExpectedId $dataset.id -Headers $headers
 Write-Host "Created Dataset ID: $($dataset.id)"
 
 # 2. Query Existing Seeded Plugin and Policy for reuse
 $plugins = Invoke-RestMethod -Uri "$baseUrl/plugins" -Method Get -Headers $headers
-$plugin = $plugins | Where-Object { $_.plugin_id -eq "primary-cv-classifier" } | Select-Object -First 1
+$plugin = $plugins | Where-Object id -eq $seed.seeded.primary_cv.plugin_registration_id
 
 $policies = Invoke-RestMethod -Uri "$baseUrl/quality-gate-policies" -Method Get -Headers $headers
-$policy = $policies | Where-Object { $_.policy_key -eq "primary-cv-default-gate" } | Select-Object -First 1
+$policy = $policies | Where-Object id -eq $seed.seeded.primary_cv.quality_gate_policy_id
+if (-not $plugin.id -or -not $policy.id) { throw "Complete the primary CV seed in step 3.1 first." }
 
 # 3. Create Dataset Version referencing valid primary-cv manifest
-$manifestPath = (Resolve-Path "$env:ARTIFACT_ROOT\datasets\primary_cv\manifest.json").Path
+$manifestPath = (Resolve-Path (Join-Path $artifactRoot "datasets\primary_cv\manifest.json")).Path
 $manifestBytes = [System.IO.File]::ReadAllBytes($manifestPath)
 $hasher = [System.Security.Cryptography.SHA256]::Create()
 $contentId = [BitConverter]::ToString($hasher.ComputeHash($manifestBytes)).Replace("-","").ToLower()
@@ -589,12 +676,13 @@ $versionBody = @{
 } | ConvertTo-Json
 
 $version = Invoke-RestMethod -Uri "$baseUrl/dataset-versions" -Method Post -Headers $headers -Body $versionBody
-Write-Host "Created DatasetVersion ID: $($version.id)"
+$readableVersion = Wait-DemoResource -Uri "$baseUrl/dataset-versions/$($version.id)" -ExpectedId $version.id -Headers $headers
+Write-Host "DatasetVersion is readable: $($readableVersion.id)"
 
 # 4. Create Workflow
 $wfBody = @{
-    source_dataset_version_id = $version.id
-    evaluation_dataset_version_id = $version.id
+    source_dataset_version_id = $readableVersion.id
+    evaluation_dataset_version_id = $readableVersion.id
     plugin_registration_id = $plugin.id
     quality_gate_policy_id = $policy.id
     lifecycle_config = @{
@@ -604,9 +692,10 @@ $wfBody = @{
         preprocessing_config = @{}
     }
     metadata = @{ client = "FastAPI-PowerShell-Demo" }
-} | ConvertTo-Json
+} | ConvertTo-Json -Depth 5
 
 $workflow = Invoke-RestMethod -Uri "$baseUrl/workflows" -Method Post -Headers $headers -Body $wfBody
+$null = Wait-DemoResource -Uri "$baseUrl/workflows/$($workflow.id)" -ExpectedId $workflow.id -Headers $headers
 Write-Host "Created Workflow ID: $($workflow.id), Initial State: $($workflow.state)"
 
 # 5. Check Display Stage Projection
@@ -617,6 +706,7 @@ Write-Host "Initial Display Stage: $($stageBefore.display_stage)"
 Write-Host "Running workflow orchestrator over HTTP..."
 $runOutcome = Invoke-RestMethod -Uri "$baseUrl/workflows/$($workflow.id)/run" -Method Post -Headers $headers
 Write-Host "Orchestration Result: State=$($runOutcome.final_state), Stage=$($runOutcome.stage_reached)"
+if ($runOutcome.final_state -ne "WAITING_FOR_REVIEW") { throw "API workflow did not reach review." }
 
 # 7. Check Derived Display Stage after run
 $stageAfter = Invoke-RestMethod -Uri "$baseUrl/workflows/$($workflow.id)/stage" -Method Get -Headers $headers
@@ -624,7 +714,9 @@ Write-Host "Current Display Stage: $($stageAfter.display_stage)"
 
 # 8. List Pending Review Tasks
 $pendingReviews = Invoke-RestMethod -Uri "$baseUrl/review-tasks" -Method Get -Headers $headers
-$targetReview = $pendingReviews | Where-Object { $_.status -eq "PENDING" } | Select-Object -First 1
+$pendingDag = Invoke-RestMethod -Uri "$baseUrl/provenance/workflows/$($workflow.id)" -Method Get -Headers $headers
+$targetReview = $pendingReviews | Where-Object id -eq $pendingDag.review_task.id
+if (-not $targetReview.id) { throw "No pending review task for the API workflow." }
 Write-Host "Pending Review Task ID: $($targetReview.id)"
 
 # 9. Submit Review Decision via POST /review-tasks/{id}/decisions
@@ -636,15 +728,19 @@ $decisionBody = @{
 } | ConvertTo-Json
 
 $decisionOutcome = Invoke-RestMethod -Uri "$baseUrl/review-tasks/$($targetReview.id)/decisions" -Method Post -Headers $headers -Body $decisionBody
-Write-Host "Review Decision Outcome: Status=$($decisionOutcome.status), WorkflowState=$($decisionOutcome.workflow.state)"
+Write-Host "Review Decision Outcome: Decision=$($decisionOutcome.review_decision.decision), WorkflowState=$($decisionOutcome.workflow.state)"
 
-# 10. Query Provenance DAG via GET /provenance/workflows/{id}
+# 10. Wait for approval to be readable and query the provenance DAG
+$null = Wait-DemoResource -Uri "$baseUrl/workflows/$($workflow.id)" -ExpectedId $workflow.id -Headers $headers -ExpectedState "APPROVED"
 $dag = Invoke-RestMethod -Uri "$baseUrl/provenance/workflows/$($workflow.id)" -Method Get -Headers $headers
+if ($dag.workflow.state -ne "APPROVED" -or $dag.review_decision.decision -ne "APPROVE") {
+    throw "Final provenance does not show the expected approval."
+}
 Write-Host "Reconstructed Provenance DAG Root: Workflow $($dag.workflow.id)"
 Write-Host "  * Training Run ID: $($dag.training_run.id)"
 Write-Host "  * Model Version ID: $($dag.model_version.id)"
 Write-Host "  * Accuracy Metric: $($dag.evaluation_result.metrics.accuracy)"
-Write-Host "  * Quality Gate Status: $($dag.quality_gate_result.status)"
+Write-Host "  * Quality Gate Decision: $($dag.quality_gate_result.decision)"
 Write-Host "  * Review Decision: $($dag.review_decision.decision)"
 
 # 11. Query Append-Only Audit Trail via GET /provenance/audit-events
@@ -653,13 +749,14 @@ Write-Host "Retrieved $($auditEvents.Count) recent audit events from append-only
 ```
 
 ### Step 6.3: Clean Up Background Server Process
-When done, terminate the background server:
+When done, stop the background server and the Compose service started during README setup.
 
 ```powershell
 if ($serverProcess -and -not $serverProcess.HasExited) {
     Stop-Process -Id $serverProcess.Id -Force
     Write-Host "Stopped background FastAPI server process."
 }
+docker compose -p $composeProject stop db
 ```
 
 ---
@@ -667,27 +764,22 @@ if ($serverProcess -and -not $serverProcess.HasExited) {
 ## 7. Troubleshooting & FAQ
 
 ### Issue: `UnsafeTestDatabaseTarget: Database-test safety: explicit dedicated test target required`
-**Cause:** Attempting to execute database-backed operations or tests without setting the safety target guard variables.
-**Resolution:** Ensure your PowerShell session has executed:
-```powershell
-$env:APP_ENV = "test"
-$env:AI_LIFECYCLE_TEST_DATABASE_TARGET = "localhost:55432/ai_lifecycle_m2_test"
-$env:AI_LIFECYCLE_M2_SERVER_ADDRESS = "127.0.0.1"
-```
+This guard applies to pytest's database-backed suites. Set the exact authorized
+database target and server address using the [testing guide](testing.md).
 
 ### Issue: `Missing required authentication headers: X-Actor-Id, X-Actor-Roles`
 **Cause:** FastAPI endpoints are protected by the `get_current_actor` dependency.
 **Resolution:** Add `-Headers @{ "X-Actor-Id" = "..."; "X-Actor-Roles" = "ML_ENGINEER,ADMIN,REVIEWER" }` to your HTTP requests.
 
-### Issue: `Cannot connect to PostgreSQL at localhost:55432`
-**Cause:** Local Docker container or PostgreSQL service is stopped.
-**Resolution:** Start the PostgreSQL container:
+### Issue: Cannot connect to the demo database
+
+In the shell used for README setup, check the Compose service and its loopback
+port. If the service is stopped, start it with the same project name.
+
 ```powershell
-docker compose up -d
-```
-Verify port connectivity:
-```powershell
-Test-NetConnection -ComputerName 127.0.0.1 -Port 55432
+docker compose -p $composeProject ps
+docker compose -p $composeProject up -d --wait --wait-timeout 60
+Test-NetConnection 127.0.0.1 -Port $demoPort
 ```
 
 ---
