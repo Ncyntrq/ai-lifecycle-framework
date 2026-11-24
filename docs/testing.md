@@ -179,14 +179,58 @@ Integration tests verify that public command and query services interact correct
 | `test_wp05_clean_migration_qualification.py` | Complete empty-DB `base -> d83e5a17c402` upgrade proof, metadata reflection parity (`compare_metadata == []`), and multi-stage historical row preservation across all 9 revisions. |
 
 ### Running Integration Tests
-Integration tests require setting the database target safety guard environment variables:
+
+Integration and E2E suites require a dedicated, explicitly authorized PostgreSQL
+test database named `ai_lifecycle_m2_test` on `localhost:55432`. This target is
+**separate from the README demo database** (`ai_lifecycle_demo` on port `55433`),
+which the [database target safety guard](#7-database-target-safety-guard-testsintegrationdatabase_target_guardpy)
+rejects.
+
+Keep the database name (`ai_lifecycle_m2_test`), host (`localhost`), and port
+(`55432`) consistent across Compose configuration, `DATABASE_URL` (using driver
+`postgresql+pg8000` with no URL query parameters), `AI_LIFECYCLE_TEST_DATABASE_TARGET`,
+and the readiness check. Never use hardcoded default credentials (such as
+`postgres:postgres`). If you store these settings in `.env` instead of
+process-local variables, use the same `ai_lifecycle_m2_test`, `localhost`,
+`55432`, and non-default password values across both Compose and pytest.
 
 ```powershell
-$env:APP_ENV = "test"
-$env:DATABASE_URL = "postgresql+pg8000://postgres:postgres@localhost:55432/ai_lifecycle_m2_test"
-$env:AI_LIFECYCLE_TEST_DATABASE_TARGET = "localhost:55432/ai_lifecycle_m2_test"
-$env:AI_LIFECYCLE_M2_SERVER_ADDRESS = "127.0.0.1"
+$ErrorActionPreference = 'Stop'
+$testComposeProject = "ailf-test-$([Guid]::NewGuid().ToString('N').Substring(0,8))"
+$testPassword = [Guid]::NewGuid().ToString('N')
 
+$env:APP_ENV = "test"
+$env:POSTGRES_USER = "ai_lifecycle"
+$env:POSTGRES_PASSWORD = $testPassword
+$env:POSTGRES_DB = "ai_lifecycle_m2_test"
+$env:POSTGRES_PORT = "55432"
+$env:DATABASE_URL = "postgresql+pg8000://ai_lifecycle:$testPassword@localhost:55432/ai_lifecycle_m2_test"
+Remove-Variable testPassword
+
+# 1. Start an isolated PostgreSQL container on localhost:55432 for ai_lifecycle_m2_test
+docker compose -p $testComposeProject up -d --wait --wait-timeout 60
+if ($LASTEXITCODE -ne 0) { throw "The dedicated test database did not become healthy." }
+
+for ($attempt = 0; $attempt -lt 30; $attempt++) {
+    docker compose -p $testComposeProject exec -T db pg_isready -q -h 127.0.0.1 -p 5432 -t 1 -U ai_lifecycle -d ai_lifecycle_m2_test
+    if ($LASTEXITCODE -eq 0) { break }
+    Start-Sleep -Milliseconds 500
+}
+if ($LASTEXITCODE -ne 0) { throw "PostgreSQL did not accept TCP connections for ai_lifecycle_m2_test." }
+
+# 2. Apply all nine Alembic revisions (d83e5a17c402) and verify schema parity
+uv run --no-sync python -m alembic upgrade head
+if ($LASTEXITCODE -ne 0) { throw "Test database migration failed." }
+uv run --no-sync python -m alembic current
+if ($LASTEXITCODE -ne 0) { throw "Could not read the test database revision." }
+uv run --no-sync python -m alembic check
+if ($LASTEXITCODE -ne 0) { throw "The test database schema check failed." }
+
+# 3. Set fail-closed guard variables (use the IP verified by the read-only probe in section 7)
+$env:AI_LIFECYCLE_TEST_DATABASE_TARGET = "localhost:55432/ai_lifecycle_m2_test"
+$env:AI_LIFECYCLE_M2_SERVER_ADDRESS = Read-Host "Enter the verified database-side IP"
+
+# 4. Run integration tests
 uv run --no-sync python -m pytest tests/integration -q --tb=short
 ```
 
@@ -206,6 +250,10 @@ Layer 5 verifies complete, multi-step real-world scenarios through the framework
   - FastAPI HTTP tests: Exercises FastAPI endpoints using HTTP ASGI test clients, verifying status codes (`200`, `201`, `403`, `404`, `422`), authentication header enforcement, and response DTO schemas.
 
 ### Running E2E Tests
+
+Reuse the explicitly authorized configuration from
+[Running Integration Tests](#running-integration-tests).
+
 ```powershell
 uv run --no-sync python -m pytest tests/e2e -q --tb=short
 ```
@@ -219,14 +267,19 @@ To prevent accidental modification, migration, or deletion of staging or product
 ### How the Guard Works
 1. **Explicit Multi-Variable Permission Required:** Before opening any SQLAlchemy engine or connection, the guard validates that the following environment variables are set explicitly in the current process:
    - `AI_LIFECYCLE_TEST_DATABASE_TARGET`: Must equal `localhost:55432/ai_lifecycle_m2_test` (or `ai_lifecycle_m2_migration_test`).
-   - `DATABASE_URL`: Must match the driver `postgresql+pg8000`, host `localhost` or `127.0.0.1`, port `55432`, and the matching test database name.
+   - `DATABASE_URL`: Must use driver `postgresql+pg8000`, host `localhost`,
+     port `55432`, the matching test database name and no URL query parameters.
    - `APP_ENV`: Must be explicitly set to `test`.
-   - `AI_LIFECYCLE_M2_SERVER_ADDRESS`: Must match `127.0.0.1`.
+   - `AI_LIFECYCLE_M2_SERVER_ADDRESS`: Must match the server-side address in the
+     read-only query below. A Compose container can report a bridge address.
 2. **Read-Only Server Identity Probe:** Even after configuration matches, the guard opens an isolated read-only connection, executes `SET TRANSACTION READ ONLY`, and queries:
    ```sql
    SELECT current_database(), host(inet_server_addr()), inet_server_port();
    ```
-   If the connected database or port differs from the authorized target in any way, the guard raises `UnsafeTestDatabaseTarget` and terminates execution immediately before any write connection is yielded!
+   The result must match the dedicated database, expected IP and server port
+   `5432`. Ordinary persistence tests require revision `d83e5a17c402`.
+   A mismatch causes `UnsafeTestDatabaseTarget` before the fixture yields a
+   write-capable engine.
 3. **Disposable Migration Proofs:** Destructive migration roundtrip tests (such as `test_wp05_clean_migration_qualification.py`) require additional explicit opt-in variables:
    - `AI_LIFECYCLE_M2_MIGRATION_OPT_IN=ai_lifecycle_m2_migration_test`
    - `AI_LIFECYCLE_M2_CREATED_THIS_RUN=ai_lifecycle_m2_migration_test`
@@ -239,7 +292,7 @@ The repository includes an automated, standardized PowerShell 5.1/7 verification
 
 ### Executing the Verification Runner
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
+& .\scripts\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
 ```
 
 ### Checks Executed by `verify.ps1`
@@ -301,17 +354,12 @@ uv run --no-sync python -m pytest tests/contract/test_real_domain_plugins_contra
 uv run --no-sync python -m pytest tests/architecture/test_p0_full_boundaries.py -v
 
 # -------------------------------------------------------------
-# 4. Full Integration & E2E Suites (Database required)
+# 4. Integration & E2E (use the authorized target variables from section 5)
 # -------------------------------------------------------------
-$env:APP_ENV = "test"
-$env:DATABASE_URL = "postgresql+pg8000://postgres:postgres@localhost:55432/ai_lifecycle_m2_test"
-$env:AI_LIFECYCLE_TEST_DATABASE_TARGET = "localhost:55432/ai_lifecycle_m2_test"
-$env:AI_LIFECYCLE_M2_SERVER_ADDRESS = "127.0.0.1"
-
 uv run --no-sync python -m pytest tests/integration tests/e2e -q --tb=short
 
 # -------------------------------------------------------------
 # 5. Official Verification Runner
 # -------------------------------------------------------------
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
+& .\scripts\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
 ```

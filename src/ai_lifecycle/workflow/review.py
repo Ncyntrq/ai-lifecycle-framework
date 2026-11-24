@@ -153,6 +153,7 @@ class HumanReviewCoordinator:
         """
         require_role(actor, Role.ML_ENGINEER)
 
+        prereqs_verified = False
         try:
             with self._sessions() as session, session.begin():
                 workflow = WorkflowRepository(session).get_for_update(workflow_id)
@@ -195,6 +196,8 @@ class HumanReviewCoordinator:
                         f"ReviewTask already created for Workflow: {workflow_id}"
                     )
 
+                prereqs_verified = True
+
                 hr_commands = HumanReviewCommandService(session)
                 task = hr_commands.create_review_task(
                     CreateReviewTaskCommand(quality_gate_result_id=gate_result.id)
@@ -229,6 +232,8 @@ class HumanReviewCoordinator:
         ):
             raise
         except (HumanReviewError, SQLAlchemyError, Exception):
+            if not prereqs_verified:
+                raise
             # Recovery Tx2: lock Workflow in IN_PROGRESS and commit FAILED
             return self._record_task_creation_failure(workflow_id, actor)
 
@@ -239,10 +244,38 @@ class HumanReviewCoordinator:
             workflow = WorkflowRepository(session).get_for_update(workflow_id)
             if workflow is None:
                 raise WorkflowNotFoundError(workflow_id)
+            if workflow.initiated_by != actor.actor_id:
+                raise WorkflowOwnershipError(workflow_id)
             if workflow.state is not WorkflowState.IN_PROGRESS:
                 raise ReviewTaskCreationNotAllowedError(
                     "Cannot record review task creation failure: "
                     f"Workflow is {workflow.state.value}"
+                )
+
+            eval_query = EvaluationQueryService(session)
+            eval_run = eval_query.find_evaluation_run_by_workflow(workflow_id)
+            if eval_run is None or eval_run.status is not EvaluationRunStatus.SUCCEEDED:
+                raise ReviewTaskCreationNotAllowedError(
+                    "Cannot record review task creation failure: "
+                    "Workflow requires a SUCCEEDED EvaluationRun"
+                )
+            eval_result = eval_query.find_evaluation_result_by_run(eval_run.id)
+            if eval_result is None:
+                raise ReviewTaskCreationNotAllowedError(
+                    "Cannot record review task creation failure: "
+                    "Workflow requires a committed EvaluationResult"
+                )
+            gate_result = eval_query.find_quality_gate_result_by_evaluation_result(eval_result.id)
+            if gate_result is None or gate_result.decision is not QualityGateDecision.PASS:
+                raise ReviewTaskCreationNotAllowedError(
+                    "Cannot record review task creation failure: "
+                    "Workflow requires a PASS QualityGateResult"
+                )
+
+            hr_query = HumanReviewQueryService(session)
+            if hr_query.find_review_task_by_quality_gate_result(gate_result.id) is not None:
+                raise ReviewTaskAlreadyCreatedError(
+                    f"ReviewTask already created for Workflow: {workflow_id}"
                 )
 
             require_transition(workflow.state, WorkflowState.FAILED)

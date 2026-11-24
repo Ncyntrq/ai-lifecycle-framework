@@ -21,7 +21,7 @@ This guide provides end-to-end, reproducible procedures to demonstrate:
    - **`GATE_FAILED` & New Attempt Invariant:** Demonstrating deterministic quality gate rejection on strict thresholds, zero review task creation, terminal state sealing, and initiating a new `Workflow` instance to retry.
    - **`REJECTED` Human Review:** Demonstrating explicit human rejection of an otherwise gate-compliant model candidate.
    - **`VALIDATION_FAILED` Corrupt Ingestion:** Demonstrating pre-execution domain validation rejection on malformed inputs, halting execution before preprocessing or training runs are invoked.
-4. **Full 13-Node Provenance DAG Reconstruction:** Reconstructing the complete directed acyclic graph linking dataset versions, plugins, preprocessing operations, training runs, model versions, evaluation metrics, quality gate results, review tasks, and review decisions.
+4. **Lifecycle Provenance:** Reconstructing the graph linking dataset versions, plugins, preprocessing operations, training runs, model versions, evaluation metrics, quality gates, and reviews.
 5. **FastAPI REST API Walkthrough:** Executing full lifecycle operations over HTTP via PowerShell `Invoke-RestMethod`.
 
 ---
@@ -114,13 +114,20 @@ Expected Output:
 ```
 
 #### Under the Hood: The 6-Stage Orchestration Pipeline
-During this single execution, the orchestrator performed four short, isolated database transactions (`Tx1`..`Tx4`):
-1. **Validation (`Tx1`):** Loads `primary-cv-classifier` plugin. Validates PGM binary magic `P5`, dimensions 16x16, maxval 255, and sample labels. Records `ValidationResult(status=PASSED)`.
-2. **Preprocessing (`Tx2`):** Normalizes pixel intensities `[0, 255] -> [0.0, 1.0]`, extracts 4x4 spatial grid luminance features. Writes sealed artifact to `demo_artifacts` via `LocalArtifactStore` (`.seal.<uuid>.bin` -> SHA-256 seal). Records `PreparedDataArtifact`.
-3. **Training (`Tx2`):** Trains linear classifier with cross-entropy loss, computes optimal weights and biases. Serializes model weights to a binary artifact sealed in `LocalArtifactStore`. Registers immutable `ModelVersion`.
-4. **Evaluation (`Tx3`):** Evaluates model against evaluation dataset samples, yielding `accuracy = 1.0` and `macro_f1 = 1.0`. Records `EvaluationResult`.
-5. **Quality Gate (`Tx3`):** Evaluates declarative policy conditions (`accuracy >= 0.80`, `macro_f1 >= 0.80`). All conditions pass. Records `QualityGateResult(status=PASSED)`.
-6. **Human Review Generation (`Tx4`):** Automatically creates a pending `ReviewTask`. Transitions `WorkflowState` to `WAITING_FOR_REVIEW`. Zero database locks were held during plugin execution!
+Each stage coordinator uses short database transactions, releasing them before
+calling a plugin.
+
+1. Validation loads `primary-cv-classifier` and checks the PGM images and sample
+   labels. It records a `ValidationResult` with `valid=true`.
+2. Preprocessing normalizes pixels and extracts grid luminance features. It
+   seals an artifact under `ARTIFACT_ROOT` and records a `PreparedDataArtifact`.
+3. Training fits a linear classifier, seals the model weights and registers a
+   `ModelVersion`.
+4. Evaluation records `accuracy = 1.0` and `macro_f1 = 1.0` for the demo samples.
+5. The policy compares both metrics to `0.80` and records
+   `QualityGateResult(decision=PASS)`.
+6. Human review creation records a pending `ReviewTask` and moves the workflow
+   to `WAITING_FOR_REVIEW`.
 
 ### Step 3.3: Inspect Pending Review Tasks
 Query pending human governance reviews:
@@ -160,35 +167,36 @@ Expected Output:
 
 The workflow state has atomically transitioned to terminal **`APPROVED`**.
 
-### Step 3.5: Reconstruct the Complete 13-Node Provenance DAG
+### Step 3.5: Reconstruct Workflow Provenance
 Query the immutable provenance DAG starting from the workflow root:
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $primaryWfId
 ```
 
-The output contains the full 13-node graph structure:
+The approved workflow returns 15 populated fields. The demo uses the same
+dataset version for the source and evaluation slots.
 - **`workflow`**: State `APPROVED`, source/eval dataset IDs, lifecycle configuration.
 - **`source_dataset_version`**: Manifest URI, SHA-256 content identity.
 - **`evaluation_dataset_version`**: Manifest URI, SHA-256 content identity.
 - **`plugin_registration`**: Plugin ID `primary-cv-classifier`, version `1.0.0`, capabilities.
 - **`quality_gate_policy`**: Policy ID `primary-cv-default-gate`, conditions (`accuracy >= 0.80`, `macro_f1 >= 0.80`).
-- **`validation_result`**: Status `PASSED`, zero errors.
-- **`preprocessing_operation`**: Operation parameters, status `COMPLETED`.
+- **`validation_result`**: `valid: true`, empty violations.
+- **`preprocessing_operation`**: Operation parameters, status `SUCCEEDED`.
 - **`prepared_data_artifact`**: Sealed artifact storage reference, SHA-256 digest, byte size.
-- **`training_run`**: Algorithm parameters, start/end timestamps, exit status `COMPLETED`.
+- **`training_run`**: Algorithm parameters, start/end timestamps, status `SUCCEEDED`.
 - **`model_version`**: Sealed model weights artifact URI, SHA-256 digest, metadata.
 - **`evaluation_run`**: Evaluation dataset version reference, timestamp.
 - **`evaluation_result`**: Evaluated metrics: `{"accuracy": 1.0, "macro_f1": 1.0, "precision": 1.0, "recall": 1.0}`.
-- **`quality_gate_result`**: Status `PASSED`, condition evaluation receipts.
-- **`review_task`**: Review task status `DECIDED`.
+- **`quality_gate_result`**: Decision `PASS`, condition results.
+- **`review_task`**: Review task status `COMPLETED`.
 - **`review_decision`**: Decision `APPROVE`, reviewer actor UUID, timestamp, comment.
 
 You can also reconstruct the provenance DAG starting from the ModelVersion or ReviewDecision:
 ```powershell
-# Reconstruct by Review Decision:
-$decisionId = (uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $primaryWfId | ConvertFrom-Json).review_decision.id
-uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id $decisionId
+$primaryDag = uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $primaryWfId | ConvertFrom-Json
+uv run --no-sync python -m ai_lifecycle.cli provenance --model-version-id $primaryDag.model_version.id
+uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id $primaryDag.review_decision.id
 ```
 
 ---
@@ -304,7 +312,7 @@ $detRun
 if ($detRun.final_state -ne "WAITING_FOR_REVIEW") { throw "Detection demo attempt did not reach review." }
 ```
 
-#### Submit Approval and Inspect Provenance
+### Step 4.4: Submit Approval and Inspect Provenance
 
 ```powershell
 $detPending = uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $detReviewWfId | ConvertFrom-Json
@@ -794,5 +802,5 @@ Test-NetConnection 127.0.0.1 -Port $demoPort
 | **New-Attempt Retries** | Python SDK rehearsal (`retry-after-gate-failure`) | One Workflow = One Attempt, terminal immutability, immutable history preservation. |
 | **Human Review Governance**| `cli submit-review <id> --decision APPROVE/REJECT` | Human in the loop, atomic state transition, optimistic locking. |
 | **Corrupt Data Validation**| Python SDK corrupt PGM ingestion | Domain pre-validation guard, `VALIDATION_FAILED`, short-circuit before training. |
-| **13-Node Provenance DAG** | `cli provenance --workflow-id <id>` | Cryptographic SHA-256 artifact verification, complete lineage traceability. |
-| **FastAPI REST API** | HTTP requests over port 8000 | OpenAPI compliance, centralized error handling, role-based authorization. |
+| **Lifecycle provenance** | `cli provenance --workflow-id <id>` | Lineage through the review decision, with recorded SHA-256 digests for artifacts. |
+| **FastAPI REST API** | Loopback HTTP requests | Workflow creation, stage projection, review and provenance over HTTP. |

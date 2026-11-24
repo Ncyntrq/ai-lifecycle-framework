@@ -9,6 +9,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, cast
 
 import pytest
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from ai_lifecycle.audit_provenance.models import AuditEvent
@@ -111,6 +112,8 @@ class InMemoryReviewState:
         self.audit_events: list[AuditEvent] = []
         self.tx_count = 0
         self.lock_order: list[str] = []
+        self.fail_get_for_update_once = False
+        self.fail_prereq_query_once = False
         self.fail_task_creation = False
         self.fail_decision_submission = False
 
@@ -156,6 +159,9 @@ class FakeWorkflowRepo:
 
     def get_for_update(self, workflow_id: uuid.UUID) -> Workflow | None:
         self._session.state.lock_order.append(f"Workflow:{workflow_id}")
+        if self._session.state.fail_get_for_update_once:
+            self._session.state.fail_get_for_update_once = False
+            raise SQLAlchemyError("Simulated transient lock error on get_for_update")
         return self._session.workflows.get(workflow_id)
 
 
@@ -166,6 +172,9 @@ class FakeEvalQuery:
     def find_evaluation_run_by_workflow(
         self, workflow_id: uuid.UUID
     ) -> EvaluationRunSnapshot | None:
+        if self._state.fail_prereq_query_once:
+            self._state.fail_prereq_query_once = False
+            raise SQLAlchemyError("Simulated transient DB error during prerequisite query")
         for run in self._state.eval_runs.values():
             if run.workflow_id == workflow_id:
                 return run
@@ -513,6 +522,86 @@ def test_create_review_task_failure_recovery_commits_failed(
     assert audit.event_type == AuditEventType.REVIEW_TASK_CREATION_FAILED.value
     assert audit.target_type == "workflow"
     assert audit.target_id == ctx["workflow_id"]
+
+
+def test_create_review_task_transient_lock_error_by_non_owner_does_not_fail_workflow(
+    review_setup: tuple[HumanReviewCoordinator, InMemoryReviewState, dict[str, Any]],
+) -> None:
+    coordinator, state, ctx = review_setup
+    state.fail_get_for_update_once = True
+    non_owner = ActorContext(actor_id=uuid.uuid4(), roles=frozenset({Role.ML_ENGINEER}))
+
+    with pytest.raises(SQLAlchemyError, match="Simulated transient lock error"):
+        coordinator.create_review_task_after_pass(ctx["workflow_id"], non_owner)
+
+    # Tx2 recovery was never entered; workflow stays IN_PROGRESS with zero audit events
+    assert state.tx_count == 1
+    assert state.workflows[ctx["workflow_id"]].state is WorkflowState.IN_PROGRESS
+    assert state.workflows[ctx["workflow_id"]].failure_reason is None
+    assert state.tasks == {}
+    assert state.audit_events == []
+
+
+def test_create_review_task_prereq_db_error_without_pass_gate_does_not_fail_workflow(
+    review_setup: tuple[HumanReviewCoordinator, InMemoryReviewState, dict[str, Any]],
+) -> None:
+    coordinator, state, ctx = review_setup
+    state.gate_results.clear()
+    state.fail_prereq_query_once = True
+    owner = ActorContext(actor_id=ctx["ml_engineer_id"], roles=frozenset({Role.ML_ENGINEER}))
+
+    with pytest.raises(SQLAlchemyError, match="Simulated transient DB error"):
+        coordinator.create_review_task_after_pass(ctx["workflow_id"], owner)
+
+    # Tx2 recovery was never entered; workflow stays IN_PROGRESS with zero audit events
+    assert state.tx_count == 1
+    assert state.workflows[ctx["workflow_id"]].state is WorkflowState.IN_PROGRESS
+    assert state.workflows[ctx["workflow_id"]].failure_reason is None
+    assert state.tasks == {}
+    assert state.audit_events == []
+
+    # Subsequent call without transient DB error rejects missing PASS gate without failing workflow
+    with pytest.raises(ReviewTaskCreationNotAllowedError):
+        coordinator.create_review_task_after_pass(ctx["workflow_id"], owner)
+    assert state.workflows[ctx["workflow_id"]].state is WorkflowState.IN_PROGRESS
+    assert state.audit_events == []
+
+
+def test_record_task_creation_failure_enforces_ownership_and_pass_gate_in_tx2(
+    review_setup: tuple[HumanReviewCoordinator, InMemoryReviewState, dict[str, Any]],
+) -> None:
+    coordinator, state, ctx = review_setup
+    owner = ActorContext(actor_id=ctx["ml_engineer_id"], roles=frozenset({Role.ML_ENGINEER}))
+    non_owner = ActorContext(actor_id=uuid.uuid4(), roles=frozenset({Role.ML_ENGINEER}))
+
+    # 1. Non-owner rejected with WorkflowOwnershipError in Tx2
+    with pytest.raises(WorkflowOwnershipError):
+        coordinator._record_task_creation_failure(ctx["workflow_id"], non_owner)
+    assert state.workflows[ctx["workflow_id"]].state is WorkflowState.IN_PROGRESS
+    assert state.audit_events == []
+
+    # 2. Workflow with existing ReviewTask rejected with ReviewTaskAlreadyCreatedError in Tx2
+    existing_task = ReviewTask(
+        id=uuid.uuid4(),
+        quality_gate_result_id=ctx["gate_pass_id"],
+        status=ReviewTaskStatus.PENDING,
+        created_at=datetime.now(UTC),
+        completed_at=None,
+        metadata_={},
+    )
+    state.tasks[existing_task.id] = existing_task
+    with pytest.raises(ReviewTaskAlreadyCreatedError):
+        coordinator._record_task_creation_failure(ctx["workflow_id"], owner)
+    assert state.workflows[ctx["workflow_id"]].state is WorkflowState.IN_PROGRESS
+    assert state.audit_events == []
+    state.tasks.clear()
+
+    # 3. Workflow without PASS QualityGateResult rejected with ReviewTaskCreationNotAllowedError
+    state.gate_results.clear()
+    with pytest.raises(ReviewTaskCreationNotAllowedError):
+        coordinator._record_task_creation_failure(ctx["workflow_id"], owner)
+    assert state.workflows[ctx["workflow_id"]].state is WorkflowState.IN_PROGRESS
+    assert state.audit_events == []
 
 
 def test_submit_review_decision_requires_reviewer_role(

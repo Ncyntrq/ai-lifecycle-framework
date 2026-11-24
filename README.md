@@ -86,7 +86,7 @@ The repository enforces strict architectural separation between **Core Framework
 4. **`model_lifecycle`** ([src/ai_lifecycle/model_lifecycle](src/ai_lifecycle/model_lifecycle)): Records `TrainingRun` executions and registers immutable `ModelVersion` records referencing sealed binary artifacts.
 5. **`evaluation`** ([src/ai_lifecycle/evaluation](src/ai_lifecycle/evaluation)): Manages `EvaluationRun` executions, records evaluation metric dictionaries, registers declarative `QualityGatePolicy` specifications, and deterministically computes `QualityGateResult`.
 6. **`human_review`** ([src/ai_lifecycle/human_review](src/ai_lifecycle/human_review)): Generates pending `ReviewTask` records upon quality gate passage and atomically records human reviewer decisions (`APPROVE` or `REJECT`) under optimistic locking.
-7. **`audit_provenance`** ([src/ai_lifecycle/audit_provenance](src/ai_lifecycle/audit_provenance)): Maintains an append-only `AuditEvent` log and reconstructs the complete 13-node directed acyclic graph (DAG) provenance tree for any workflow, model version, or review decision.
+7. **`audit_provenance`** ([src/ai_lifecycle/audit_provenance](src/ai_lifecycle/audit_provenance)): Maintains an append-only `AuditEvent` log and reconstructs provenance from a workflow, model version, or review decision.
 
 Supporting layers:
 - **`workflow`** ([src/ai_lifecycle/workflow](src/ai_lifecycle/workflow)): 8-state coarse-grained state machine orchestrating end-to-end execution across validation, preprocessing, training, evaluation, quality gate, and human review using short database transactions (`Tx1`..`Tx4`).
@@ -127,7 +127,10 @@ Configuration is managed via Pydantic `BaseSettings` reading from the environmen
 ### Test-Specific Target Guard Variables
 When executing integration, migration, or E2E tests, the fail-closed database guard ([tests/integration/database_target_guard.py](tests/integration/database_target_guard.py)) requires explicit process-local authorization:
 - `AI_LIFECYCLE_TEST_DATABASE_TARGET`: Must match `localhost:55432/ai_lifecycle_m2_test` (or `ai_lifecycle_m2_migration_test`).
-- `AI_LIFECYCLE_M2_SERVER_ADDRESS`: Must match `127.0.0.1`.
+- `AI_LIFECYCLE_M2_SERVER_ADDRESS`: Must match the database-side address
+  returned by `SELECT host(inet_server_addr());` over the authorized connection.
+  A Compose container can report a bridge address even if the host port uses
+  loopback.
 - `AI_LIFECYCLE_M2_MIGRATION_OPT_IN`: Set to `ai_lifecycle_m2_migration_test` for destructive migration qualification.
 
 ---
@@ -177,7 +180,9 @@ Remove-Variable demoPassword
 ```
 
 Compose and the application use the same ignored `.env`. The unique
-Compose project creates a new, empty database volume.
+Compose project creates a new, empty database volume. Database-backed pytest
+suites use a separate target guard requiring host `localhost`, port `55432`,
+and database `ai_lifecycle_m2_test` (see [docs/testing.md](docs/testing.md)).
 
 ### 3. Start PostgreSQL and migrate
 
@@ -280,7 +285,7 @@ uv run --no-sync python -m ai_lifecycle.cli submit-review <review-task-uuid> --d
 ```
 
 ### 5. `provenance`
-Reconstructs the full 13-node immutable lifecycle DAG from any entity root.
+Reconstructs lifecycle provenance from one of the three supported roots.
 
 ```powershell
 # Query complete lifecycle graph by Workflow UUID:
@@ -301,7 +306,7 @@ The FastAPI service exposes a comprehensive RESTful interface ([src/ai_lifecycle
 
 ### Starting the Server
 ```powershell
-uv run --no-sync uvicorn ai_lifecycle.api.main:app --host 127.0.0.1 --port 8000 --reload
+uv run --no-sync python -m uvicorn ai_lifecycle.api.main:app --host 127.0.0.1 --port 8000
 ```
 Interactive OpenAPI documentation is available at `http://127.0.0.1:8000/docs`.
 
@@ -339,7 +344,7 @@ The loopback demo sets these headers directly. See the [gateway trust boundary a
 | `GET` | `/review-tasks` | List pending review tasks awaiting decision | `200 OK` |
 | `GET` | `/review-tasks/{id}` | Get review task details by ID | `200 OK` |
 | `POST`| `/review-tasks/{id}/decisions` | Submit human review decision (APPROVE/REJECT)| `200 OK` |
-| `GET` | `/provenance/workflows/{id}` | Reconstruct full 13-node DAG by workflow ID | `200 OK` |
+| `GET` | `/provenance/workflows/{id}` | Reconstruct lifecycle provenance by workflow ID | `200 OK` |
 | `GET` | `/provenance/models/{id}` | Reconstruct producing DAG by model version ID | `200 OK` |
 | `GET` | `/provenance/review-decisions/{id}` | Reconstruct DAG by review decision ID | `200 OK` |
 | `GET` | `/provenance/audit-events` | List append-only audit trail events | `200 OK` |
@@ -384,7 +389,10 @@ The codebase enforces a rigorous **5-Layer Test Pyramid** ([docs/testing.md](doc
 
 ### Running Test Suites
 ```powershell
-# 1. Unit Tests (Isolated, fast, zero DB)
+# 1a. Fast P0 unit smoke check (zero DB)
+uv run --no-sync python -m pytest tests/unit/test_api_app.py tests/unit/test_api_routes.py tests/unit/test_cli.py tests/unit/test_workflow_state.py -q --tb=short
+
+# 1b. Full unit suite (zero DB)
 uv run --no-sync python -m pytest tests/unit -q --tb=short
 
 # 2. Contract Tests (Domain plugin protocol validation)
@@ -392,14 +400,13 @@ uv run --no-sync python -m pytest tests/contract -q --tb=short
 
 # 3. Architecture Boundary Tests (AST import hierarchy)
 uv run --no-sync python -m pytest tests/architecture -q --tb=short
+```
 
-# 4. Integration Tests (Requires dedicated test database)
-$env:APP_ENV="test"
-$env:AI_LIFECYCLE_TEST_DATABASE_TARGET="localhost:55432/ai_lifecycle_m2_test"
-$env:AI_LIFECYCLE_M2_SERVER_ADDRESS="127.0.0.1"
+For integration and E2E, first configure the explicitly authorized dedicated
+test connection and guard variables using the [testing guide](docs/testing.md).
+
+```powershell
 uv run --no-sync python -m pytest tests/integration -q --tb=short
-
-# 5. E2E Scenarios
 uv run --no-sync python -m pytest tests/e2e -q --tb=short
 ```
 
@@ -407,7 +414,7 @@ uv run --no-sync python -m pytest tests/e2e -q --tb=short
 To run static analysis, typing, migrations, full pytest suite, and whitespace checks through the official runner:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
+& .\scripts\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
 ```
 
 ---
@@ -440,7 +447,7 @@ ai-lifecycle-framework/
 ├── src/
 │   ├── ai_lifecycle/                   # Core Framework Engine (7 Core modules + API + CLI)
 │   │   ├── api/                        # FastAPI presentation layer, routers, and dependencies
-│   │   ├── audit_provenance/           # Append-only audit logging & 13-node DAG reconstruction
+│   │   ├── audit_provenance/           # Append-only audit logging & provenance queries
 │   │   ├── cli/                        # Pure stdlib argparse CLI commands
 │   │   ├── common/                     # Authorization context, roles, and immutable JSON
 │   │   ├── dataset/                    # Dataset & immutable DatasetVersion registration
