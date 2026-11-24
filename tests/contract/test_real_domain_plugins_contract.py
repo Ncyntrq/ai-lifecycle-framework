@@ -47,10 +47,12 @@ from ai_lifecycle.plugin_management.loader import LocalPythonPluginLoader
 
 PRIMARY_CV_REF = "python://ai_lifecycle_plugins.primary_cv:plugin"
 SECONDARY_DETECTION_REF = "python://ai_lifecycle_plugins.secondary_detection:plugin"
+SECONDARY_DETECTION_V1_0_1_REF = "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
 
 REAL_PLUGIN_REFS = (
     PRIMARY_CV_REF,
     SECONDARY_DETECTION_REF,
+    SECONDARY_DETECTION_V1_0_1_REF,
 )
 
 ALL_CAPABILITIES = (
@@ -151,7 +153,7 @@ def _setup_secondary_detection_dataset(root: Path) -> Path:
 def create_plugin_dataset(plugin_ref: str, root: Path) -> Path:
     if plugin_ref == PRIMARY_CV_REF:
         return _setup_primary_cv_dataset(root)
-    elif plugin_ref == SECONDARY_DETECTION_REF:
+    elif plugin_ref in (SECONDARY_DETECTION_REF, SECONDARY_DETECTION_V1_0_1_REF):
         return _setup_secondary_detection_dataset(root)
     raise ValueError(f"Unknown plugin ref: {plugin_ref}")
 
@@ -299,3 +301,40 @@ def test_real_plugin_full_lifecycle_contract(
     assert isinstance(eval_out, EvaluationOutput)
     assert len(eval_out.metrics) > 0
     assert eval_out.summary
+
+
+@pytest.mark.parametrize(
+    "plugin_ref",
+    (PRIMARY_CV_REF, SECONDARY_DETECTION_V1_0_1_REF),
+)
+def test_real_plugin_fail_closed_evaluation_technical_errors(
+    plugin_ref: str,
+    tmp_path: Path,
+) -> None:
+    """Verify hardened real plugins raise technical exceptions on missing/corrupt models."""
+    plugin = LocalPythonPluginLoader().load(plugin_ref)
+    dataset_manifest = create_plugin_dataset(plugin_ref, tmp_path / "dataset")
+    assert isinstance(plugin, EvaluationCapability)
+
+    missing_model = tmp_path / "missing_model.bin"
+    with pytest.raises((FileNotFoundError, OSError, ValueError)):
+        plugin.evaluate(
+            EvaluationInput(
+                model_ref=ArtifactDescriptor(artifact_ref=str(missing_model)),
+                evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(dataset_manifest)),
+                evaluation_config={},
+                evaluation_context={"model_local_path": str(missing_model)},
+            )
+        )
+
+    corrupt_model = tmp_path / "corrupt_model.bin"
+    corrupt_model.write_bytes(b"\x00\x01\x02")
+    with pytest.raises(ValueError):
+        plugin.evaluate(
+            EvaluationInput(
+                model_ref=ArtifactDescriptor(artifact_ref=str(corrupt_model)),
+                evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(dataset_manifest)),
+                evaluation_config={},
+                evaluation_context={"model_local_path": str(corrupt_model)},
+            )
+        )

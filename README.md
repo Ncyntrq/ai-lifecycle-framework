@@ -361,11 +361,12 @@ The repository ships with two production-grade, zero-dependency reference plugin
 - **Capabilities:** Binary PGM and PNG image decoding, resolution validation, aspect ratio checks, pixel luminance normalization, grid spatial feature extraction, multi-class linear classifier training, and macro-averaged precision/recall/F1 evaluation.
 - **Quality Gate Policy:** Requires `accuracy >= 0.80` AND `macro_f1 >= 0.80` under `CombinationRule.ALL`.
 
-### 2. Secondary Detection Plugin (`secondary-bbox-detector` v1.0.0)
-- **Domain:** `object_detection_2d` ([src/ai_lifecycle_plugins/secondary_detection](src/ai_lifecycle_plugins/secondary_detection))
-- **Entrypoint:** `python://ai_lifecycle_plugins.secondary_detection:plugin`
+### 2. Secondary Detection Plugin (`secondary-bbox-detector` v1.0.1)
+- **Domain:** `object_detection_2d` ([src/ai_lifecycle_plugins/secondary_detection_v1_0_1](src/ai_lifecycle_plugins/secondary_detection_v1_0_1))
+- **Active Default Entrypoint (`cli seed-demo` / `cli verify`):** `python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin`
+- **Historical Pinned Release (`v1.0.0`):** `python://ai_lifecycle_plugins.secondary_detection:plugin` ([src/ai_lifecycle_plugins/secondary_detection](src/ai_lifecycle_plugins/secondary_detection)) remains immutable for historical pinned workflows.
 - **Capabilities:** 2D bounding-box spatial geometry parsing, intersection-over-union (IoU) computation, Non-Maximum Suppression (NMS) algorithm, multi-scale template detector training, and bounding-box precision/recall/mean-IoU evaluation.
-- **Quality Gate Policy:** Requires `mean_iou >= 0.65` AND `detection_f1 >= 0.75` under `CombinationRule.ALL`.
+- **Quality Gate Policy:** `secondary-detection-default-gate` `v1.0.1` — requires `mean_iou >= 0.65` AND `detection_f1 >= 0.75` under `CombinationRule.ALL`.
 
 ---
 
@@ -460,7 +461,8 @@ ai-lifecycle-framework/
 │   │   └── workflow/                   # 8-state orchestrator, coordinators, and stage projection
 │   └── ai_lifecycle_plugins/           # Zero-dependency reference domain plugins
 │       ├── primary_cv/                 # Image classification plugin (PGM/PNG, linear classifier)
-│       └── secondary_detection/        # 2D object detection plugin (bounding boxes, IoU/NMS)
+│       ├── secondary_detection/        # 2D object detection plugin v1.0.0 (immutable historical release)
+│       └── secondary_detection_v1_0_1/ # 2D object detection plugin v1.0.1 (active seed-demo/verify default)
 ├── tests/
 │   ├── architecture/                   # Layer 3: AST import boundary tests
 │   ├── contract/                       # Layer 2: Plugin protocol contract conformance tests

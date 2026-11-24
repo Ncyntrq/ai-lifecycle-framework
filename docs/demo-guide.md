@@ -16,7 +16,7 @@
 This guide provides end-to-end, reproducible procedures to demonstrate:
 
 1. **Primary CV Image Classification Pipeline (`primary_cv`):** Binary PGM/PNG ingestion, pixel luminance normalization, grid spatial feature extraction, linear classifier training, accuracy/macro-F1 quality gate, and human review approval.
-2. **Secondary 2D Object Detection Pipeline (`secondary_detection`):** Binary PGM images with bounding boxes, spatial geometry validation, IoU computation, Non-Maximum Suppression (NMS), template detector training, mean IoU/detection-F1 quality gate, and human review approval.
+2. **Secondary 2D Object Detection Pipeline (`secondary_detection_v1_0_1`, active `v1.0.1` default):** Binary PGM images with bounding boxes, spatial geometry validation, IoU computation, Non-Maximum Suppression (NMS), template detector training, mean IoU/detection-F1 quality gate, and human review approval (immutable `v1.0.0` in `secondary_detection` remains preserved for historical pinned workflows).
 3. **Negative Business Outcomes & Lifecycle Invariants:**
    - **`GATE_FAILED` & New Attempt Invariant:** Demonstrating deterministic quality gate rejection on strict thresholds, zero review task creation, terminal state sealing, and initiating a new `Workflow` instance to retry.
    - **`REJECTED` Human Review:** Demonstrating explicit human rejection of an otherwise gate-compliant model candidate.
@@ -203,7 +203,7 @@ uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id $pri
 
 ## 4. Walkthrough 2: Secondary 2D Object Detection (CLI)
 
-This walkthrough proves the **Domain-Extensible** capability of the framework by onboarding a completely different computer vision modality—2D bounding-box object detection ([src/ai_lifecycle_plugins/secondary_detection](../src/ai_lifecycle_plugins/secondary_detection))—with zero Core code changes!
+This walkthrough proves the **Domain-Extensible** capability of the framework by onboarding a completely different computer vision modality—2D bounding-box object detection ([src/ai_lifecycle_plugins/secondary_detection_v1_0_1](../src/ai_lifecycle_plugins/secondary_detection_v1_0_1), `v1.0.1`, entrypoint `python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin`, active `seed-demo`/`verify` default)—with zero Core code changes! Note: the immutable `v1.0.0` release (`python://ai_lifecycle_plugins.secondary_detection:plugin` in [src/ai_lifecycle_plugins/secondary_detection](../src/ai_lifecycle_plugins/secondary_detection)) remains preserved byte-for-byte for historical pinned workflows.
 
 ### Step 4.1: Seed Secondary Detection Environment
 ```powershell

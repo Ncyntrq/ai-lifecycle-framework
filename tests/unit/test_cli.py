@@ -228,6 +228,13 @@ def test_cli_provenance(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_cli_verify(capsys: pytest.CaptureFixture[str]) -> None:
+    from unittest.mock import call
+
+    from ai_lifecycle.cli.seed import PRIMARY_CV_REF, SECONDARY_DETECTION_REF
+
+    assert (
+        SECONDARY_DETECTION_REF == "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+    )
     with (
         patch("ai_lifecycle.cli.main.get_session_factory"),
         patch("ai_lifecycle.plugin_management.loader.LocalPythonPluginLoader") as mock_loader_cls,
@@ -241,6 +248,10 @@ def test_cli_verify(capsys: pytest.CaptureFixture[str]) -> None:
         mock_loader_cls.return_value = mock_loader
 
         assert main(["verify"]) == 0
+        assert mock_loader.load.call_args_list == [
+            call(PRIMARY_CV_REF),
+            call(SECONDARY_DETECTION_REF),
+        ]
         captured = capsys.readouterr()
         data = json.loads(captured.out)
         assert "status" in data

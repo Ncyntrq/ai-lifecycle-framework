@@ -473,3 +473,634 @@ class TestSecondaryDetectionPlugin:
 
 def test_exported_plugin_symbol() -> None:
     assert isinstance(plugin, SecondaryDetectionPlugin)
+
+
+# ---------------------------------------------------------------------------
+# Secondary Detection Plugin v1.0.1 Tests (W1-B)
+# ---------------------------------------------------------------------------
+
+
+class TestSecondaryDetectionPluginV101:
+    @pytest.fixture
+    def plugin_v101(self) -> Any:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.plugin import (
+            SecondaryDetectionPluginV101,
+        )
+
+        return SecondaryDetectionPluginV101()
+
+    @staticmethod
+    def _train_valid_weights(
+        plugin_v101: Any, tmp_path: Path
+    ) -> tuple[Path, Path, TrainingOutput_Any]:
+        manifest_path, _ = setup_synthetic_dataset(tmp_path / "dataset", img_fmt="pgm")
+        model_target = tmp_path / "model" / "weights.bin"
+        train_out = plugin_v101.train(
+            TrainingInput(
+                dataset_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                training_config={"target_width": 32, "target_height": 32},
+                run_context={
+                    "output_target": {
+                        "artifact_ref": "local://models/m101.bin",
+                        "local_path": str(model_target),
+                    }
+                },
+            )
+        )
+        return manifest_path, model_target, train_out
+
+    def test_v101_metadata_and_policy(self, plugin_v101: Any) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1 import (
+            SecondaryDetectionPluginV101,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1 import (
+            plugin as exported_v101,
+        )
+
+        assert isinstance(exported_v101, SecondaryDetectionPluginV101)
+        meta = plugin_v101.metadata
+        assert meta.plugin_id == "secondary-bbox-detector"
+        assert meta.version == "1.0.1"
+        assert meta.domain_type == "object_detection_2d"
+        assert meta.capabilities == frozenset(
+            {
+                PluginCapability.VALIDATION,
+                PluginCapability.PREPROCESSING,
+                PluginCapability.TRAINING,
+                PluginCapability.EVALUATION,
+                PluginCapability.QUALITY_GATE_POLICY,
+            }
+        )
+
+        policy = plugin_v101.get_policy()
+        assert policy.policy_id == "secondary-detection-default-gate"
+        assert policy.version == "1.0.1"
+        assert policy.combination_rule == CombinationRule.ALL
+        cond_map = {c.metric: c for c in policy.conditions}
+        assert cond_map["mean_iou"].threshold == 0.65
+        assert cond_map["detection_f1"].threshold == 0.75
+
+    def test_v101_evaluate_missing_and_directory_weights(
+        self,
+        plugin_v101: Any,
+        tmp_path: Path,
+    ) -> None:
+        manifest_path, model_target, train_out = self._train_valid_weights(plugin_v101, tmp_path)
+
+        # Directory containing weights.bin loads cleanly
+        dir_eval = plugin_v101.evaluate(
+            EvaluationInput(
+                model_ref=ArtifactDescriptor(artifact_ref=str(model_target.parent)),
+                evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                evaluation_config={},
+                evaluation_context={},
+            )
+        )
+        assert dir_eval.metrics["mean_iou"] > 0.0
+
+        # Missing file raises FileNotFoundError (no synthetic metrics fallback)
+        missing_file = tmp_path / "missing" / "weights.bin"
+        with pytest.raises(FileNotFoundError):
+            plugin_v101.evaluate(
+                EvaluationInput(
+                    model_ref=ArtifactDescriptor(
+                        artifact_ref=train_out.produced_model_artifact.artifact_ref,
+                        metadata={"weights_path": str(missing_file)},
+                    ),
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                    evaluation_config={},
+                    evaluation_context={"model_local_path": str(missing_file)},
+                )
+            )
+
+        # Directory missing weights.bin raises FileNotFoundError
+        empty_dir = tmp_path / "empty_model_dir"
+        empty_dir.mkdir()
+        with pytest.raises(FileNotFoundError):
+            plugin_v101.evaluate(
+                EvaluationInput(
+                    model_ref=ArtifactDescriptor(artifact_ref=str(empty_dir)),
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                    evaluation_config={},
+                    evaluation_context={"model_local_path": str(empty_dir)},
+                )
+            )
+
+    def test_v101_weights_decoder_rejects_truncation_and_corruption(
+        self,
+        plugin_v101: Any,
+        tmp_path: Path,
+    ) -> None:
+        import struct
+
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.detector import (
+            BBoxDetector as BBoxDetectorV101,
+        )
+
+        manifest_path, valid_path, train_out = self._train_valid_weights(plugin_v101, tmp_path)
+        valid_bytes = valid_path.read_bytes()
+        (valid_manifest_len,) = struct.unpack_from(">I", valid_bytes, 0)
+        valid_manifest = json.loads(valid_bytes[4 : 4 + valid_manifest_len].decode("utf-8"))
+        valid_blob = valid_bytes[4 + valid_manifest_len :]
+
+        bad_cases: list[tuple[str, bytes]] = [
+            ("too_short", valid_bytes[:3]),
+            ("zero_manifest_len", struct.pack(">I", 0) + b"{}"),
+            ("truncated_manifest_len", struct.pack(">I", len(valid_bytes) + 10) + b"{}"),
+            ("truncated_1_byte", valid_bytes[:-1]),
+            ("trailing_extra_byte", valid_bytes + b"\x00"),
+        ]
+
+        # Manifest template_blob_len mismatch
+        m_wrong_blob = dict(valid_manifest)
+        m_wrong_blob["template_blob_len"] = len(valid_blob) + 4
+        m_wrong_blob_bytes = json.dumps(m_wrong_blob, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+        bad_cases.append(
+            (
+                "template_blob_len_mismatch",
+                struct.pack(">I", len(m_wrong_blob_bytes)) + m_wrong_blob_bytes + valid_blob,
+            )
+        )
+
+        # template_len != template_width * template_height
+        m_wrong_tpl = json.loads(json.dumps(valid_manifest))
+        m_wrong_tpl["classes"][0]["template_width"] = 4
+        m_wrong_tpl_bytes = json.dumps(m_wrong_tpl, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+        bad_cases.append(
+            (
+                "template_dim_mismatch",
+                struct.pack(">I", len(m_wrong_tpl_bytes)) + m_wrong_tpl_bytes + valid_blob,
+            )
+        )
+
+        # Non-finite float inside template blob (matching lengths, NaN in first float)
+        nan_blob = struct.pack(">f", float("nan")) + valid_blob[4:]
+        bad_cases.append(
+            (
+                "nan_template_value",
+                valid_bytes[: 4 + valid_manifest_len] + nan_blob,
+            )
+        )
+
+        # sample_count > 0 paired with empty template (W1B-IR-01)
+        m_nonzero_empty = json.loads(json.dumps(valid_manifest))
+        m_nonzero_empty["classes"][0]["sample_count"] = 1
+        m_nonzero_empty["classes"][0]["template_len"] = 0
+        m_nonzero_empty["classes"][0]["template_width"] = 0
+        m_nonzero_empty["classes"][0]["template_height"] = 0
+        m_nonzero_empty["template_blob_len"] = 0
+        m_nonzero_empty_bytes = json.dumps(
+            m_nonzero_empty, sort_keys=True, separators=(",", ":")
+        ).encode("utf-8")
+        bad_cases.append(
+            (
+                "sample_count_nonzero_empty_template",
+                struct.pack(">I", len(m_nonzero_empty_bytes)) + m_nonzero_empty_bytes,
+            )
+        )
+
+        # Verify atomic load preserves previous valid detector weights on failure
+        detector = BBoxDetectorV101()
+        detector.load(valid_path)
+        original_version = detector.weights.version
+        original_classes = list(detector.weights.classes)
+
+        for name, corrupt_bytes in bad_cases:
+            corrupt_path = tmp_path / f"corrupt_{name}.bin"
+            corrupt_path.write_bytes(corrupt_bytes)
+            with pytest.raises(ValueError):
+                detector.load(corrupt_path)
+            assert detector.weights.version == original_version
+            assert detector.weights.classes == original_classes
+
+            with pytest.raises(ValueError):
+                plugin_v101.evaluate(
+                    EvaluationInput(
+                        model_ref=train_out.produced_model_artifact,
+                        evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                        evaluation_config={},
+                        evaluation_context={"model_local_path": str(corrupt_path)},
+                    )
+                )
+
+    def test_v101_weights_decoder_allows_zero_sample_empty_template(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.detector import (
+            BBoxDetector as BBoxDetectorV101,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.detector import ClassTemplate
+
+        detector = BBoxDetectorV101()
+        detector.weights.image_width = 32
+        detector.weights.image_height = 32
+        detector.weights.classes = [
+            ClassTemplate(
+                class_label="absent_target",
+                mean_intensity=0.5,
+                mean_contrast=0.0,
+                aspect_ratio=1.0,
+                mean_width=8.0,
+                mean_height=8.0,
+                sample_count=0,
+                template=[],
+                template_width=0,
+                template_height=0,
+            )
+        ]
+        weights_path = tmp_path / "zero_sample_weights.bin"
+        detector.save(weights_path)
+
+        restored = BBoxDetectorV101()
+        restored.load(weights_path)
+        assert len(restored.weights.classes) == 1
+        assert restored.weights.classes[0].sample_count == 0
+        assert restored.weights.classes[0].template == []
+
+    @pytest.mark.parametrize("bad_value", ["", "   ", None, 123, ["invalid"]])
+    def test_v101_path_precedence_rejects_explicit_blank_or_wrong_type_before_load(
+        self,
+        plugin_v101: Any,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        bad_value: Any,
+    ) -> None:
+        import importlib
+
+        plugin_v101_mod = importlib.import_module(
+            "ai_lifecycle_plugins.secondary_detection_v1_0_1.plugin"
+        )
+
+        manifest_path, valid_path, _ = self._train_valid_weights(plugin_v101, tmp_path)
+
+        load_calls = 0
+
+        def spy_load(self: Any, source_path: Path) -> None:
+            nonlocal load_calls
+            load_calls += 1
+
+        monkeypatch.setattr(plugin_v101_mod.BBoxDetector, "load", spy_load)
+
+        # Case A: explicit blank/wrong-type model_local_path while metadata has valid path
+        with pytest.raises(ValueError, match="model_local_path"):
+            plugin_v101.evaluate(
+                EvaluationInput(
+                    model_ref=ArtifactDescriptor(
+                        artifact_ref=str(valid_path),
+                        metadata={"weights_path": str(valid_path)},
+                    ),
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                    evaluation_config={},
+                    evaluation_context={"model_local_path": bad_value},
+                )
+            )
+        assert load_calls == 0
+
+        # Case B: model_local_path absent, weights_path explicitly provided as blank/wrong-type
+        with pytest.raises(ValueError, match="weights_path"):
+            plugin_v101.evaluate(
+                EvaluationInput(
+                    model_ref=ArtifactDescriptor(
+                        artifact_ref=str(valid_path),
+                        metadata={"weights_path": bad_value},
+                    ),
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                    evaluation_config={},
+                    evaluation_context={},
+                )
+            )
+        assert load_calls == 0
+
+    def test_v101_path_precedence_valid_order(
+        self,
+        plugin_v101: Any,
+        tmp_path: Path,
+    ) -> None:
+        manifest_path, valid_path, _ = self._train_valid_weights(plugin_v101, tmp_path)
+
+        # 1. Explicit model_local_path takes priority over bogus metadata/artifact_ref
+        out1 = plugin_v101.evaluate(
+            EvaluationInput(
+                model_ref=ArtifactDescriptor(
+                    artifact_ref=str(tmp_path / "missing_artifact.bin"),
+                    metadata={"weights_path": str(tmp_path / "missing_meta.bin")},
+                ),
+                evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                evaluation_config={},
+                evaluation_context={"model_local_path": str(valid_path)},
+            )
+        )
+        assert out1.metrics["mean_iou"] > 0.0
+
+        # 2. When model_local_path key is absent, weights_path takes priority over artifact_ref
+        out2 = plugin_v101.evaluate(
+            EvaluationInput(
+                model_ref=ArtifactDescriptor(
+                    artifact_ref=str(tmp_path / "missing_artifact.bin"),
+                    metadata={"weights_path": str(valid_path)},
+                ),
+                evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                evaluation_config={},
+                evaluation_context={},
+            )
+        )
+        assert out2.metrics == out1.metrics
+
+        # 3. When both keys are absent, artifact_ref is resolved
+        out3 = plugin_v101.evaluate(
+            EvaluationInput(
+                model_ref=ArtifactDescriptor(artifact_ref=str(valid_path), metadata={}),
+                evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                evaluation_config={},
+                evaluation_context={},
+            )
+        )
+        assert out3.metrics == out1.metrics
+
+    def test_v101_preprocess_and_train_require_output_target(
+        self,
+        plugin_v101: Any,
+        tmp_path: Path,
+    ) -> None:
+        manifest_path, _ = setup_synthetic_dataset(tmp_path / "dataset", img_fmt="pgm")
+
+        with pytest.raises(ValueError, match="output_target"):
+            plugin_v101.preprocess(
+                PreprocessingInput(
+                    source_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                    preprocessing_config={"target_width": 32, "target_height": 32},
+                    execution_context={},
+                )
+            )
+
+        with pytest.raises(ValueError, match="output_target"):
+            plugin_v101.train(
+                TrainingInput(
+                    dataset_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                    training_config={"target_width": 32, "target_height": 32},
+                    run_context={},
+                )
+            )
+
+    def test_v100_vs_v101_equivalence_and_v101_determinism(
+        self,
+        plugin_v101: Any,
+        tmp_path: Path,
+    ) -> None:
+        import uuid
+        from datetime import UTC, datetime
+
+        from ai_lifecycle.domain_contract import QualityGateCondition
+        from ai_lifecycle.evaluation import (
+            QualityGateDecision,
+            QualityGateEvaluator,
+            QualityGatePolicySnapshot,
+            QualityGatePolicyStatus,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.detector import (
+            BBoxDetector as BBoxDetectorV101,
+        )
+
+        plugin_v100 = SecondaryDetectionPlugin()
+        manifest_path, _ = setup_synthetic_dataset(tmp_path / "dataset", img_fmt="pgm")
+
+        def run_pipeline(
+            plug: Any, run_dir: Path
+        ) -> tuple[bytes, str, bytes, str, dict[str, float]]:
+            prep_path = run_dir / "prepared.json"
+            prep_out = plug.preprocess(
+                PreprocessingInput(
+                    source_data_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)),
+                    preprocessing_config={"target_width": 32, "target_height": 32},
+                    execution_context={
+                        "output_target": {
+                            "artifact_ref": "local://prep/data.json",
+                            "local_path": str(prep_path),
+                        }
+                    },
+                )
+            )
+            model_path = run_dir / "weights.bin"
+            train_out = plug.train(
+                TrainingInput(
+                    prepared_data_ref=prep_out.prepared_data_ref,
+                    training_config={},
+                    run_context={
+                        "prepared_data_local_path": str(prep_path),
+                        "output_target": {
+                            "artifact_ref": "local://models/weights.bin",
+                            "local_path": str(model_path),
+                        },
+                    },
+                )
+            )
+            eval_out = plug.evaluate(
+                EvaluationInput(
+                    model_ref=train_out.produced_model_artifact,
+                    evaluation_data_ref=prep_out.prepared_data_ref,
+                    evaluation_config={},
+                    evaluation_context={
+                        "model_local_path": str(model_path),
+                        "evaluation_data_local_path": str(prep_path),
+                    },
+                )
+            )
+            assert prep_out.prepared_data_ref.artifact_hash is not None
+            assert train_out.produced_model_artifact.artifact_hash is not None
+            return (
+                prep_path.read_bytes(),
+                prep_out.prepared_data_ref.artifact_hash,
+                model_path.read_bytes(),
+                train_out.produced_model_artifact.artifact_hash,
+                dict(eval_out.metrics),
+            )
+
+        prep_100, _, w_100, hash_100, metrics_100 = run_pipeline(plugin_v100, tmp_path / "run_100")
+        prep_a, prep_hash_a, w_a, hash_a, metrics_a = run_pipeline(
+            plugin_v101, tmp_path / "run_101a"
+        )
+        prep_b, prep_hash_b, w_b, hash_b, metrics_b = run_pipeline(
+            plugin_v101, tmp_path / "run_101b"
+        )
+
+        # 1. Cross-version weights manifest includes version="1.0.1" so bytes & hash differ
+        assert w_100 != w_a
+        assert hash_100 != hash_a
+        assert b'"version":"1.0.1"' in w_a
+
+        # 2. Cross-version predictions, metrics, and Quality Gate decisions are identical
+        from ai_lifecycle_plugins.secondary_detection.detector import (
+            BBoxDetector as BBoxDetectorV100,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.image_io import (
+            read_pgm as read_pgm_101,
+        )
+
+        assert metrics_a == metrics_100
+        det_100 = BBoxDetectorV100()
+        det_100.load(tmp_path / "run_100" / "weights.bin")
+        det_101 = BBoxDetectorV101()
+        det_101.load(tmp_path / "run_101a" / "weights.bin")
+        sample_img_bytes = (tmp_path / "dataset" / "images" / "sample_00.pgm").read_bytes()
+        img_101 = read_pgm_101(sample_img_bytes)
+        preds_100 = [
+            (b.x_min, b.y_min, b.x_max, b.y_max, b.class_label, b.score)
+            for b in det_100.predict(img_101)  # type: ignore[arg-type]
+        ]
+        preds_101 = [
+            (b.x_min, b.y_min, b.x_max, b.y_max, b.class_label, b.score)
+            for b in det_101.predict(img_101)
+        ]
+        assert preds_101 == preds_100
+
+        # 1.0.1 decoder remains compatible with valid 1.0.0 serialized weights
+        compat_det = BBoxDetectorV101()
+        compat_det.load(tmp_path / "run_100" / "weights.bin")
+        assert compat_det.weights.version == "1.0.0"
+
+        now = datetime.now(UTC)
+        actor_id = uuid.uuid4()
+        spec_100 = plugin_v100.get_policy()
+        spec_101 = plugin_v101.get_policy()
+        snap_100 = QualityGatePolicySnapshot(
+            id=uuid.uuid4(),
+            policy_key=spec_100.policy_id,
+            version=spec_100.version,
+            conditions=spec_100.conditions,
+            combination_rule=spec_100.combination_rule,
+            status=QualityGatePolicyStatus.ACTIVE,
+            created_at=now,
+            created_by=actor_id,
+        )
+        snap_101 = QualityGatePolicySnapshot(
+            id=uuid.uuid4(),
+            policy_key=spec_101.policy_id,
+            version=spec_101.version,
+            conditions=spec_101.conditions,
+            combination_rule=spec_101.combination_rule,
+            status=QualityGatePolicyStatus.ACTIVE,
+            created_at=now,
+            created_by=actor_id,
+        )
+        dec_100, _ = QualityGateEvaluator.evaluate(metrics_100, snap_100)
+        dec_101, _ = QualityGateEvaluator.evaluate(metrics_a, snap_101)
+        assert dec_100 == dec_101
+
+        pass_snap = QualityGatePolicySnapshot(
+            id=uuid.uuid4(),
+            policy_key="permissive-gate",
+            version="1.0.0",
+            conditions=(
+                QualityGateCondition(
+                    metric="mean_iou",
+                    operator=ComparisonOperator.GREATER_THAN_OR_EQUAL,
+                    threshold=0.0,
+                ),
+            ),
+            combination_rule=CombinationRule.ALL,
+            status=QualityGatePolicyStatus.ACTIVE,
+            created_at=now,
+            created_by=actor_id,
+        )
+        assert (
+            QualityGateEvaluator.evaluate(metrics_100, pass_snap)[0]
+            == QualityGateEvaluator.evaluate(metrics_a, pass_snap)[0]
+            == QualityGateDecision.PASS
+        )
+
+        strict_snap = QualityGatePolicySnapshot(
+            id=uuid.uuid4(),
+            policy_key="strict-gate",
+            version="1.0.0",
+            conditions=(
+                QualityGateCondition(
+                    metric="mean_iou",
+                    operator=ComparisonOperator.GREATER_THAN,
+                    threshold=1.0,
+                ),
+            ),
+            combination_rule=CombinationRule.ALL,
+            status=QualityGatePolicyStatus.ACTIVE,
+            created_at=now,
+            created_by=actor_id,
+        )
+        assert (
+            QualityGateEvaluator.evaluate(metrics_100, strict_snap)[0]
+            == QualityGateEvaluator.evaluate(metrics_a, strict_snap)[0]
+            == QualityGateDecision.FAIL
+        )
+
+        # 3. Intra-1.0.1 byte-for-byte & SHA-256 determinism across repeated runs
+        assert prep_a == prep_b == prep_100
+        assert prep_hash_a == prep_hash_b
+        assert w_a == w_b
+        assert hash_a == hash_b
+        assert metrics_a == metrics_b
+
+    def test_v100_immutability_and_v101_hash_coverage_and_ast(self, tmp_path: Path) -> None:
+        import ast
+        import shutil
+
+        from ai_lifecycle.plugin_management.artifact_integrity import (
+            LocalPluginArtifactHasher,
+            compute_path_sha256,
+        )
+
+        hasher = LocalPluginArtifactHasher()
+        hash_100 = hasher.hash_reference("python://ai_lifecycle_plugins.secondary_detection:plugin")
+        assert hash_100 == "sha256:818a8d9027bb8d6892d8396c928f4a9912990e092e06fc87ffe74aac04d00ce1"
+
+        hash_101 = hasher.hash_reference(
+            "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+        )
+        assert hash_101.startswith("sha256:") and len(hash_101) == 71
+        assert hash_101 != hash_100
+
+        pkg_dir = (
+            Path(__file__).resolve().parents[2]
+            / "src"
+            / "ai_lifecycle_plugins"
+            / "secondary_detection_v1_0_1"
+        )
+        py_files = sorted(pkg_dir.glob("*.py"))
+        assert {p.name for p in py_files} == {
+            "__init__.py",
+            "boxes.py",
+            "detector.py",
+            "image_io.py",
+            "plugin.py",
+        }
+
+        # Self-contained AST check: zero imports from 1.0.0 or sibling plugins
+        for py_file in py_files:
+            tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        assert not alias.name.startswith("ai_lifecycle_plugins")
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    assert not node.module.startswith("ai_lifecycle_plugins")
+
+        # Tamper-sensitivity check over every single file in 1.0.1 package
+        baseline_copy = tmp_path / "pkg_copy"
+        shutil.copytree(pkg_dir, baseline_copy, ignore=shutil.ignore_patterns("__pycache__"))
+        clean_hash = compute_path_sha256(baseline_copy)
+        for py_name in ("__init__.py", "boxes.py", "detector.py", "image_io.py", "plugin.py"):
+            tamper_copy = tmp_path / f"tamper_{py_name}"
+            shutil.copytree(
+                baseline_copy, tamper_copy, ignore=shutil.ignore_patterns("__pycache__")
+            )
+            target = tamper_copy / py_name
+            target.write_text(
+                target.read_text(encoding="utf-8") + "\n# tamper-marker\n",
+                encoding="utf-8",
+            )
+            assert compute_path_sha256(tamper_copy) != clean_hash
+
+
+TrainingOutput_Any = Any

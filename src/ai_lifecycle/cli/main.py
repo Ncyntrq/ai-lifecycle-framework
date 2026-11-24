@@ -198,11 +198,12 @@ def handle_verify(args: argparse.Namespace) -> int:
         checks["database_connected"] = False
         checks["database_error"] = str(exc)
 
+    from ai_lifecycle.cli.seed import PRIMARY_CV_REF, SECONDARY_DETECTION_REF
     from ai_lifecycle.plugin_management.loader import LocalPythonPluginLoader
 
     loader = LocalPythonPluginLoader()
     try:
-        p1 = loader.load("python://ai_lifecycle_plugins.primary_cv:plugin")
+        p1 = loader.load(PRIMARY_CV_REF)
         meta1 = getattr(p1, "metadata", None)
         checks["primary_cv_loaded"] = bool(meta1 and getattr(meta1, "plugin_id", None))
     except Exception as exc:
@@ -210,7 +211,7 @@ def handle_verify(args: argparse.Namespace) -> int:
         checks["primary_cv_error"] = str(exc)
 
     try:
-        p2 = loader.load("python://ai_lifecycle_plugins.secondary_detection:plugin")
+        p2 = loader.load(SECONDARY_DETECTION_REF)
         meta2 = getattr(p2, "metadata", None)
         checks["secondary_detection_loaded"] = bool(meta2 and getattr(meta2, "plugin_id", None))
     except Exception as exc:

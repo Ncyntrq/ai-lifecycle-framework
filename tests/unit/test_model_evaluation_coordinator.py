@@ -1332,3 +1332,446 @@ def test_evaluation_command_and_query_services_lifecycle_and_provenance(
         queries.require_evaluation_run(uuid.uuid4())
     with pytest.raises(QualityGateResultNotFoundError):
         queries.require_quality_gate_result(uuid.uuid4())
+
+
+def _seed_secondary_detection_eval_state(
+    store: LocalArtifactStore,
+    tmp_path: Path,
+    *,
+    model_payload_override: bytes | None = None,
+) -> tuple[InMemoryEvalState, ActorContext, uuid.UUID, Path]:
+    from ai_lifecycle_plugins.secondary_detection_v1_0_1 import plugin as plugin_101
+    from ai_lifecycle_plugins.secondary_detection_v1_0_1.image_io import ImageBuffer, write_pgm
+
+    state = InMemoryEvalState()
+    actor = ActorContext(actor_id=uuid.uuid4(), roles=frozenset({Role.ML_ENGINEER}))
+    now = datetime.now(UTC)
+
+    dataset_id = uuid.uuid4()
+    source_id = uuid.uuid4()
+    plugin_reg_id = uuid.uuid4()
+    policy_id = uuid.uuid4()
+    workflow_id = uuid.uuid4()
+
+    # Create valid synthetic 32x32 PGM dataset
+    raw_dir = tmp_path / "det_raw"
+    img_dir = raw_dir / "images"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    raster = bytearray([20] * (32 * 32))
+    for y in range(6, 20):
+        for x in range(6, 20):
+            raster[y * 32 + x] = 220
+    (img_dir / "s0.pgm").write_bytes(
+        write_pgm(ImageBuffer(width=32, height=32, channels=1, pixels=bytes(raster)))
+    )
+    raw_manifest = raw_dir / "manifest.json"
+    import json
+
+    raw_manifest.write_text(
+        json.dumps(
+            {
+                "schema": "secondary-detection-v1",
+                "classes": ["target"],
+                "samples": [
+                    {
+                        "sample_id": "s-0",
+                        "image_ref": "images/s0.pgm",
+                        "boxes": [
+                            {
+                                "x_min": 6,
+                                "y_min": 6,
+                                "x_max": 20,
+                                "y_max": 20,
+                                "class_label": "target",
+                            }
+                        ],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    from ai_lifecycle.domain_contract import PreprocessingInput, TrainingInput
+
+    prep_stage = store.allocate_preprocessing_staging(workflow_id, uuid.uuid4())
+    prep_out = plugin_101.preprocess(
+        PreprocessingInput(
+            source_data_ref=ArtifactDescriptor(artifact_ref=str(raw_manifest)),
+            preprocessing_config={"target_width": 32, "target_height": 32},
+            execution_context={
+                "output_target": {
+                    "artifact_ref": prep_stage.artifact_ref,
+                    "local_path": str(prep_stage.local_path),
+                }
+            },
+        )
+    )
+    published_prep = store.publish_prepared_artifact(prep_stage, prep_out.prepared_data_ref)
+
+    tr_id = uuid.uuid4()
+    trained_weights_path = tmp_path / "trained" / "weights.bin"
+    plugin_101.train(
+        TrainingInput(
+            prepared_data_ref=prep_out.prepared_data_ref,
+            training_config={},
+            run_context={
+                "prepared_data_local_path": str(prep_stage.local_path),
+                "output_target": {
+                    "artifact_ref": "local://tmp/weights.bin",
+                    "local_path": str(trained_weights_path),
+                },
+            },
+        )
+    )
+    model_bytes = (
+        model_payload_override
+        if model_payload_override is not None
+        else trained_weights_path.read_bytes()
+    )
+    sealed_model = store.put(
+        model_bytes,
+        f"models/{workflow_id}/{tr_id}/{uuid.uuid4()}/model.bin",
+        metadata={"schema": "secondary-bbox-detector-v1"},
+    )
+    assert sealed_model.artifact_hash is not None
+    sealed_model_local = store.get(sealed_model.artifact_ref)
+
+    art_ref_101 = "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+    art_hash_101 = LocalPluginArtifactHasher().hash_reference(art_ref_101)
+    state.dataset_versions[source_id] = DatasetVersionSnapshot(
+        id=source_id,
+        dataset_id=dataset_id,
+        version=1,
+        manifest_ref=str(raw_manifest),
+        content_identity="det-src-v1",
+        created_at=now,
+        created_by=actor.actor_id,
+        metadata={},
+    )
+    state.registrations[plugin_reg_id] = PluginRegistrationSnapshot(
+        id=plugin_reg_id,
+        plugin_id=plugin_101.metadata.plugin_id,
+        version="1.0.1",
+        name=plugin_101.metadata.name,
+        domain_type=plugin_101.metadata.domain_type,
+        capabilities=plugin_101.metadata.capabilities,
+        artifact_ref=art_ref_101,
+        artifact_hash=art_hash_101,
+        registration_metadata={},
+        validation_status=PluginValidationStatus.VALID,
+        status=PluginStatus.ACTIVE,
+        registered_at=now,
+        registered_by=actor.actor_id,
+    )
+    spec_101 = plugin_101.get_policy()
+    state.policies[policy_id] = QualityGatePolicySnapshot(
+        id=policy_id,
+        policy_key=spec_101.policy_id,
+        version=spec_101.version,
+        source_plugin_registration_id=plugin_reg_id,
+        conditions=spec_101.conditions,
+        combination_rule=spec_101.combination_rule,
+        status=QualityGatePolicyStatus.ACTIVE,
+        created_at=now,
+        created_by=actor.actor_id,
+    )
+    op_snap = PreprocessingOperationSnapshot.model_validate(
+        {
+            "id": prep_stage.operation_id,
+            "workflow_id": workflow_id,
+            "source_dataset_version_id": source_id,
+            "plugin_registration_id": plugin_reg_id,
+            "preprocessing_config": {"target_width": 32, "target_height": 32},
+            "status": PreprocessingStatus.SUCCEEDED,
+            "started_at": now,
+            "completed_at": now,
+            "error_info": None,
+            "metadata": {
+                "completion": {
+                    "schema_version": 1,
+                    "preprocessing_summary": "prepared",
+                    "applied_config": {"target_width": 32, "target_height": 32},
+                    "output_metadata": {},
+                }
+            },
+            "preprocessing_summary": "prepared",
+            "applied_config": {"target_width": 32, "target_height": 32},
+            "output_metadata": {},
+        }
+    )
+    prep_snap = PreparedDataArtifactSnapshot(
+        id=uuid.uuid4(),
+        preprocessing_operation_id=op_snap.id,
+        artifact_ref=published_prep.artifact_ref,
+        artifact_hash=published_prep.artifact_hash,
+        created_at=now,
+        metadata=dict(published_prep.metadata),
+    )
+    state.prep_operations[op_snap.id] = op_snap
+    state.prep_artifacts[prep_snap.id] = prep_snap
+
+    produced = ProducedModelArtifactEvidence(
+        artifact_ref=sealed_model.artifact_ref,
+        artifact_hash=sealed_model.artifact_hash,
+        metadata={"schema": "secondary-bbox-detector-v1"},
+    )
+    tr_snap = TrainingRunSnapshot.model_validate(
+        {
+            "id": tr_id,
+            "workflow_id": workflow_id,
+            "source_dataset_version_id": source_id,
+            "prepared_data_artifact_id": prep_snap.id,
+            "plugin_registration_id": plugin_reg_id,
+            "training_config": {},
+            "status": TrainingRunStatus.SUCCEEDED,
+            "started_at": now,
+            "completed_at": now,
+            "error_info": None,
+            "metadata": {
+                "completion": {
+                    "schema_version": 1,
+                    "training_summary": "trained",
+                    "training_metrics": {"sample_count": 1.0},
+                    "output_metadata": {},
+                    "produced_model_artifact": produced.model_dump(mode="json"),
+                }
+            },
+            "training_summary": "trained",
+            "training_metrics": {"sample_count": 1.0},
+            "output_metadata": {},
+            "produced_model_artifact": produced,
+        }
+    )
+    mv_snap = ModelVersionSnapshot(
+        id=uuid.uuid4(),
+        training_run_id=tr_id,
+        model_artifact_ref=sealed_model.artifact_ref,
+        model_artifact_hash=sealed_model.artifact_hash,
+        created_at=now,
+        metadata={"schema": "secondary-bbox-detector-v1"},
+    )
+    state.training_runs[tr_id] = tr_snap
+    state.model_versions[mv_snap.id] = mv_snap
+    state.workflows[workflow_id] = Workflow(
+        id=workflow_id,
+        source_dataset_version_id=source_id,
+        evaluation_dataset_version_id=source_id,
+        plugin_registration_id=plugin_reg_id,
+        quality_gate_policy_id=policy_id,
+        lifecycle_config={
+            "validation_config": {},
+            "training_config": {},
+            "evaluation_config": {},
+            "preprocessing_config": {"target_width": 32, "target_height": 32},
+        },
+        initiated_by=actor.actor_id,
+        state=WorkflowState.IN_PROGRESS,
+        created_at=now,
+        started_at=now,
+        completed_at=None,
+        failure_reason=None,
+        metadata_={"tag": "w1b-det-101"},
+    )
+    state.validations[workflow_id] = ValidationResult(
+        id=uuid.uuid4(),
+        workflow_id=workflow_id,
+        valid=True,
+        violations=[],
+        warnings=[],
+        summary="valid",
+        created_at=now,
+        metadata_={},
+    )
+    return state, actor, workflow_id, sealed_model_local
+
+
+def test_w1b_secondary_detection_101_missing_model_post_admission_fails_technically(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    store = LocalArtifactStore(tmp_path / "artifacts")
+    state, actor, wf_id, sealed_model_local = _seed_secondary_detection_eval_state(store, tmp_path)
+    _install_eval_fakes(monkeypatch, state)
+
+    def _verify_then_remove_model(inp: Any) -> ResolvedCapability:
+        resolved = verify_capability_snapshot(inp)
+        # Simulate post-admission disappearance between store.verify() and handle.evaluate()
+        sealed_model_local.unlink()
+        return resolved
+
+    outcome = ModelEvaluationCoordinator(
+        _sessions(state),
+        store,
+        capability_verifier=_verify_then_remove_model,
+    ).execute_evaluation(wf_id, actor)
+
+    assert isinstance(outcome, EvaluationExecutionOutcome)
+    assert outcome.evaluation_run is not None
+    assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+    assert outcome.evaluation_run.error_info is not None
+    assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.EXECUTION_FAILED
+    assert outcome.workflow.state is WorkflowState.FAILED
+    assert outcome.workflow.failure_reason is not None
+    assert outcome.workflow.failure_reason.code is EvaluationFailureCode.EXECUTION_FAILED
+    assert outcome.workflow.failure_reason.stage == "EVALUATION"
+    assert outcome.workflow.failure_reason.required_capability is PluginCapability.EVALUATION
+    assert outcome.evaluation_result is None
+    assert state.eval_results == {}
+    assert state.gate_results == {}
+
+
+@pytest.mark.parametrize(
+    "corruption_mode",
+    ["truncated_1_byte", "template_blob_len_mismatch", "non_zero_sample_empty_template"],
+)
+def test_w1b_secondary_detection_101_corrupt_weights_fail_technically(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    corruption_mode: str,
+) -> None:
+    import json
+    import struct
+
+    store = LocalArtifactStore(tmp_path / "artifacts")
+    _, _, _, valid_path = _seed_secondary_detection_eval_state(
+        LocalArtifactStore(tmp_path / "ref_artifacts"), tmp_path / "ref"
+    )
+    valid_bytes = valid_path.read_bytes()
+    (mlen,) = struct.unpack_from(">I", valid_bytes, 0)
+    manifest = json.loads(valid_bytes[4 : 4 + mlen].decode("utf-8"))
+    blob = valid_bytes[4 + mlen :]
+
+    if corruption_mode == "truncated_1_byte":
+        corrupt_payload = valid_bytes[:-1]
+    elif corruption_mode == "template_blob_len_mismatch":
+        bad_manifest = dict(manifest)
+        bad_manifest["template_blob_len"] = len(blob) + 4
+        bad_m_bytes = json.dumps(bad_manifest, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+        corrupt_payload = struct.pack(">I", len(bad_m_bytes)) + bad_m_bytes + blob
+    else:
+        bad_manifest = json.loads(json.dumps(manifest))
+        bad_manifest["classes"][0]["sample_count"] = 1
+        bad_manifest["classes"][0]["template_len"] = 0
+        bad_manifest["classes"][0]["template_width"] = 0
+        bad_manifest["classes"][0]["template_height"] = 0
+        bad_manifest["template_blob_len"] = 0
+        bad_m_bytes = json.dumps(bad_manifest, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+        corrupt_payload = struct.pack(">I", len(bad_m_bytes)) + bad_m_bytes
+
+    state, actor, wf_id, _ = _seed_secondary_detection_eval_state(
+        store,
+        tmp_path,
+        model_payload_override=corrupt_payload,
+    )
+    _install_eval_fakes(monkeypatch, state)
+
+    outcome = ModelEvaluationCoordinator(
+        _sessions(state),
+        store,
+        capability_verifier=verify_capability_snapshot,
+    ).execute_evaluation(wf_id, actor)
+
+    assert isinstance(outcome, EvaluationExecutionOutcome)
+    assert outcome.evaluation_run is not None
+    assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+    assert outcome.evaluation_run.error_info is not None
+    assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.EXECUTION_FAILED
+    assert outcome.workflow.state is WorkflowState.FAILED
+    assert outcome.workflow.failure_reason is not None
+    assert outcome.workflow.failure_reason.code is EvaluationFailureCode.EXECUTION_FAILED
+    assert outcome.workflow.failure_reason.stage == "EVALUATION"
+    assert outcome.workflow.failure_reason.required_capability is PluginCapability.EVALUATION
+    assert outcome.evaluation_result is None
+    assert state.eval_results == {}
+    assert state.gate_results == {}
+
+
+def test_w1b_secondary_detection_dual_version_100_and_101_coexistence() -> None:
+    from ai_lifecycle.plugin_management import (
+        PluginCapabilityVerificationInput,
+        ResolvePluginCapabilityCommand,
+    )
+    from ai_lifecycle_plugins.secondary_detection import plugin as plugin_100
+    from ai_lifecycle_plugins.secondary_detection_v1_0_1 import plugin as plugin_101
+
+    hasher = LocalPluginArtifactHasher()
+    ref_100 = "python://ai_lifecycle_plugins.secondary_detection:plugin"
+    ref_101 = "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+    hash_100 = hasher.hash_reference(ref_100)
+    hash_101 = hasher.hash_reference(ref_101)
+    assert hash_100 == "sha256:818a8d9027bb8d6892d8396c928f4a9912990e092e06fc87ffe74aac04d00ce1"
+    assert hash_101 != hash_100
+
+    now = datetime.now(UTC)
+    actor_id = uuid.uuid4()
+    reg_100 = PluginRegistrationSnapshot(
+        id=uuid.uuid4(),
+        plugin_id=plugin_100.metadata.plugin_id,
+        version="1.0.0",
+        name=plugin_100.metadata.name,
+        domain_type=plugin_100.metadata.domain_type,
+        capabilities=plugin_100.metadata.capabilities,
+        artifact_ref=ref_100,
+        artifact_hash=hash_100,
+        registration_metadata={},
+        validation_status=PluginValidationStatus.VALID,
+        status=PluginStatus.ACTIVE,
+        registered_at=now,
+        registered_by=actor_id,
+    )
+    reg_101 = PluginRegistrationSnapshot(
+        id=uuid.uuid4(),
+        plugin_id=plugin_101.metadata.plugin_id,
+        version="1.0.1",
+        name=plugin_101.metadata.name,
+        domain_type=plugin_101.metadata.domain_type,
+        capabilities=plugin_101.metadata.capabilities,
+        artifact_ref=ref_101,
+        artifact_hash=hash_101,
+        registration_metadata={},
+        validation_status=PluginValidationStatus.VALID,
+        status=PluginStatus.ACTIVE,
+        registered_at=now,
+        registered_by=actor_id,
+    )
+
+    res_100 = verify_capability_snapshot(
+        PluginCapabilityVerificationInput.from_registration(
+            reg_100,
+            ResolvePluginCapabilityCommand(
+                plugin_id="secondary-bbox-detector",
+                version="1.0.0",
+                required_capability=PluginCapability.EVALUATION,
+            ),
+        )
+    )
+    res_101 = verify_capability_snapshot(
+        PluginCapabilityVerificationInput.from_registration(
+            reg_101,
+            ResolvePluginCapabilityCommand(
+                plugin_id="secondary-bbox-detector",
+                version="1.0.1",
+                required_capability=PluginCapability.EVALUATION,
+            ),
+        )
+    )
+    assert res_100.version == "1.0.0"
+    assert res_101.version == "1.0.1"
+    assert res_100.handle is not res_101.handle
+
+    tampered_101 = reg_101.model_copy(update={"artifact_hash": "sha256:" + "0" * 64})
+    with pytest.raises(PluginArtifactIntegrityError):
+        verify_capability_snapshot(
+            PluginCapabilityVerificationInput.from_registration(
+                tampered_101,
+                ResolvePluginCapabilityCommand(
+                    plugin_id="secondary-bbox-detector",
+                    version="1.0.1",
+                    required_capability=PluginCapability.EVALUATION,
+                ),
+            )
+        )
