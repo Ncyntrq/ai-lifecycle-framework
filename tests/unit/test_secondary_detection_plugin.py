@@ -1103,4 +1103,1130 @@ class TestSecondaryDetectionPluginV101:
             assert compute_path_sha256(tamper_copy) != clean_hash
 
 
+# ---------------------------------------------------------------------------
+# W2-B Hardened Release: secondary_detection_v1_0_2 (PLG-02, 03, 05, 06)
+# ---------------------------------------------------------------------------
+
+
+def _craft_png_v102(chunks: list[tuple[bytes, bytes]], *, trailing: bytes = b"") -> bytes:
+    import struct
+    import zlib
+
+    out = bytearray(b"\x89PNG\r\n\x1a\n")
+    for ctype, cdata in chunks:
+        crc = zlib.crc32(ctype + cdata) & 0xFFFFFFFF
+        out.extend(struct.pack(">I", len(cdata)))
+        out.extend(ctype)
+        out.extend(cdata)
+        out.extend(struct.pack(">I", crc))
+    out.extend(trailing)
+    return bytes(out)
+
+
+def _make_v102_dataset(root: Path) -> Path:
+    root.mkdir(parents=True, exist_ok=True)
+    img_dir = root / "images"
+    img_dir.mkdir(exist_ok=True)
+
+    header = b"P5\n32 32\n255\n"
+    r1 = bytearray([20] * 1024)
+    for y in range(4, 16):
+        for x in range(4, 16):
+            r1[y * 32 + x] = 220
+    (img_dir / "img_0.pgm").write_bytes(header + bytes(r1))
+
+    r2 = bytearray([20] * 1024)
+    for y in range(8, 24):
+        for x in range(8, 24):
+            r2[y * 32 + x] = 220
+    (img_dir / "img_1.pgm").write_bytes(header + bytes(r2))
+
+    manifest = {
+        "schema": "secondary-detection-v1",
+        "classes": ["target"],
+        "samples": [
+            {
+                "sample_id": "s-0",
+                "image_ref": "images/img_0.pgm",
+                "boxes": [
+                    {"x_min": 4, "y_min": 4, "x_max": 16, "y_max": 16, "class_label": "target"}
+                ],
+            },
+            {
+                "sample_id": "s-1",
+                "image_ref": "images/img_1.pgm",
+                "boxes": [
+                    {"x_min": 8, "y_min": 8, "x_max": 24, "y_max": 24, "class_label": "target"}
+                ],
+            },
+        ],
+    }
+    manifest_path = root / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    return manifest_path
+
+
+class TestSecondaryDetectionPluginV102:
+    """Comprehensive unit tests for W2-B hardened secondary_detection_v1_0_2 (1.0.2)."""
+
+    def test_metadata_policy_entrypoint_and_dead_code_removed(self) -> None:
+        import importlib
+
+        boxes_mod = importlib.import_module("ai_lifecycle_plugins.secondary_detection_v1_0_2.boxes")
+        detector_mod = importlib.import_module(
+            "ai_lifecycle_plugins.secondary_detection_v1_0_2.detector"
+        )
+        plugin_mod = importlib.import_module(
+            "ai_lifecycle_plugins.secondary_detection_v1_0_2.plugin"
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import (
+            SecondaryDetectionPluginV102,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import (
+            plugin as ep_plugin,
+        )
+
+        assert isinstance(ep_plugin, SecondaryDetectionPluginV102)
+        assert ep_plugin.metadata.plugin_id == "secondary-bbox-detector"
+        assert ep_plugin.metadata.version == "1.0.2"
+        assert ep_plugin.metadata.domain_type == "object_detection_2d"
+
+        policy = ep_plugin.get_policy()
+        assert policy.policy_id == "secondary-detection-default-gate"
+        assert policy.version == "1.0.2"
+        assert {c.metric: c.threshold for c in policy.conditions} == {
+            "mean_iou": 0.65,
+            "detection_f1": 0.75,
+        }
+
+        # PLG-06 / W2B-DR-02: dead code & unsafe _resolve_local_path removed
+        assert not hasattr(detector_mod, "_build_template")
+        assert not hasattr(boxes_mod, "_MATH_PI")
+        assert not hasattr(plugin_mod, "_resolve_local_path")
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            b"{invalid json",
+            b"\xff\xfe\xfd",
+            b"[]",
+            b"42",
+            b"null",
+            b'"str"',
+            b'{"classes": ["target"], "samples": [{"image_ref": "images/img_0.pgm", "x": NaN}]}',
+            json.dumps({"classes": ["target"], "samples": []}).encode("utf-8"),
+            json.dumps({"classes": [], "samples": []}).encode("utf-8"),
+            json.dumps(
+                {
+                    "classes": [],
+                    "samples": [
+                        {
+                            "sample_id": "s0",
+                            "image_ref": "images/img_0.pgm",
+                            "boxes": [{"x_min": 0, "y_min": 0, "x_max": 4, "y_max": 4}],
+                        }
+                    ],
+                }
+            ).encode("utf-8"),
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [
+                        {
+                            "sample_id": "s0",
+                            "image_ref": "images/img_0.pgm",
+                            "boxes": [{"x_min": 0, "y_min": 0, "x_max": 4, "y_max": 4}],
+                        }
+                    ],
+                }
+            ).encode("utf-8"),
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [{"sample_id": "s0", "image_ref": "images/img_0.pgm", "boxes": []}],
+                }
+            ).encode("utf-8"),
+            json.dumps({"classes": ["target", "target"], "samples": []}).encode("utf-8"),
+            json.dumps({"classes": ["", 123], "samples": []}).encode("utf-8"),
+            json.dumps({"classes": ["target"], "samples": 99}).encode("utf-8"),
+            json.dumps({"classes": ["target"], "samples": ["not-dict"]}).encode("utf-8"),
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [
+                        {"sample_id": "s0", "image_ref": 123, "boxes": []},
+                    ],
+                }
+            ).encode("utf-8"),
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [
+                        {
+                            "sample_id": "s0",
+                            "image_ref": "images/img_0.pgm",
+                            "boxes": [
+                                {
+                                    "x_min": False,
+                                    "y_min": 0,
+                                    "x_max": True,
+                                    "y_max": 4,
+                                    "class_label": "target",
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ).encode("utf-8"),
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [
+                        {"sample_id": "s0", "image_ref": "images/img_0.pgm", "boxes": "bad"}
+                    ],
+                }
+            ).encode("utf-8"),
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [
+                        {"sample_id": "s0", "image_ref": "images/img_0.pgm", "boxes": ["bad"]}
+                    ],
+                }
+            ).encode("utf-8"),
+        ],
+    )
+    def test_plg02_validate_empty_and_malformed_manifests_never_raise(
+        self, tmp_path: Path, payload: bytes
+    ) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import SecondaryDetectionPluginV102
+
+        ds_dir = tmp_path / "ds"
+        (ds_dir / "images").mkdir(parents=True)
+        (ds_dir / "images" / "img_0.pgm").write_bytes(b"P5\n8 8\n255\n" + b"\x40" * 64)
+        manifest_path = ds_dir / "manifest.json"
+        manifest_path.write_bytes(payload)
+
+        out = SecondaryDetectionPluginV102().validate(
+            ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)))
+        )
+        assert out.valid is False
+        assert len(out.violations) >= 1
+
+    def test_plg02_background_image_allowed_alongside_annotated_image(self, tmp_path: Path) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import SecondaryDetectionPluginV102
+
+        ds_dir = tmp_path / "ds_bg"
+        (ds_dir / "images").mkdir(parents=True)
+        (ds_dir / "images" / "img_0.pgm").write_bytes(b"P5\n16 16\n255\n" + b"\x40" * 256)
+        (ds_dir / "images" / "bg.pgm").write_bytes(b"P5\n16 16\n255\n" + b"\x10" * 256)
+        manifest_path = ds_dir / "manifest.json"
+        manifest_path.write_text(
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [
+                        {
+                            "sample_id": "s0",
+                            "image_ref": "images/img_0.pgm",
+                            "boxes": [
+                                {
+                                    "x_min": 2,
+                                    "y_min": 2,
+                                    "x_max": 10,
+                                    "y_max": 10,
+                                    "class_label": "target",
+                                }
+                            ],
+                        },
+                        {"sample_id": "bg", "image_ref": "images/bg.pgm", "boxes": []},
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        out = SecondaryDetectionPluginV102().validate(
+            ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(manifest_path)))
+        )
+        assert out.valid is True
+        assert out.violations == ()
+
+    @pytest.mark.parametrize(
+        "bad_ref",
+        [
+            "/etc/passwd",
+            "C:\\Windows\\win.ini",
+            "C:rel.pgm",
+            "../secret.pgm",
+            "images\\img_0.pgm",
+            "file:///tmp/a.pgm",
+            "local://img_0.pgm",
+            "images/./img_0.pgm",
+            "images/img_0.pgm\x00.png",
+        ],
+    )
+    def test_plg02_confinement_rejected_across_all_4_methods_and_no_artifact_root_escape(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, bad_ref: str
+    ) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import SecondaryDetectionPluginV102
+
+        plug = SecondaryDetectionPluginV102()
+        good_manifest = _make_v102_dataset(tmp_path / "good")
+        model_path = tmp_path / "model.bin"
+        plug.train(
+            TrainingInput(
+                dataset_ref=ArtifactDescriptor(artifact_ref=str(good_manifest)),
+                training_config={"target_width": 32, "target_height": 32},
+                run_context={
+                    "output_target": {
+                        "artifact_ref": "local://models/m.bin",
+                        "local_path": str(model_path),
+                    }
+                },
+            )
+        )
+
+        # Even if ARTIFACT_ROOT points at secret directory, image_ref cannot escape manifest dir
+        secret_dir = tmp_path / "secret_root"
+        secret_dir.mkdir()
+        (secret_dir / "img_0.pgm").write_bytes(b"P5\n8 8\n255\n" + b"\x44" * 64)
+        (tmp_path / "secret.pgm").write_bytes(b"P5\n8 8\n255\n" + b"\x44" * 64)
+        monkeypatch.setenv("ARTIFACT_ROOT", str(secret_dir))
+
+        bad_dir = tmp_path / "bad_ds"
+        bad_dir.mkdir()
+        bad_manifest = bad_dir / "manifest.json"
+        bad_manifest.write_text(
+            json.dumps(
+                {
+                    "classes": ["target"],
+                    "samples": [
+                        {
+                            "sample_id": "s0",
+                            "image_ref": bad_ref,
+                            "boxes": [
+                                {
+                                    "x_min": 0,
+                                    "y_min": 0,
+                                    "x_max": 4,
+                                    "y_max": 4,
+                                    "class_label": "target",
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        assert (
+            plug.validate(
+                ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(bad_manifest)))
+            ).valid
+            is False
+        )
+        with pytest.raises(ValueError):
+            plug.preprocess(
+                PreprocessingInput(
+                    source_data_ref=ArtifactDescriptor(artifact_ref=str(bad_manifest)),
+                    execution_context={
+                        "output_target": {
+                            "artifact_ref": "local://p.json",
+                            "local_path": str(tmp_path / "p.json"),
+                        }
+                    },
+                )
+            )
+        with pytest.raises(ValueError):
+            plug.train(
+                TrainingInput(
+                    dataset_ref=ArtifactDescriptor(artifact_ref=str(bad_manifest)),
+                    run_context={
+                        "output_target": {
+                            "artifact_ref": "local://m2.bin",
+                            "local_path": str(tmp_path / "m2.bin"),
+                        }
+                    },
+                )
+            )
+        with pytest.raises(ValueError):
+            plug.evaluate(
+                EvaluationInput(
+                    model_ref=ArtifactDescriptor(artifact_ref=str(model_path)),
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(bad_manifest)),
+                    evaluation_context={"model_local_path": str(model_path)},
+                )
+            )
+
+    def test_plg02_direct_lstat_forbids_path_is_symlink_junction_and_is_dir(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        import os
+        import stat
+        from types import SimpleNamespace
+
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import SecondaryDetectionPluginV102
+
+        def _forbid(*_args: Any, **_kwargs: Any) -> Any:
+            raise AssertionError("Path.is_symlink / is_junction / is_dir must never be called")
+
+        monkeypatch.setattr(Path, "is_symlink", _forbid)
+        if hasattr(Path, "is_junction"):
+            monkeypatch.setattr(Path, "is_junction", _forbid)
+        monkeypatch.setattr(Path, "is_dir", _forbid)
+
+        plug = SecondaryDetectionPluginV102()
+        ds = _make_v102_dataset(tmp_path / "ds")
+        model_dir = tmp_path / "model_dir"
+        model_dir.mkdir()
+
+        # Full validate -> train (into existing dir -> weights.bin) -> evaluate (from dir)
+        assert plug.validate(
+            ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(ds)))
+        ).valid
+        train_out = plug.train(
+            TrainingInput(
+                dataset_ref=ArtifactDescriptor(artifact_ref=str(ds)),
+                training_config={"target_width": 32, "target_height": 32},
+                run_context={
+                    "input_local_path": None,
+                    "output_target": {
+                        "artifact_ref": "local://models/dir",
+                        "local_path": str(model_dir),
+                    },
+                },
+            )
+        )
+        assert (model_dir / "weights.bin").is_file()
+        eval_out = plug.evaluate(
+            EvaluationInput(
+                model_ref=train_out.produced_model_artifact,
+                evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(ds)),
+                evaluation_context={
+                    "model_local_path": str(model_dir),
+                    "evaluation_data_local_path": None,
+                },
+            )
+        )
+        assert eval_out.metrics["mean_iou"] >= 0.0
+
+        # Inject symlink / junction / PermissionError on leaf & weights.bin
+        real_lstat = os.lstat
+        weights_bin = (model_dir / "weights.bin").resolve()
+
+        def _fake_lstat(p: Any) -> Any:
+            rp = Path(p)
+            if rp == weights_bin or rp.resolve(strict=False) == weights_bin:
+                return SimpleNamespace(
+                    st_mode=stat.S_IFLNK | 0o777,
+                    st_size=10,
+                    st_mtime_ns=1,
+                    st_ino=1,
+                    st_dev=1,
+                    st_reparse_tag=0xA000000C,
+                )
+            return real_lstat(p)
+
+        monkeypatch.setattr(os, "lstat", _fake_lstat)
+        with pytest.raises(ValueError, match="symlink or junction"):
+            plug.evaluate(
+                EvaluationInput(
+                    model_ref=train_out.produced_model_artifact,
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(ds)),
+                    evaluation_context={"model_local_path": str(model_dir)},
+                )
+            )
+        # Also verify train() rejects writing to <dir>/weights.bin when weights.bin is a symlink
+        with pytest.raises(ValueError, match="symlink or junction"):
+            plug.train(
+                TrainingInput(
+                    dataset_ref=ArtifactDescriptor(artifact_ref=str(ds)),
+                    training_config={"target_width": 32, "target_height": 32},
+                    run_context={
+                        "output_target": {
+                            "artifact_ref": "local://models/dir",
+                            "local_path": str(model_dir),
+                        }
+                    },
+                )
+            )
+
+    @pytest.mark.parametrize(
+        "fault_kind",
+        ["symlink_mode", "reparse_symlink", "reparse_junction", "permission_error", "oversized"],
+    )
+    @pytest.mark.parametrize("target_slot", ["root", "dir", "leaf", "manifest", "model"])
+    def test_plg02_lstat_fault_injection_matrix(
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        fault_kind: str,
+        target_slot: str,
+    ) -> None:
+        import os
+        import stat as stat_mod
+        from types import SimpleNamespace
+
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import SecondaryDetectionPluginV102
+
+        if fault_kind == "oversized" and target_slot in ("root", "dir"):
+            return
+
+        plug = SecondaryDetectionPluginV102()
+        ds_dir = tmp_path / "ds"
+        manifest = _make_v102_dataset(ds_dir)
+        model_path = tmp_path / "model.bin"
+        train_out = plug.train(
+            TrainingInput(
+                dataset_ref=ArtifactDescriptor(artifact_ref=str(manifest)),
+                training_config={"target_width": 32, "target_height": 32},
+                run_context={
+                    "output_target": {
+                        "artifact_ref": "local://models/m.bin",
+                        "local_path": str(model_path),
+                    }
+                },
+            )
+        )
+
+        slot_map = {
+            "root": ds_dir,
+            "dir": (ds_dir / "images").resolve(),
+            "leaf": (ds_dir / "images" / "img_0.pgm").resolve(),
+            "manifest": manifest,
+            "model": model_path,
+        }
+        target_str = str(slot_map[target_slot])
+        real_lstat = os.lstat
+
+        def _fake_lstat(p: Any, *args: Any, **kwargs: Any) -> Any:
+            if str(Path(p)) == target_str:
+                if fault_kind == "permission_error":
+                    raise PermissionError("denied")
+                base = real_lstat(p, *args, **kwargs)
+                return SimpleNamespace(
+                    st_mode=(
+                        stat_mod.S_IFLNK | 0o777 if fault_kind == "symlink_mode" else base.st_mode
+                    ),
+                    st_size=200 * 1024 * 1024 if fault_kind == "oversized" else base.st_size,
+                    st_mtime_ns=base.st_mtime_ns,
+                    st_ino=base.st_ino,
+                    st_dev=base.st_dev,
+                    st_reparse_tag=(
+                        0xA000000C
+                        if fault_kind == "reparse_symlink"
+                        else 0xA0000003
+                        if fault_kind == "reparse_junction"
+                        else getattr(base, "st_reparse_tag", 0)
+                    ),
+                )
+            return real_lstat(p, *args, **kwargs)
+
+        monkeypatch.setattr(os, "lstat", _fake_lstat)
+
+        if target_slot == "model":
+            with pytest.raises((ValueError, PermissionError)):
+                plug.evaluate(
+                    EvaluationInput(
+                        model_ref=train_out.produced_model_artifact,
+                        evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(manifest)),
+                        evaluation_context={"model_local_path": str(model_path)},
+                    )
+                )
+        else:
+            val_out = plug.validate(
+                ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(manifest)))
+            )
+            assert val_out.valid is False
+            assert len(val_out.violations) >= 1
+            with pytest.raises((ValueError, PermissionError)):
+                plug.preprocess(
+                    PreprocessingInput(
+                        source_data_ref=ArtifactDescriptor(artifact_ref=str(manifest)),
+                        execution_context={
+                            "output_target": {
+                                "artifact_ref": "local://prep/p.json",
+                                "local_path": str(tmp_path / "prep.json"),
+                            }
+                        },
+                    )
+                )
+
+    def test_plg02_atomic_write_part_collision_cleanup_and_concurrent_fstat(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        import importlib
+        import os
+        from types import SimpleNamespace
+
+        det_mod = importlib.import_module(
+            "ai_lifecycle_plugins.secondary_detection_v1_0_2.detector"
+        )
+
+        # 1. Pre-existing unowned .part file fails without deleting sentinel
+        dest = tmp_path / "weights.bin"
+        part = tmp_path / "weights.bin.part"
+        part.write_bytes(b"unowned-sentinel")
+        with pytest.raises(ValueError, match="already exists"):
+            det_mod._write_atomic_bytes(dest, b"payload", "Detector weights")
+        assert part.read_bytes() == b"unowned-sentinel"
+        part.unlink()
+
+        # 2. Owned .part cleaned up when os.replace raises OSError
+        def _boom_replace(_src: Any, _dst: Any) -> None:
+            raise OSError("disk full")
+
+        monkeypatch.setattr(os, "replace", _boom_replace)
+        with pytest.raises(OSError, match="disk full"):
+            det_mod._write_atomic_bytes(dest, b"payload", "Detector weights")
+        assert not part.exists()
+        monkeypatch.undo()
+
+        # 3. Directory final target rejected by _write_atomic_bytes
+        dir_dest = tmp_path / "dir_target"
+        dir_dest.mkdir()
+        with pytest.raises(ValueError, match="regular file"):
+            det_mod._write_atomic_bytes(dir_dest, b"payload", "Detector weights")
+
+        # 4. Concurrent os.fstat identity mismatch rejected in _read_bounded_regular_file
+        reg_file = tmp_path / "reg.bin"
+        reg_file.write_bytes(b"hello")
+        real_fstat = os.fstat
+        monkeypatch.setattr(
+            os,
+            "fstat",
+            lambda fd: SimpleNamespace(
+                st_mode=real_fstat(fd).st_mode,
+                st_size=real_fstat(fd).st_size,
+                st_mtime_ns=real_fstat(fd).st_mtime_ns + 999,
+                st_ino=real_fstat(fd).st_ino,
+                st_dev=real_fstat(fd).st_dev,
+            ),
+        )
+        with pytest.raises(ValueError, match="changed concurrently"):
+            det_mod._read_bounded_regular_file(reg_file, 1024, "Detector weights")
+
+    def test_plg03_pgm_5000_comments_maxval_scaling_and_exact_raster(self) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.image_io import read_pgm
+
+        # 5,000 consecutive comment lines without RecursionError
+        comments = b"# comment\n" * 5000
+        img = read_pgm(b"P5\n" + comments + b"4 4\n255\n" + b"\x80" * 16)
+        assert (img.width, img.height, img.channels) == (4, 4, 1)
+
+        # maxval=15 scaling: 0 -> 0, 8 -> 136, 15 -> 255
+        scaled = read_pgm(b"P5\n3 1\n15\n" + bytes([0, 8, 15]))
+        assert list(scaled.pixels) == [0, 136, 255]
+
+        # pixel > maxval, truncated raster, trailing garbage, bad separator all rejected
+        with pytest.raises(ValueError, match="exceeds maxval"):
+            read_pgm(b"P5\n2 1\n15\n" + bytes([0, 16]))
+        with pytest.raises(ValueError, match="raster length mismatch"):
+            read_pgm(b"P5\n2 2\n255\n" + b"\x10" * 3)
+        with pytest.raises(ValueError, match="raster length mismatch"):
+            read_pgm(b"P5\n2 2\n255\n" + b"\x10" * 5)
+        with pytest.raises(ValueError, match="whitespace"):
+            read_pgm(b"P5\n2 2\n255#c\n" + b"\x10" * 4)
+
+    def test_plg03_png_zero_dim_zip_bomb_and_strict_chunks(self) -> None:
+        import struct
+        import time
+        import zlib
+
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.image_io import read_png
+
+        # 0x0, 0x8, 8x0 raise ValueError (zero ZeroDivisionError)
+        for w, h in ((0, 0), (0, 8), (8, 0)):
+            ihdr = struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)
+            with pytest.raises(ValueError, match="positive"):
+                read_png(_craft_png_v102([(b"IHDR", ihdr), (b"IEND", b"")]))
+
+        # Bad compression / filter_method
+        bad_comp = struct.pack(">IIBBBBB", 4, 4, 8, 0, 1, 0, 0)
+        with pytest.raises(ValueError, match="compression"):
+            read_png(_craft_png_v102([(b"IHDR", bad_comp), (b"IEND", b"")]))
+        bad_filt = struct.pack(">IIBBBBB", 4, 4, 8, 0, 0, 1, 0)
+        with pytest.raises(ValueError, match="filter method"):
+            read_png(_craft_png_v102([(b"IHDR", bad_filt), (b"IEND", b"")]))
+
+        # Huge IHDR 50000x50000 rejected before IDAT
+        huge = struct.pack(">IIBBBBB", 50000, 50000, 8, 0, 0, 0, 0)
+        with pytest.raises(ValueError):
+            read_png(_craft_png_v102([(b"IHDR", huge), (b"IEND", b"")]))
+
+        # Flush-free zip bomb (8x8 IHDR + 10 MiB compressed zeros, single & split IDAT)
+        ihdr_8 = struct.pack(">IIBBBBB", 8, 8, 8, 0, 0, 0, 0)
+        bomb = zlib.compress(b"\x00" * (10 * 1024 * 1024), level=9)
+        t0 = time.perf_counter()
+        with pytest.raises(ValueError, match="exceeds expected size"):
+            read_png(_craft_png_v102([(b"IHDR", ihdr_8), (b"IDAT", bomb), (b"IEND", b"")]))
+        mid = len(bomb) // 2
+        with pytest.raises(ValueError, match="exceeds expected size"):
+            read_png(
+                _craft_png_v102(
+                    [
+                        (b"IHDR", ihdr_8),
+                        (b"IDAT", bomb[:mid]),
+                        (b"IDAT", bomb[mid:]),
+                        (b"IEND", b""),
+                    ]
+                )
+            )
+        assert (time.perf_counter() - t0) < 0.5
+
+        # Corrupt zlib translates to ValueError (not raw zlib.error)
+        with pytest.raises(ValueError, match="zlib"):
+            read_png(
+                _craft_png_v102([(b"IHDR", ihdr_8), (b"IDAT", b"\x78\x9c\xff\xff"), (b"IEND", b"")])
+            )
+
+        # Duplicate IHDR, non-empty IEND, trailing after IEND, missing IEND, truncated zlib
+        valid_zlib = zlib.compress(b"".join(b"\x00" + b"\x20" * 8 for _ in range(8)))
+        with pytest.raises(ValueError, match="duplicate IHDR"):
+            read_png(
+                _craft_png_v102(
+                    [(b"IHDR", ihdr_8), (b"IHDR", ihdr_8), (b"IDAT", valid_zlib), (b"IEND", b"")]
+                )
+            )
+        with pytest.raises(ValueError, match="IEND"):
+            read_png(_craft_png_v102([(b"IHDR", ihdr_8), (b"IDAT", valid_zlib), (b"IEND", b"1")]))
+        with pytest.raises(ValueError, match="trailing"):
+            read_png(
+                _craft_png_v102(
+                    [(b"IHDR", ihdr_8), (b"IDAT", valid_zlib), (b"IEND", b"")], trailing=b"x"
+                )
+            )
+        with pytest.raises(ValueError, match="missing IEND"):
+            read_png(_craft_png_v102([(b"IHDR", ihdr_8), (b"IDAT", valid_zlib)]))
+        with pytest.raises(ValueError, match="incomplete|truncated"):
+            read_png(
+                _craft_png_v102([(b"IHDR", ihdr_8), (b"IDAT", valid_zlib[:-4]), (b"IEND", b"")])
+            )
+        with pytest.raises(ValueError, match="after end of zlib stream"):
+            read_png(
+                _craft_png_v102(
+                    [
+                        (b"IHDR", ihdr_8),
+                        (b"IDAT", valid_zlib),
+                        (b"IDAT", b"\x00"),
+                        (b"IEND", b""),
+                    ]
+                )
+            )
+        with pytest.raises(ValueError, match="trailing bytes after zlib stream"):
+            read_png(
+                _craft_png_v102(
+                    [(b"IHDR", ihdr_8), (b"IDAT", valid_zlib + b"EXTRA"), (b"IEND", b"")]
+                )
+            )
+
+    def test_plg03_detector_load_and_fit_hardening_with_atomic_rollback(
+        self, tmp_path: Path
+    ) -> None:
+        import struct
+
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.boxes import BoundingBox as BBox102
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.detector import (
+            BBoxDetector as Det102,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.detector import (
+            ClassTemplate as CT102,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.image_io import ImageBuffer as Img102
+
+        det = Det102()
+        with pytest.raises(ValueError, match="non-empty"):
+            det.fit([], [], 32, 32)
+        with pytest.raises(ValueError, match="at least one bounding-box"):
+            det.fit([Img102(8, 8, 1, b"\x10" * 64)], [[]], 8, 8)
+
+        # Fit valid detector and save baseline
+        img = Img102(16, 16, 1, b"\x10" * 256)
+        det.fit([img], [[BBox102(2, 2, 10, 10, "target")]], 16, 16)
+        good_path = tmp_path / "good.bin"
+        det.save(good_path)
+        good_payload = good_path.read_bytes()
+        prior_weights = det.weights
+
+        # W1B-IR-01 compatibility: sample_count == 0 with empty template loads cleanly
+        z_det = Det102()
+        z_det.weights.image_width = 16
+        z_det.weights.image_height = 16
+        z_det.weights.classes = [
+            CT102(
+                class_label="empty_cls",
+                mean_intensity=0.5,
+                mean_contrast=0.0,
+                aspect_ratio=1.0,
+                mean_width=4.0,
+                mean_height=4.0,
+                sample_count=0,
+            )
+        ]
+        z_path = tmp_path / "zero_sample.bin"
+        z_det.save(z_path)
+        loader = Det102()
+        loader.load(z_path)
+        assert loader.weights.classes[0].sample_count == 0
+        assert loader.weights.classes[0].template == []
+
+        # Helper to craft mutated manifest payloads
+        hdr_len = struct.unpack_from(">I", good_payload, 0)[0]
+        base_manifest = json.loads(good_payload[4 : 4 + hdr_len].decode("utf-8"))
+        base_blob = good_payload[4 + hdr_len :]
+
+        def _write_mutated(
+            name: str, mutate_fn: Any, *, blob_override: bytes | None = None
+        ) -> Path:
+            m = json.loads(json.dumps(base_manifest))
+            mutate_fn(m)
+            blob = base_blob if blob_override is None else blob_override
+            mb = json.dumps(m).encode("utf-8")
+            p = tmp_path / f"{name}.bin"
+            p.write_bytes(struct.pack(">I", len(mb)) + mb + blob)
+            return p
+
+        bad_cases = [
+            _write_mutated("dim_huge", lambda m: m.update({"image_width": 99999})),
+            _write_mutated("dim_zero_pos", lambda m: m.update({"image_width": 0})),
+            _write_mutated("score_oob", lambda m: m.update({"score_threshold": 1.5})),
+            _write_mutated("nms_oob", lambda m: m.update({"nms_iou_threshold": -0.1})),
+            _write_mutated(
+                "intensity_oob",
+                lambda m: m["classes"][0].update({"mean_intensity": 1.2}),
+            ),
+            _write_mutated(
+                "contrast_oob",
+                lambda m: m["classes"][0].update({"mean_contrast": -1.5}),
+            ),
+            _write_mutated(
+                "neg_width",
+                lambda m: m["classes"][0].update({"mean_width": 0.0}),
+            ),
+            _write_mutated(
+                "neg_aspect",
+                lambda m: m["classes"][0].update({"aspect_ratio": -1.0}),
+            ),
+            _write_mutated(
+                "blank_cls",
+                lambda m: m["classes"][0].update({"class_label": "   "}),
+            ),
+            _write_mutated(
+                "dup_cls",
+                lambda m: (
+                    m["classes"].append(dict(m["classes"][0])),
+                    m.update({"template_blob_len": len(base_blob) * 2}),
+                ),
+                blob_override=base_blob * 2,
+            ),
+            _write_mutated(
+                "zero_sample_nonempty_tpl",
+                lambda m: m["classes"][0].update({"sample_count": 0}),
+            ),
+            _write_mutated(
+                "pos_sample_empty_tpl",
+                lambda m: (
+                    m["classes"][0].update(
+                        {"template_len": 0, "template_width": 0, "template_height": 0}
+                    ),
+                    m.update({"template_blob_len": 0}),
+                ),
+                blob_override=b"",
+            ),
+            _write_mutated(
+                "trailing",
+                lambda _m: None,
+                blob_override=base_blob + b"\x00",
+            ),
+        ]
+
+        for bad_path in bad_cases:
+            with pytest.raises(ValueError):
+                det.load(bad_path)
+            assert det.weights is prior_weights
+
+    def test_plg03_integral_image_equivalence_and_256x256_performance(self) -> None:
+        import time
+
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.boxes import BoundingBox as BBox101
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.detector import (
+            BBoxDetector as Det101,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_1.image_io import ImageBuffer as Img101
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.boxes import BoundingBox as BBox102
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.detector import (
+            BBoxDetector as Det102,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.image_io import ImageBuffer as Img102
+
+        # 1. Exact numerical equivalence vs 1.0.1 on BOTH grayscale and RGB (<= 1e-12)
+        gray_px = bytes((x * 7 + y * 13) & 0xFF for y in range(32) for x in range(32))
+        rgb_px = bytes(
+            ((x * 11 + y * 5 + c * 47) & 0xFF)
+            for y in range(32)
+            for x in range(32)
+            for c in range(3)
+        )
+        for ch, px in ((1, gray_px), (3, rgb_px)):
+            d101 = Det101()
+            d102 = Det102()
+            d101.fit([Img101(32, 32, ch, px)], [[BBox101(4, 4, 16, 16, "obj")]], 32, 32)
+            d102.fit([Img102(32, 32, ch, px)], [[BBox102(4, 4, 16, 16, "obj")]], 32, 32)
+            preds_101 = d101.predict(Img101(32, 32, ch, px))
+            preds_102 = d102.predict(Img102(32, 32, ch, px))
+            assert len(preds_101) == len(preds_102)
+            for b1, b2 in zip(preds_101, preds_102, strict=True):
+                assert (b1.x_min, b1.y_min, b1.x_max, b1.y_max, b1.class_label) == (
+                    b2.x_min,
+                    b2.y_min,
+                    b2.x_max,
+                    b2.y_max,
+                    b2.class_label,
+                )
+                assert abs(b1.score - b2.score) <= 1e-12
+
+        # 2. 256x256 performance bound (< 1.0 s)
+        big_px = bytearray([25] * (256 * 256))
+        for y in range(40, 56):
+            for x in range(60, 76):
+                big_px[y * 256 + x] = 230
+        big_img = Img102(256, 256, 1, bytes(big_px))
+        d_big = Det102()
+        d_big.fit([big_img], [[BBox102(60, 40, 76, 56, "target")]], 256, 256)
+        t0 = time.perf_counter()
+        big_preds = d_big.predict(big_img)
+        elapsed = time.perf_counter() - t0
+        assert elapsed < 1.0
+        assert len(big_preds) >= 1
+
+    def test_plg05_plg06_extensionless_target_per_class_nms_and_strict_metrics(
+        self, tmp_path: Path
+    ) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import SecondaryDetectionPluginV102
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.boxes import (
+            BoundingBox as BBox102,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.boxes import (
+            compute_detection_metrics as metrics_102,
+        )
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2.boxes import (
+            nms as nms_102,
+        )
+
+        # PLG-05a: extensionless non-existent path written as regular file (not dir/weights.bin)
+        plug = SecondaryDetectionPluginV102()
+        ds = _make_v102_dataset(tmp_path / "ds")
+        extless = tmp_path / "staging" / "model_file"
+        train_out = plug.train(
+            TrainingInput(
+                dataset_ref=ArtifactDescriptor(artifact_ref=str(ds)),
+                training_config={"target_width": 32, "target_height": 32},
+                run_context={
+                    "output_target": {
+                        "artifact_ref": "local://models/model_file",
+                        "local_path": str(extless),
+                    }
+                },
+            )
+        )
+        assert extless.is_file()
+        assert train_out.produced_model_artifact.metadata["weights_path"] == str(extless)
+
+        # PLG-05b: per-class NMS preserves overlapping different classes, suppresses same class
+        boxes = [
+            BBox102(0, 0, 10, 10, "car", score=0.95),
+            BBox102(0, 0, 10, 10, "person", score=0.90),
+            BBox102(1, 1, 10, 10, "car", score=0.80),
+        ]
+        kept = nms_102(boxes, iou_threshold=0.4)
+        assert [(b.class_label, b.score) for b in kept] == [("car", 0.95), ("person", 0.90)]
+
+        # PLG-06: strict=True raises ValueError on prediction/GT length mismatch
+        with pytest.raises(ValueError):
+            metrics_102([[boxes[0]], [boxes[1]]], [[boxes[0]]])
+
+    def test_w2b_dr03_evaluate_empty_samples_thresholds_and_dim_conflicts(
+        self, tmp_path: Path
+    ) -> None:
+        from ai_lifecycle_plugins.secondary_detection_v1_0_2 import SecondaryDetectionPluginV102
+
+        plug = SecondaryDetectionPluginV102()
+        ds = _make_v102_dataset(tmp_path / "ds")
+        prep_path = tmp_path / "prep.json"
+        prep_out = plug.preprocess(
+            PreprocessingInput(
+                source_data_ref=ArtifactDescriptor(artifact_ref=str(ds)),
+                preprocessing_config={"target_width": 32, "target_height": 32},
+                execution_context={
+                    "output_target": {
+                        "artifact_ref": "local://prep.json",
+                        "local_path": str(prep_path),
+                    }
+                },
+            )
+        )
+        # training_config vs prepared bundle dim conflict rejected
+        with pytest.raises(ValueError, match="conflicts"):
+            plug.train(
+                TrainingInput(
+                    prepared_data_ref=prep_out.prepared_data_ref,
+                    training_config={"target_width": 64},
+                    run_context={
+                        "prepared_data_local_path": str(prep_path),
+                        "output_target": {
+                            "artifact_ref": "local://m_bad.bin",
+                            "local_path": str(tmp_path / "m_bad.bin"),
+                        },
+                    },
+                )
+            )
+        # bool dims rejected
+        with pytest.raises(ValueError):
+            plug.preprocess(
+                PreprocessingInput(
+                    source_data_ref=ArtifactDescriptor(artifact_ref=str(ds)),
+                    preprocessing_config={"target_width": True},
+                    execution_context={
+                        "output_target": {
+                            "artifact_ref": "local://p2.json",
+                            "local_path": str(tmp_path / "p2.json"),
+                        }
+                    },
+                )
+            )
+
+        model_path = tmp_path / "m.bin"
+        train_out = plug.train(
+            TrainingInput(
+                prepared_data_ref=prep_out.prepared_data_ref,
+                run_context={
+                    "prepared_data_local_path": str(prep_path),
+                    "output_target": {
+                        "artifact_ref": "local://m.bin",
+                        "local_path": str(model_path),
+                    },
+                },
+            )
+        )
+
+        # Empty samples in evaluate -> ValueError (never silent 0.0 -> GATE_FAILED)
+        empty_eval = tmp_path / "empty_eval.json"
+        empty_eval.write_text(json.dumps({"samples": []}), encoding="utf-8")
+        with pytest.raises(ValueError, match="no evaluation samples"):
+            plug.evaluate(
+                EvaluationInput(
+                    model_ref=train_out.produced_model_artifact,
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(empty_eval)),
+                    evaluation_context={"model_local_path": str(model_path)},
+                )
+            )
+
+        # Bad iou_threshold / nms_threshold rejected
+        for bad_cfg in ({"iou_threshold": True}, {"iou_threshold": 1.5}, {"nms_threshold": -0.1}):
+            with pytest.raises(ValueError):
+                plug.evaluate(
+                    EvaluationInput(
+                        model_ref=train_out.produced_model_artifact,
+                        evaluation_data_ref=prep_out.prepared_data_ref,
+                        evaluation_config=bad_cfg,
+                        evaluation_context={
+                            "model_local_path": str(model_path),
+                            "evaluation_data_local_path": str(prep_path),
+                        },
+                    )
+                )
+
+        # Unknown prepared image_format rejected (zero silent PGM fallback)
+        bad_fmt_prep = json.loads(prep_path.read_text(encoding="utf-8"))
+        bad_fmt_prep["samples"][0]["image_format"] = "bmp"
+        bad_fmt_path = tmp_path / "bad_fmt.json"
+        bad_fmt_path.write_text(json.dumps(bad_fmt_prep), encoding="utf-8")
+        with pytest.raises(ValueError, match="image_format"):
+            plug.evaluate(
+                EvaluationInput(
+                    model_ref=train_out.produced_model_artifact,
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(bad_fmt_path)),
+                    evaluation_context={"model_local_path": str(model_path)},
+                )
+            )
+
+        # Prepared bundle vs weights dimension mismatch rejected
+        bad_dim_prep = json.loads(prep_path.read_text(encoding="utf-8"))
+        bad_dim_prep["target_width"] = 64
+        bad_dim_path = tmp_path / "bad_dim.json"
+        bad_dim_path.write_text(json.dumps(bad_dim_prep), encoding="utf-8")
+        with pytest.raises(ValueError, match="do not match"):
+            plug.evaluate(
+                EvaluationInput(
+                    model_ref=train_out.produced_model_artifact,
+                    evaluation_data_ref=ArtifactDescriptor(artifact_ref=str(bad_dim_path)),
+                    evaluation_context={"model_local_path": str(model_path)},
+                )
+            )
+
+    def test_v100_v101_immutability_and_v102_hash_coverage_and_ast(self, tmp_path: Path) -> None:
+        import ast
+        import shutil
+
+        from ai_lifecycle.plugin_management.artifact_integrity import (
+            LocalPluginArtifactHasher,
+            compute_path_sha256,
+        )
+
+        hasher = LocalPluginArtifactHasher()
+        hash_100 = hasher.hash_reference("python://ai_lifecycle_plugins.secondary_detection:plugin")
+        assert hash_100 == "sha256:818a8d9027bb8d6892d8396c928f4a9912990e092e06fc87ffe74aac04d00ce1"
+
+        hash_101 = hasher.hash_reference(
+            "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+        )
+        assert hash_101 == "sha256:1cc77b75db7043487ebf6d95a6d4e5f8bc0a2e9701235e11a46aa86e390505c7"
+
+        hash_102 = hasher.hash_reference(
+            "python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin"
+        )
+        assert hash_102.startswith("sha256:") and len(hash_102) == 71
+        assert hash_102 not in (hash_100, hash_101)
+
+        pkg_dir = (
+            Path(__file__).resolve().parents[2]
+            / "src"
+            / "ai_lifecycle_plugins"
+            / "secondary_detection_v1_0_2"
+        )
+        py_files = sorted(pkg_dir.glob("*.py"))
+        assert {p.name for p in py_files} == {
+            "__init__.py",
+            "boxes.py",
+            "detector.py",
+            "image_io.py",
+            "plugin.py",
+        }
+
+        for py_file in py_files:
+            tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        assert not alias.name.startswith("ai_lifecycle_plugins")
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    assert not node.module.startswith("ai_lifecycle_plugins")
+
+        baseline_copy = tmp_path / "pkg_copy"
+        shutil.copytree(pkg_dir, baseline_copy, ignore=shutil.ignore_patterns("__pycache__"))
+        clean_hash = compute_path_sha256(baseline_copy)
+        for py_name in ("__init__.py", "boxes.py", "detector.py", "image_io.py", "plugin.py"):
+            tamper_copy = tmp_path / f"tamper_{py_name}"
+            shutil.copytree(
+                baseline_copy, tamper_copy, ignore=shutil.ignore_patterns("__pycache__")
+            )
+            target = tamper_copy / py_name
+            target.write_text(
+                target.read_text(encoding="utf-8") + "\n# tamper-marker\n",
+                encoding="utf-8",
+            )
+            assert compute_path_sha256(tamper_copy) != clean_hash
+
+
 TrainingOutput_Any = Any

@@ -232,8 +232,9 @@ def test_cli_verify(capsys: pytest.CaptureFixture[str]) -> None:
 
     from ai_lifecycle.cli.seed import PRIMARY_CV_REF, SECONDARY_DETECTION_REF
 
+    assert PRIMARY_CV_REF == "python://ai_lifecycle_plugins.primary_cv_v1_0_1:plugin"
     assert (
-        SECONDARY_DETECTION_REF == "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+        SECONDARY_DETECTION_REF == "python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin"
     )
     with (
         patch("ai_lifecycle.cli.main.get_session_factory"),

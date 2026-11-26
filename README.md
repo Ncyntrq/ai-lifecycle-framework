@@ -300,7 +300,7 @@ uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id <rev
 ```
 
 ### 6. `verify`
-Runs read-only system readiness diagnostics verifying `ARTIFACT_ROOT` accessibility, PostgreSQL connectivity, Alembic revision parity (`d83e5a17c402`), and domain plugin loading (`primary-cv-classifier` `v1.0.0` and `secondary-bbox-detector` `v1.0.1`).
+Runs read-only system readiness diagnostics verifying `ARTIFACT_ROOT` accessibility, PostgreSQL connectivity, Alembic revision parity (`d83e5a17c402`), and domain plugin loading (`primary-cv-classifier` `v1.0.1` and `secondary-bbox-detector` `v1.0.2`).
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli verify
@@ -363,20 +363,21 @@ All `10` mutating `POST` routes enforce `Depends(get_current_actor)` in FastAPI;
 
 ## 8. Domain Plugins Catalog
 
-The repository ships with two reference, zero-dependency domain plugin families (three registered packages including immutable `v1.0.0` and active `v1.0.1` detection releases) implementing the `DomainPlugin` and `QualityGatePolicyProvider` protocols:
+The repository ships with two reference, zero-dependency domain plugin families (five registered packages: active hardened `v1.0.1`/`v1.0.2` defaults alongside preserved immutable `v1.0.0`/`v1.0.1` historical releases) implementing the `DomainPlugin` and `QualityGatePolicyProvider` protocols:
 
-### 1. Primary CV Plugin (`primary-cv-classifier` v1.0.0)
-- **Domain:** `computer_vision_classification` ([src/ai_lifecycle_plugins/primary_cv](src/ai_lifecycle_plugins/primary_cv))
-- **Entrypoint:** `python://ai_lifecycle_plugins.primary_cv:plugin`
-- **Capabilities:** Binary PGM and PNG image decoding, manifest/label schema validation, binary PGM/PNG header and raster checks, pixel luminance normalization, 40-element spatial grid and gradient feature extraction, L2-regularized multinomial softmax linear classifier training, and macro-averaged precision/recall/F1 evaluation.
-- **Quality Gate Policy:** Requires `accuracy >= 0.80` AND `macro_f1 >= 0.80` under `CombinationRule.ALL`.
+### 1. Primary CV Plugin (`primary-cv-classifier` v1.0.1)
+- **Domain:** `computer_vision_classification` ([src/ai_lifecycle_plugins/primary_cv_v1_0_1](src/ai_lifecycle_plugins/primary_cv_v1_0_1))
+- **Active Default Entrypoint (`cli seed-demo` / `cli verify`):** `python://ai_lifecycle_plugins.primary_cv_v1_0_1:plugin`
+- **Historical Pinned Release (`v1.0.0`):** `python://ai_lifecycle_plugins.primary_cv:plugin` ([src/ai_lifecycle_plugins/primary_cv](src/ai_lifecycle_plugins/primary_cv)) remains immutable for historical pinned workflows.
+- **Capabilities:** Hardened binary PGM (with `maxval < 255` scaling) and PNG (flush-free bounded streaming `zlib`) image decoding, direct `os.lstat()` dataset `image_ref` confinement, blocking empty-dataset and malformed-manifest validation, 40-element spatial grid and gradient feature extraction, L2-regularized multinomial softmax linear classifier training (`primary-cv-linear-v1` persisting `target_height`/`target_width`), and macro-averaged precision/recall/F1 evaluation.
+- **Quality Gate Policy:** `primary-cv-default-gate` `v1.0.1` — requires `accuracy >= 0.80` AND `macro_f1 >= 0.80` under `CombinationRule.ALL`.
 
-### 2. Secondary Detection Plugin (`secondary-bbox-detector` v1.0.1)
-- **Domain:** `object_detection_2d` ([src/ai_lifecycle_plugins/secondary_detection_v1_0_1](src/ai_lifecycle_plugins/secondary_detection_v1_0_1))
-- **Active Default Entrypoint (`cli seed-demo` / `cli verify`):** `python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin`
-- **Historical Pinned Release (`v1.0.0`):** `python://ai_lifecycle_plugins.secondary_detection:plugin` ([src/ai_lifecycle_plugins/secondary_detection](src/ai_lifecycle_plugins/secondary_detection)) remains immutable for historical pinned workflows.
-- **Capabilities:** 2D bounding-box spatial geometry parsing, intersection-over-union (IoU) computation, Non-Maximum Suppression (NMS) algorithm, multi-scale template detector training, and bounding-box precision/recall/mean-IoU evaluation.
-- **Quality Gate Policy:** `secondary-detection-default-gate` `v1.0.1` — requires `mean_iou >= 0.65` AND `detection_f1 >= 0.75` under `CombinationRule.ALL`.
+### 2. Secondary Detection Plugin (`secondary-bbox-detector` v1.0.2)
+- **Domain:** `object_detection_2d` ([src/ai_lifecycle_plugins/secondary_detection_v1_0_2](src/ai_lifecycle_plugins/secondary_detection_v1_0_2))
+- **Active Default Entrypoint (`cli seed-demo` / `cli verify`):** `python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin`
+- **Historical Pinned Releases (`v1.0.0`, `v1.0.1`):** `python://ai_lifecycle_plugins.secondary_detection:plugin` ([src/ai_lifecycle_plugins/secondary_detection](src/ai_lifecycle_plugins/secondary_detection)) and `python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin` ([src/ai_lifecycle_plugins/secondary_detection_v1_0_1](src/ai_lifecycle_plugins/secondary_detection_v1_0_1)) remain immutable for historical pinned workflows.
+- **Capabilities:** Hardened PGM/PNG decoding (iterative comments, `0x0` guard, flush-free bounded streaming `zlib`), direct `os.lstat()` dataset `image_ref` confinement, strict 2D bounding-box geometry and annotation validation, IoU computation, per-class Non-Maximum Suppression (NMS), exact-integer integral-image (`O(1)` window mean) template detector training, and strict bounding-box precision/recall/mean-IoU evaluation.
+- **Quality Gate Policy:** `secondary-detection-default-gate` `v1.0.2` — requires `mean_iou >= 0.65` AND `detection_f1 >= 0.75` under `CombinationRule.ALL`.
 
 ---
 
@@ -472,9 +473,11 @@ ai-lifecycle-framework/
 │   │   ├── plugin_management/          # Dynamic plugin loader, registry, and SHA-256 hasher
 │   │   └── workflow/                   # 8-state orchestrator, coordinators, and stage projection
 │   └── ai_lifecycle_plugins/           # Zero-dependency reference domain plugins
-│       ├── primary_cv/                 # Image classification plugin (PGM/PNG, softmax linear classifier)
+│       ├── primary_cv/                 # Image classification plugin v1.0.0 (immutable historical release)
+│       ├── primary_cv_v1_0_1/          # Image classification plugin v1.0.1 (active seed-demo/verify default)
 │       ├── secondary_detection/        # 2D object detection plugin v1.0.0 (immutable historical release)
-│       └── secondary_detection_v1_0_1/ # 2D object detection plugin v1.0.1 (active seed-demo/verify default)
+│       ├── secondary_detection_v1_0_1/ # 2D object detection plugin v1.0.1 (immutable historical release)
+│       └── secondary_detection_v1_0_2/ # 2D object detection plugin v1.0.2 (active seed-demo/verify default)
 ├── tests/
 │   ├── architecture/                   # Layer 3: AST import boundary tests
 │   ├── contract/                       # Layer 2: Plugin protocol contract conformance tests

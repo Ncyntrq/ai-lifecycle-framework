@@ -1,4 +1,4 @@
-"""Offline unit tests for deterministic W1-B seeding in ``seed_secondary_detection()``."""
+"""Offline unit tests for deterministic W2-B seeding in ``seed_secondary_detection()``."""
 
 from __future__ import annotations
 
@@ -278,6 +278,74 @@ def _seed_legacy_100_rows(
     return reg_100, pol_100, wf_100
 
 
+def _seed_legacy_101_rows(
+    db: InMemorySeedDB,
+    *,
+    status_101: PluginStatus = PluginStatus.ACTIVE,
+    policy_status_101: QualityGatePolicyStatus = QualityGatePolicyStatus.ACTIVE,
+) -> tuple[PluginRegistrationSnapshot, QualityGatePolicySnapshot, WorkflowSnapshot]:
+    from ai_lifecycle_plugins.secondary_detection_v1_0_1 import plugin as plugin_101
+
+    now = datetime.now(UTC)
+    actor_id = seed_mod.DEFAULT_SEEDED_ACTOR.actor_id
+    hash_101 = LocalPluginArtifactHasher().hash_reference(seed_mod.SECONDARY_DETECTION_V1_0_1_REF)
+    spec_101 = plugin_101.get_policy()
+
+    reg_101 = PluginRegistrationSnapshot(
+        id=uuid.uuid4(),
+        plugin_id=plugin_101.metadata.plugin_id,
+        version="1.0.1",
+        name=plugin_101.metadata.name,
+        domain_type=plugin_101.metadata.domain_type,
+        capabilities=plugin_101.metadata.capabilities,
+        artifact_ref=seed_mod.SECONDARY_DETECTION_V1_0_1_REF,
+        artifact_hash=hash_101,
+        registration_metadata={"author": "historical-w1b"},
+        validation_status=PluginValidationStatus.VALID,
+        status=status_101,
+        registered_at=now,
+        registered_by=actor_id,
+    )
+    pol_101 = QualityGatePolicySnapshot(
+        id=uuid.uuid4(),
+        policy_key=spec_101.policy_id,
+        version="1.0.1",
+        source_plugin_registration_id=reg_101.id,
+        conditions=spec_101.conditions,
+        combination_rule=spec_101.combination_rule,
+        status=policy_status_101,
+        created_at=now,
+        created_by=actor_id,
+        metadata={"default": True, "plugin_version": "1.0.1"},
+    )
+    wf_101 = WorkflowSnapshot.model_validate(
+        {
+            "id": uuid.uuid4(),
+            "source_dataset_version_id": uuid.uuid4(),
+            "evaluation_dataset_version_id": uuid.uuid4(),
+            "plugin_registration_id": reg_101.id,
+            "quality_gate_policy_id": pol_101.id,
+            "lifecycle_config": {
+                "validation_config": {},
+                "training_config": {},
+                "evaluation_config": {},
+                "preprocessing_config": {},
+            },
+            "initiated_by": actor_id,
+            "state": "CREATED",
+            "created_at": now,
+            "started_at": None,
+            "completed_at": None,
+            "failure_reason": None,
+            "metadata": {"pinned": "1.0.1"},
+        }
+    )
+    db.registrations[reg_101.id] = reg_101
+    db.policies[pol_101.id] = pol_101
+    db.workflows[wf_101.id] = wf_101
+    return reg_101, pol_101, wf_101
+
+
 def test_seed_secondary_detection_fresh_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     db = InMemorySeedDB()
     _install_seed_fakes(monkeypatch, db)
@@ -294,48 +362,52 @@ def test_seed_secondary_detection_fresh_db(tmp_path: Path, monkeypatch: pytest.M
     wf = db.workflows[wf_id]
 
     assert reg.plugin_id == "secondary-bbox-detector"
-    assert reg.version == "1.0.1"
+    assert reg.version == "1.0.2"
     assert reg.artifact_ref == seed_mod.SECONDARY_DETECTION_REF
     assert reg.artifact_hash == LocalPluginArtifactHasher().hash_reference(
         seed_mod.SECONDARY_DETECTION_REF
     )
     assert pol.policy_key == "secondary-detection-default-gate"
-    assert pol.version == "1.0.1"
+    assert pol.version == "1.0.2"
     assert pol.source_plugin_registration_id == reg.id
     assert pol.status is QualityGatePolicyStatus.ACTIVE
     assert wf.plugin_registration_id == reg.id
     assert wf.quality_gate_policy_id == pol.id
 
 
-def test_seed_secondary_detection_with_existing_active_100_preserves_legacy(
+def test_seed_secondary_detection_with_existing_active_100_and_101_preserves_legacy(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     db = InMemorySeedDB()
     reg_100, pol_100, wf_100 = _seed_legacy_100_rows(db)
+    reg_101, pol_101, wf_101 = _seed_legacy_101_rows(db)
     _install_seed_fakes(monkeypatch, db)
     store = LocalArtifactStore(tmp_path / "artifacts")
 
     out = seed_mod.seed_secondary_detection(cast(Session, DummySession()), store)
 
-    reg_101 = db.registrations[uuid.UUID(out["plugin_registration_id"])]
-    pol_101 = db.policies[uuid.UUID(out["quality_gate_policy_id"])]
-    wf_101 = db.workflows[uuid.UUID(out["workflow_id"])]
+    reg_102 = db.registrations[uuid.UUID(out["plugin_registration_id"])]
+    pol_102 = db.policies[uuid.UUID(out["quality_gate_policy_id"])]
+    wf_102 = db.workflows[uuid.UUID(out["workflow_id"])]
 
-    assert reg_101.id != reg_100.id
-    assert reg_101.version == "1.0.1"
-    assert pol_101.id != pol_100.id
-    assert pol_101.version == "1.0.1"
-    assert pol_101.source_plugin_registration_id == reg_101.id
-    assert wf_101.plugin_registration_id == reg_101.id
-    assert wf_101.quality_gate_policy_id == pol_101.id
+    assert reg_102.id not in (reg_100.id, reg_101.id)
+    assert reg_102.version == "1.0.2"
+    assert pol_102.id not in (pol_100.id, pol_101.id)
+    assert pol_102.version == "1.0.2"
+    assert pol_102.source_plugin_registration_id == reg_102.id
+    assert wf_102.plugin_registration_id == reg_102.id
+    assert wf_102.quality_gate_policy_id == pol_102.id
 
-    # Historical 1.0.0 rows & workflow remain untouched
+    # Historical 1.0.0 and 1.0.1 rows & workflows remain untouched
     assert db.registrations[reg_100.id] == reg_100
     assert db.policies[pol_100.id] == pol_100
     assert db.workflows[wf_100.id] == wf_100
+    assert db.registrations[reg_101.id] == reg_101
+    assert db.policies[pol_101.id] == pol_101
+    assert db.workflows[wf_101.id] == wf_101
 
 
-def test_seed_secondary_detection_with_existing_disabled_100(
+def test_seed_secondary_detection_with_existing_disabled_100_and_101(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     db = InMemorySeedDB()
@@ -344,21 +416,29 @@ def test_seed_secondary_detection_with_existing_disabled_100(
         status_100=PluginStatus.DISABLED,
         policy_status_100=QualityGatePolicyStatus.DISABLED,
     )
+    reg_101, pol_101, wf_101 = _seed_legacy_101_rows(
+        db,
+        status_101=PluginStatus.DISABLED,
+        policy_status_101=QualityGatePolicyStatus.DISABLED,
+    )
     _install_seed_fakes(monkeypatch, db)
     store = LocalArtifactStore(tmp_path / "artifacts")
 
     out = seed_mod.seed_secondary_detection(cast(Session, DummySession()), store)
-    reg_101 = db.registrations[uuid.UUID(out["plugin_registration_id"])]
-    pol_101 = db.policies[uuid.UUID(out["quality_gate_policy_id"])]
+    reg_102 = db.registrations[uuid.UUID(out["plugin_registration_id"])]
+    pol_102 = db.policies[uuid.UUID(out["quality_gate_policy_id"])]
 
-    assert reg_101.version == "1.0.1"
-    assert reg_101.status is PluginStatus.ACTIVE
-    assert pol_101.version == "1.0.1"
-    assert pol_101.status is QualityGatePolicyStatus.ACTIVE
-    assert pol_101.source_plugin_registration_id == reg_101.id
+    assert reg_102.version == "1.0.2"
+    assert reg_102.status is PluginStatus.ACTIVE
+    assert pol_102.version == "1.0.2"
+    assert pol_102.status is QualityGatePolicyStatus.ACTIVE
+    assert pol_102.source_plugin_registration_id == reg_102.id
     assert db.registrations[reg_100.id] == reg_100
     assert db.policies[pol_100.id] == pol_100
     assert db.workflows[wf_100.id] == wf_100
+    assert db.registrations[reg_101.id] == reg_101
+    assert db.policies[pol_101.id] == pol_101
+    assert db.workflows[wf_101.id] == wf_101
 
 
 def test_seed_secondary_detection_idempotent_rerun(
@@ -379,7 +459,7 @@ def test_seed_secondary_detection_idempotent_rerun(
     assert len(db.workflows) == 2
 
 
-def test_seed_secondary_detection_fails_closed_when_101_policy_disabled(
+def test_seed_secondary_detection_fails_closed_when_102_policy_disabled(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     db = InMemorySeedDB()
@@ -408,7 +488,7 @@ def test_seed_secondary_detection_fails_closed_when_101_policy_disabled(
         "policy_rule_drift",
     ],
 )
-def test_seed_secondary_detection_fails_closed_on_101_drift(
+def test_seed_secondary_detection_fails_closed_on_102_drift(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, drift_kind: str
 ) -> None:
     db = InMemorySeedDB()
@@ -460,8 +540,8 @@ def test_seed_secondary_detection_fails_closed_on_101_drift(
 def test_seed_secondary_detection_rejected_writes_zero_dataset_files(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """W1B-IR-02: rejected seeds fail before writing any dataset files to disk."""
-    from ai_lifecycle_plugins.secondary_detection_v1_0_1 import plugin as plugin_101
+    """Pre-disk fail-closed guard: rejected seeds fail before writing any dataset files."""
+    from ai_lifecycle_plugins.secondary_detection_v1_0_2 import plugin as plugin_102
 
     db = InMemorySeedDB()
     _install_seed_fakes(monkeypatch, db)
@@ -469,39 +549,38 @@ def test_seed_secondary_detection_rejected_writes_zero_dataset_files(
 
     now = datetime.now(UTC)
     actor_id = seed_mod.DEFAULT_SEEDED_ACTOR.actor_id
-    hash_101 = LocalPluginArtifactHasher().hash_reference(seed_mod.SECONDARY_DETECTION_REF)
-    spec_101 = plugin_101.get_policy()
+    hash_102 = LocalPluginArtifactHasher().hash_reference(seed_mod.SECONDARY_DETECTION_REF)
+    spec_102 = plugin_102.get_policy()
 
-    # Pre-seed reg_101 + DISABLED policy_101 directly into DB without seeding files yet
-    reg_101 = PluginRegistrationSnapshot(
+    reg_102 = PluginRegistrationSnapshot(
         id=uuid.uuid4(),
-        plugin_id=plugin_101.metadata.plugin_id,
-        version="1.0.1",
-        name=plugin_101.metadata.name,
-        domain_type=plugin_101.metadata.domain_type,
-        capabilities=plugin_101.metadata.capabilities,
+        plugin_id=plugin_102.metadata.plugin_id,
+        version="1.0.2",
+        name=plugin_102.metadata.name,
+        domain_type=plugin_102.metadata.domain_type,
+        capabilities=plugin_102.metadata.capabilities,
         artifact_ref=seed_mod.SECONDARY_DETECTION_REF,
-        artifact_hash=hash_101,
+        artifact_hash=hash_102,
         registration_metadata={"author": "AI Lifecycle Team"},
         validation_status=PluginValidationStatus.VALID,
         status=PluginStatus.ACTIVE,
         registered_at=now,
         registered_by=actor_id,
     )
-    disabled_pol_101 = QualityGatePolicySnapshot(
+    disabled_pol_102 = QualityGatePolicySnapshot(
         id=uuid.uuid4(),
-        policy_key=spec_101.policy_id,
-        version=spec_101.version,
-        source_plugin_registration_id=reg_101.id,
-        conditions=spec_101.conditions,
-        combination_rule=spec_101.combination_rule,
+        policy_key=spec_102.policy_id,
+        version=spec_102.version,
+        source_plugin_registration_id=reg_102.id,
+        conditions=spec_102.conditions,
+        combination_rule=spec_102.combination_rule,
         status=QualityGatePolicyStatus.DISABLED,
         created_at=now,
         created_by=actor_id,
         metadata={"default": True},
     )
-    db.registrations[reg_101.id] = reg_101
-    db.policies[disabled_pol_101.id] = disabled_pol_101
+    db.registrations[reg_102.id] = reg_102
+    db.policies[disabled_pol_102.id] = disabled_pol_102
 
     with pytest.raises(QualityGatePolicyDisabledError):
         seed_mod.seed_secondary_detection(cast(Session, DummySession()), store)
@@ -512,39 +591,48 @@ def test_seed_secondary_detection_rejected_writes_zero_dataset_files(
     assert db.workflows == {}
 
 
-def test_seed_secondary_detection_preserves_legacy_100_dataset_bytes(
+def test_seed_secondary_detection_preserves_legacy_100_and_101_dataset_bytes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """W1B-IR-02: successful 1.0.1 seed writes to isolated dir and keeps 1.0.0 files intact."""
+    """Successful 1.0.2 seed writes to isolated dir and keeps 1.0.0 and 1.0.1 files intact."""
     db = InMemorySeedDB()
     reg_100, pol_100, wf_100 = _seed_legacy_100_rows(db)
+    reg_101, pol_101, wf_101 = _seed_legacy_101_rows(db)
     _install_seed_fakes(monkeypatch, db)
     store = LocalArtifactStore(tmp_path / "artifacts")
 
-    legacy_dir = store.root / "datasets" / "secondary_detection"
-    legacy_images = legacy_dir / "images"
-    legacy_images.mkdir(parents=True, exist_ok=True)
-    sentinel_manifest = b'{"schema":"secondary-detection-v1","legacy":"1.0.0-sentinel"}\n'
-    sentinel_img0 = b"P5\n4 4\n255\n" + (b"\x11" * 16)
-    sentinel_img1 = b"P5\n4 4\n255\n" + (b"\x99" * 16)
-    (legacy_dir / "manifest.json").write_bytes(sentinel_manifest)
-    (legacy_images / "img_0.pgm").write_bytes(sentinel_img0)
-    (legacy_images / "img_1.pgm").write_bytes(sentinel_img1)
+    legacy_100_dir = store.root / "datasets" / "secondary_detection"
+    (legacy_100_dir / "images").mkdir(parents=True, exist_ok=True)
+    sentinel_100_manifest = b'{"schema":"secondary-detection-v1","legacy":"1.0.0-sentinel"}\n'
+    sentinel_100_img0 = b"P5\n4 4\n255\n" + (b"\x11" * 16)
+    (legacy_100_dir / "manifest.json").write_bytes(sentinel_100_manifest)
+    (legacy_100_dir / "images" / "img_0.pgm").write_bytes(sentinel_100_img0)
+
+    legacy_101_dir = store.root / "datasets" / "secondary_detection_v1_0_1"
+    (legacy_101_dir / "images").mkdir(parents=True, exist_ok=True)
+    sentinel_101_manifest = b'{"schema":"secondary-detection-v1","legacy":"1.0.1-sentinel"}\n'
+    sentinel_101_img0 = b"P5\n4 4\n255\n" + (b"\x22" * 16)
+    (legacy_101_dir / "manifest.json").write_bytes(sentinel_101_manifest)
+    (legacy_101_dir / "images" / "img_0.pgm").write_bytes(sentinel_101_img0)
 
     out = seed_mod.seed_secondary_detection(cast(Session, DummySession()), store)
 
-    # Historical 1.0.0 dataset files remain byte-for-byte identical
-    assert (legacy_dir / "manifest.json").read_bytes() == sentinel_manifest
-    assert (legacy_images / "img_0.pgm").read_bytes() == sentinel_img0
-    assert (legacy_images / "img_1.pgm").read_bytes() == sentinel_img1
+    # Historical 1.0.0 and 1.0.1 dataset files remain byte-for-byte identical
+    assert (legacy_100_dir / "manifest.json").read_bytes() == sentinel_100_manifest
+    assert (legacy_100_dir / "images" / "img_0.pgm").read_bytes() == sentinel_100_img0
+    assert (legacy_101_dir / "manifest.json").read_bytes() == sentinel_101_manifest
+    assert (legacy_101_dir / "images" / "img_0.pgm").read_bytes() == sentinel_101_img0
 
-    # 1.0.1 dataset written into its isolated v1.0.1 directory
-    v101_dir = store.root / "datasets" / "secondary_detection_v1_0_1"
-    assert (v101_dir / "manifest.json").is_file()
-    assert (v101_dir / "images" / "img_0.pgm").is_file()
-    assert (v101_dir / "images" / "img_1.pgm").is_file()
+    # 1.0.2 dataset written into its isolated v1.0.2 directory
+    v102_dir = store.root / "datasets" / "secondary_detection_v1_0_2"
+    assert (v102_dir / "manifest.json").is_file()
+    assert (v102_dir / "images" / "img_0.pgm").is_file()
+    assert (v102_dir / "images" / "img_1.pgm").is_file()
     ds_ver = db.dataset_versions[uuid.UUID(out["dataset_version_id"])]
-    assert ds_ver.manifest_ref == str((v101_dir / "manifest.json").resolve())
+    assert ds_ver.manifest_ref == str((v102_dir / "manifest.json").resolve())
     assert db.registrations[reg_100.id] == reg_100
     assert db.policies[pol_100.id] == pol_100
     assert db.workflows[wf_100.id] == wf_100
+    assert db.registrations[reg_101.id] == reg_101
+    assert db.policies[pol_101.id] == pol_101
+    assert db.workflows[wf_101.id] == wf_101

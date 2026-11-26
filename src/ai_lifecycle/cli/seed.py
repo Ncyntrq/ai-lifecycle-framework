@@ -24,7 +24,10 @@ from ai_lifecycle.dataset.schemas import (
 )
 from ai_lifecycle.dataset.service import DatasetCommandService
 from ai_lifecycle.domain_contract import DomainPlugin, QualityGatePolicyProvider
-from ai_lifecycle.evaluation.schemas import RegisterQualityGatePolicyCommand
+from ai_lifecycle.evaluation.schemas import (
+    QualityGatePolicySnapshot,
+    RegisterQualityGatePolicyCommand,
+)
 from ai_lifecycle.evaluation.service import (
     QualityGatePolicyCommandService,
     QualityGatePolicyQueryService,
@@ -32,7 +35,10 @@ from ai_lifecycle.evaluation.service import (
 from ai_lifecycle.infrastructure.local_artifact_store import LocalArtifactStore
 from ai_lifecycle.plugin_management.artifact_integrity import LocalPluginArtifactHasher
 from ai_lifecycle.plugin_management.loader import LocalPythonPluginLoader
-from ai_lifecycle.plugin_management.schemas import RegisterPluginCommand
+from ai_lifecycle.plugin_management.schemas import (
+    PluginRegistrationSnapshot,
+    RegisterPluginCommand,
+)
 from ai_lifecycle.plugin_management.service import (
     PluginRegistryCommandService,
     PluginRegistryQueryService,
@@ -40,9 +46,11 @@ from ai_lifecycle.plugin_management.service import (
 from ai_lifecycle.workflow.schemas import CreateWorkflowCommand, LifecycleConfig
 from ai_lifecycle.workflow.service import WorkflowCommandService
 
-PRIMARY_CV_REF = "python://ai_lifecycle_plugins.primary_cv:plugin"
+PRIMARY_CV_V1_0_0_REF = "python://ai_lifecycle_plugins.primary_cv:plugin"
+PRIMARY_CV_REF = "python://ai_lifecycle_plugins.primary_cv_v1_0_1:plugin"
 SECONDARY_DETECTION_V1_0_0_REF = "python://ai_lifecycle_plugins.secondary_detection:plugin"
-SECONDARY_DETECTION_REF = "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+SECONDARY_DETECTION_V1_0_1_REF = "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+SECONDARY_DETECTION_REF = "python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin"
 
 DEFAULT_SEEDED_ACTOR = ActorContext(
     actor_id=uuid.UUID("11111111-1111-1111-1111-111111111111"),
@@ -135,12 +143,105 @@ def _write_secondary_detection_dataset(base_dir: Path) -> tuple[Path, str]:
     return manifest_path, content_identity
 
 
+def _validate_and_ensure_plugin_and_policy(
+    plugin_ref: str,
+    plugin_commands: PluginRegistryCommandService,
+    plugin_queries: PluginRegistryQueryService,
+    policy_commands: QualityGatePolicyCommandService,
+    policy_queries: QualityGatePolicyQueryService,
+    actor: ActorContext,
+) -> tuple[PluginRegistrationSnapshot, QualityGatePolicySnapshot]:
+    """Load plugin, fail-closed validate existing reg/policy BEFORE any writes, then register."""
+    hasher = LocalPluginArtifactHasher()
+    loader = LocalPythonPluginLoader()
+    plug = loader.load(plugin_ref)
+    if not isinstance(plug, DomainPlugin) or not isinstance(plug, QualityGatePolicyProvider):
+        raise TypeError(f"Loaded plugin does not implement required protocols: {plug}")
+    expected_hash = hasher.hash_reference(plugin_ref)
+
+    existing_reg = plugin_queries.find_exact(plug.metadata.plugin_id, plug.metadata.version)
+    if existing_reg is not None:
+        if existing_reg.status.value != "ACTIVE" or existing_reg.validation_status.value != "VALID":
+            raise ValueError(
+                f"Existing plugin registration {plug.metadata.plugin_id}@{plug.metadata.version} "
+                f"must be ACTIVE and VALID (got status={existing_reg.status.value}, "
+                f"validation_status={existing_reg.validation_status.value})"
+            )
+        if existing_reg.artifact_ref != plugin_ref or existing_reg.artifact_hash != expected_hash:
+            raise ValueError(
+                f"Existing plugin registration {plug.metadata.plugin_id}@{plug.metadata.version} "
+                f"drifted from {plugin_ref} ({expected_hash})"
+            )
+
+    policy_spec = plug.get_policy()
+    existing_policy = policy_queries.find_exact(policy_spec.policy_id, policy_spec.version)
+    validated_existing_policy: QualityGatePolicySnapshot | None = None
+    if existing_policy is not None:
+        validated_existing_policy = policy_queries.require_active_policy(existing_policy.id)
+        if existing_reg is None:
+            raise ValueError(
+                f"Existing policy {validated_existing_policy.policy_key}@"
+                f"{validated_existing_policy.version} has no matching plugin registration "
+                f"{plug.metadata.plugin_id}@{plug.metadata.version}"
+            )
+        if validated_existing_policy.source_plugin_registration_id != existing_reg.id:
+            raise ValueError(
+                f"Existing policy {validated_existing_policy.policy_key}@"
+                f"{validated_existing_policy.version} has unexpected "
+                f"source_plugin_registration_id="
+                f"{validated_existing_policy.source_plugin_registration_id} "
+                f"(expected {existing_reg.id})"
+            )
+        if (
+            validated_existing_policy.conditions != policy_spec.conditions
+            or validated_existing_policy.combination_rule != policy_spec.combination_rule
+        ):
+            raise ValueError(
+                f"Existing policy {validated_existing_policy.policy_key}@"
+                f"{validated_existing_policy.version} definition drifted from plugin default"
+            )
+
+    if existing_reg is None:
+        reg = plugin_commands.register_plugin(
+            RegisterPluginCommand(
+                plugin_id=plug.metadata.plugin_id,
+                version=plug.metadata.version,
+                name=plug.metadata.name,
+                domain_type=plug.metadata.domain_type,
+                capabilities=plug.metadata.capabilities,
+                artifact_ref=plugin_ref,
+                artifact_hash=expected_hash,
+                registration_metadata={"author": "AI Lifecycle Team"},
+            ),
+            actor,
+        )
+    else:
+        reg = existing_reg
+
+    if validated_existing_policy is None:
+        policy = policy_commands.register_policy(
+            RegisterQualityGatePolicyCommand(
+                policy_key=policy_spec.policy_id,
+                version=policy_spec.version,
+                source_plugin_registration_id=reg.id,
+                conditions=policy_spec.conditions,
+                combination_rule=policy_spec.combination_rule,
+                metadata={"default": True, "plugin_version": plug.metadata.version},
+            ),
+            actor,
+        )
+    else:
+        policy = validated_existing_policy
+
+    return reg, policy
+
+
 def seed_primary_cv(
     session: Session,
     store: LocalArtifactStore,
     actor: ActorContext = DEFAULT_SEEDED_ACTOR,
 ) -> dict[str, Any]:
-    """Seed demo dataset, plugin, policy, and workflow for primary CV."""
+    """Seed demo dataset, plugin, policy, and workflow for primary CV (v1.0.1)."""
     dataset_commands = DatasetCommandService(session)
     plugin_commands = PluginRegistryCommandService(session)
     plugin_queries = PluginRegistryQueryService(session)
@@ -148,8 +249,18 @@ def seed_primary_cv(
     policy_queries = QualityGatePolicyQueryService(session)
     workflow_commands = WorkflowCommandService(session)
 
-    # 1. Dataset & Version
-    dataset_dir = store.root / "datasets" / "primary_cv"
+    # 1. Load Plugin & Fail-Closed Validate Existing Registration/Policy BEFORE Disk or DB Writes
+    reg, policy = _validate_and_ensure_plugin_and_policy(
+        PRIMARY_CV_REF,
+        plugin_commands,
+        plugin_queries,
+        policy_commands,
+        policy_queries,
+        actor,
+    )
+
+    # 2. Dataset & Version (isolated v1.0.1 directory; preserves historical v1.0.0 dataset files)
+    dataset_dir = store.root / "datasets" / "primary_cv_v1_0_1"
     manifest_path, content_id = _write_primary_cv_dataset(dataset_dir)
     manifest_ref = str(manifest_path.resolve())
 
@@ -171,49 +282,7 @@ def seed_primary_cv(
         actor,
     )
 
-    # 2. Plugin Registration
-    hasher = LocalPluginArtifactHasher()
-    loader = LocalPythonPluginLoader()
-    plug = loader.load(PRIMARY_CV_REF)
-    if not isinstance(plug, DomainPlugin) or not isinstance(plug, QualityGatePolicyProvider):
-        raise TypeError(f"Loaded plugin does not implement required protocols: {plug}")
-    existing_reg = plugin_queries.find_exact(plug.metadata.plugin_id, plug.metadata.version)
-    if existing_reg is None:
-        reg = plugin_commands.register_plugin(
-            RegisterPluginCommand(
-                plugin_id=plug.metadata.plugin_id,
-                version=plug.metadata.version,
-                name=plug.metadata.name,
-                domain_type=plug.metadata.domain_type,
-                capabilities=plug.metadata.capabilities,
-                artifact_ref=PRIMARY_CV_REF,
-                artifact_hash=hasher.hash_reference(PRIMARY_CV_REF),
-                registration_metadata={"author": "AI Lifecycle Team"},
-            ),
-            actor,
-        )
-    else:
-        reg = existing_reg
-
-    # 3. Quality Gate Policy
-    policy_spec = plug.get_policy()
-    existing_policy = policy_queries.find_exact(policy_spec.policy_id, policy_spec.version)
-    if existing_policy is None:
-        policy = policy_commands.register_policy(
-            RegisterQualityGatePolicyCommand(
-                policy_key=policy_spec.policy_id,
-                version=policy_spec.version,
-                source_plugin_registration_id=reg.id,
-                conditions=policy_spec.conditions,
-                combination_rule=policy_spec.combination_rule,
-                metadata={"default": True},
-            ),
-            actor,
-        )
-    else:
-        policy = existing_policy
-
-    # 4. Workflow
+    # 3. Workflow
     wf = workflow_commands.create_workflow(
         CreateWorkflowCommand(
             source_dataset_version_id=version.id,
@@ -247,7 +316,7 @@ def seed_secondary_detection(
     store: LocalArtifactStore,
     actor: ActorContext = DEFAULT_SEEDED_ACTOR,
 ) -> dict[str, Any]:
-    """Seed demo dataset, plugin, policy, and workflow for secondary detection."""
+    """Seed demo dataset, plugin, policy, and workflow for secondary detection (v1.0.2)."""
     dataset_commands = DatasetCommandService(session)
     plugin_commands = PluginRegistryCommandService(session)
     plugin_queries = PluginRegistryQueryService(session)
@@ -255,93 +324,18 @@ def seed_secondary_detection(
     policy_queries = QualityGatePolicyQueryService(session)
     workflow_commands = WorkflowCommandService(session)
 
-    # 1. Load Plugin & Validate Existing Registration / Quality Gate Policy BEFORE Disk or DB Writes
-    hasher = LocalPluginArtifactHasher()
-    loader = LocalPythonPluginLoader()
-    plug = loader.load(SECONDARY_DETECTION_REF)
-    if not isinstance(plug, DomainPlugin) or not isinstance(plug, QualityGatePolicyProvider):
-        raise TypeError(f"Loaded plugin does not implement required protocols: {plug}")
-    expected_hash = hasher.hash_reference(SECONDARY_DETECTION_REF)
-    existing_reg = plugin_queries.find_exact(plug.metadata.plugin_id, plug.metadata.version)
-    if existing_reg is not None:
-        if existing_reg.status.value != "ACTIVE" or existing_reg.validation_status.value != "VALID":
-            raise ValueError(
-                f"Existing plugin registration {plug.metadata.plugin_id}@{plug.metadata.version} "
-                f"must be ACTIVE and VALID (got status={existing_reg.status.value}, "
-                f"validation_status={existing_reg.validation_status.value})"
-            )
-        if (
-            existing_reg.artifact_ref != SECONDARY_DETECTION_REF
-            or existing_reg.artifact_hash != expected_hash
-        ):
-            raise ValueError(
-                f"Existing plugin registration {plug.metadata.plugin_id}@{plug.metadata.version} "
-                f"drifted from {SECONDARY_DETECTION_REF} ({expected_hash})"
-            )
+    # 1. Load Plugin & Fail-Closed Validate Existing Registration/Policy BEFORE Disk or DB Writes
+    reg, policy = _validate_and_ensure_plugin_and_policy(
+        SECONDARY_DETECTION_REF,
+        plugin_commands,
+        plugin_queries,
+        policy_commands,
+        policy_queries,
+        actor,
+    )
 
-    policy_spec = plug.get_policy()
-    existing_policy = policy_queries.find_exact(policy_spec.policy_id, policy_spec.version)
-    validated_existing_policy = None
-    if existing_policy is not None:
-        validated_existing_policy = policy_queries.require_active_policy(existing_policy.id)
-        if existing_reg is None:
-            raise ValueError(
-                f"Existing policy {validated_existing_policy.policy_key}@"
-                f"{validated_existing_policy.version} has no matching plugin registration "
-                f"{plug.metadata.plugin_id}@{plug.metadata.version}"
-            )
-        if validated_existing_policy.source_plugin_registration_id != existing_reg.id:
-            raise ValueError(
-                f"Existing policy {validated_existing_policy.policy_key}@"
-                f"{validated_existing_policy.version} has unexpected "
-                f"source_plugin_registration_id="
-                f"{validated_existing_policy.source_plugin_registration_id} "
-                f"(expected {existing_reg.id})"
-            )
-        if (
-            validated_existing_policy.conditions != policy_spec.conditions
-            or validated_existing_policy.combination_rule != policy_spec.combination_rule
-        ):
-            raise ValueError(
-                f"Existing policy {validated_existing_policy.policy_key}@"
-                f"{validated_existing_policy.version} definition drifted from plugin default"
-            )
-
-    # 2. Register Plugin & Quality Gate Policy
-    if existing_reg is None:
-        reg = plugin_commands.register_plugin(
-            RegisterPluginCommand(
-                plugin_id=plug.metadata.plugin_id,
-                version=plug.metadata.version,
-                name=plug.metadata.name,
-                domain_type=plug.metadata.domain_type,
-                capabilities=plug.metadata.capabilities,
-                artifact_ref=SECONDARY_DETECTION_REF,
-                artifact_hash=expected_hash,
-                registration_metadata={"author": "AI Lifecycle Team"},
-            ),
-            actor,
-        )
-    else:
-        reg = existing_reg
-
-    if validated_existing_policy is None:
-        policy = policy_commands.register_policy(
-            RegisterQualityGatePolicyCommand(
-                policy_key=policy_spec.policy_id,
-                version=policy_spec.version,
-                source_plugin_registration_id=reg.id,
-                conditions=policy_spec.conditions,
-                combination_rule=policy_spec.combination_rule,
-                metadata={"default": True, "plugin_version": plug.metadata.version},
-            ),
-            actor,
-        )
-    else:
-        policy = validated_existing_policy
-
-    # 3. Dataset & Version (isolated 1.0.1 directory; preserves historical 1.0.0 dataset files)
-    dataset_dir = store.root / "datasets" / "secondary_detection_v1_0_1"
+    # 2. Dataset & Version (isolated v1.0.2 dir; preserves historical v1.0.0 & v1.0.1 files)
+    dataset_dir = store.root / "datasets" / "secondary_detection_v1_0_2"
     manifest_path, content_id = _write_secondary_detection_dataset(dataset_dir)
     manifest_ref = str(manifest_path.resolve())
 
@@ -363,7 +357,7 @@ def seed_secondary_detection(
         actor,
     )
 
-    # 4. Workflow
+    # 3. Workflow
     wf = workflow_commands.create_workflow(
         CreateWorkflowCommand(
             source_dataset_version_id=version.id,

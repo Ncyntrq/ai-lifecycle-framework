@@ -1,15 +1,18 @@
 """Shared parameterized Domain Contract test suite for real domain plugins.
 
-Tests both:
-- Primary CV Plugin (python://ai_lifecycle_plugins.primary_cv:plugin)
-- Secondary Bounding-Box Detection Plugin (python://ai_lifecycle_plugins.secondary_detection:plugin)
+Tests all five immutable real domain plugin releases:
+- Primary CV Plugin v1.0.0 (python://ai_lifecycle_plugins.primary_cv:plugin)
+- Primary CV Plugin v1.0.1 (python://ai_lifecycle_plugins.primary_cv_v1_0_1:plugin)
+- Secondary Detection Plugin v1.0.0 (python://ai_lifecycle_plugins.secondary_detection:plugin)
+- Secondary Detection Plugin v1.0.1 (python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin)
+- Secondary Detection Plugin v1.0.2 (python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin)
 
 Verifies:
 1. DomainPlugin Protocol conformity and declared capability validation.
 2. QualityGatePolicyProvider contracts and declarative gate specifications.
-3. ValidationCapability graceful rejection on missing/corrupt data without technical crash.
+3. ValidationCapability graceful rejection on missing/corrupt/empty/traversal data without crash.
 4. PreprocessingCapability and TrainingCapability atomic artifact generation with real staging.
-5. EvaluationCapability metric computation against trained model artifacts.
+5. EvaluationCapability metric computation and fail-closed technical error behavior.
 """
 
 from __future__ import annotations
@@ -46,13 +49,22 @@ from ai_lifecycle.plugin_management.capability_validation import (
 from ai_lifecycle.plugin_management.loader import LocalPythonPluginLoader
 
 PRIMARY_CV_REF = "python://ai_lifecycle_plugins.primary_cv:plugin"
+PRIMARY_CV_V1_0_1_REF = "python://ai_lifecycle_plugins.primary_cv_v1_0_1:plugin"
 SECONDARY_DETECTION_REF = "python://ai_lifecycle_plugins.secondary_detection:plugin"
 SECONDARY_DETECTION_V1_0_1_REF = "python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin"
+SECONDARY_DETECTION_V1_0_2_REF = "python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin"
 
 REAL_PLUGIN_REFS = (
     PRIMARY_CV_REF,
+    PRIMARY_CV_V1_0_1_REF,
     SECONDARY_DETECTION_REF,
     SECONDARY_DETECTION_V1_0_1_REF,
+    SECONDARY_DETECTION_V1_0_2_REF,
+)
+
+HARDENED_W2B_REFS = (
+    PRIMARY_CV_V1_0_1_REF,
+    SECONDARY_DETECTION_V1_0_2_REF,
 )
 
 ALL_CAPABILITIES = (
@@ -76,9 +88,7 @@ def _setup_primary_cv_dataset(root: Path) -> Path:
     img_dir.mkdir(exist_ok=True)
 
     header = b"P5\n16 16\n255\n"
-    # Class A: dark raster
     (img_dir / "img_a.pgm").write_bytes(header + b"\x10" * 256)
-    # Class B: light raster
     (img_dir / "img_b.pgm").write_bytes(header + b"\xe0" * 256)
 
     manifest: dict[str, Any] = {
@@ -151,9 +161,13 @@ def _setup_secondary_detection_dataset(root: Path) -> Path:
 
 
 def create_plugin_dataset(plugin_ref: str, root: Path) -> Path:
-    if plugin_ref == PRIMARY_CV_REF:
+    if plugin_ref in (PRIMARY_CV_REF, PRIMARY_CV_V1_0_1_REF):
         return _setup_primary_cv_dataset(root)
-    elif plugin_ref in (SECONDARY_DETECTION_REF, SECONDARY_DETECTION_V1_0_1_REF):
+    if plugin_ref in (
+        SECONDARY_DETECTION_REF,
+        SECONDARY_DETECTION_V1_0_1_REF,
+        SECONDARY_DETECTION_V1_0_2_REF,
+    ):
         return _setup_secondary_detection_dataset(root)
     raise ValueError(f"Unknown plugin ref: {plugin_ref}")
 
@@ -177,10 +191,8 @@ def test_real_plugin_metadata_and_capabilities(plugin_ref: str) -> None:
     assert metadata.domain_type
     assert set(metadata.capabilities) == set(ALL_CAPABILITIES)
 
-    # Validate against registry validator
     validate_declared_capabilities(plugin, metadata.capabilities)
 
-    # Protocol structural checks
     assert isinstance(plugin, ValidationCapability)
     assert isinstance(plugin, PreprocessingCapability)
     assert isinstance(plugin, TrainingCapability)
@@ -221,6 +233,61 @@ def test_real_plugin_validation_nonexistent_dataset_safe_rejection(
     assert isinstance(out, ValidationOutput)
     assert out.valid is False
     assert len(out.violations) > 0
+
+
+@pytest.mark.parametrize("plugin_ref", HARDENED_W2B_REFS)
+def test_hardened_real_plugin_plg02_empty_and_traversal_validation(
+    plugin_ref: str,
+    tmp_path: Path,
+) -> None:
+    """PLG-02 contract: hardened releases reject empty, malformed, and traversal datasets safely."""
+    plugin = LocalPythonPluginLoader().load(plugin_ref)
+    assert isinstance(plugin, ValidationCapability)
+
+    # 1. Empty samples list -> blocking violation (valid=False)
+    empty_manifest = tmp_path / "empty_manifest.json"
+    empty_manifest.write_text(
+        json.dumps({"classes": ["c1"], "samples": []}),
+        encoding="utf-8",
+    )
+    out_empty = plugin.validate(
+        ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(empty_manifest)))
+    )
+    assert out_empty.valid is False
+    assert len(out_empty.violations) > 0
+
+    # 2. Malformed non-object JSON root -> valid=False (never AttributeError)
+    list_manifest = tmp_path / "list_manifest.json"
+    list_manifest.write_text("[1, 2, 3]", encoding="utf-8")
+    out_list = plugin.validate(
+        ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(list_manifest)))
+    )
+    assert out_list.valid is False
+    assert len(out_list.violations) > 0
+
+    # 3. Parent-traversal image_ref -> valid=False (confined to manifest_dir)
+    secret_img = tmp_path / "outside.pgm"
+    secret_img.write_bytes(b"P5\n4 4\n255\n" + b"\x80" * 16)
+    ds_dir = tmp_path / "ds"
+    ds_dir.mkdir()
+    trav_manifest = ds_dir / "manifest.json"
+    sample_entry: dict[str, Any] = {
+        "sample_id": "s-escape",
+        "image_ref": "../outside.pgm",
+        "label": "c1",
+        "boxes": [
+            {"x_min": 0, "y_min": 0, "x_max": 2, "y_max": 2, "class_label": "c1"},
+        ],
+    }
+    trav_manifest.write_text(
+        json.dumps({"classes": ["c1"], "samples": [sample_entry]}),
+        encoding="utf-8",
+    )
+    out_trav = plugin.validate(
+        ValidationInput(dataset_ref=ArtifactDescriptor(artifact_ref=str(trav_manifest)))
+    )
+    assert out_trav.valid is False
+    assert len(out_trav.violations) > 0
 
 
 @pytest.mark.parametrize("plugin_ref", REAL_PLUGIN_REFS)
@@ -305,7 +372,12 @@ def test_real_plugin_full_lifecycle_contract(
 
 @pytest.mark.parametrize(
     "plugin_ref",
-    (PRIMARY_CV_REF, SECONDARY_DETECTION_V1_0_1_REF),
+    (
+        PRIMARY_CV_REF,
+        PRIMARY_CV_V1_0_1_REF,
+        SECONDARY_DETECTION_V1_0_1_REF,
+        SECONDARY_DETECTION_V1_0_2_REF,
+    ),
 )
 def test_real_plugin_fail_closed_evaluation_technical_errors(
     plugin_ref: str,

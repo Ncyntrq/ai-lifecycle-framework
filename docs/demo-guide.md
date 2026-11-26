@@ -15,8 +15,8 @@
 
 This guide provides end-to-end, reproducible procedures to demonstrate:
 
-1. **Primary CV Image Classification Pipeline (`primary_cv`):** Binary PGM/PNG ingestion, pixel luminance normalization, grid spatial feature extraction, linear classifier training, accuracy/macro-F1 quality gate, and human review approval.
-2. **Secondary 2D Object Detection Pipeline (`secondary_detection_v1_0_1`, active `v1.0.1` default):** Binary PGM images with bounding boxes, spatial geometry validation, IoU computation, Non-Maximum Suppression (NMS), template detector training, mean IoU/detection-F1 quality gate, and human review approval (immutable `v1.0.0` in `secondary_detection` remains preserved for historical pinned workflows).
+1. **Primary CV Image Classification Pipeline (`primary_cv_v1_0_1`, active `v1.0.1` default):** Hardened binary PGM/PNG ingestion, dataset confinement, pixel luminance normalization, grid spatial feature extraction, linear classifier training, accuracy/macro-F1 quality gate, and human review approval (immutable `v1.0.0` in `primary_cv` remains preserved for historical pinned workflows).
+2. **Secondary 2D Object Detection Pipeline (`secondary_detection_v1_0_2`, active `v1.0.2` default):** Hardened binary PGM/PNG images with bounding boxes, dataset confinement, spatial geometry validation, IoU computation, per-class Non-Maximum Suppression (NMS), integral-image template detector training, mean IoU/detection-F1 quality gate, and human review approval (immutable `v1.0.0` in `secondary_detection` and `v1.0.1` in `secondary_detection_v1_0_1` remain preserved for historical pinned workflows).
 3. **Negative Business Outcomes & Lifecycle Invariants:**
    - **`GATE_FAILED` & New Attempt Invariant:** Demonstrating deterministic quality gate rejection on strict thresholds, zero review task creation, terminal state sealing, and initiating a new `Workflow` instance to retry.
    - **`REJECTED` Human Review:** Demonstrating explicit human rejection of an otherwise gate-compliant model candidate.
@@ -62,7 +62,7 @@ Expected Output:
 
 ## 3. Walkthrough 1: Primary Computer Vision Classification (CLI)
 
-This walkthrough exercises the Primary CV classification domain plugin ([src/ai_lifecycle_plugins/primary_cv](../src/ai_lifecycle_plugins/primary_cv)) from initial dataset seeding through human approval and provenance graph inspection.
+This walkthrough exercises the Primary CV classification domain plugin ([src/ai_lifecycle_plugins/primary_cv_v1_0_1](../src/ai_lifecycle_plugins/primary_cv_v1_0_1), `v1.0.1`, entrypoint `python://ai_lifecycle_plugins.primary_cv_v1_0_1:plugin`, active `seed-demo`/`verify` default; immutable `v1.0.0` remains preserved in [src/ai_lifecycle_plugins/primary_cv](../src/ai_lifecycle_plugins/primary_cv)) from initial dataset seeding through human approval and provenance graph inspection.
 
 ### Step 3.1: Seed Demo Dataset, Plugin, Policy & Workflow
 Run the `seed-demo` command for `primary-cv`:
@@ -179,8 +179,8 @@ dataset version for the source and evaluation slots.
 - **`workflow`**: State `APPROVED`, source/eval dataset IDs, lifecycle configuration.
 - **`source_dataset_version`**: Manifest URI, SHA-256 content identity.
 - **`evaluation_dataset_version`**: Manifest URI, SHA-256 content identity.
-- **`plugin_registration`**: Plugin ID `primary-cv-classifier`, version `1.0.0`, capabilities.
-- **`quality_gate_policy`**: Policy ID `primary-cv-default-gate`, conditions (`accuracy >= 0.80`, `macro_f1 >= 0.80`).
+- **`plugin_registration`**: Plugin ID `primary-cv-classifier`, version `1.0.1`, capabilities.
+- **`quality_gate_policy`**: Policy ID `primary-cv-default-gate`, version `1.0.1`, conditions (`accuracy >= 0.80`, `macro_f1 >= 0.80`).
 - **`validation_result`**: `valid: true`, empty violations.
 - **`preprocessing_operation`**: Operation parameters, status `SUCCEEDED`.
 - **`prepared_data_artifact`**: Sealed artifact storage reference, SHA-256 digest, `metadata.byte_length`.
@@ -203,7 +203,7 @@ uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id $pri
 
 ## 4. Walkthrough 2: Secondary 2D Object Detection (CLI)
 
-This walkthrough proves the **Domain-Extensible** capability of the framework by onboarding a completely different computer vision modality—2D bounding-box object detection ([src/ai_lifecycle_plugins/secondary_detection_v1_0_1](../src/ai_lifecycle_plugins/secondary_detection_v1_0_1), `v1.0.1`, entrypoint `python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin`, active `seed-demo`/`verify` default)—with zero Core code changes! Note: the immutable `v1.0.0` release (`python://ai_lifecycle_plugins.secondary_detection:plugin` in [src/ai_lifecycle_plugins/secondary_detection](../src/ai_lifecycle_plugins/secondary_detection)) remains preserved byte-for-byte for historical pinned workflows.
+This walkthrough proves the **Domain-Extensible** capability of the framework by onboarding a completely different computer vision modality—2D bounding-box object detection ([src/ai_lifecycle_plugins/secondary_detection_v1_0_2](../src/ai_lifecycle_plugins/secondary_detection_v1_0_2), `v1.0.2`, entrypoint `python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin`, active `seed-demo`/`verify` default)—with zero Core code changes! Note: the immutable `v1.0.0` (`python://ai_lifecycle_plugins.secondary_detection:plugin` in [src/ai_lifecycle_plugins/secondary_detection](../src/ai_lifecycle_plugins/secondary_detection)) and `v1.0.1` (`python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin` in [src/ai_lifecycle_plugins/secondary_detection_v1_0_1](../src/ai_lifecycle_plugins/secondary_detection_v1_0_1)) releases remain preserved byte-for-byte for historical pinned workflows.
 
 ### Step 4.1: Seed Secondary Detection Environment
 ```powershell
@@ -671,7 +671,7 @@ $policy = $policies | Where-Object id -eq $seed.seeded.primary_cv.quality_gate_p
 if (-not $plugin.id -or -not $policy.id) { throw "Complete the primary CV seed in step 3.1 first." }
 
 # 3. Create Dataset Version referencing valid primary-cv manifest
-$manifestPath = (Resolve-Path (Join-Path $artifactRoot "datasets\primary_cv\manifest.json")).Path
+$manifestPath = (Resolve-Path (Join-Path $artifactRoot "datasets\primary_cv_v1_0_1\manifest.json")).Path
 $manifestBytes = [System.IO.File]::ReadAllBytes($manifestPath)
 $hasher = [System.Security.Cryptography.SHA256]::Create()
 $contentId = [BitConverter]::ToString($hasher.ComputeHash($manifestBytes)).Replace("-","").ToLower()
