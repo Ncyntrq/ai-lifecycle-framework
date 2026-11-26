@@ -6,13 +6,13 @@ from datetime import UTC, datetime
 from sqlalchemy.orm import Session
 
 from ai_lifecycle.audit_provenance.errors import AuditEventNotFoundError
-from ai_lifecycle.audit_provenance.models import AuditEvent
-from ai_lifecycle.audit_provenance.repository import AuditEventRepository
-from ai_lifecycle.audit_provenance.schemas import (
+from ai_lifecycle.audit_provenance.events import (
     AuditEventSnapshot,
     AuditEventType,
     RecordAuditEventCommand,
 )
+from ai_lifecycle.audit_provenance.models import AuditEvent
+from ai_lifecycle.audit_provenance.repository import AuditEventRepository
 from ai_lifecycle.common.immutable_json import json_object_value
 
 

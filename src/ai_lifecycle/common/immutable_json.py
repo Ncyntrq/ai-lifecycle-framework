@@ -36,6 +36,24 @@ def _immutable_object(value: Any) -> Mapping[str, Any]:
     return MappingProxyType({key: _freeze(item) for key, item in validated.items()})
 
 
+def same_json_value(left: Any, right: Any) -> bool:
+    """Compare validated JSON structurally without Python's bool/number coercion."""
+    if isinstance(left, Mapping) and isinstance(right, Mapping):
+        return left.keys() == right.keys() and all(
+            isinstance(key, str) and same_json_value(left[key], right[key]) for key in left
+        )
+    if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
+        return len(left) == len(right) and all(
+            same_json_value(a, b) for a, b in zip(left, right, strict=True)
+        )
+    return (
+        type(left) is type(right)
+        and type(left) in (type(None), bool, int, float, str)
+        and (not isinstance(left, float) or math.isfinite(left))
+        and bool(left == right)
+    )
+
+
 ImmutableJSONObject = Annotated[
     Mapping[str, Any],
     PlainValidator(_immutable_object),

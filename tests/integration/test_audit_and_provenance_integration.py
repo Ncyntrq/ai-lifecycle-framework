@@ -167,8 +167,9 @@ def _cleanup_case_by_workflow_id(
 
         cleanup.execute(
             delete(AuditEvent).where(
-                (AuditEvent.target_id == workflow_id)
+                AuditEvent.target_id.in_([workflow_id, dataset_id, policy_id, reg_id])
                 | (AuditEvent.details.op("->>")("workflow_id") == str(workflow_id))
+                | (AuditEvent.details.op("->>")("dataset_id") == str(dataset_id))
             )
         )
         cleanup.execute(delete(ValidationResult).where(ValidationResult.workflow_id == workflow_id))

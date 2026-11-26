@@ -167,8 +167,9 @@ def _cleanup_review_case(
 
         cleanup.execute(
             delete(AuditEvent).where(
-                (AuditEvent.target_id == workflow_id)
+                AuditEvent.target_id.in_([workflow_id, dataset_id, policy_id, reg_id])
                 | (AuditEvent.details.op("->>")("workflow_id") == str(workflow_id))
+                | (AuditEvent.details.op("->>")("dataset_id") == str(dataset_id))
             )
         )
         cleanup.execute(delete(ValidationResult).where(ValidationResult.workflow_id == workflow_id))
@@ -725,3 +726,42 @@ def test_human_review_query_service_pending_and_detail(
         assert detail_after.review_decision is not None
         assert detail_after.review_decision.id == decision_outcome.review_decision.id
         assert detail_after.review_decision.decision is ReviewDecisionType.APPROVE
+
+
+def test_concurrent_list_pending_review_tasks_no_split_read_crash(
+    passed_case: PassedWorkflowCase,
+) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    factory = create_session_factory(get_engine())
+    coordinator = HumanReviewCoordinator(factory)
+    task_outcome = coordinator.create_review_task_after_pass(
+        passed_case.workflow.id, passed_case.actor
+    )
+    assert task_outcome.review_task is not None
+    stop_reading = Event()
+    reads = 0
+
+    def reader_loop() -> int:
+        nonlocal reads
+        while not stop_reading.is_set():
+            with Session(get_engine()) as session:
+                HumanReviewQueryService(session).list_pending_review_tasks()
+                reads += 1
+        return reads
+
+    reviewer = ActorContext(uuid.uuid4(), frozenset({Role.REVIEWER}))
+    cmd = SubmitWorkflowReviewCommand(
+        workflow_id=passed_case.workflow.id,
+        review_task_id=task_outcome.review_task.id,
+        decision=ReviewDecisionType.APPROVE,
+        comment="Concurrent snapshot read check",
+    )
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        reader = pool.submit(reader_loop)
+        try:
+            coordinator.submit_review_decision(cmd, reviewer)
+        finally:
+            stop_reading.set()
+        assert reader.result(timeout=10) >= 0

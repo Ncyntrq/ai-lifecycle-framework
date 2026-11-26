@@ -19,13 +19,19 @@ from ai_lifecycle.audit_provenance.schemas import (
     ReviewDecisionProvenanceView,
     WorkflowProvenanceView,
 )
+from ai_lifecycle.dataset.preprocessing_contracts import (
+    PreparedDataArtifactSnapshot,
+    PreprocessingOperationSnapshot,
+)
 from ai_lifecycle.dataset.service import DatasetQueryService
+from ai_lifecycle.evaluation.contracts import EvaluationRunSnapshot
 from ai_lifecycle.evaluation.service import (
     EvaluationQueryService,
     QualityGatePolicyQueryService,
 )
 from ai_lifecycle.human_review.service import HumanReviewQueryService
 from ai_lifecycle.model_lifecycle.service import ModelLifecycleQueryService
+from ai_lifecycle.model_lifecycle.snapshots import TrainingRunSnapshot
 from ai_lifecycle.plugin_management.service import PluginRegistryQueryService
 from ai_lifecycle.workflow.service import WorkflowQueryService
 
@@ -53,6 +59,68 @@ class ProvenanceQueryService:
         self._model_query = model_query or ModelLifecycleQueryService(session)
         self._eval_query = eval_query or EvaluationQueryService(session)
         self._hr_query = hr_query or HumanReviewQueryService(session)
+
+    def _resolve_preprocessing_evidence(
+        self,
+        workflow_id: uuid.UUID,
+        training_run: TrainingRunSnapshot | None,
+        evaluation_run: EvaluationRunSnapshot | None,
+    ) -> tuple[PreprocessingOperationSnapshot | None, PreparedDataArtifactSnapshot | None]:
+        preprocessing_operation = self._dataset_query.find_preprocessing_operation_by_workflow(
+            workflow_id
+        )
+        prepared_data_artifact: PreparedDataArtifactSnapshot | None = None
+        if preprocessing_operation is not None:
+            prepared_data_artifact = self._dataset_query.find_prepared_data_artifact_by_operation(
+                preprocessing_operation.id
+            )
+
+        if training_run is not None and training_run.prepared_data_artifact_id is not None:
+            if (
+                prepared_data_artifact is None
+                or prepared_data_artifact.id != training_run.prepared_data_artifact_id
+            ):
+                prepared_data_artifact = self._dataset_query.get_prepared_data_artifact(
+                    training_run.prepared_data_artifact_id
+                )
+                if prepared_data_artifact is None:
+                    raise ProvenanceIntegrityError(
+                        f"TrainingRun {training_run.id} references missing prepared_data_artifact "
+                        f"{training_run.prepared_data_artifact_id}"
+                    )
+            if preprocessing_operation is None:
+                preprocessing_operation = self._dataset_query.get_preprocessing_operation(
+                    prepared_data_artifact.preprocessing_operation_id
+                )
+                if preprocessing_operation is None:
+                    raise ProvenanceIntegrityError(
+                        f"PreparedDataArtifact {prepared_data_artifact.id} references missing "
+                        f"preprocessing_operation "
+                        f"{prepared_data_artifact.preprocessing_operation_id}"
+                    )
+
+        if evaluation_run is not None and evaluation_run.prepared_data_artifact_id is not None:
+            if prepared_data_artifact is None:
+                prepared_data_artifact = self._dataset_query.get_prepared_data_artifact(
+                    evaluation_run.prepared_data_artifact_id
+                )
+                if prepared_data_artifact is None:
+                    raise ProvenanceIntegrityError(
+                        f"EvaluationRun {evaluation_run.id} references missing "
+                        f"prepared_data_artifact {evaluation_run.prepared_data_artifact_id}"
+                    )
+            if preprocessing_operation is None:
+                preprocessing_operation = self._dataset_query.get_preprocessing_operation(
+                    prepared_data_artifact.preprocessing_operation_id
+                )
+                if preprocessing_operation is None:
+                    raise ProvenanceIntegrityError(
+                        f"PreparedDataArtifact {prepared_data_artifact.id} references missing "
+                        f"preprocessing_operation "
+                        f"{prepared_data_artifact.preprocessing_operation_id}"
+                    )
+
+        return preprocessing_operation, prepared_data_artifact
 
     def get_workflow_provenance(self, workflow_id: uuid.UUID) -> WorkflowProvenanceView:
         """Reconstruct full lifecycle DAG starting from a Workflow root."""
@@ -93,31 +161,21 @@ class ProvenanceQueryService:
             )
 
         validation_result = self._workflow_query.find_validation_result_by_workflow(workflow.id)
-        preprocessing_operation = self._dataset_query.find_preprocessing_operation_by_workflow(
-            workflow.id
-        )
-        prepared_data_artifact = None
-        if preprocessing_operation is not None:
-            prepared_data_artifact = self._dataset_query.find_prepared_data_artifact_by_operation(
-                preprocessing_operation.id
-            )
-
         training_run = self._model_query.find_training_run_by_workflow(workflow.id)
         model_version = None
         if training_run is not None:
             model_version = self._model_query.find_model_version_by_training_run(training_run.id)
-            if (
-                prepared_data_artifact is None
-                and training_run.prepared_data_artifact_id is not None
-            ):
-                prepared_data_artifact = self._dataset_query.get_prepared_data_artifact(
-                    training_run.prepared_data_artifact_id
-                )
 
         evaluation_run = self._eval_query.find_evaluation_run_by_workflow(workflow.id)
         evaluation_result = None
         if evaluation_run is not None:
             evaluation_result = self._eval_query.find_evaluation_result_by_run(evaluation_run.id)
+
+        preprocessing_operation, prepared_data_artifact = self._resolve_preprocessing_evidence(
+            workflow.id,
+            training_run,
+            evaluation_run,
+        )
 
         quality_gate_result = None
         if evaluation_result is not None:
@@ -213,23 +271,6 @@ class ProvenanceQueryService:
             )
 
         validation_result = self._workflow_query.find_validation_result_by_workflow(workflow.id)
-        preprocessing_operation = self._dataset_query.find_preprocessing_operation_by_workflow(
-            workflow.id
-        )
-        prepared_data_artifact = None
-        if training_run.prepared_data_artifact_id is not None:
-            prepared_data_artifact = self._dataset_query.get_prepared_data_artifact(
-                training_run.prepared_data_artifact_id
-            )
-            if prepared_data_artifact is None:
-                raise ProvenanceIntegrityError(
-                    f"TrainingRun {training_run.id} references missing prepared_data_artifact "
-                    f"{training_run.prepared_data_artifact_id}"
-                )
-        elif preprocessing_operation is not None:
-            prepared_data_artifact = self._dataset_query.find_prepared_data_artifact_by_operation(
-                preprocessing_operation.id
-            )
 
         eval_run = self._eval_query.find_evaluation_run_by_workflow(workflow.id)
         evaluation_run = None
@@ -254,6 +295,12 @@ class ProvenanceQueryService:
                         review_decision = self._hr_query.find_review_decision_by_task(
                             review_task.id
                         )
+
+        preprocessing_operation, prepared_data_artifact = self._resolve_preprocessing_evidence(
+            workflow.id,
+            training_run,
+            evaluation_run,
+        )
 
         try:
             return ModelProvenanceView(
@@ -381,23 +428,11 @@ class ProvenanceQueryService:
             )
 
         validation_result = self._workflow_query.find_validation_result_by_workflow(workflow.id)
-        preprocessing_operation = self._dataset_query.find_preprocessing_operation_by_workflow(
-            workflow.id
+        preprocessing_operation, prepared_data_artifact = self._resolve_preprocessing_evidence(
+            workflow.id,
+            training_run,
+            evaluation_run,
         )
-        prepared_data_artifact = None
-        if training_run.prepared_data_artifact_id is not None:
-            prepared_data_artifact = self._dataset_query.get_prepared_data_artifact(
-                training_run.prepared_data_artifact_id
-            )
-            if prepared_data_artifact is None:
-                raise ProvenanceIntegrityError(
-                    f"TrainingRun {training_run.id} references missing prepared_data_artifact "
-                    f"{training_run.prepared_data_artifact_id}"
-                )
-        elif preprocessing_operation is not None:
-            prepared_data_artifact = self._dataset_query.find_prepared_data_artifact_by_operation(
-                preprocessing_operation.id
-            )
 
         try:
             return ReviewDecisionProvenanceView(

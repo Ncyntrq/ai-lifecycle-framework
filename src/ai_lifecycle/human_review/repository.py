@@ -52,6 +52,21 @@ class ReviewTaskRepository:
             statement = statement.limit(limit)
         return list(self._session.scalars(statement).all())
 
+    def list_pending_evidence(
+        self, *, limit: int | None = None
+    ) -> list[tuple[ReviewTask, ReviewDecision | None]]:
+        """Read PENDING ReviewTasks and optional ReviewDecisions in one MVCC statement."""
+        statement = (
+            select(ReviewTask, ReviewDecision)
+            .outerjoin(ReviewDecision, ReviewDecision.review_task_id == ReviewTask.id)
+            .where(ReviewTask.status == ReviewTaskStatus.PENDING)
+            .order_by(ReviewTask.created_at.asc(), ReviewTask.id.asc())
+            .execution_options(populate_existing=True)
+        )
+        if limit is not None:
+            statement = statement.limit(limit)
+        return [(row[0], row[1]) for row in self._session.execute(statement).all()]
+
     def get_review_evidence(
         self,
         *,

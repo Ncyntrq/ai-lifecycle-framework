@@ -176,6 +176,7 @@ class InMemoryTrainingState:
         self.prep_artifacts: dict[uuid.UUID, PreparedDataArtifactSnapshot] = {}
         self.training_runs: dict[uuid.UUID, TrainingRunSnapshot] = {}
         self.model_versions: dict[uuid.UUID, ModelVersionSnapshot] = {}
+        self.audit_events: list[Any] = []
         self.active_sessions = 0
         self.tx_count = 0
         self.lock_events: list[tuple[int, str]] = []
@@ -192,6 +193,7 @@ class FakeSession:
         self.validations: dict[uuid.UUID, ValidationResult] = {}
         self.training_runs: dict[uuid.UUID, TrainingRunSnapshot] = {}
         self.model_versions: dict[uuid.UUID, ModelVersionSnapshot] = {}
+        self.audit_events: list[Any] = []
 
     def __enter__(self) -> "FakeSession":
         self.state.active_sessions += 1
@@ -208,6 +210,7 @@ class FakeSession:
         self.validations = {k: _clone_validation(v) for k, v in self.state.validations.items()}
         self.training_runs = dict(self.state.training_runs)
         self.model_versions = dict(self.state.model_versions)
+        self.audit_events = list(self.state.audit_events)
         try:
             yield self
             if self.state.on_commit is not None:
@@ -218,6 +221,7 @@ class FakeSession:
         self.state.validations = self.validations
         self.state.training_runs = self.training_runs
         self.state.model_versions = self.model_versions
+        self.state.audit_events = self.audit_events
         if self.state.after_commit is not None:
             self.state.after_commit(self.tx_index)
 
@@ -447,12 +451,21 @@ def _install_fakes(monkeypatch: pytest.MonkeyPatch, state: InMemoryTrainingState
             self._s.model_versions[mv.id] = mv
             return mv
 
+    class FakeAuditCommand:
+        def __init__(self, session: FakeSession) -> None:
+            self._s = session
+
+        def record_event(self, command: Any) -> Any:
+            self._s.audit_events.append(command)
+            return command
+
     monkeypatch.setattr(training_module, "WorkflowRepository", FakeWorkflowRepo)
     monkeypatch.setattr(training_module, "ValidationResultRepository", FakeValidationRepo)
     monkeypatch.setattr(training_module, "DatasetQueryService", FakeDatasetQuery)
     monkeypatch.setattr(training_module, "PluginRegistryQueryService", FakePluginQuery)
     monkeypatch.setattr(training_module, "ModelLifecycleQueryService", FakeModelQuery)
     monkeypatch.setattr(training_module, "ModelLifecycleCommandService", FakeModelCommand)
+    monkeypatch.setattr(training_module, "AuditCommandService", FakeAuditCommand)
 
 
 def _sessions(state: InMemoryTrainingState) -> Callable[[], Session]:
@@ -1087,3 +1100,67 @@ def test_training_failures_and_registration_failures_preserve_succeeded_run(
     assert s7.model_versions == {}
     assert next(iter(s7.training_runs.values())).status is TrainingRunStatus.SUCCEEDED
     assert len(list((store7.root / "models" / str(w7)).rglob("model.bin"))) == 1
+    # Tx4 rollback discards MODEL_VERSION_REGISTERED while keeping Tx2/Tx3 events.
+    from ai_lifecycle.audit_provenance.events import AuditEventType
+
+    assert [e.event_type for e in s7.audit_events] == [
+        AuditEventType.TRAINING_STARTED,
+        AuditEventType.TRAINING_COMPLETED,
+    ]
+    assert [e.event_type for e in s6.audit_events] == [
+        AuditEventType.TRAINING_STARTED,
+        AuditEventType.TRAINING_COMPLETED,
+        AuditEventType.MODEL_VERSION_REGISTERED,
+    ]
+    assert s6.audit_events[-1].details["workflow_id"] == str(w6)
+    assert [e.event_type for e in s5.audit_events] == [
+        AuditEventType.TRAINING_STARTED,
+        AuditEventType.TRAINING_COMPLETED,
+        AuditEventType.MODEL_REGISTRATION_FAILED,
+    ]
+
+
+def test_training_coordinator_shares_module_guard_and_removes_dead_param(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import inspect
+    from threading import Event
+
+    # CORE-16: dead allow_synthetic_fake_artifacts parameter removed.
+    assert (
+        "allow_synthetic_fake_artifacts"
+        not in inspect.signature(ModelTrainingCoordinator.__init__).parameters
+    )
+
+    # CORE-10: two distinct coordinator instances share the module-level _INVOCATIONS guard.
+    store = LocalArtifactStore(tmp_path / "artifacts_cross")
+    state, actor, wf_id = _seed_state(store)
+    _install_fakes(monkeypatch, state)
+    entered, release = Event(), Event()
+    real_plugin = _StagingDemoTrainingPlugin()
+
+    class BlockingPlugin(_StagingDemoTrainingPlugin):
+        def train(self, input: TrainingInput) -> TrainingOutput:
+            entered.set()
+            assert release.wait(5)
+            return real_plugin.train(input)
+
+    coord_a = ModelTrainingCoordinator(
+        _sessions(state), store, capability_verifier=_default_verifier(BlockingPlugin())
+    )
+    coord_b = ModelTrainingCoordinator(
+        _sessions(state), store, capability_verifier=_default_verifier(real_plugin)
+    )
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(coord_a.execute_training, wf_id, actor)
+        try:
+            assert entered.wait(5)
+            with pytest.raises(TrainingInProgressError):
+                coord_b.execute_training(wf_id, actor)
+        finally:
+            release.set()
+        outcome = future.result(timeout=5)
+    assert isinstance(outcome, TrainingExecutionOutcome)
+    assert outcome.model_version is not None

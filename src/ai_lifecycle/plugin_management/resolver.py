@@ -1,6 +1,9 @@
+from collections.abc import Sequence
+
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.domain_contract import PluginCapability
 from ai_lifecycle.plugin_management.capability_handles import (
     build_capability_handle,
@@ -20,6 +23,7 @@ from ai_lifecycle.plugin_management.repository import (
     PluginRegistrationRepository,
 )
 from ai_lifecycle.plugin_management.schemas import (
+    PluginRegistrationSnapshot,
     RegisterPluginCommand,
     ResolvedCapability,
     ResolvePluginCapabilityCommand,
@@ -42,28 +46,50 @@ class PluginResolver:
         self,
         command: ResolvePluginCapabilityCommand,
     ) -> ResolvedCapability:
-        registration = self._repository.find_exact(
+        resolved = self.resolve_all_exact(
             command.plugin_id,
             command.version,
+            (command.required_capability,),
+        )
+        return resolved[command.required_capability]
+
+    def resolve_all_exact(
+        self,
+        plugin_id: str,
+        version: str,
+        required_capabilities: Sequence[PluginCapability],
+    ) -> dict[PluginCapability, ResolvedCapability]:
+        """Resolve multiple required capabilities for one exact plugin with single-pass hashing."""
+        capabilities_list = list(required_capabilities)
+        if not capabilities_list:
+            raise PluginResolutionError(
+                plugin_id,
+                version,
+                "at least one required capability must be specified",
+            )
+
+        registration = self._repository.find_exact(
+            plugin_id,
+            version,
         )
 
         if registration is None:
             raise PluginVersionNotFoundError(
-                command.plugin_id,
-                command.version,
+                plugin_id,
+                version,
             )
 
         if registration.validation_status is not PluginValidationStatus.VALID:
             raise PluginResolutionError(
-                command.plugin_id,
-                command.version,
+                plugin_id,
+                version,
                 "registration validation status is not VALID",
             )
 
         if registration.status is not PluginStatus.ACTIVE:
             raise PluginResolutionError(
-                command.plugin_id,
-                command.version,
+                plugin_id,
+                version,
                 f"plugin status is {registration.status.value}, not ACTIVE",
             )
 
@@ -71,12 +97,14 @@ class PluginResolver:
             PluginCapability(capability) for capability in registration.capabilities
         )
 
-        if command.required_capability not in declared_capabilities:
-            raise PluginResolutionError(
-                command.plugin_id,
-                command.version,
-                (f"required capability is not declared: {command.required_capability.value}"),
-            )
+        for required_capability in capabilities_list:
+            if required_capability not in declared_capabilities:
+                raise PluginResolutionError(
+                    plugin_id,
+                    version,
+                    f"required capability is not declared: {required_capability.value}",
+                    required_capability=required_capability,
+                )
 
         validation_command = RegisterPluginCommand(
             plugin_id=registration.plugin_id,
@@ -86,23 +114,24 @@ class PluginResolver:
             capabilities=declared_capabilities,
             artifact_ref=registration.artifact_ref,
             artifact_hash=registration.artifact_hash,
-            registration_metadata=dict(registration.registration_metadata),
+            registration_metadata=json_object_value(registration.registration_metadata),
         )
 
         plugin = self._validator.validate(validation_command)
 
-        handle = build_capability_handle(
-            plugin,
-            command.required_capability,
-        )
-
-        return ResolvedCapability(
-            plugin_registration_id=registration.id,
-            plugin_id=registration.plugin_id,
-            version=registration.version,
-            capability_type=command.required_capability,
-            handle=handle,
-        )
+        resolved: dict[PluginCapability, ResolvedCapability] = {}
+        for required_capability in capabilities_list:
+            if required_capability in resolved:
+                continue
+            handle = build_capability_handle(plugin, required_capability)
+            resolved[required_capability] = ResolvedCapability(
+                plugin_registration_id=registration.id,
+                plugin_id=registration.plugin_id,
+                version=registration.version,
+                capability_type=required_capability,
+                handle=handle,
+            )
+        return resolved
 
 
 def verify_capability_snapshot(
@@ -130,7 +159,7 @@ def verify_capability_snapshot(
         capabilities=checked.capabilities,
         artifact_ref=checked.artifact_ref,
         artifact_hash=checked.artifact_hash,
-        registration_metadata=dict(checked.registration_metadata),
+        registration_metadata=json_object_value(checked.registration_metadata),
     )
     plugin = (validator or PluginRegistrationValidator()).validate(validation_command)
     handle = build_capability_handle(plugin, checked.required_capability)
@@ -141,3 +170,91 @@ def verify_capability_snapshot(
         capability_type=checked.required_capability,
         handle=handle,
     )
+
+
+def verify_plugin_capabilities_snapshot(
+    registration: PluginRegistrationSnapshot,
+    required_capabilities: Sequence[PluginCapability],
+    *,
+    validator: PluginRegistrationValidator | None = None,
+) -> dict[PluginCapability, ResolvedCapability]:
+    """Verify and resolve multiple capabilities from a detached snapshot with 1x hashing."""
+    try:
+        checked = PluginRegistrationSnapshot.model_validate(registration)
+    except (ValidationError, ValueError, TypeError) as exc:
+        plugin_id = getattr(registration, "plugin_id", "<invalid>")
+        version = getattr(registration, "version", "<invalid>")
+        raise PluginResolutionError(
+            plugin_id if isinstance(plugin_id, str) else "<invalid>",
+            version if isinstance(version, str) else "<invalid>",
+            f"invalid plugin registration snapshot: {exc}",
+        ) from exc
+
+    capabilities_list = list(required_capabilities)
+    if not capabilities_list:
+        raise PluginResolutionError(
+            checked.plugin_id,
+            checked.version,
+            "at least one required capability must be specified",
+        )
+
+    if checked.validation_status is not PluginValidationStatus.VALID:
+        raise PluginResolutionError(
+            checked.plugin_id,
+            checked.version,
+            "registration validation status is not VALID",
+        )
+
+    if checked.status is not PluginStatus.ACTIVE:
+        raise PluginResolutionError(
+            checked.plugin_id,
+            checked.version,
+            f"plugin status is {checked.status.value}, not ACTIVE",
+        )
+
+    for required_capability in capabilities_list:
+        if (
+            not isinstance(required_capability, PluginCapability)
+            or required_capability not in checked.capabilities
+        ):
+            cap_label = (
+                required_capability.value
+                if isinstance(required_capability, PluginCapability)
+                else str(required_capability)
+            )
+            raise PluginResolutionError(
+                checked.plugin_id,
+                checked.version,
+                f"required capability is not declared: {cap_label}",
+                required_capability=(
+                    required_capability
+                    if isinstance(required_capability, PluginCapability)
+                    else None
+                ),
+            )
+
+    validation_command = RegisterPluginCommand(
+        plugin_id=checked.plugin_id,
+        version=checked.version,
+        name=checked.name,
+        domain_type=checked.domain_type,
+        capabilities=checked.capabilities,
+        artifact_ref=checked.artifact_ref,
+        artifact_hash=checked.artifact_hash,
+        registration_metadata=json_object_value(checked.registration_metadata),
+    )
+    plugin = (validator or PluginRegistrationValidator()).validate(validation_command)
+
+    resolved: dict[PluginCapability, ResolvedCapability] = {}
+    for required_capability in capabilities_list:
+        if required_capability in resolved:
+            continue
+        handle = build_capability_handle(plugin, required_capability)
+        resolved[required_capability] = ResolvedCapability(
+            plugin_registration_id=checked.id,
+            plugin_id=checked.plugin_id,
+            version=checked.version,
+            capability_type=required_capability,
+            handle=handle,
+        )
+    return resolved

@@ -193,13 +193,10 @@ class HumanReviewQueryService:
     def list_pending_review_tasks(self, limit: int | None = None) -> tuple[ReviewTaskSnapshot, ...]:
         if limit is not None and (type(limit) is not int or limit < 1):
             raise ValueError("limit must be a positive integer when provided")
-        rows = self._task_repo.list_pending(limit=limit)
-        snapshots: list[ReviewTaskSnapshot] = []
-        for row in rows:
-            if self._decision_repo.find_by_task(row.id) is not None:
-                raise ValueError("PENDING ReviewTask must not have a ReviewDecision")
-            snapshots.append(to_review_task_snapshot(row))
-        return tuple(snapshots)
+        pairs = self._task_repo.list_pending_evidence(limit=limit)
+        return tuple(
+            self._validated_pair(task_row, decision_row)[0] for task_row, decision_row in pairs
+        )
 
     def get_review_decision(self, review_decision_id: uuid.UUID) -> ReviewDecisionSnapshot | None:
         pair = self._task_repo.get_review_evidence(review_decision_id=review_decision_id)

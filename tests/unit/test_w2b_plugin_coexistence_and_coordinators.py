@@ -272,6 +272,9 @@ def _install_validation_fakes(monkeypatch: pytest.MonkeyPatch, state: _Coordinat
         def __init__(self, session: _FakeSession) -> None:
             self._s = session
 
+        def get(self, workflow_id: uuid.UUID) -> Workflow | None:
+            return self._s.workflows.get(workflow_id)
+
         def get_for_update(self, workflow_id: uuid.UUID) -> Workflow | None:
             return self._s.workflows.get(workflow_id)
 
@@ -289,6 +292,9 @@ def _install_validation_fakes(monkeypatch: pytest.MonkeyPatch, state: _Coordinat
         def __init__(self, session: _FakeSession) -> None:
             self._s = session
 
+        def get_dataset_version(self, dv_id: uuid.UUID) -> DatasetVersionSnapshot | None:
+            return self._s.state.dataset_versions.get(dv_id)
+
         def require_dataset_version(self, dv_id: uuid.UUID) -> DatasetVersionSnapshot:
             dv = self._s.state.dataset_versions.get(dv_id)
             if dv is None:
@@ -299,16 +305,27 @@ def _install_validation_fakes(monkeypatch: pytest.MonkeyPatch, state: _Coordinat
         def __init__(self, session: _FakeSession) -> None:
             self._s = session
 
+        def get_registration(self, reg_id: uuid.UUID) -> PluginRegistrationSnapshot | None:
+            return self._s.state.registrations.get(reg_id)
+
         def require_registration(self, reg_id: uuid.UUID) -> PluginRegistrationSnapshot:
             reg = self._s.state.registrations.get(reg_id)
             if reg is None:
                 raise PluginRegistrationNotFoundError(reg_id)
             return reg
 
+    class FakeAuditCommand:
+        def __init__(self, session: _FakeSession) -> None:
+            self._s = session
+
+        def record_event(self, command: Any) -> Any:
+            return command
+
     monkeypatch.setattr(validation_module, "WorkflowRepository", FakeWorkflowRepo)
     monkeypatch.setattr(validation_module, "ValidationResultRepository", FakeValidationRepo)
     monkeypatch.setattr(validation_module, "DatasetQueryService", FakeDatasetQuery)
     monkeypatch.setattr(validation_module, "PluginRegistryQueryService", FakePluginQuery)
+    monkeypatch.setattr(validation_module, "AuditCommandService", FakeAuditCommand)
 
 
 def _install_eval_fakes(monkeypatch: pytest.MonkeyPatch, state: _CoordinatorState) -> None:
@@ -504,6 +521,13 @@ def _install_eval_fakes(monkeypatch: pytest.MonkeyPatch, state: _CoordinatorStat
             self._s.eval_results[res.id] = res
             return EvaluationCompletion(evaluation_run=updated_run, evaluation_result=res)
 
+    class FakeAuditCommand:
+        def __init__(self, session: _FakeSession) -> None:
+            self._s = session
+
+        def record_event(self, command: Any) -> Any:
+            return command
+
     monkeypatch.setattr(evaluation_module, "WorkflowRepository", FakeWorkflowRepo)
     monkeypatch.setattr(evaluation_module, "ValidationResultRepository", FakeValidationRepo)
     monkeypatch.setattr(evaluation_module, "DatasetQueryService", FakeDatasetQuery)
@@ -511,6 +535,7 @@ def _install_eval_fakes(monkeypatch: pytest.MonkeyPatch, state: _CoordinatorStat
     monkeypatch.setattr(evaluation_module, "PluginRegistryQueryService", FakePluginQuery)
     monkeypatch.setattr(evaluation_module, "EvaluationQueryService", FakeEvaluationQuery)
     monkeypatch.setattr(evaluation_module, "EvaluationCommandService", FakeEvaluationCommand)
+    monkeypatch.setattr(evaluation_module, "AuditCommandService", FakeAuditCommand)
 
 
 # ---------------------------------------------------------------------------
@@ -645,16 +670,7 @@ def test_w2b_validation_coordinator_maps_plg02_to_validation_failed(
 
     _install_validation_fakes(monkeypatch, state)
 
-    class _DetachedResolver:
-        def resolve_exact(self, cmd: ResolvePluginCapabilityCommand) -> Any:
-            return verify_capability_snapshot(
-                PluginCapabilityVerificationInput.from_registration(reg, cmd)
-            )
-
-    coordinator = DomainValidationCoordinator(
-        _session_factory(state),
-        resolver_factory=lambda _s: cast(Any, _DetachedResolver()),
-    )
+    coordinator = DomainValidationCoordinator(_session_factory(state))
     outcome = coordinator.execute_validation(wf_id, actor)
 
     assert outcome.validation_result is not None

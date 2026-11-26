@@ -14,6 +14,8 @@ from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.events import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
 from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.dataset import PreparedDataArtifactSnapshot, PreprocessingStatus
@@ -76,6 +78,10 @@ from ai_lifecycle.plugin_management.errors import (
     PluginRegistrationNotFoundError,
 )
 from ai_lifecycle.plugin_management.service import PluginRegistryQueryService
+from ai_lifecycle.workflow._snapshot_identity import (
+    same_dataset_version_snapshot,
+    same_plugin_release_identity,
+)
 from ai_lifecycle.workflow.errors import (
     EvaluationAlreadyRecordedError,
     EvaluationCapacityError,
@@ -92,7 +98,6 @@ from ai_lifecycle.workflow.evaluation_contracts import (
     EvaluationInvalidConfigurationOutcome,
     EvaluationStageOutcome,
     QualityGateExecutionOutcome,
-    _same_json_value,
 )
 from ai_lifecycle.workflow.models import Workflow
 from ai_lifecycle.workflow.repository import ValidationResultRepository, WorkflowRepository
@@ -136,7 +141,9 @@ def _fail_workflow_evaluation(
     session: Session,
     workflow: Workflow,
     code: EvaluationFailureCode,
+    actor: ActorContext,
     *,
+    evaluation_run_id: uuid.UUID | None = None,
     required_capability: PluginCapability | None = None,
 ) -> WorkflowSnapshot:
     require_transition(workflow.state, WorkflowState.FAILED)
@@ -147,10 +154,26 @@ def _fail_workflow_evaluation(
         message=info.message,
         required_capability=required_capability,
     )
+    reason_payload = reason.model_dump(mode="json")
     workflow.state = WorkflowState.FAILED
     workflow.completed_at = datetime.now(UTC)
-    workflow.failure_reason = reason.model_dump(mode="json")
+    workflow.failure_reason = reason_payload
     session.flush()
+    details: dict[str, object] = {
+        "workflow_state": workflow.state.value,
+        "failure_reason": reason_payload,
+    }
+    if evaluation_run_id is not None:
+        details["evaluation_run_id"] = str(evaluation_run_id)
+    AuditCommandService(session).record_event(
+        RecordAuditEventCommand(
+            event_type=AuditEventType.EVALUATION_FAILED,
+            actor_id=actor.actor_id,
+            target_type="workflow",
+            target_id=workflow.id,
+            details=details,
+        )
+    )
     return _to_snapshot(workflow)
 
 
@@ -158,6 +181,7 @@ def _fail_workflow_quality_gate(
     session: Session,
     workflow: Workflow,
     code: QualityGateFailureCode,
+    actor: ActorContext,
 ) -> WorkflowSnapshot:
     require_transition(workflow.state, WorkflowState.FAILED)
     info = QualityGateErrorInfo.for_code(code)
@@ -166,10 +190,23 @@ def _fail_workflow_quality_gate(
         stage="QUALITY_GATE",
         message=info.message,
     )
+    reason_payload = reason.model_dump(mode="json")
     workflow.state = WorkflowState.FAILED
     workflow.completed_at = datetime.now(UTC)
-    workflow.failure_reason = reason.model_dump(mode="json")
+    workflow.failure_reason = reason_payload
     session.flush()
+    AuditCommandService(session).record_event(
+        RecordAuditEventCommand(
+            event_type=AuditEventType.QUALITY_GATE_EXECUTION_FAILED,
+            actor_id=actor.actor_id,
+            target_type="workflow",
+            target_id=workflow.id,
+            details={
+                "workflow_state": workflow.state.value,
+                "failure_reason": reason_payload,
+            },
+        )
+    )
     return _to_snapshot(workflow)
 
 
@@ -198,34 +235,6 @@ def _require_eligible_workflow_and_validation(
     if validation is None or not validation.valid:
         raise EvaluationNotAllowedError("Evaluation requires a committed valid ValidationResult")
     return workflow, _validation_to_snapshot(validation)
-
-
-def _same_dataset_snapshot(left: DatasetVersionSnapshot, right: DatasetVersionSnapshot) -> bool:
-    return (
-        left.id == right.id
-        and left.dataset_id == right.dataset_id
-        and left.version == right.version
-        and left.manifest_ref == right.manifest_ref
-        and left.content_identity == right.content_identity
-        and left.created_at == right.created_at
-        and left.created_by == right.created_by
-        and _same_json_value(left.metadata, right.metadata)
-    )
-
-
-def _same_release_identity(
-    registration: PluginRegistrationSnapshot, basis: PluginCapabilityVerificationInput
-) -> bool:
-    return (
-        registration.id == basis.plugin_registration_id
-        and registration.plugin_id == basis.plugin_id
-        and registration.version == basis.version
-        and registration.name == basis.name
-        and registration.domain_type == basis.domain_type
-        and registration.artifact_ref == basis.artifact_ref
-        and registration.artifact_hash == basis.artifact_hash
-        and _same_json_value(registration.registration_metadata, basis.registration_metadata)
-    )
 
 
 def _build_evaluation_input(
@@ -366,7 +375,7 @@ class ModelEvaluationCoordinator:
                 config = LifecycleConfig.model_validate(workflow.lifecycle_config)
             except (ValidationError, ValueError, TypeError):
                 failed_workflow = _fail_workflow_evaluation(
-                    session, workflow, EvaluationFailureCode.CONTEXT_INVALID
+                    session, workflow, EvaluationFailureCode.CONTEXT_INVALID, actor
                 )
                 return EvaluationInvalidConfigurationOutcome(workflow=failed_workflow)
 
@@ -388,7 +397,7 @@ class ModelEvaluationCoordinator:
             ):
                 return EvaluationExecutionOutcome(
                     workflow=_fail_workflow_evaluation(
-                        session, workflow, EvaluationFailureCode.CONTEXT_INVALID
+                        session, workflow, EvaluationFailureCode.CONTEXT_INVALID, actor
                     ),
                     evaluation_run=None,
                     evaluation_result=None,
@@ -413,7 +422,7 @@ class ModelEvaluationCoordinator:
                 ):
                     return EvaluationExecutionOutcome(
                         workflow=_fail_workflow_evaluation(
-                            session, workflow, EvaluationFailureCode.INPUT_UNAVAILABLE
+                            session, workflow, EvaluationFailureCode.INPUT_UNAVAILABLE, actor
                         ),
                         evaluation_run=None,
                         evaluation_result=None,
@@ -426,7 +435,7 @@ class ModelEvaluationCoordinator:
             except DatasetVersionNotFoundError:
                 return EvaluationExecutionOutcome(
                     workflow=_fail_workflow_evaluation(
-                        session, workflow, EvaluationFailureCode.INPUT_UNAVAILABLE
+                        session, workflow, EvaluationFailureCode.INPUT_UNAVAILABLE, actor
                     ),
                     evaluation_run=None,
                     evaluation_result=None,
@@ -442,6 +451,7 @@ class ModelEvaluationCoordinator:
                         session,
                         workflow,
                         EvaluationFailureCode.PLUGIN_UNAVAILABLE,
+                        actor,
                         required_capability=PluginCapability.EVALUATION,
                     ),
                     evaluation_run=None,
@@ -454,7 +464,7 @@ class ModelEvaluationCoordinator:
             ):
                 return EvaluationExecutionOutcome(
                     workflow=_fail_workflow_evaluation(
-                        session, workflow, EvaluationFailureCode.CONTEXT_INVALID
+                        session, workflow, EvaluationFailureCode.CONTEXT_INVALID, actor
                     ),
                     evaluation_run=None,
                     evaluation_result=None,
@@ -476,7 +486,7 @@ class ModelEvaluationCoordinator:
             except EvaluationInputProvenanceError:
                 return EvaluationExecutionOutcome(
                     workflow=_fail_workflow_evaluation(
-                        session, workflow, EvaluationFailureCode.CONTEXT_INVALID
+                        session, workflow, EvaluationFailureCode.CONTEXT_INVALID, actor
                     ),
                     evaluation_run=None,
                     evaluation_result=None,
@@ -493,6 +503,7 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.INPUT_UNAVAILABLE,
+                    actor,
                 )
 
             if not pinned_model.model_artifact_ref.strip():
@@ -501,6 +512,7 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.MODEL_UNAVAILABLE,
+                    actor,
                 )
 
             if (
@@ -513,6 +525,7 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.EVALUATION,
                 )
 
@@ -531,6 +544,7 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.CONTEXT_INVALID,
+                    actor,
                     required_capability=PluginCapability.EVALUATION,
                 )
 
@@ -573,8 +587,7 @@ class ModelEvaluationCoordinator:
                         EvaluationFailureCode.INPUT_UNAVAILABLE,
                     )
             elif pinned_eval_dataset.manifest_ref.startswith("local://"):
-                if self._artifact_store.exists(pinned_eval_dataset.manifest_ref):
-                    eval_local_path = self._artifact_store.get(pinned_eval_dataset.manifest_ref)
+                eval_local_path = self._artifact_store.get(pinned_eval_dataset.manifest_ref)
         except ArtifactStoreError:
             return self._record_preparation_failure(
                 pinned_workflow,
@@ -673,6 +686,7 @@ class ModelEvaluationCoordinator:
         workflow: Workflow,
         evaluation_run_id: uuid.UUID,
         code: EvaluationFailureCode,
+        actor: ActorContext,
         *,
         required_capability: PluginCapability | None = None,
     ) -> EvaluationExecutionOutcome:
@@ -686,6 +700,8 @@ class ModelEvaluationCoordinator:
             session,
             workflow,
             code,
+            actor,
+            evaluation_run_id=failed_run.id,
             required_capability=required_capability,
         )
         return EvaluationExecutionOutcome(
@@ -728,6 +744,7 @@ class ModelEvaluationCoordinator:
                 workflow,
                 created_run.id,
                 code,
+                actor,
                 required_capability=required_capability,
             )
 
@@ -769,6 +786,7 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.MODEL_UNAVAILABLE,
+                    actor,
                 )
             if current_model != pinned_model:
                 raise EvaluationContextChangedError(
@@ -785,8 +803,9 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.INPUT_UNAVAILABLE,
+                    actor,
                 )
-            if not _same_dataset_snapshot(eval_dataset, pinned_eval_dataset):
+            if not same_dataset_version_snapshot(eval_dataset, pinned_eval_dataset):
                 raise EvaluationContextChangedError(
                     "Pinned evaluation DatasetVersion changed during evaluation preparation"
                 )
@@ -799,6 +818,7 @@ class ModelEvaluationCoordinator:
                         workflow,
                         created_run.id,
                         EvaluationFailureCode.INPUT_UNAVAILABLE,
+                        actor,
                     )
                 if current_prepared != pinned_prepared:
                     raise EvaluationContextChangedError(
@@ -810,6 +830,7 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.INPUT_UNAVAILABLE,
+                    actor,
                 )
 
             registration = PluginRegistryQueryService(session).get_registration(
@@ -821,9 +842,10 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.EVALUATION,
                 )
-            if not _same_release_identity(registration, verification_input):
+            if not same_plugin_release_identity(registration, verification_input):
                 raise EvaluationContextChangedError(
                     "Pinned plugin registration release changed during evaluation preparation"
                 )
@@ -837,12 +859,26 @@ class ModelEvaluationCoordinator:
                     workflow,
                     created_run.id,
                     EvaluationFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.EVALUATION,
                 )
 
-            return EvaluationCommandService(session).mark_evaluation_running(
+            admitted_run = EvaluationCommandService(session).mark_evaluation_running(
                 MarkEvaluationRunningCommand(evaluation_run_id=created_run.id)
             )
+            AuditCommandService(session).record_event(
+                RecordAuditEventCommand(
+                    event_type=AuditEventType.EVALUATION_STARTED,
+                    actor_id=actor.actor_id,
+                    target_type="workflow",
+                    target_id=workflow.id,
+                    details={
+                        "workflow_state": workflow.state.value,
+                        "evaluation_run_id": str(admitted_run.id),
+                    },
+                )
+            )
+            return admitted_run
 
     def _execute_and_seal(
         self,
@@ -935,6 +971,7 @@ class ModelEvaluationCoordinator:
                         workflow,
                         admitted_run.id,
                         failure_code,
+                        actor,
                         required_capability=failure_capability,
                     )
 
@@ -946,6 +983,18 @@ class ModelEvaluationCoordinator:
                         summary=payload.summary,
                         artifact_refs=payload.artifact_refs,
                         output_metadata=payload.output_metadata,
+                    )
+                )
+                AuditCommandService(session).record_event(
+                    RecordAuditEventCommand(
+                        event_type=AuditEventType.EVALUATION_COMPLETED,
+                        actor_id=actor.actor_id,
+                        target_type="workflow",
+                        target_id=workflow.id,
+                        details={
+                            "evaluation_run_id": str(completion.evaluation_run.id),
+                            "evaluation_result_id": str(completion.evaluation_result.id),
+                        },
                     )
                 )
                 return EvaluationExecutionOutcome(
@@ -993,7 +1042,7 @@ class ModelEvaluationCoordinator:
                 raise EvaluationConflictError(
                     "EvaluationRun state changed before recording persistence failure"
                 )
-            return self._fail_both_in_tx(session, workflow, admitted_run.id, code)
+            return self._fail_both_in_tx(session, workflow, admitted_run.id, code, actor)
 
     def _run_quality_gate_unlocked(
         self, workflow_id: uuid.UUID, actor: ActorContext
@@ -1016,7 +1065,7 @@ class ModelEvaluationCoordinator:
                     ) from None
                 return QualityGateExecutionOutcome(
                     workflow=_fail_workflow_quality_gate(
-                        session, workflow, QualityGateFailureCode.EVIDENCE_UNAVAILABLE
+                        session, workflow, QualityGateFailureCode.EVIDENCE_UNAVAILABLE, actor
                     ),
                     evaluation_run=None,
                     evaluation_result=None,
@@ -1052,7 +1101,7 @@ class ModelEvaluationCoordinator:
             if eval_result is None:
                 return QualityGateExecutionOutcome(
                     workflow=_fail_workflow_quality_gate(
-                        session, workflow, QualityGateFailureCode.EVIDENCE_UNAVAILABLE
+                        session, workflow, QualityGateFailureCode.EVIDENCE_UNAVAILABLE, actor
                     ),
                     evaluation_run=eval_run,
                     evaluation_result=None,
@@ -1066,7 +1115,7 @@ class ModelEvaluationCoordinator:
             ):
                 return QualityGateExecutionOutcome(
                     workflow=_fail_workflow_quality_gate(
-                        session, workflow, QualityGateFailureCode.EVALUATION_INVALID
+                        session, workflow, QualityGateFailureCode.EVALUATION_INVALID, actor
                     ),
                     evaluation_run=eval_run,
                     evaluation_result=eval_result,
@@ -1087,7 +1136,7 @@ class ModelEvaluationCoordinator:
             except (QualityGatePolicyNotFoundError, QualityGatePolicyDisabledError):
                 return QualityGateExecutionOutcome(
                     workflow=_fail_workflow_quality_gate(
-                        session, workflow, QualityGateFailureCode.POLICY_UNAVAILABLE
+                        session, workflow, QualityGateFailureCode.POLICY_UNAVAILABLE, actor
                     ),
                     evaluation_run=eval_run,
                     evaluation_result=eval_result,
@@ -1096,7 +1145,7 @@ class ModelEvaluationCoordinator:
             except EvaluationResultNotFoundError:
                 return QualityGateExecutionOutcome(
                     workflow=_fail_workflow_quality_gate(
-                        session, workflow, QualityGateFailureCode.EVIDENCE_UNAVAILABLE
+                        session, workflow, QualityGateFailureCode.EVIDENCE_UNAVAILABLE, actor
                     ),
                     evaluation_run=eval_run,
                     evaluation_result=None,
@@ -1105,7 +1154,7 @@ class ModelEvaluationCoordinator:
             except QualityGateMissingMetricError:
                 return QualityGateExecutionOutcome(
                     workflow=_fail_workflow_quality_gate(
-                        session, workflow, QualityGateFailureCode.METRIC_MISSING
+                        session, workflow, QualityGateFailureCode.METRIC_MISSING, actor
                     ),
                     evaluation_run=eval_run,
                     evaluation_result=eval_result,
@@ -1114,7 +1163,7 @@ class ModelEvaluationCoordinator:
             except (QualityGateTechnicalError, ValidationError, ValueError, TypeError):
                 return QualityGateExecutionOutcome(
                     workflow=_fail_workflow_quality_gate(
-                        session, workflow, QualityGateFailureCode.EVALUATION_INVALID
+                        session, workflow, QualityGateFailureCode.EVALUATION_INVALID, actor
                     ),
                     evaluation_run=eval_run,
                     evaluation_result=eval_result,
@@ -1129,6 +1178,19 @@ class ModelEvaluationCoordinator:
                 workflow.failure_reason = None
                 session.flush()
 
+            AuditCommandService(session).record_event(
+                RecordAuditEventCommand(
+                    event_type=AuditEventType.QUALITY_GATE_EVALUATED,
+                    actor_id=actor.actor_id,
+                    target_type="workflow",
+                    target_id=workflow.id,
+                    details={
+                        "workflow_state": workflow.state.value,
+                        "quality_gate_result_id": str(gate_result.id),
+                        "decision": gate_result.decision.value,
+                    },
+                )
+            )
             return QualityGateExecutionOutcome(
                 workflow=_to_snapshot(workflow),
                 evaluation_run=eval_run,

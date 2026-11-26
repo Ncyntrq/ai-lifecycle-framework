@@ -2,7 +2,10 @@ import uuid
 
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.events import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
+from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.domain_contract import PluginCapability
 from ai_lifecycle.plugin_management.errors import (
     DuplicatePluginVersionError,
@@ -40,7 +43,7 @@ def _to_snapshot(
         ),
         artifact_ref=registration.artifact_ref,
         artifact_hash=registration.artifact_hash,
-        registration_metadata=dict(registration.registration_metadata),
+        registration_metadata=json_object_value(registration.registration_metadata),
         validation_status=registration.validation_status,
         status=registration.status,
         registered_at=registration.registered_at,
@@ -84,7 +87,7 @@ class PluginRegistryCommandService:
             capabilities=sorted(capability.value for capability in command.capabilities),
             artifact_ref=command.artifact_ref,
             artifact_hash=command.artifact_hash,
-            registration_metadata=dict(command.registration_metadata),
+            registration_metadata=json_object_value(command.registration_metadata),
             validation_status=PluginValidationStatus.VALID,
             status=PluginStatus.ACTIVE,
             registered_by=actor.actor_id,
@@ -92,6 +95,20 @@ class PluginRegistryCommandService:
 
         self._repository.add(registration)
         self._session.flush()
+        AuditCommandService(self._session).record_event(
+            RecordAuditEventCommand(
+                event_type=AuditEventType.PLUGIN_REGISTERED,
+                actor_id=actor.actor_id,
+                target_type="plugin_registration",
+                target_id=registration.id,
+                details={
+                    "plugin_id": registration.plugin_id,
+                    "version": registration.version,
+                    "domain_type": registration.domain_type,
+                    "artifact_hash": registration.artifact_hash,
+                },
+            )
+        )
 
         return _to_snapshot(registration)
 
@@ -107,8 +124,29 @@ class PluginRegistryCommandService:
         if registration is None:
             raise PluginRegistrationNotFoundError(plugin_registration_id)
 
+        if registration.status is PluginStatus.INVALID:
+            raise InvalidPluginStatusTransitionError(
+                plugin_registration_id,
+                "an INVALID registration may not be disabled",
+            )
+
+        previous_status = registration.status
         registration.status = PluginStatus.DISABLED
         self._session.flush()
+        AuditCommandService(self._session).record_event(
+            RecordAuditEventCommand(
+                event_type=AuditEventType.PLUGIN_DISABLED,
+                actor_id=actor.actor_id,
+                target_type="plugin_registration",
+                target_id=registration.id,
+                details={
+                    "plugin_id": registration.plugin_id,
+                    "version": registration.version,
+                    "previous_status": previous_status.value,
+                    "status": registration.status.value,
+                },
+            )
+        )
 
         return _to_snapshot(registration)
 
@@ -136,8 +174,23 @@ class PluginRegistryCommandService:
                 "an INVALID registration may not be enabled",
             )
 
+        previous_status = registration.status
         registration.status = PluginStatus.ACTIVE
         self._session.flush()
+        AuditCommandService(self._session).record_event(
+            RecordAuditEventCommand(
+                event_type=AuditEventType.PLUGIN_ENABLED,
+                actor_id=actor.actor_id,
+                target_type="plugin_registration",
+                target_id=registration.id,
+                details={
+                    "plugin_id": registration.plugin_id,
+                    "version": registration.version,
+                    "previous_status": previous_status.value,
+                    "status": registration.status.value,
+                },
+            )
+        )
 
         return _to_snapshot(registration)
 

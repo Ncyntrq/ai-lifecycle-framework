@@ -12,6 +12,7 @@ from sqlalchemy import delete, event, select
 from sqlalchemy.exc import DBAPIError, OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from ai_lifecycle.audit_provenance.models import AuditEvent
 from ai_lifecycle.common.authorization import ActorContext, AuthorizationError, Role
 from ai_lifecycle.dataset.errors import DatasetVersionNotFoundError
 from ai_lifecycle.dataset.models import Dataset, DatasetVersion
@@ -30,16 +31,18 @@ from ai_lifecycle.evaluation import (
 )
 from ai_lifecycle.evaluation.models import QualityGatePolicy
 from ai_lifecycle.infrastructure.database import create_session_factory
+from ai_lifecycle.plugin_management import (
+    PluginCapabilityVerificationInput,
+    verify_capability_snapshot,
+)
 from ai_lifecycle.plugin_management.artifact_integrity import LocalPluginArtifactHasher
 from ai_lifecycle.plugin_management.models import (
     PluginRegistration,
     PluginValidationStatus,
 )
-from ai_lifecycle.plugin_management.resolver import PluginResolver
 from ai_lifecycle.plugin_management.schemas import (
     RegisterPluginCommand,
     ResolvedCapability,
-    ResolvePluginCapabilityCommand,
 )
 from ai_lifecycle.plugin_management.service import PluginRegistryCommandService
 from ai_lifecycle.workflow import (
@@ -149,6 +152,20 @@ def validation_case() -> Iterator[ValidationCase]:
     finally:
         with Session(get_engine()) as cleanup, cleanup.begin():
             cleanup.execute(
+                delete(AuditEvent).where(
+                    AuditEvent.target_id.in_(
+                        [
+                            started.id,
+                            dataset.id,
+                            started.quality_gate_policy_id,
+                            started.plugin_registration_id,
+                        ]
+                    )
+                    | (AuditEvent.details.op("->>")("workflow_id") == str(started.id))
+                    | (AuditEvent.details.op("->>")("dataset_id") == str(dataset.id))
+                )
+            )
+            cleanup.execute(
                 delete(ValidationResult).where(ValidationResult.workflow_id == started.id)
             )
             cleanup.execute(delete(Workflow).where(Workflow.id == started.id))
@@ -191,7 +208,7 @@ def test_real_fake_invocation_exact_input_no_transaction_or_row_lock(
     case = validation_case
     calls: list[ValidationInput] = []
     sessions: list[Session] = []
-    resolved: list[ResolvePluginCapabilityCommand] = []
+    verified: list[PluginCapabilityVerificationInput] = []
     real_validate = FakeDemoPlugin.validate
 
     class TrackedSession(Session):
@@ -199,10 +216,10 @@ def test_real_fake_invocation_exact_input_no_transaction_or_row_lock(
             super().__init__(*args, **kwargs)
             sessions.append(self)
 
-    class RecordingResolver(PluginResolver):
-        def resolve_exact(self, command: ResolvePluginCapabilityCommand) -> ResolvedCapability:
-            resolved.append(command)
-            return super().resolve_exact(command)
+    def recording_verifier(basis: PluginCapabilityVerificationInput) -> ResolvedCapability:
+        assert sessions and all(not session.in_transaction() for session in sessions)
+        verified.append(basis)
+        return verify_capability_snapshot(basis)
 
     def validate(plugin: FakeDemoPlugin, input: ValidationInput) -> ValidationOutput:
         calls.append(input)
@@ -238,12 +255,12 @@ def test_real_fake_invocation_exact_input_no_transaction_or_row_lock(
     for method in ("preprocess", "train", "evaluate", "get_policy"):
         monkeypatch.setattr(FakeDemoPlugin, method, forbidden)
     factory = sessionmaker(get_engine(), class_=TrackedSession, expire_on_commit=False)
-    outcome = DomainValidationCoordinator(factory, RecordingResolver).execute_validation(
-        case.workflow.id, case.actor
-    )
-    assert len(calls) == 1 and len(resolved) == 1
-    assert resolved[0].plugin_id == "fake-demo" and resolved[0].version == "1.0.0"
-    assert resolved[0].required_capability is PluginCapability.VALIDATION
+    outcome = DomainValidationCoordinator(
+        factory, capability_verifier=recording_verifier
+    ).execute_validation(case.workflow.id, case.actor)
+    assert len(calls) == 1 and len(verified) == 1
+    assert verified[0].plugin_id == "fake-demo" and verified[0].version == "1.0.0"
+    assert verified[0].required_capability is PluginCapability.VALIDATION
     assert outcome.workflow == case.workflow
     result = outcome.validation_result
     assert result is not None and result.valid and result.metadata == {"fake": True}
@@ -255,7 +272,7 @@ def test_real_fake_invocation_exact_input_no_transaction_or_row_lock(
         assert query.require_workflow(case.workflow.id) == case.workflow
         assert DatasetQueryService(observer).require_dataset_version(
             case.workflow.source_dataset_version_id
-        ).metadata == {"source": {"items": ["original"]}}
+        ).metadata == {"source": {"items": ("original",)}}
 
 
 @pytest.mark.parametrize("valid", [True, False])
@@ -270,10 +287,9 @@ def test_warnings_and_domain_invalid_outcomes(
     class TrackedSession(Session):
         pass
 
-    class RecordingResolver(PluginResolver):
-        def resolve_exact(self, command: ResolvePluginCapabilityCommand) -> ResolvedCapability:
-            resolved.append(command.required_capability)
-            return super().resolve_exact(command)
+    def recording_verifier(basis: PluginCapabilityVerificationInput) -> ResolvedCapability:
+        resolved.append(basis.required_capability)
+        return verify_capability_snapshot(basis)
 
     def record_writes(session: Session, context: Any, instances: Any) -> None:
         writes.update(type(item) for item in (*session.new, *session.dirty, *session.deleted))
@@ -294,12 +310,14 @@ def test_warnings_and_domain_invalid_outcomes(
     )
     monkeypatch.setattr(FakeDemoPlugin, "validate", lambda self, input: output)
     factory = sessionmaker(get_engine(), class_=TrackedSession, expire_on_commit=False)
-    outcome = DomainValidationCoordinator(factory, RecordingResolver).execute_validation(
-        case.workflow.id, case.actor
-    )
+    outcome = DomainValidationCoordinator(
+        factory, capability_verifier=recording_verifier
+    ).execute_validation(case.workflow.id, case.actor)
     assert downstream_calls == []
     assert resolved == [PluginCapability.VALIDATION]
-    assert writes == ({ValidationResult} if valid else {Workflow, ValidationResult})
+    assert writes == (
+        {ValidationResult, AuditEvent} if valid else {Workflow, ValidationResult, AuditEvent}
+    )
     result = outcome.validation_result
     assert result is not None and result.valid is valid
     assert result.violations == output.violations and result.warnings == output.warnings
@@ -416,21 +434,20 @@ def test_source_unavailable(
 def test_resolver_must_match_every_pinned_identity(
     validation_case: ValidationCase, field: str
 ) -> None:
-    class WrongResolver(PluginResolver):
-        def resolve_exact(self, command: ResolvePluginCapabilityCommand) -> ResolvedCapability:
-            resolved = super().resolve_exact(command)
-            values = {
-                "plugin_registration_id": uuid.uuid4(),
-                "plugin_id": "other",
-                "version": "9.0",
-                "capability_type": PluginCapability.TRAINING,
-                "handle": object(),
-            }
-            return resolved.model_copy(update={field: values[field]})
+    def wrong_verifier(basis: PluginCapabilityVerificationInput) -> ResolvedCapability:
+        resolved = verify_capability_snapshot(basis)
+        values = {
+            "plugin_registration_id": uuid.uuid4(),
+            "plugin_id": "other",
+            "version": "9.0",
+            "capability_type": PluginCapability.TRAINING,
+            "handle": object(),
+        }
+        return resolved.model_copy(update={field: values[field]})
 
     case = validation_case
     DomainValidationCoordinator(
-        create_session_factory(get_engine()), WrongResolver
+        create_session_factory(get_engine()), capability_verifier=wrong_verifier
     ).execute_validation(case.workflow.id, case.actor)
     assert_technical_failure(case, ValidationFailureCode.CONTEXT_INVALID)
 

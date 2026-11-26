@@ -23,7 +23,7 @@ import pytest
 from sqlalchemy.orm import Session
 
 from ai_lifecycle.audit_provenance.models import AuditEvent
-from ai_lifecycle.audit_provenance.schemas import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.schemas import RecordAuditEventCommand
 from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role
 from ai_lifecycle.common.immutable_json import json_object_value
@@ -603,10 +603,8 @@ class TestWorkflowOrchestrator:
         assert outcome.final_state == WorkflowState.VALIDATION_FAILED
         assert outcome.stage_reached == "VALIDATION"
         prep_mock.execute_preprocessing_if_required.assert_not_called()
-
-        # Verify DOMAIN_VALIDATION_REJECTED audit event emitted
-        event_types = [e.event_type for e in audit_store.recorded_commands]
-        assert AuditEventType.DOMAIN_VALIDATION_REJECTED in event_types
+        # W2D-D3: Orchestrator emits zero detached post-commit audit events.
+        assert audit_store.recorded_commands == []
 
     def test_orchestrator_step2_validation_failed_stops_immediately(self) -> None:
         audit_store = _InMemoryAuditStore()
@@ -642,9 +640,7 @@ class TestWorkflowOrchestrator:
         assert outcome.final_state == WorkflowState.FAILED
         assert outcome.stage_reached == "VALIDATION"
         prep_mock.execute_preprocessing_if_required.assert_not_called()
-
-        event_types = [e.event_type for e in audit_store.recorded_commands]
-        assert AuditEventType.DOMAIN_VALIDATION_EXECUTION_FAILED in event_types
+        assert audit_store.recorded_commands == []
 
     def test_orchestrator_step3_preprocessing_failure_stops_immediately(self) -> None:
         audit_store = _InMemoryAuditStore()
@@ -691,9 +687,7 @@ class TestWorkflowOrchestrator:
         assert outcome.final_state == WorkflowState.FAILED
         assert outcome.stage_reached == "PREPROCESSING"
         train_mock.execute_training.assert_not_called()
-
-        event_types = [e.event_type for e in audit_store.recorded_commands]
-        assert AuditEventType.PREPROCESSING_FAILED in event_types
+        assert audit_store.recorded_commands == []
 
     def test_orchestrator_step4_training_failure_stops_immediately(self) -> None:
         audit_store = _InMemoryAuditStore()
@@ -749,9 +743,7 @@ class TestWorkflowOrchestrator:
         assert outcome.final_state == WorkflowState.FAILED
         assert outcome.stage_reached == "TRAINING"
         eval_mock.execute_evaluation_and_gate.assert_not_called()
-
-        event_types = [e.event_type for e in audit_store.recorded_commands]
-        assert AuditEventType.TRAINING_FAILED in event_types
+        assert audit_store.recorded_commands == []
 
     def test_orchestrator_step4_model_registration_failure(self) -> None:
         audit_store = _InMemoryAuditStore()
@@ -800,9 +792,8 @@ class TestWorkflowOrchestrator:
         outcome = orch.run_until_review_or_terminal(wf_id, actor)
 
         assert outcome.final_state == WorkflowState.FAILED
-        event_types = [e.event_type for e in audit_store.recorded_commands]
-        assert AuditEventType.TRAINING_COMPLETED in event_types
-        assert AuditEventType.MODEL_REGISTRATION_FAILED in event_types
+        assert outcome.stage_reached == "MODEL_REGISTRATION"
+        assert audit_store.recorded_commands == []
 
     def test_orchestrator_step5_quality_gate_failed_stops_immediately(self) -> None:
         audit_store = _InMemoryAuditStore()
@@ -856,12 +847,9 @@ class TestWorkflowOrchestrator:
         outcome = orch.run_until_review_or_terminal(wf_id, actor)
 
         assert outcome.final_state == WorkflowState.GATE_FAILED
-        assert outcome.stage_reached == "EVALUATION"
+        assert outcome.stage_reached == "QUALITY_GATE"
         review_mock.create_review_task_after_pass.assert_not_called()
-
-        event_types = [e.event_type for e in audit_store.recorded_commands]
-        assert AuditEventType.EVALUATION_COMPLETED in event_types
-        assert AuditEventType.QUALITY_GATE_EVALUATED in event_types
+        assert audit_store.recorded_commands == []
 
     def test_orchestrator_step6_happy_path_stops_at_waiting_for_review(self) -> None:
         audit_store = _InMemoryAuditStore()
@@ -928,13 +916,7 @@ class TestWorkflowOrchestrator:
         assert outcome.final_state == WorkflowState.WAITING_FOR_REVIEW
         assert outcome.stage_reached == "WAITING_FOR_REVIEW"
         assert outcome.error_info is None
-
-        event_types = [e.event_type for e in audit_store.recorded_commands]
-        assert AuditEventType.DOMAIN_VALIDATION_COMPLETED in event_types
-        assert AuditEventType.TRAINING_COMPLETED in event_types
-        assert AuditEventType.MODEL_VERSION_REGISTERED in event_types
-        assert AuditEventType.EVALUATION_COMPLETED in event_types
-        assert AuditEventType.QUALITY_GATE_EVALUATED in event_types
+        assert audit_store.recorded_commands == []
 
     def test_orchestrator_step6_review_task_creation_failure(self) -> None:
         audit_store = _InMemoryAuditStore()
@@ -999,3 +981,223 @@ class TestWorkflowOrchestrator:
         assert outcome.stage_reached == "REVIEW_TASK_CREATION_FAILED"
         assert outcome.error_info is not None
         assert outcome.error_info["code"] == ReviewTaskFailureCode.CREATION_FAILED.value
+
+    def test_orchestrator_accepts_in_progress_workflow_skips_start_and_enforces_auth(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from ai_lifecycle.common.authorization import AuthorizationError
+        from ai_lifecycle.workflow import service as wf_service_module
+        from ai_lifecycle.workflow.errors import WorkflowOwnershipError
+        from ai_lifecycle.workflow.state import InvalidWorkflowTransitionError
+
+        audit_store = _InMemoryAuditStore()
+        actor = _dummy_actor()
+        wf_id = uuid.uuid4()
+        in_progress_snap = _dummy_workflow_snapshot(
+            workflow_id=wf_id,
+            state=WorkflowState.IN_PROGRESS,
+            initiated_by=actor.actor_id,
+        )
+        val_mock = MagicMock(spec=DomainValidationCoordinator)
+        val_mock.execute_validation.return_value = ValidationExecutionOutcome(
+            workflow=_dummy_workflow_snapshot(
+                workflow_id=wf_id,
+                state=WorkflowState.VALIDATION_FAILED,
+                initiated_by=actor.actor_id,
+            ),
+            validation_result=_dummy_validation_result(workflow_id=wf_id, valid=False),
+        )
+        start_mock = MagicMock()
+        monkeypatch.setattr(
+            wf_service_module,
+            "WorkflowQueryService",
+            lambda _s: MagicMock(get_workflow=MagicMock(return_value=in_progress_snap)),
+        )
+        monkeypatch.setattr(
+            wf_service_module, "WorkflowStartCoordinator", lambda *a, **kw: start_mock
+        )
+        orch, _ = self._create_orchestrator(audit_store, validation_coord=val_mock)
+
+        # Wrong role fails before touching workflow.
+        with pytest.raises(AuthorizationError):
+            orch.run_until_review_or_terminal(wf_id, _dummy_actor(Role.REVIEWER))
+
+        # Wrong owner fails before invoking validation.
+        with pytest.raises(WorkflowOwnershipError):
+            orch.run_until_review_or_terminal(wf_id, _dummy_actor(Role.ML_ENGINEER))
+        val_mock.execute_validation.assert_not_called()
+
+        # Matching owner skips start_workflow and runs Step 2 validation.
+        outcome = orch.run_until_review_or_terminal(wf_id, actor)
+        start_mock.start_workflow.assert_not_called()
+        val_mock.execute_validation.assert_called_once_with(wf_id, actor)
+        assert outcome.final_state is WorkflowState.VALIDATION_FAILED
+        assert outcome.stage_reached == "VALIDATION"
+
+        # WAITING_FOR_REVIEW / terminal states rejected cleanly.
+        for bad_state in (WorkflowState.WAITING_FOR_REVIEW, WorkflowState.APPROVED):
+            bad_snap = _dummy_workflow_snapshot(
+                workflow_id=wf_id, state=bad_state, initiated_by=actor.actor_id
+            )
+            monkeypatch.setattr(
+                wf_service_module,
+                "WorkflowQueryService",
+                lambda _s, snap=bad_snap: MagicMock(get_workflow=MagicMock(return_value=snap)),
+            )
+            with pytest.raises(InvalidWorkflowTransitionError):
+                orch.run_until_review_or_terminal(wf_id, actor)
+
+    def test_orchestrator_forwards_di_and_reports_quality_gate_technical_failure(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from ai_lifecycle.evaluation.contracts import (
+            QualityGateErrorInfo,
+            QualityGateFailureCode,
+        )
+        from ai_lifecycle.workflow import service as wf_service_module
+
+        verifier = MagicMock()
+        resolver_factory = MagicMock()
+        actor = _dummy_actor()
+        wf_id = uuid.uuid4()
+        created_snap = _dummy_workflow_snapshot(
+            workflow_id=wf_id, state=WorkflowState.CREATED, initiated_by=actor.actor_id
+        )
+        failed_start_snap = _dummy_workflow_snapshot(
+            workflow_id=wf_id,
+            state=WorkflowState.FAILED,
+            initiated_by=actor.actor_id,
+            failure_reason=WorkflowFailureReason(
+                code=PreExecutionFailureCode.PLUGIN_UNAVAILABLE, message="Pinned plugin unavailable"
+            ),
+        )
+        captured_start_kwargs: dict[str, Any] = {}
+
+        class _SpyStartCoordinator:
+            def __init__(self, session_factory: Any, **kwargs: Any) -> None:
+                captured_start_kwargs.update(kwargs)
+
+            def start_workflow(
+                self, target_id: uuid.UUID, caller: ActorContext
+            ) -> WorkflowSnapshot:
+                assert target_id == wf_id and caller == actor
+                return failed_start_snap
+
+        monkeypatch.setattr(
+            wf_service_module,
+            "WorkflowQueryService",
+            lambda _s: MagicMock(get_workflow=MagicMock(return_value=created_snap)),
+        )
+        monkeypatch.setattr(wf_service_module, "WorkflowStartCoordinator", _SpyStartCoordinator)
+
+        orch = WorkflowOrchestrator(
+            session_factory=lambda: cast(Session, _FakeSession(_InMemoryAuditStore())),
+            validation_coordinator=MagicMock(spec=DomainValidationCoordinator),
+            preprocessing_coordinator=MagicMock(spec=SourcePreprocessingCoordinator),
+            training_coordinator=MagicMock(spec=ModelTrainingCoordinator),
+            evaluation_coordinator=MagicMock(spec=ModelEvaluationCoordinator),
+            human_review_coordinator=MagicMock(spec=HumanReviewCoordinator),
+            capability_verifier=verifier,
+            resolver_factory=resolver_factory,
+        )
+        start_outcome = orch.run_until_review_or_terminal(wf_id, actor)
+        assert start_outcome.final_state is WorkflowState.FAILED
+        assert start_outcome.stage_reached == "START"
+        assert captured_start_kwargs["capability_verifier"] is verifier
+        assert captured_start_kwargs["resolver_factory"] is resolver_factory
+
+        # Technical failure at QUALITY_GATE reports stage_reached == "QUALITY_GATE".
+        audit_store = _InMemoryAuditStore()
+        val_mock = MagicMock(spec=DomainValidationCoordinator)
+        prep_mock = MagicMock(spec=SourcePreprocessingCoordinator)
+        train_mock = MagicMock(spec=ModelTrainingCoordinator)
+        eval_mock = MagicMock(spec=ModelEvaluationCoordinator)
+        orch2, _ = self._create_orchestrator(
+            audit_store,
+            validation_coord=val_mock,
+            preprocessing_coord=prep_mock,
+            training_coord=train_mock,
+            evaluation_coord=eval_mock,
+        )
+        in_progress_wf = _dummy_workflow_snapshot(
+            workflow_id=wf_id, state=WorkflowState.IN_PROGRESS
+        )
+        orch2._step_start = MagicMock(return_value=in_progress_wf)  # type: ignore[method-assign]
+        val_mock.execute_validation.return_value = ValidationExecutionOutcome(
+            workflow=in_progress_wf,
+            validation_result=_dummy_validation_result(workflow_id=wf_id, valid=True),
+        )
+        prep_mock.execute_preprocessing_if_required.return_value = MagicMock(
+            preprocessing_required=False, workflow=in_progress_wf
+        )
+        train_mock.execute_training.return_value = MagicMock(
+            workflow=in_progress_wf,
+            training_run=MagicMock(id=uuid.uuid4()),
+            model_version=MagicMock(id=uuid.uuid4()),
+        )
+        gate_reason = WorkflowFailureReason(
+            code=QualityGateFailureCode.POLICY_UNAVAILABLE,
+            stage="QUALITY_GATE",
+            message=QualityGateErrorInfo.for_code(
+                QualityGateFailureCode.POLICY_UNAVAILABLE
+            ).message,
+        )
+        failed_wf = _dummy_workflow_snapshot(
+            workflow_id=wf_id, state=WorkflowState.FAILED, failure_reason=gate_reason
+        )
+        eval_mock.execute_evaluation_and_gate.return_value = MagicMock(workflow=failed_wf)
+        outcome = orch2.run_until_review_or_terminal(wf_id, actor)
+        assert outcome.final_state is WorkflowState.FAILED
+        assert outcome.stage_reached == "QUALITY_GATE"
+
+
+def test_core15_derive_current_stage_skips_unused_gate_query_and_propagates_db_errors(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from ai_lifecycle.workflow import service as wf_service_module
+
+    # Optional workflow_id on pure stage projection helper.
+    assert (
+        derive_stage_from_workflow_snapshots(state=WorkflowState.CREATED)
+        is WorkflowDisplayStage.PRE_EXECUTION
+    )
+
+    session = MagicMock()
+    wf_id = uuid.uuid4()
+    snapshot = _dummy_workflow_snapshot(workflow_id=wf_id, state=WorkflowState.IN_PROGRESS)
+    query_service = WorkflowQueryService(session)
+    query_service.require_workflow = MagicMock(return_value=snapshot)  # type: ignore[method-assign]
+    query_service.find_validation_result_by_workflow = MagicMock(  # type: ignore[method-assign]
+        return_value=_dummy_validation_result(wf_id, valid=True)
+    )
+
+    eval_query_mock = MagicMock()
+    eval_query_mock.find_evaluation_run_by_workflow.return_value = MagicMock(
+        id=uuid.uuid4(), status=EvaluationRunStatus.SUCCEEDED
+    )
+    eval_query_mock.find_evaluation_result_by_run.return_value = MagicMock(id=uuid.uuid4())
+    eval_query_mock.find_quality_gate_result_by_evaluation_result.side_effect = AssertionError(
+        "unused quality_gate_result query must not be executed"
+    )
+    monkeypatch.setattr(wf_service_module, "EvaluationQueryService", lambda _s: eval_query_mock)
+
+    ds_mock = MagicMock()
+    ds_mock.find_preprocessing_operation_by_workflow.return_value = None
+    monkeypatch.setattr(wf_service_module, "DatasetQueryService", lambda _s: ds_mock)
+
+    model_mock = MagicMock()
+    model_mock.find_training_run_by_workflow.return_value = MagicMock(
+        id=uuid.uuid4(), status=TrainingRunStatus.SUCCEEDED
+    )
+    model_mock.find_model_version_by_training_run.return_value = MagicMock(id=uuid.uuid4())
+    monkeypatch.setattr(wf_service_module, "ModelLifecycleQueryService", lambda _s: model_mock)
+
+    stage_view = query_service.derive_current_stage(wf_id)
+    assert stage_view.display_stage is WorkflowDisplayStage.QUALITY_GATE
+
+    # SQLAlchemyError from downstream query propagates instead of being swallowed.
+    ds_mock.find_preprocessing_operation_by_workflow.side_effect = SQLAlchemyError("db down")
+    with pytest.raises(SQLAlchemyError, match="db down"):
+        query_service.derive_current_stage(wf_id)

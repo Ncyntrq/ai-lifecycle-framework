@@ -160,6 +160,7 @@ class InMemoryEvalState:
         self.eval_runs: dict[uuid.UUID, EvaluationRunSnapshot] = {}
         self.eval_results: dict[uuid.UUID, EvaluationResultSnapshot] = {}
         self.gate_results: dict[uuid.UUID, QualityGateResultSnapshot] = {}
+        self.audit_events: list[Any] = []
         self.active_sessions = 0
         self.tx_count = 0
         self.lock_events: list[tuple[int, str]] = []
@@ -176,6 +177,7 @@ class FakeEvalSession:
         self.eval_runs: dict[uuid.UUID, EvaluationRunSnapshot] = {}
         self.eval_results: dict[uuid.UUID, EvaluationResultSnapshot] = {}
         self.gate_results: dict[uuid.UUID, QualityGateResultSnapshot] = {}
+        self.audit_events: list[Any] = []
 
     def __enter__(self) -> "FakeEvalSession":
         self.state.active_sessions += 1
@@ -193,6 +195,7 @@ class FakeEvalSession:
         self.eval_runs = dict(self.state.eval_runs)
         self.eval_results = dict(self.state.eval_results)
         self.gate_results = dict(self.state.gate_results)
+        self.audit_events = list(self.state.audit_events)
         try:
             yield self
             if self.state.on_commit is not None:
@@ -204,6 +207,7 @@ class FakeEvalSession:
         self.state.eval_runs = self.eval_runs
         self.state.eval_results = self.eval_results
         self.state.gate_results = self.gate_results
+        self.state.audit_events = self.audit_events
 
     def flush(self) -> None:
         return None
@@ -474,6 +478,14 @@ def _install_eval_fakes(monkeypatch: pytest.MonkeyPatch, state: InMemoryEvalStat
             self._s.gate_results[gate_snap.id] = gate_snap
             return QualityGateEvaluation(quality_gate_result=gate_snap)
 
+    class FakeAuditCommand:
+        def __init__(self, session: FakeEvalSession) -> None:
+            self._s = session
+
+        def record_event(self, command: Any) -> Any:
+            self._s.audit_events.append(command)
+            return command
+
     monkeypatch.setattr(evaluation_module, "WorkflowRepository", FakeWorkflowRepo)
     monkeypatch.setattr(evaluation_module, "ValidationResultRepository", FakeValidationRepo)
     monkeypatch.setattr(evaluation_module, "DatasetQueryService", FakeDatasetQuery)
@@ -481,6 +493,7 @@ def _install_eval_fakes(monkeypatch: pytest.MonkeyPatch, state: InMemoryEvalStat
     monkeypatch.setattr(evaluation_module, "PluginRegistryQueryService", FakePluginQuery)
     monkeypatch.setattr(evaluation_module, "EvaluationQueryService", FakeEvaluationQuery)
     monkeypatch.setattr(evaluation_module, "EvaluationCommandService", FakeEvaluationCommand)
+    monkeypatch.setattr(evaluation_module, "AuditCommandService", FakeAuditCommand)
 
 
 def _sessions(state: InMemoryEvalState) -> Callable[[], Session]:
@@ -2462,3 +2475,77 @@ def test_w2a_coordinator_rejects_bad_leaves_lstat_links_and_io_errors(
         assert list(prior_files[0].parent.parent.iterdir()) == [prior_files[0].parent]
     else:
         assert not (store.root / "evaluations").exists()
+
+
+def test_missing_local_eval_manifest_fails_input_unavailable_and_emits_atomic_audit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from ai_lifecycle.audit_provenance.events import AuditEventType
+
+    store = LocalArtifactStore(tmp_path / "artifacts_missing_manifest")
+    state, actor, wf_id = _seed_ready_for_evaluation(
+        store,
+        eval_manifest_ref="local://datasets/demo/v1/missing_eval.json",
+        materialize_eval_manifest=False,
+    )
+    _install_eval_fakes(monkeypatch, state)
+    invoked = False
+
+    def forbidden_eval(self: Any, inp: EvaluationInput) -> EvaluationOutput:
+        nonlocal invoked
+        invoked = True
+        return EvaluationOutput(metrics={"accuracy": 1.0}, summary="should not run")
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", forbidden_eval)
+    outcome = ModelEvaluationCoordinator(_sessions(state), store).execute_evaluation(wf_id, actor)
+
+    assert invoked is False
+    assert isinstance(outcome, EvaluationExecutionOutcome)
+    assert outcome.workflow.state is WorkflowState.FAILED
+    assert outcome.evaluation_run is not None
+    assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+    assert outcome.evaluation_run.error_info is not None
+    assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.INPUT_UNAVAILABLE
+    assert [e.event_type for e in state.audit_events] == [AuditEventType.EVALUATION_FAILED]
+
+
+def test_evaluation_and_gate_atomic_audit_events_and_rollback_discard(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from ai_lifecycle.audit_provenance.events import AuditEventType
+
+    store = LocalArtifactStore(tmp_path / "artifacts_audit")
+    state, actor, wf_id = _seed_ready_for_evaluation(store)
+    _install_eval_fakes(monkeypatch, state)
+    monkeypatch.setattr(
+        LocalPreprocessingDemoPlugin,
+        "evaluate",
+        lambda self, inp: EvaluationOutput(metrics={"accuracy": 0.95}, summary="ok"),
+    )
+    outcome = ModelEvaluationCoordinator(_sessions(state), store).execute_evaluation_and_gate(
+        wf_id, actor
+    )
+    assert isinstance(outcome, QualityGateExecutionOutcome)
+    assert [e.event_type for e in state.audit_events] == [
+        AuditEventType.EVALUATION_STARTED,
+        AuditEventType.EVALUATION_COMPLETED,
+        AuditEventType.QUALITY_GATE_EVALUATED,
+    ]
+    assert all(e.target_type == "workflow" and e.target_id == wf_id for e in state.audit_events)
+
+    # Gate commit rollback discards QUALITY_GATE_EVALUATED while preserving evaluation events.
+    store2 = LocalArtifactStore(tmp_path / "artifacts_audit_rb")
+    state2, actor2, wf_id2 = _seed_ready_for_evaluation(store2)
+    _install_eval_fakes(monkeypatch, state2)
+    state2.on_commit = lambda tx_idx: (
+        (_ for _ in ()).throw(SQLAlchemyError("tx4 gate rollback")) if tx_idx == 4 else None
+    )
+    with pytest.raises(SQLAlchemyError, match="tx4 gate rollback"):
+        ModelEvaluationCoordinator(_sessions(state2), store2).execute_evaluation_and_gate(
+            wf_id2, actor2
+        )
+    assert state2.gate_results == {}
+    assert [e.event_type for e in state2.audit_events] == [
+        AuditEventType.EVALUATION_STARTED,
+        AuditEventType.EVALUATION_COMPLETED,
+    ]

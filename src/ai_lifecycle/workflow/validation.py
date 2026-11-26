@@ -10,8 +10,11 @@ from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.events import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
 from ai_lifecycle.dataset.errors import DatasetVersionNotFoundError
+from ai_lifecycle.dataset.schemas import DatasetVersionSnapshot
 from ai_lifecycle.dataset.service import DatasetQueryService
 from ai_lifecycle.domain_contract import (
     ArtifactDescriptor,
@@ -20,10 +23,21 @@ from ai_lifecycle.domain_contract import (
     ValidationInput,
     ValidationOutput,
 )
-from ai_lifecycle.plugin_management.errors import PluginManagementError
-from ai_lifecycle.plugin_management.resolver import PluginResolver
-from ai_lifecycle.plugin_management.schemas import ResolvePluginCapabilityCommand
+from ai_lifecycle.plugin_management import (
+    PluginCapabilityVerificationInput,
+    ResolvedCapability,
+    ResolvePluginCapabilityCommand,
+    verify_capability_snapshot,
+)
+from ai_lifecycle.plugin_management.errors import (
+    PluginManagementError,
+    PluginRegistrationNotFoundError,
+)
 from ai_lifecycle.plugin_management.service import PluginRegistryQueryService
+from ai_lifecycle.workflow._snapshot_identity import (
+    same_dataset_version_snapshot,
+    same_plugin_release_identity,
+)
 from ai_lifecycle.workflow.errors import (
     ValidationAlreadyRecordedError,
     ValidationCapacityError,
@@ -98,19 +112,36 @@ def _check_request(session: Session, workflow_id: uuid.UUID, actor: ActorContext
 
 
 def _fail(
-    session: Session, workflow: Workflow, reason: WorkflowFailureReason
+    session: Session,
+    workflow: Workflow,
+    reason: WorkflowFailureReason,
+    actor: ActorContext,
 ) -> ValidationExecutionOutcome:
     require_transition(workflow.state, WorkflowState.FAILED)
     workflow.state = WorkflowState.FAILED
     workflow.completed_at = datetime.now(UTC)
-    workflow.failure_reason = reason.model_dump(mode="json")
+    reason_payload = reason.model_dump(mode="json")
+    workflow.failure_reason = reason_payload
     session.flush()
+    AuditCommandService(session).record_event(
+        RecordAuditEventCommand(
+            event_type=AuditEventType.DOMAIN_VALIDATION_EXECUTION_FAILED,
+            actor_id=actor.actor_id,
+            target_type="workflow",
+            target_id=workflow.id,
+            details={
+                "workflow_state": workflow.state.value,
+                "failure_reason": reason_payload,
+            },
+        )
+    )
     return ValidationExecutionOutcome(workflow=_to_snapshot(workflow), validation_result=None)
 
 
-def _prepare(
-    session: Session, workflow: Workflow, resolver: PluginResolver
-) -> tuple[ValidationCapability, ValidationInput]:
+def _prepare_context(
+    session: Session, workflow: Workflow
+) -> tuple[DatasetVersionSnapshot, PluginCapabilityVerificationInput, ValidationInput]:
+    """Build detached verification & validation DTOs inside Tx1 with zero plugin I/O."""
     try:
         config = LifecycleConfig.model_validate(workflow.lifecycle_config)
     except ValidationError as exc:
@@ -135,39 +166,43 @@ def _prepare(
         registration = PluginRegistryQueryService(session).require_registration(
             workflow.plugin_registration_id
         )
-        if registration.status.value != "ACTIVE" or registration.validation_status.value != "VALID":
-            raise _TechnicalFailure(
-                ValidationFailureCode.PLUGIN_UNAVAILABLE, "Pinned plugin must be ACTIVE and VALID"
-            )
-        resolved = resolver.resolve_exact(
-            ResolvePluginCapabilityCommand(
-                plugin_id=registration.plugin_id,
-                version=registration.version,
-                required_capability=PluginCapability.VALIDATION,
-            )
-        )
-    except PluginManagementError as exc:
-        # Resolver includes eligibility, artifact integrity and implementation verification.
+    except PluginRegistrationNotFoundError as exc:
         raise _TechnicalFailure(
             ValidationFailureCode.PLUGIN_UNAVAILABLE,
             "Pinned validation plugin could not be resolved and verified",
         ) from exc
-    if (
-        registration.id != workflow.plugin_registration_id
-        or resolved.plugin_registration_id != workflow.plugin_registration_id
-        or resolved.plugin_id != registration.plugin_id
-        or resolved.version != registration.version
-        or resolved.capability_type is not PluginCapability.VALIDATION
-        or not isinstance(resolved.handle, ValidationCapability)
-    ):
+    if registration.id != workflow.plugin_registration_id:
         raise _TechnicalFailure(
             ValidationFailureCode.CONTEXT_INVALID,
             "Resolved validation capability does not match pinned context",
         )
+    if (
+        registration.status.value != "ACTIVE"
+        or registration.validation_status.value != "VALID"
+        or PluginCapability.VALIDATION not in registration.capabilities
+    ):
+        raise _TechnicalFailure(
+            ValidationFailureCode.PLUGIN_UNAVAILABLE,
+            "Pinned plugin must be ACTIVE, VALID, and declare VALIDATION",
+        )
+    try:
+        verification_input = PluginCapabilityVerificationInput.from_registration(
+            registration,
+            ResolvePluginCapabilityCommand(
+                plugin_id=registration.plugin_id,
+                version=registration.version,
+                required_capability=PluginCapability.VALIDATION,
+            ),
+        )
+    except (ValidationError, ValueError) as exc:
+        raise _TechnicalFailure(
+            ValidationFailureCode.CONTEXT_INVALID,
+            "Pinned validation plugin context is invalid",
+        ) from exc
 
     # DTO serialization detaches nested objects from ORM storage before plugin code sees them.
     source_payload = source.model_dump(mode="json")
-    input = ValidationInput(
+    validation_input = ValidationInput(
         dataset_ref=ArtifactDescriptor(
             artifact_ref=source.manifest_ref,
             metadata=source_payload["metadata"],
@@ -185,7 +220,7 @@ def _prepare(
             "validation_config": config.model_dump(mode="json")["validation_config"],
         },
     )
-    return resolved.handle, input
+    return source, verification_input, validation_input
 
 
 def _validate_output(output: object) -> _ValidationEvidence:
@@ -219,29 +254,99 @@ class DomainValidationCoordinator:
     def __init__(
         self,
         session_factory: Callable[[], Session],
-        resolver_factory: Callable[[Session], PluginResolver] = PluginResolver,
+        *,
+        capability_verifier: Callable[
+            [PluginCapabilityVerificationInput], ResolvedCapability
+        ] = verify_capability_snapshot,
     ) -> None:
         self._sessions = session_factory
-        self._resolvers = resolver_factory
+        self._verifier = capability_verifier
 
     def execute_validation(
         self, workflow_id: uuid.UUID, actor: ActorContext
     ) -> ValidationExecutionOutcome:
         require_role(actor, Role.ML_ENGINEER)
         with _INVOCATIONS.claim(workflow_id):
+            # Tx1 (Workflow FOR UPDATE, DB-only): verify request & build pure detached DTOs.
             with self._sessions() as session, session.begin():
                 workflow = _check_request(session, workflow_id, actor)
                 pinned = _to_snapshot(workflow)
                 try:
-                    handle, input = _prepare(session, workflow, self._resolvers(session))
+                    pinned_source, verification_input, validation_input = _prepare_context(
+                        session, workflow
+                    )
                 except _TechnicalFailure as failure:
-                    outcome = _fail(session, workflow, failure.reason)
                     # The context manager must commit successfully before this is returned.
-                    return outcome
+                    return _fail(session, workflow, failure.reason, actor)
+
+            # Detached verification: zero DB sessions, transactions, connections, or row locks.
+            try:
+                resolved = self._verifier(verification_input)
+            except PluginManagementError:
+                return self._complete(
+                    pinned,
+                    pinned_source,
+                    verification_input,
+                    actor,
+                    failure_reason=_TechnicalFailure(
+                        ValidationFailureCode.PLUGIN_UNAVAILABLE,
+                        "Pinned validation plugin could not be resolved and verified",
+                    ).reason,
+                )
+
+            if (
+                resolved.plugin_registration_id != pinned.plugin_registration_id
+                or resolved.plugin_id != verification_input.plugin_id
+                or resolved.version != verification_input.version
+                or resolved.capability_type is not PluginCapability.VALIDATION
+                or not isinstance(resolved.handle, ValidationCapability)
+            ):
+                return self._complete(
+                    pinned,
+                    pinned_source,
+                    verification_input,
+                    actor,
+                    failure_reason=_TechnicalFailure(
+                        ValidationFailureCode.CONTEXT_INVALID,
+                        "Resolved validation capability does not match pinned context",
+                    ).reason,
+                )
+
+            # Tx1b (strictly read-only, zero FOR UPDATE, zero writes): verify context still valid
+            # before invoking plugin code; any failure commit delegates to Tx2 under FOR UPDATE.
+            tx1b_status = self._check_fresh_read_only(
+                pinned, pinned_source, verification_input, actor
+            )
+            if tx1b_status == "abort_context":
+                self._verify_locked_context_or_raise(
+                    pinned, pinned_source, verification_input, actor
+                )
+            elif tx1b_status == "input_unavailable":
+                return self._complete(
+                    pinned,
+                    pinned_source,
+                    verification_input,
+                    actor,
+                    failure_reason=_TechnicalFailure(
+                        ValidationFailureCode.INPUT_UNAVAILABLE,
+                        "Pinned source DatasetVersion is unavailable",
+                    ).reason,
+                )
+            elif tx1b_status == "plugin_unavailable":
+                return self._complete(
+                    pinned,
+                    pinned_source,
+                    verification_input,
+                    actor,
+                    failure_reason=_TechnicalFailure(
+                        ValidationFailureCode.PLUGIN_UNAVAILABLE,
+                        "Pinned plugin must be ACTIVE, VALID, and declare VALIDATION",
+                    ).reason,
+                )
 
             # No Session, transaction, connection checkout or row lock spans validate().
             try:
-                output = handle.validate(input)
+                output = resolved.handle.validate(validation_input)
             except SQLAlchemyError:
                 # Infrastructure failures must propagate, even when raised by the plugin.
                 raise
@@ -251,16 +356,108 @@ class DomainValidationCoordinator:
                 failure_reason = _TechnicalFailure(
                     ValidationFailureCode.EXECUTION_FAILED, "Validation plugin execution failed"
                 ).reason
-                return self._complete(pinned, actor, failure_reason=failure_reason)
+                return self._complete(
+                    pinned,
+                    pinned_source,
+                    verification_input,
+                    actor,
+                    failure_reason=failure_reason,
+                )
             try:
                 evidence = _validate_output(output)
             except _TechnicalFailure as failure:
-                return self._complete(pinned, actor, failure_reason=failure.reason)
-            return self._complete(pinned, actor, evidence=evidence)
+                return self._complete(
+                    pinned,
+                    pinned_source,
+                    verification_input,
+                    actor,
+                    failure_reason=failure.reason,
+                )
+            return self._complete(
+                pinned,
+                pinned_source,
+                verification_input,
+                actor,
+                evidence=evidence,
+            )
+
+    def _check_fresh_read_only(
+        self,
+        pinned: WorkflowSnapshot,
+        pinned_source: DatasetVersionSnapshot,
+        verification_input: PluginCapabilityVerificationInput,
+        actor: ActorContext,
+    ) -> str | None:
+        with self._sessions() as session, session.begin():
+            workflow = WorkflowRepository(session).get(pinned.id)
+            if (
+                workflow is None
+                or workflow.initiated_by != actor.actor_id
+                or ValidationResultRepository(session).find_by_workflow(pinned.id) is not None
+                or workflow.state is not WorkflowState.IN_PROGRESS
+                or _to_snapshot(workflow) != pinned
+            ):
+                return "abort_context"
+
+            source = DatasetQueryService(session).get_dataset_version(
+                pinned.source_dataset_version_id
+            )
+            if source is None:
+                return "input_unavailable"
+            if not same_dataset_version_snapshot(source, pinned_source):
+                return "abort_context"
+            if not source.manifest_ref.strip():
+                return "input_unavailable"
+
+            registration = PluginRegistryQueryService(session).get_registration(
+                pinned.plugin_registration_id
+            )
+            if registration is None:
+                return "plugin_unavailable"
+            if not same_plugin_release_identity(registration, verification_input):
+                return "abort_context"
+            if (
+                registration.status.value != "ACTIVE"
+                or registration.validation_status.value != "VALID"
+                or PluginCapability.VALIDATION not in registration.capabilities
+            ):
+                return "plugin_unavailable"
+        return None
+
+    def _verify_locked_context_or_raise(
+        self,
+        pinned: WorkflowSnapshot,
+        pinned_source: DatasetVersionSnapshot,
+        verification_input: PluginCapabilityVerificationInput,
+        actor: ActorContext,
+    ) -> None:
+        with self._sessions() as session, session.begin():
+            workflow = _check_request(session, pinned.id, actor)
+            if _to_snapshot(workflow) != pinned:
+                raise ValidationContextChangedError("Workflow changed during validation execution")
+            source = DatasetQueryService(session).get_dataset_version(
+                pinned.source_dataset_version_id
+            )
+            if source is None or not same_dataset_version_snapshot(source, pinned_source):
+                raise ValidationContextChangedError(
+                    "Pinned source DatasetVersion changed during validation preparation"
+                )
+            registration = PluginRegistryQueryService(session).get_registration(
+                pinned.plugin_registration_id
+            )
+            if registration is None or not same_plugin_release_identity(
+                registration, verification_input
+            ):
+                raise ValidationContextChangedError(
+                    "Pinned plugin registration release changed during validation preparation"
+                )
+        raise ValidationContextChangedError("Validation context changed during preparation")
 
     def _complete(
         self,
         pinned: WorkflowSnapshot,
+        pinned_source: DatasetVersionSnapshot,
+        verification_input: PluginCapabilityVerificationInput,
         actor: ActorContext,
         *,
         evidence: _ValidationEvidence | None = None,
@@ -270,8 +467,41 @@ class DomainValidationCoordinator:
             workflow = _check_request(session, pinned.id, actor)
             if _to_snapshot(workflow) != pinned:
                 raise ValidationContextChangedError("Workflow changed during validation execution")
+
+            source = DatasetQueryService(session).get_dataset_version(
+                pinned.source_dataset_version_id
+            )
+            if source is None:
+                if (
+                    failure_reason is None
+                    or failure_reason.code is not ValidationFailureCode.INPUT_UNAVAILABLE
+                ):
+                    raise ValidationContextChangedError(
+                        "Pinned source DatasetVersion changed during validation execution"
+                    )
+            elif not same_dataset_version_snapshot(source, pinned_source):
+                raise ValidationContextChangedError(
+                    "Pinned source DatasetVersion changed during validation execution"
+                )
+
+            registration = PluginRegistryQueryService(session).get_registration(
+                pinned.plugin_registration_id
+            )
+            if registration is None:
+                if (
+                    failure_reason is None
+                    or failure_reason.code is not ValidationFailureCode.PLUGIN_UNAVAILABLE
+                ):
+                    raise ValidationContextChangedError(
+                        "Pinned plugin registration changed during validation execution"
+                    )
+            elif not same_plugin_release_identity(registration, verification_input):
+                raise ValidationContextChangedError(
+                    "Pinned plugin registration release changed during validation execution"
+                )
+
             if failure_reason is not None:
-                return _fail(session, workflow, failure_reason)
+                return _fail(session, workflow, failure_reason, actor)
             if evidence is None:
                 raise AssertionError(
                     "Validation completion requires evidence or a technical failure"
@@ -291,6 +521,23 @@ class DomainValidationCoordinator:
                 workflow.state = WorkflowState.VALIDATION_FAILED
                 workflow.completed_at = datetime.now(UTC)
                 session.flush()
+            AuditCommandService(session).record_event(
+                RecordAuditEventCommand(
+                    event_type=(
+                        AuditEventType.DOMAIN_VALIDATION_COMPLETED
+                        if result.valid
+                        else AuditEventType.DOMAIN_VALIDATION_REJECTED
+                    ),
+                    actor_id=actor.actor_id,
+                    target_type="workflow",
+                    target_id=workflow.id,
+                    details={
+                        "workflow_state": workflow.state.value,
+                        "validation_result_id": str(result.id),
+                        "valid": result.valid,
+                    },
+                )
+            )
             return ValidationExecutionOutcome(
                 workflow=_to_snapshot(workflow), validation_result=_validation_to_snapshot(result)
             )

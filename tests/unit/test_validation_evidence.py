@@ -52,6 +52,7 @@ def test_evidence_is_recursively_immutable_detached_and_roundtrips() -> None:
         {"output_metadata": {"bad": object()}},
         {"output_metadata": {"bad": float("nan")}},
         {"output_metadata": {"bad": float("inf")}},
+        {"valid": True, "violations": ("non-empty violation while valid",)},
     ],
 )
 def test_unvalidated_contract_copies_cannot_inject_malformed_evidence(
@@ -61,6 +62,36 @@ def test_unvalidated_contract_copies_cannot_inject_malformed_evidence(
     with pytest.raises(_TechnicalFailure) as failure:
         _validate_output(output)
     assert failure.value.reason.code is ValidationFailureCode.OUTPUT_INVALID
+
+
+def test_core13_valid_true_with_violations_and_mig01_mig04_orm_metadata() -> None:
+    from sqlalchemy.dialects.postgresql import JSONB
+
+    from ai_lifecycle.workflow.models import Workflow
+
+    # CORE-13: genuine ValidationOutput(valid=True, violations=(...)) fails as OUTPUT_INVALID.
+    contradictory = ValidationOutput(
+        valid=True,
+        violations=("sample missing label",),
+        summary="contradictory output",
+    )
+    with pytest.raises(_TechnicalFailure) as failure:
+        _validate_output(contradictory)
+    assert failure.value.reason.code is ValidationFailureCode.OUTPUT_INVALID
+
+    # MIG-01: Workflow.failure_reason uses JSONB(none_as_null=True).
+    wf_table = cast(Table, Workflow.__table__)
+    failure_col_type = wf_table.c.failure_reason.type
+    assert isinstance(failure_col_type, JSONB)
+    assert failure_col_type.none_as_null is True
+
+    # MIG-04: ValidationResult.metadata_ has Python-side default=dict.
+    from sqlalchemy import ColumnDefault
+
+    vr_table = cast(Table, ValidationResult.__table__)
+    assert isinstance(vr_table.c.metadata.default, ColumnDefault)
+    assert callable(vr_table.c.metadata.default.arg)
+    assert vr_table.c.metadata.default.arg({}) == {}
 
 
 def test_non_contract_output_is_rejected() -> None:

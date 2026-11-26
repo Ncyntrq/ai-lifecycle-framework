@@ -167,7 +167,9 @@ def _validate_logical_key(logical_key: object) -> tuple[str, ...]:
         raise ArtifactReferenceError("Expected a non-empty ASCII logical artifact key")
     if logical_key.startswith("/") or logical_key.endswith("/"):
         raise ArtifactReferenceError("Logical artifact key must not start or end with '/'")
-    if any(ch in logical_key for ch in '\\:?#"<>|*') or any(ord(ch) < 32 for ch in logical_key):
+    if any(ch in logical_key for ch in '\\:?#"<>|*') or any(
+        ord(ch) < 32 or ord(ch) == 0x7F for ch in logical_key
+    ):
         raise ArtifactReferenceError("Logical artifact key contains forbidden characters")
 
     parts = logical_key.split("/")
@@ -343,7 +345,7 @@ class LocalArtifactStore:
     def root(self) -> Path:
         return self._configured_root
 
-    def _ensure_safe_root(self) -> Path:
+    def _ensure_safe_root(self, *, create_root: bool = True) -> Path:
         base = (
             self._configured_root
             if self._configured_root.is_absolute()
@@ -356,19 +358,49 @@ class LocalArtifactStore:
         segments = base.parts[1:] if base.anchor else base.parts
         for segment in segments:
             current = current / segment
-            if _is_link_or_junction(current):
-                raise ArtifactConfinementError(
-                    "Artifact root path must not contain symlinks or junctions"
-                )
+            seg_info = _require_not_link_or_junction(
+                current,
+                "Artifact root path must not contain symlinks or junctions",
+                allow_missing=True,
+            )
+            if seg_info is not None and not stat.S_ISDIR(seg_info.st_mode):
+                raise ArtifactConfinementError("Artifact root path collides with non-directory")
 
-        try:
-            base.mkdir(parents=True, exist_ok=True)
-        except OSError as exc:
-            raise ArtifactStorageIOError("Failed to prepare artifact root directory") from exc
+        if create_root:
+            try:
+                base.mkdir(parents=True, exist_ok=True)
+            except FileExistsError as exc:
+                raise ArtifactConfinementError("Artifact root collides with non-directory") from exc
+            except OSError as exc:
+                raise ArtifactStorageIOError("Failed to prepare artifact root directory") from exc
 
-        if _is_link_or_junction(base) or not base.is_dir():
+            base_info = _require_not_link_or_junction(
+                base,
+                "Artifact root path must not contain symlinks or junctions",
+                allow_missing=False,
+                missing_error=ArtifactStorageIOError,
+            )
+            if not stat.S_ISDIR(base_info.st_mode):
+                raise ArtifactConfinementError("Artifact root must be an ordinary directory")
+            try:
+                return base.resolve(strict=True)
+            except OSError as exc:
+                raise ArtifactStorageIOError("Failed to resolve artifact root directory") from exc
+
+        base_info = _require_not_link_or_junction(
+            base,
+            "Artifact root path must not contain symlinks or junctions",
+            allow_missing=False,
+            missing_error=ArtifactNotFoundError,
+        )
+        if not stat.S_ISDIR(base_info.st_mode):
             raise ArtifactConfinementError("Artifact root must be an ordinary directory")
-        return base.resolve()
+        try:
+            return base.resolve(strict=True)
+        except FileNotFoundError as exc:
+            raise ArtifactNotFoundError("Artifact root directory does not exist") from exc
+        except OSError as exc:
+            raise ArtifactStorageIOError("Failed to resolve artifact root directory") from exc
 
     def _resolve_confined_path(
         self,
@@ -377,19 +409,24 @@ class LocalArtifactStore:
         create_parents: bool = False,
         exclusive_parent: bool = False,
     ) -> Path:
-        resolved_root = self._ensure_safe_root()
+        resolved_root = self._ensure_safe_root(create_root=create_parents)
         current = resolved_root
         parent_parts = parts[:-1]
 
         for index, segment in enumerate(parent_parts):
             current = current / segment
-            if _is_link_or_junction(current):
-                raise ArtifactConfinementError(
-                    "Artifact directory path must not traverse symlinks or junctions"
-                )
+            seg_info = _require_not_link_or_junction(
+                current,
+                "Artifact directory path must not traverse symlinks or junctions",
+                allow_missing=True,
+            )
 
             is_last_parent = index == len(parent_parts) - 1
             if create_parents:
+                if seg_info is not None and not stat.S_ISDIR(seg_info.st_mode):
+                    raise ArtifactConfinementError(
+                        "Artifact directory segment collides with non-directory"
+                    )
                 if exclusive_parent and is_last_parent:
                     try:
                         os.mkdir(current, 0o700)
@@ -414,16 +451,30 @@ class LocalArtifactStore:
                             "Failed to create artifact directory segment"
                         ) from exc
 
-                if _is_link_or_junction(current) or not current.is_dir():
+                post_info = _require_not_link_or_junction(
+                    current,
+                    "Artifact directory path must not traverse symlinks or junctions",
+                    allow_missing=False,
+                    missing_error=ArtifactStorageIOError,
+                )
+                if not stat.S_ISDIR(post_info.st_mode):
                     raise ArtifactConfinementError(
                         "Artifact parent path must remain an ordinary directory"
                     )
-            elif current.exists() and not current.is_dir():
-                raise ArtifactConfinementError("Artifact parent path is not an ordinary directory")
+            else:
+                if seg_info is None:
+                    raise ArtifactNotFoundError("Artifact does not exist")
+                if not stat.S_ISDIR(seg_info.st_mode):
+                    raise ArtifactConfinementError(
+                        "Artifact parent path is not an ordinary directory"
+                    )
 
         leaf = current / parts[-1]
-        if _is_link_or_junction(leaf):
-            raise ArtifactConfinementError("Artifact file path must not be a symlink or junction")
+        _require_not_link_or_junction(
+            leaf,
+            "Artifact file path must not be a symlink or junction",
+            allow_missing=True,
+        )
         resolved_leaf = leaf.resolve(strict=False)
         if not resolved_leaf.is_relative_to(resolved_root):
             raise ArtifactConfinementError("Artifact path escapes configured root")
@@ -439,10 +490,16 @@ class LocalArtifactStore:
         if expected_hash is not None:
             _validate_sha256_spelling(expected_hash, error_cls=ArtifactIntegrityError)
 
-        if _is_link_or_junction(final_path.parent) or _is_link_or_junction(final_path):
-            raise ArtifactConfinementError(
-                "Artifact destination cannot traverse links or junctions"
-            )
+        _require_not_link_or_junction(
+            final_path.parent,
+            "Artifact destination cannot traverse links or junctions",
+            allow_missing=True,
+        )
+        _require_not_link_or_junction(
+            final_path,
+            "Artifact destination cannot traverse links or junctions",
+            allow_missing=True,
+        )
         if final_path.exists():
             raise ArtifactCollisionError("Destination artifact already exists")
 
@@ -478,10 +535,16 @@ class LocalArtifactStore:
                     "Claimed SHA-256 digest does not match actual artifact bytes"
                 )
 
-            if _is_link_or_junction(final_path.parent) or _is_link_or_junction(final_path):
-                raise ArtifactConfinementError(
-                    "Artifact destination cannot traverse links or junctions"
-                )
+            _require_not_link_or_junction(
+                final_path.parent,
+                "Artifact destination cannot traverse links or junctions",
+                allow_missing=True,
+            )
+            _require_not_link_or_junction(
+                final_path,
+                "Artifact destination cannot traverse links or junctions",
+                allow_missing=True,
+            )
             if final_path.exists():
                 raise ArtifactCollisionError("Destination artifact already exists")
 
@@ -514,15 +577,19 @@ class LocalArtifactStore:
             except OSError:
                 pass
         try:
-            if seal_path.exists() and not _is_link_or_junction(seal_path):
+            seal_info = os.lstat(seal_path)
+            if not _is_link_or_junction_stat(seal_info):
                 seal_path.unlink()
         except OSError:
             pass
 
     @staticmethod
     def _verify_published_file(final_path: Path, expected_hash: str, expected_size: int) -> None:
-        if _is_link_or_junction(final_path):
-            raise ArtifactConfinementError("Published artifact cannot be a symlink or junction")
+        _require_not_link_or_junction(
+            final_path,
+            "Published artifact cannot be a symlink or junction",
+            allow_missing=True,
+        )
         try:
             fd = os.open(final_path, os.O_RDONLY | _O_BINARY | _O_NOFOLLOW)
         except OSError as exc:
@@ -547,8 +614,11 @@ class LocalArtifactStore:
         *,
         missing_error: type[ArtifactStoreError],
     ) -> None:
-        if _is_link_or_junction(source_path):
-            raise ArtifactConfinementError("Source file must not be a symlink or junction")
+        _require_not_link_or_junction(
+            source_path,
+            "Source file must not be a symlink or junction",
+            allow_missing=True,
+        )
         try:
             pre_lstat = source_path.lstat()
         except FileNotFoundError as exc:
@@ -646,30 +716,28 @@ class LocalArtifactStore:
     def get(self, artifact_ref: str) -> Path:
         parts = _parse_local_uri(artifact_ref)
         path = self._resolve_confined_path(parts, create_parents=False)
-        if _is_link_or_junction(path):
-            raise ArtifactConfinementError("Artifact path cannot be a symlink or junction")
-        try:
-            info = path.lstat()
-        except FileNotFoundError as exc:
-            raise ArtifactNotFoundError("Artifact does not exist") from exc
-        except OSError as exc:
-            raise ArtifactStorageIOError("Failed to stat artifact path") from exc
+        info = _require_not_link_or_junction(
+            path,
+            "Artifact path cannot be a symlink or junction",
+            allow_missing=False,
+            missing_error=ArtifactNotFoundError,
+        )
         if not stat.S_ISREG(info.st_mode):
             raise ArtifactIntegrityError("Artifact path is not a regular file")
         return path
 
     def exists(self, artifact_ref: str) -> bool:
         parts = _parse_local_uri(artifact_ref)
-        path = self._resolve_confined_path(parts, create_parents=False)
-        if _is_link_or_junction(path):
-            raise ArtifactConfinementError("Artifact path cannot be a symlink or junction")
         try:
-            info = path.lstat()
-        except FileNotFoundError:
+            path = self._resolve_confined_path(parts, create_parents=False)
+        except ArtifactNotFoundError:
             return False
-        except OSError as exc:
-            raise ArtifactStorageIOError("Failed to stat artifact path") from exc
-        return stat.S_ISREG(info.st_mode)
+        info = _require_not_link_or_junction(
+            path,
+            "Artifact path cannot be a symlink or junction",
+            allow_missing=True,
+        )
+        return info is not None and stat.S_ISREG(info.st_mode)
 
     def verify(self, artifact_ref: str, expected_hash: str) -> bool:
         canonical_expected = _validate_sha256_spelling(

@@ -272,12 +272,25 @@ def test_confinement_rejects_symlinks_and_junctions(
     secret = escape_dir / "secret.bin"
     secret.write_bytes(b"secret")
 
-    # Deterministic check: simulated symlink/junction detection on path components.
-    monkeypatch.setattr(Path, "is_junction", lambda self: self.name == "evil")
+    # Deterministic check: simulated NTFS junction detection via os.lstat (no Path.is_junction).
+    _forbid_path_link_helpers(monkeypatch)
+    evil_dir = store.root / "models" / "evil"
+    real_lstat = os.lstat
+
+    def fake_junction_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+        if Path(path) == evil_dir:
+            return _fake_stat_result(
+                mode=stat.S_IFDIR | 0o700,
+                reparse_tag=getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", 0xA0000003),
+            )
+        return real_lstat(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "lstat", fake_junction_lstat)
     with pytest.raises(ArtifactConfinementError):
         store.put(b"data", "models/evil/weights.bin")
 
     monkeypatch.undo()
+    _forbid_path_link_helpers(monkeypatch)
 
     # Real OS symlink check when permitted by the host OS.
     store.put(b"clean", "models/safe/clean.bin")
@@ -288,6 +301,51 @@ def test_confinement_rejects_symlinks_and_junctions(
         pytest.skip("Host does not permit creating filesystem symlinks without elevation")
     with pytest.raises(ArtifactConfinementError):
         store.get("local://models/linked.bin")
+
+
+def test_core14_read_only_no_mkdir_non_dir_ancestors_and_del_key_rejection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _forbid_path_link_helpers(monkeypatch)
+
+    # 1. Read paths never create missing ARTIFACT_ROOT.
+    missing_root = tmp_path / "never_created_root"
+    store = LocalArtifactStore(missing_root)
+    assert store.exists("local://datasets/ds1/item.bin") is False
+    assert not missing_root.exists()
+    with pytest.raises(ArtifactNotFoundError):
+        store.get("local://datasets/ds1/item.bin")
+    assert not missing_root.exists()
+    with pytest.raises(ArtifactNotFoundError):
+        store.verify("local://datasets/ds1/item.bin", "sha256:" + "0" * 64)
+    assert not missing_root.exists()
+
+    # 2. DEL (0x7F) control char rejected in logical keys.
+    with pytest.raises(ArtifactReferenceError, match="forbidden characters"):
+        store.put(b"x", "models/a/bad\x7fkey.bin")
+    with pytest.raises(ArtifactReferenceError, match="forbidden characters"):
+        store.exists("local://models/a/bad\x7fkey.bin")
+
+    # 3. Non-directory root or root ancestor fails closed with ArtifactConfinementError.
+    blocker_file = tmp_path / "file_blocker"
+    blocker_file.write_bytes(b"not-a-dir")
+    for bad_root in (blocker_file, blocker_file / "nested_root"):
+        bad_store = LocalArtifactStore(bad_root)
+        with pytest.raises(ArtifactConfinementError):
+            bad_store.exists("local://models/a/b.bin")
+        with pytest.raises(ArtifactConfinementError):
+            bad_store.put(b"x", "models/a/b.bin")
+
+    # 4. Regular file in place of intermediate logical-key directory fails with confinement error.
+    real_root = tmp_path / "real_artifacts"
+    real_store = LocalArtifactStore(real_root)
+    real_store.put(b"leaf", "models/blocker")
+    with pytest.raises(ArtifactConfinementError):
+        real_store.exists("local://models/blocker/child.bin")
+    with pytest.raises(ArtifactConfinementError):
+        real_store.get("local://models/blocker/child.bin")
+    with pytest.raises(ArtifactConfinementError):
+        real_store.put(b"x", "models/blocker/child.bin")
 
 
 def _fake_stat_result(*, mode: int = stat.S_IFDIR | 0o700, reparse_tag: int = 0) -> os.stat_result:

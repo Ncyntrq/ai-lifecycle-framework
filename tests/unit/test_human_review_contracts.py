@@ -459,6 +459,8 @@ class _InMemoryHumanReviewStore:
         self.tasks: dict[uuid.UUID, ReviewTask] = {}
         self.decisions: dict[uuid.UUID, ReviewDecision] = {}
         self.flushes = 0
+        self.list_pending_evidence_calls = 0
+        self.find_by_task_calls = 0
 
 
 class _FakeSession:
@@ -491,6 +493,24 @@ class _FakeTaskRepo:
             key=lambda item: (item.created_at, item.id),
         )
         return pending[:limit] if limit is not None else pending
+
+    def list_pending_evidence(
+        self, *, limit: int | None = None
+    ) -> list[tuple[ReviewTask, ReviewDecision | None]]:
+        self._store.list_pending_evidence_calls = (
+            getattr(self._store, "list_pending_evidence_calls", 0) + 1
+        )
+        pending = self.list_pending(limit=limit)
+        return [
+            (
+                task,
+                next(
+                    (d for d in self._store.decisions.values() if d.review_task_id == task.id),
+                    None,
+                ),
+            )
+            for task in pending
+        ]
 
     def get_review_evidence(
         self,
@@ -536,6 +556,7 @@ class _FakeDecisionRepo:
         return self._store.decisions.get(review_decision_id)
 
     def find_by_task(self, review_task_id: uuid.UUID) -> ReviewDecision | None:
+        self._store.find_by_task_calls = getattr(self._store, "find_by_task_calls", 0) + 1
         return next(
             (d for d in self._store.decisions.values() if d.review_task_id == review_task_id),
             None,
@@ -736,3 +757,36 @@ def test_human_review_command_and_query_services_enforce_invariants(
 
     with pytest.raises(ReviewDecisionNotFoundError):
         queries.require_review_decision(uuid.uuid4())
+
+
+def test_list_pending_review_tasks_uses_single_query_and_rejects_corrupt_decision_pair(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _patch_hr_services(monkeypatch)
+    fx = _make_upstream_fixtures()
+    store = _InMemoryHumanReviewStore(fx)
+    session = cast(Session, _FakeSession(store))
+    commands = HumanReviewCommandService(session)
+    queries = HumanReviewQueryService(session)
+
+    created = commands.create_review_task(
+        CreateReviewTaskCommand(quality_gate_result_id=fx["gate_pass"].id)
+    )
+    assert store.find_by_task_calls == 0
+    assert queries.list_pending_review_tasks() == (created,)
+    assert store.list_pending_evidence_calls == 1
+    assert store.find_by_task_calls == 0
+
+    # Corrupt DB state: PENDING task with an attached ReviewDecision fails closed.
+    bad_decision = ReviewDecision(
+        id=uuid.uuid4(),
+        review_task_id=created.id,
+        decision=ReviewDecisionType.APPROVE,
+        reviewer_id=uuid.uuid4(),
+        decided_at=fx["now"],
+        comment=None,
+        metadata_={},
+    )
+    store.decisions[bad_decision.id] = bad_decision
+    with pytest.raises(ValueError, match="PENDING ReviewTask"):
+        queries.list_pending_review_tasks()

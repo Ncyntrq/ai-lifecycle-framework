@@ -1,9 +1,9 @@
 import uuid
 from datetime import datetime
-from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ai_lifecycle.common.immutable_json import ImmutableJSONObject
 from ai_lifecycle.domain_contract import PluginCapability
 from ai_lifecycle.plugin_management.models import (
     PluginStatus,
@@ -12,7 +12,7 @@ from ai_lifecycle.plugin_management.models import (
 
 
 class PluginManagementModel(BaseModel):
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, validate_default=True)
 
 
 class RegisterPluginCommand(PluginManagementModel):
@@ -23,7 +23,7 @@ class RegisterPluginCommand(PluginManagementModel):
     capabilities: frozenset[PluginCapability]
     artifact_ref: str
     artifact_hash: str
-    registration_metadata: dict[str, Any] = Field(default_factory=dict)
+    registration_metadata: ImmutableJSONObject = Field(default_factory=dict)
 
 
 class PluginRegistrationSnapshot(PluginManagementModel):
@@ -35,7 +35,7 @@ class PluginRegistrationSnapshot(PluginManagementModel):
     capabilities: frozenset[PluginCapability]
     artifact_ref: str
     artifact_hash: str
-    registration_metadata: dict[str, Any]
+    registration_metadata: ImmutableJSONObject
     validation_status: PluginValidationStatus
     status: PluginStatus
     registered_at: datetime

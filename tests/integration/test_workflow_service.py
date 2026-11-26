@@ -13,6 +13,7 @@ from sqlalchemy import delete, inspect, select, text
 from sqlalchemy.exc import DBAPIError, OperationalError
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.models import AuditEvent
 from ai_lifecycle.common.authorization import ActorContext, AuthorizationError, Role
 from ai_lifecycle.dataset.errors import DatasetVersionNotFoundError
 from ai_lifecycle.dataset.models import Dataset, DatasetVersion
@@ -152,6 +153,20 @@ def committed_case(db_session: Session) -> Iterator[tuple[WorkflowCase, Workflow
     finally:
         db_session.rollback()
         with Session(get_engine()) as cleanup, cleanup.begin():
+            cleanup.execute(
+                delete(AuditEvent).where(
+                    AuditEvent.target_id.in_(
+                        [
+                            workflow.id,
+                            prepared.dataset_id,
+                            prepared.command.quality_gate_policy_id,
+                            prepared.command.plugin_registration_id,
+                        ]
+                    )
+                    | (AuditEvent.details.op("->>")("workflow_id") == str(workflow.id))
+                    | (AuditEvent.details.op("->>")("dataset_id") == str(prepared.dataset_id))
+                )
+            )
             cleanup.execute(delete(Workflow).where(Workflow.id == workflow.id))
             cleanup.execute(
                 delete(QualityGatePolicy).where(
@@ -773,3 +788,27 @@ def test_concurrent_starts_serialize_and_only_one_authorizes_execution(
             db_session.rollback()
     assert len(resolver.calls) == 3
     assert WorkflowQueryService(db_session).require_workflow(created.id) == first
+
+
+def test_start_coordinator_mig01_sql_null_and_atomic_audit_events(
+    committed_case: tuple[WorkflowCase, WorkflowSnapshot],
+) -> None:
+    from ai_lifecycle.infrastructure.database import create_session_factory
+    from ai_lifecycle.workflow import WorkflowStartCoordinator
+
+    case, created = committed_case
+    started = WorkflowStartCoordinator(create_session_factory(get_engine())).start_workflow(
+        created.id, case.actor
+    )
+    assert started.state is WorkflowState.IN_PROGRESS
+    with Session(get_engine()) as observer:
+        is_sql_null = observer.execute(
+            text("SELECT failure_reason IS NULL FROM workflows WHERE id = :id"),
+            {"id": created.id},
+        ).scalar_one()
+        assert is_sql_null is True
+        event_types = observer.scalars(
+            select(AuditEvent.event_type).where(AuditEvent.target_id == created.id)
+        ).all()
+        assert "WORKFLOW_CREATED" in event_types
+        assert "WORKFLOW_STARTED" in event_types

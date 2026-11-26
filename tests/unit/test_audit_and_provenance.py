@@ -580,6 +580,12 @@ class StubQueryServices:
                 return dv
         return None
 
+    def get_preprocessing_operation(
+        self, op_id: uuid.UUID
+    ) -> PreprocessingOperationSnapshot | None:
+        op: PreprocessingOperationSnapshot | None = self.entities.get("preprocessing_operation")
+        return op if op is not None and op.id == op_id else None
+
     def find_preprocessing_operation_by_workflow(
         self, wid: uuid.UUID
     ) -> PreprocessingOperationSnapshot | None:
@@ -996,3 +1002,84 @@ def test_provenance_view_direct_dag_consistency_rejection() -> None:
             plugin_registration=entities["plugin_registration"],
             quality_gate_policy=entities["quality_gate_policy"],
         )
+
+
+@pytest.mark.parametrize(
+    ("entity_key", "updates"),
+    [
+        ("preprocessing_operation", {"source_dataset_version_id": uuid.uuid4()}),
+        ("preprocessing_operation", {"plugin_registration_id": uuid.uuid4()}),
+        ("training_run", {"source_dataset_version_id": uuid.uuid4()}),
+        ("training_run", {"plugin_registration_id": uuid.uuid4()}),
+        ("training_run", {"prepared_data_artifact_id": uuid.uuid4()}),
+        ("evaluation_run", {"model_version_id": uuid.uuid4()}),
+        ("evaluation_run", {"evaluation_dataset_version_id": uuid.uuid4()}),
+        ("evaluation_run", {"plugin_registration_id": uuid.uuid4()}),
+        ("evaluation_run", {"prepared_data_artifact_id": uuid.uuid4()}),
+        ("quality_gate_result", {"quality_gate_policy_id": uuid.uuid4()}),
+    ],
+)
+def test_core08_provenance_views_reject_every_cross_edge_mismatch(
+    entity_key: str, updates: dict[str, Any]
+) -> None:
+    entities = _make_full_lifecycle_dag()
+    mutated = dict(entities)
+    mutated[entity_key] = entities[entity_key].model_copy(update=updates)
+
+    with pytest.raises(ValidationError):
+        WorkflowProvenanceView(**mutated)
+    with pytest.raises(ValidationError):
+        ModelProvenanceView(**mutated)
+    with pytest.raises(ValidationError):
+        ReviewDecisionProvenanceView(**mutated)
+
+
+def test_core08_orphan_prepared_artifact_and_dangling_prepared_ref_fail_closed() -> None:
+    entities = _make_full_lifecycle_dag()
+
+    # Orphan prepared_data_artifact without preprocessing_operation rejected in all 3 views.
+    orphan = dict(entities)
+    orphan["preprocessing_operation"] = None
+    with pytest.raises(ValidationError, match="preprocessing_operation"):
+        WorkflowProvenanceView(**orphan)
+    with pytest.raises(ValidationError, match="preprocessing_operation"):
+        ModelProvenanceView(**orphan)
+    with pytest.raises(ValidationError, match="preprocessing_operation"):
+        ReviewDecisionProvenanceView(**orphan)
+
+    # Dangling training_run.prepared_data_artifact_id fails closed in get_workflow_provenance.
+    dangling_train = _make_full_lifecycle_dag()
+    dangling_train["preprocessing_operation"] = None
+    dangling_train["prepared_data_artifact"] = None
+    dangling_train["training_run"] = dangling_train["training_run"].model_copy(
+        update={"prepared_data_artifact_id": uuid.uuid4()}
+    )
+    svc_train = _make_provenance_service(dangling_train)
+    with pytest.raises(ProvenanceIntegrityError, match="prepared_data_artifact"):
+        svc_train.get_workflow_provenance(dangling_train["workflow"].id)
+    with pytest.raises(ProvenanceIntegrityError, match="prepared_data_artifact"):
+        svc_train.get_model_provenance(dangling_train["model_version"].id)
+    with pytest.raises(ProvenanceIntegrityError, match="prepared_data_artifact"):
+        svc_train.get_review_decision_provenance(dangling_train["review_decision"].id)
+
+    # Dangling evaluation_run.prepared_data_artifact_id fails closed in all 3 views.
+    dangling_eval = _make_full_lifecycle_dag()
+    dangling_eval["evaluation_run"] = dangling_eval["evaluation_run"].model_copy(
+        update={"prepared_data_artifact_id": uuid.uuid4()}
+    )
+    svc_eval = _make_provenance_service(dangling_eval)
+    with pytest.raises(ProvenanceIntegrityError, match="prepared_data_artifact"):
+        svc_eval.get_workflow_provenance(dangling_eval["workflow"].id)
+    with pytest.raises(ProvenanceIntegrityError, match="prepared_data_artifact"):
+        svc_eval.get_model_provenance(dangling_eval["model_version"].id)
+    with pytest.raises(ProvenanceIntegrityError, match="prepared_data_artifact"):
+        svc_eval.get_review_decision_provenance(dangling_eval["review_decision"].id)
+
+    # Resolved prepared_data_artifact whose producing operation is missing fails closed.
+    missing_op = _make_full_lifecycle_dag()
+    missing_op["preprocessing_operation"] = None
+    svc_missing_op = _make_provenance_service(missing_op)
+    with pytest.raises(ProvenanceIntegrityError, match="(?i)preprocessing_operation|Preprocessing"):
+        svc_missing_op.get_workflow_provenance(missing_op["workflow"].id)
+    with pytest.raises(ProvenanceIntegrityError, match="(?i)preprocessing_operation|Preprocessing"):
+        svc_missing_op.get_model_provenance(missing_op["model_version"].id)

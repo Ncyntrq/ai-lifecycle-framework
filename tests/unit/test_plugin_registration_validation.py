@@ -150,3 +150,39 @@ def test_metadata_object_must_be_plugin_metadata() -> None:
         match="PluginMetadata",
     ):
         validator.validate(command)
+
+
+def test_core12_register_plugin_command_freezes_metadata_and_rejects_non_finite_floats() -> None:
+    from typing import Any
+
+    from pydantic import ValidationError
+
+    raw: dict[str, Any] = {"nested": [{"k": "v"}]}
+    cmd = make_valid_command().model_copy(update={})
+    cmd2 = RegisterPluginCommand(
+        plugin_id=cmd.plugin_id,
+        version=cmd.version,
+        name=cmd.name,
+        domain_type=cmd.domain_type,
+        capabilities=cmd.capabilities,
+        artifact_ref=cmd.artifact_ref,
+        artifact_hash=cmd.artifact_hash,
+        registration_metadata=raw,
+    )
+    raw["nested"][0]["k"] = "mutated"
+    assert cmd2.registration_metadata["nested"][0]["k"] == "v"
+    with pytest.raises(TypeError):
+        cmd2.registration_metadata["nested"][0]["k"] = "boom"
+
+    for bad in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValidationError, match="finite"):
+            RegisterPluginCommand(
+                plugin_id=cmd.plugin_id,
+                version=cmd.version,
+                name=cmd.name,
+                domain_type=cmd.domain_type,
+                capabilities=cmd.capabilities,
+                artifact_ref=cmd.artifact_ref,
+                artifact_hash=cmd.artifact_hash,
+                registration_metadata={"bad": bad},
+            )

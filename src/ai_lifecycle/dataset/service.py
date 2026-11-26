@@ -3,6 +3,8 @@ from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.events import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
 from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.dataset.errors import (
@@ -49,7 +51,7 @@ def _to_dataset_snapshot(dataset: Dataset) -> DatasetSnapshot:
         description=dataset.description,
         created_at=dataset.created_at,
         created_by=dataset.created_by,
-        metadata=dict(dataset.metadata_),
+        metadata=json_object_value(dataset.metadata_),
     )
 
 
@@ -64,7 +66,7 @@ def _to_dataset_version_snapshot(
         content_identity=dataset_version.content_identity,
         created_at=dataset_version.created_at,
         created_by=dataset_version.created_by,
-        metadata=dict(dataset_version.metadata_),
+        metadata=json_object_value(dataset_version.metadata_),
     )
 
 
@@ -156,7 +158,8 @@ class DatasetCommandService:
             and command.error_info.code not in preparation_codes
         ):
             raise PreprocessingConflictError("Unadmitted operation requires a preparation failure")
-        completed_at = datetime.now(UTC)
+        now = datetime.now(UTC)
+        completed_at = max(now, operation.started_at) if operation.started_at is not None else now
         # Validate timestamps/evidence before mutating the identity-mapped row.
         PreprocessingOperationSnapshot.model_validate(
             to_preprocessing_operation_snapshot(operation).model_copy(
@@ -190,7 +193,8 @@ class DatasetCommandService:
         operation = self._locked_preprocessing_operation(
             command.preprocessing_operation_id, {PreprocessingStatus.RUNNING}
         )
-        completed_at = datetime.now(UTC)
+        now = datetime.now(UTC)
+        completed_at = max(now, operation.started_at) if operation.started_at is not None else now
         metadata = json_object_value(operation.metadata_)
         metadata["completion"] = command.completion.model_dump(mode="json")
         snapshot = PreprocessingOperationSnapshot.model_validate(
@@ -234,16 +238,26 @@ class DatasetCommandService:
         actor: ActorContext,
     ) -> DatasetSnapshot:
         require_role(actor, Role.ML_ENGINEER)
+        command = RegisterDatasetCommand.model_validate(command.model_dump(warnings=False))
 
         dataset = Dataset(
             name=command.name,
             description=command.description,
             created_by=actor.actor_id,
-            metadata_=dict(command.metadata),
+            metadata_=json_object_value(command.metadata),
         )
 
         self._repository.add_dataset(dataset)
         self._session.flush()
+        AuditCommandService(self._session).record_event(
+            RecordAuditEventCommand(
+                event_type=AuditEventType.DATASET_REGISTERED,
+                actor_id=actor.actor_id,
+                target_type="dataset",
+                target_id=dataset.id,
+                details={"name": dataset.name},
+            )
+        )
 
         return _to_dataset_snapshot(dataset)
 
@@ -253,6 +267,7 @@ class DatasetCommandService:
         actor: ActorContext,
     ) -> DatasetVersionSnapshot:
         require_role(actor, Role.ML_ENGINEER)
+        command = CreateDatasetVersionCommand.model_validate(command.model_dump(warnings=False))
 
         dataset = self._repository.get_dataset_for_update(command.dataset_id)
 
@@ -267,11 +282,24 @@ class DatasetCommandService:
             manifest_ref=command.manifest_ref,
             content_identity=command.content_identity,
             created_by=actor.actor_id,
-            metadata_=dict(command.metadata),
+            metadata_=json_object_value(command.metadata),
         )
 
         self._repository.add_dataset_version(dataset_version)
         self._session.flush()
+        AuditCommandService(self._session).record_event(
+            RecordAuditEventCommand(
+                event_type=AuditEventType.DATASET_VERSION_CREATED,
+                actor_id=actor.actor_id,
+                target_type="dataset_version",
+                target_id=dataset_version.id,
+                details={
+                    "dataset_id": str(dataset.id),
+                    "version": dataset_version.version,
+                    "content_identity": dataset_version.content_identity,
+                },
+            )
+        )
 
         return _to_dataset_version_snapshot(dataset_version)
 

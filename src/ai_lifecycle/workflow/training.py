@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import stat
 import uuid
@@ -18,6 +17,8 @@ from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.events import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
 from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.dataset import (
@@ -80,6 +81,10 @@ from ai_lifecycle.plugin_management.errors import (
     PluginRegistrationNotFoundError,
 )
 from ai_lifecycle.plugin_management.service import PluginRegistryQueryService
+from ai_lifecycle.workflow._snapshot_identity import (
+    same_dataset_version_snapshot,
+    same_plugin_release_identity,
+)
 from ai_lifecycle.workflow.errors import (
     TrainingAlreadyRecordedError,
     TrainingCapacityError,
@@ -90,7 +95,6 @@ from ai_lifecycle.workflow.errors import (
     WorkflowOwnershipError,
 )
 from ai_lifecycle.workflow.models import Workflow
-from ai_lifecycle.workflow.preprocessing_contracts import _same_json_value
 from ai_lifecycle.workflow.repository import ValidationResultRepository, WorkflowRepository
 from ai_lifecycle.workflow.schemas import (
     LifecycleConfig,
@@ -129,7 +133,7 @@ class AssignedTrainingTarget:
 
 
 class _TrainingInvocationGuard:
-    """Per-coordinator bounded in-process guard against overlapping same-Workflow runs."""
+    """Process-wide bounded in-process guard against overlapping same-Workflow runs."""
 
     def __init__(self, capacity: int = 128) -> None:
         if capacity < 1:
@@ -151,6 +155,9 @@ class _TrainingInvocationGuard:
         finally:
             with self._lock:
                 self._active.remove(workflow_id)
+
+
+_INVOCATIONS = _TrainingInvocationGuard()
 
 
 def _is_link_or_junction(path: Path) -> bool:
@@ -202,7 +209,9 @@ def _fail_workflow_training(
     session: Session,
     workflow: Workflow,
     code: TrainingFailureCode,
+    actor: ActorContext,
     *,
+    training_run_id: uuid.UUID | None = None,
     required_capability: PluginCapability | None = None,
 ) -> WorkflowSnapshot:
     require_transition(workflow.state, WorkflowState.FAILED)
@@ -213,10 +222,26 @@ def _fail_workflow_training(
         message=info.message,
         required_capability=required_capability,
     )
+    reason_payload = reason.model_dump(mode="json")
     workflow.state = WorkflowState.FAILED
     workflow.completed_at = datetime.now(UTC)
-    workflow.failure_reason = reason.model_dump(mode="json")
+    workflow.failure_reason = reason_payload
     session.flush()
+    details: dict[str, object] = {
+        "workflow_state": workflow.state.value,
+        "failure_reason": reason_payload,
+    }
+    if training_run_id is not None:
+        details["training_run_id"] = str(training_run_id)
+    AuditCommandService(session).record_event(
+        RecordAuditEventCommand(
+            event_type=AuditEventType.TRAINING_FAILED,
+            actor_id=actor.actor_id,
+            target_type="workflow",
+            target_id=workflow.id,
+            details=details,
+        )
+    )
     return _to_snapshot(workflow)
 
 
@@ -224,6 +249,9 @@ def _fail_workflow_registration(
     session: Session,
     workflow: Workflow,
     code: ModelRegistrationFailureCode,
+    actor: ActorContext,
+    *,
+    training_run_id: uuid.UUID,
 ) -> WorkflowSnapshot:
     require_transition(workflow.state, WorkflowState.FAILED)
     info = ModelRegistrationErrorInfo.for_code(code)
@@ -233,10 +261,24 @@ def _fail_workflow_registration(
         message=info.message,
         required_capability=None,
     )
+    reason_payload = reason.model_dump(mode="json")
     workflow.state = WorkflowState.FAILED
     workflow.completed_at = datetime.now(UTC)
-    workflow.failure_reason = reason.model_dump(mode="json")
+    workflow.failure_reason = reason_payload
     session.flush()
+    AuditCommandService(session).record_event(
+        RecordAuditEventCommand(
+            event_type=AuditEventType.MODEL_REGISTRATION_FAILED,
+            actor_id=actor.actor_id,
+            target_type="workflow",
+            target_id=workflow.id,
+            details={
+                "workflow_state": workflow.state.value,
+                "training_run_id": str(training_run_id),
+                "failure_reason": reason_payload,
+            },
+        )
+    )
     return _to_snapshot(workflow)
 
 
@@ -264,34 +306,6 @@ def _require_eligible_workflow_and_validation(
     if validation is None or not validation.valid:
         raise TrainingNotAllowedError("Training requires a committed valid ValidationResult")
     return workflow, _validation_to_snapshot(validation)
-
-
-def _same_source_snapshot(left: DatasetVersionSnapshot, right: DatasetVersionSnapshot) -> bool:
-    return (
-        left.id == right.id
-        and left.dataset_id == right.dataset_id
-        and left.version == right.version
-        and left.manifest_ref == right.manifest_ref
-        and left.content_identity == right.content_identity
-        and left.created_at == right.created_at
-        and left.created_by == right.created_by
-        and _same_json_value(left.metadata, right.metadata)
-    )
-
-
-def _same_release_identity(
-    registration: PluginRegistrationSnapshot, basis: PluginCapabilityVerificationInput
-) -> bool:
-    return (
-        registration.id == basis.plugin_registration_id
-        and registration.plugin_id == basis.plugin_id
-        and registration.version == basis.version
-        and registration.name == basis.name
-        and registration.domain_type == basis.domain_type
-        and registration.artifact_ref == basis.artifact_ref
-        and registration.artifact_hash == basis.artifact_hash
-        and _same_json_value(registration.registration_metadata, basis.registration_metadata)
-    )
 
 
 def _build_training_input(
@@ -360,13 +374,15 @@ class ModelTrainingCoordinator:
             [PluginCapabilityVerificationInput], ResolvedCapability
         ] = verify_capability_snapshot,
         max_concurrent_invocations: int = 128,
-        allow_synthetic_fake_artifacts: bool = False,
     ) -> None:
         self._sessions = session_factory
         self._artifact_store = artifact_store
         self._verifier = capability_verifier
-        self._invocations = _TrainingInvocationGuard(capacity=max_concurrent_invocations)
-        self._allow_synthetic_fake_artifacts = allow_synthetic_fake_artifacts
+        self._invocations = (
+            _INVOCATIONS
+            if max_concurrent_invocations == 128
+            else _TrainingInvocationGuard(capacity=max_concurrent_invocations)
+        )
 
     def allocate_training_staging(
         self,
@@ -465,7 +481,7 @@ class ModelTrainingCoordinator:
                 config = LifecycleConfig.model_validate(workflow.lifecycle_config)
             except (ValidationError, ValueError, TypeError):
                 failed_workflow = _fail_workflow_training(
-                    session, workflow, TrainingFailureCode.CONTEXT_INVALID
+                    session, workflow, TrainingFailureCode.CONTEXT_INVALID, actor
                 )
                 return TrainingInvalidConfigurationOutcome(workflow=failed_workflow)
 
@@ -481,7 +497,7 @@ class ModelTrainingCoordinator:
                 if prep_op.source_dataset_version_id != workflow.source_dataset_version_id:
                     return TrainingExecutionOutcome(
                         workflow=_fail_workflow_training(
-                            session, workflow, TrainingFailureCode.CONTEXT_INVALID
+                            session, workflow, TrainingFailureCode.CONTEXT_INVALID, actor
                         ),
                         training_run=None,
                         model_version=None,
@@ -492,7 +508,7 @@ class ModelTrainingCoordinator:
                 if prepared_artifact is None:
                     return TrainingExecutionOutcome(
                         workflow=_fail_workflow_training(
-                            session, workflow, TrainingFailureCode.INPUT_UNAVAILABLE
+                            session, workflow, TrainingFailureCode.INPUT_UNAVAILABLE, actor
                         ),
                         training_run=None,
                         model_version=None,
@@ -500,7 +516,7 @@ class ModelTrainingCoordinator:
             elif prep_op is not None:
                 return TrainingExecutionOutcome(
                     workflow=_fail_workflow_training(
-                        session, workflow, TrainingFailureCode.CONTEXT_INVALID
+                        session, workflow, TrainingFailureCode.CONTEXT_INVALID, actor
                     ),
                     training_run=None,
                     model_version=None,
@@ -511,7 +527,7 @@ class ModelTrainingCoordinator:
             except DatasetVersionNotFoundError:
                 return TrainingExecutionOutcome(
                     workflow=_fail_workflow_training(
-                        session, workflow, TrainingFailureCode.INPUT_UNAVAILABLE
+                        session, workflow, TrainingFailureCode.INPUT_UNAVAILABLE, actor
                     ),
                     training_run=None,
                     model_version=None,
@@ -527,6 +543,7 @@ class ModelTrainingCoordinator:
                         session,
                         workflow,
                         TrainingFailureCode.PLUGIN_UNAVAILABLE,
+                        actor,
                         required_capability=PluginCapability.TRAINING,
                     ),
                     training_run=None,
@@ -539,7 +556,7 @@ class ModelTrainingCoordinator:
             ):
                 return TrainingExecutionOutcome(
                     workflow=_fail_workflow_training(
-                        session, workflow, TrainingFailureCode.CONTEXT_INVALID
+                        session, workflow, TrainingFailureCode.CONTEXT_INVALID, actor
                     ),
                     training_run=None,
                     model_version=None,
@@ -560,7 +577,7 @@ class ModelTrainingCoordinator:
             except TrainingInputProvenanceError:
                 return TrainingExecutionOutcome(
                     workflow=_fail_workflow_training(
-                        session, workflow, TrainingFailureCode.CONTEXT_INVALID
+                        session, workflow, TrainingFailureCode.CONTEXT_INVALID, actor
                     ),
                     training_run=None,
                     model_version=None,
@@ -577,6 +594,7 @@ class ModelTrainingCoordinator:
                     workflow,
                     created_run.id,
                     TrainingFailureCode.INPUT_UNAVAILABLE,
+                    actor,
                 )
 
             if (
@@ -589,6 +607,7 @@ class ModelTrainingCoordinator:
                     workflow,
                     created_run.id,
                     TrainingFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.TRAINING,
                 )
 
@@ -607,6 +626,7 @@ class ModelTrainingCoordinator:
                     workflow,
                     created_run.id,
                     TrainingFailureCode.CONTEXT_INVALID,
+                    actor,
                     required_capability=PluginCapability.TRAINING,
                 )
 
@@ -762,6 +782,7 @@ class ModelTrainingCoordinator:
         workflow: Workflow,
         training_run_id: uuid.UUID,
         code: TrainingFailureCode,
+        actor: ActorContext,
         *,
         required_capability: PluginCapability | None = None,
     ) -> TrainingExecutionOutcome:
@@ -775,6 +796,8 @@ class ModelTrainingCoordinator:
             session,
             workflow,
             code,
+            actor,
+            training_run_id=failed_run.id,
             required_capability=required_capability,
         )
         return TrainingExecutionOutcome(
@@ -817,6 +840,7 @@ class ModelTrainingCoordinator:
                 workflow,
                 created_run.id,
                 code,
+                actor,
                 required_capability=required_capability,
             )
 
@@ -854,9 +878,9 @@ class ModelTrainingCoordinator:
             source = dataset_queries.get_dataset_version(pinned_workflow.source_dataset_version_id)
             if source is None:
                 return self._fail_both_in_tx(
-                    session, workflow, created_run.id, TrainingFailureCode.INPUT_UNAVAILABLE
+                    session, workflow, created_run.id, TrainingFailureCode.INPUT_UNAVAILABLE, actor
                 )
-            if not _same_source_snapshot(source, pinned_source):
+            if not same_dataset_version_snapshot(source, pinned_source):
                 raise TrainingContextChangedError(
                     "Pinned source DatasetVersion changed during training preparation"
                 )
@@ -869,7 +893,11 @@ class ModelTrainingCoordinator:
                 )
                 if current_op is None or current_art is None:
                     return self._fail_both_in_tx(
-                        session, workflow, created_run.id, TrainingFailureCode.INPUT_UNAVAILABLE
+                        session,
+                        workflow,
+                        created_run.id,
+                        TrainingFailureCode.INPUT_UNAVAILABLE,
+                        actor,
                     )
                 if current_op != pinned_prep_op or current_art != pinned_prepared_artifact:
                     raise TrainingContextChangedError(
@@ -877,7 +905,7 @@ class ModelTrainingCoordinator:
                     )
             elif not source.manifest_ref.strip():
                 return self._fail_both_in_tx(
-                    session, workflow, created_run.id, TrainingFailureCode.INPUT_UNAVAILABLE
+                    session, workflow, created_run.id, TrainingFailureCode.INPUT_UNAVAILABLE, actor
                 )
 
             registration = PluginRegistryQueryService(session).get_registration(
@@ -889,9 +917,10 @@ class ModelTrainingCoordinator:
                     workflow,
                     created_run.id,
                     TrainingFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.TRAINING,
                 )
-            if not _same_release_identity(registration, verification_input):
+            if not same_plugin_release_identity(registration, verification_input):
                 raise TrainingContextChangedError(
                     "Pinned plugin registration release changed during training preparation"
                 )
@@ -905,12 +934,26 @@ class ModelTrainingCoordinator:
                     workflow,
                     created_run.id,
                     TrainingFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.TRAINING,
                 )
 
-            return ModelLifecycleCommandService(session).mark_training_running(
+            admitted_run = ModelLifecycleCommandService(session).mark_training_running(
                 MarkTrainingRunningCommand(training_run_id=created_run.id)
             )
+            AuditCommandService(session).record_event(
+                RecordAuditEventCommand(
+                    event_type=AuditEventType.TRAINING_STARTED,
+                    actor_id=actor.actor_id,
+                    target_type="workflow",
+                    target_id=workflow.id,
+                    details={
+                        "workflow_state": workflow.state.value,
+                        "training_run_id": str(admitted_run.id),
+                    },
+                )
+            )
+            return admitted_run
 
     @staticmethod
     def _invoke_train_plugin(
@@ -982,13 +1025,24 @@ class ModelTrainingCoordinator:
                     workflow,
                     admitted_run.id,
                     failure_code,
+                    actor,
                     required_capability=failure_capability,
                 )
 
             assert envelope is not None
-            return ModelLifecycleCommandService(session).complete_training_run(
+            completed_run = ModelLifecycleCommandService(session).complete_training_run(
                 CompleteTrainingRunCommand.from_envelope(admitted_run.id, envelope)
             )
+            AuditCommandService(session).record_event(
+                RecordAuditEventCommand(
+                    event_type=AuditEventType.TRAINING_COMPLETED,
+                    actor_id=actor.actor_id,
+                    target_type="workflow",
+                    target_id=workflow.id,
+                    details={"training_run_id": str(completed_run.id)},
+                )
+            )
+            return completed_run
 
     def _seal_and_publish_model(
         self,
@@ -1031,51 +1085,6 @@ class ModelTrainingCoordinator:
                 raise
             except (
                 ArtifactNotFoundError,
-                ArtifactReferenceError,
-                ArtifactConfinementError,
-                ArtifactIntegrityError,
-                ValidationError,
-                ValueError,
-            ):
-                return None, ModelRegistrationFailureCode.ARTIFACT_INVALID
-            except (ArtifactCollisionError, ArtifactStorageIOError, ArtifactStoreError, OSError):
-                return None, ModelRegistrationFailureCode.PUBLICATION_FAILED
-
-        if (
-            self._allow_synthetic_fake_artifacts
-            and produced.artifact_ref.startswith("fake://")
-            and not assigned_target.local_path.exists()
-        ):
-            try:
-                if produced.artifact_hash is not None:
-                    validate_sha256_digest(produced.artifact_hash)
-                payload = json.dumps(
-                    {
-                        "claimed_hash": produced.artifact_hash,
-                        "metadata": json_object_value(produced.metadata),
-                        "schema": "synthetic-fake-model-v1",
-                        "source_artifact_ref": produced.artifact_ref,
-                    },
-                    sort_keys=True,
-                    separators=(",", ":"),
-                ).encode("utf-8")
-                sealed = self._artifact_store.put(
-                    payload,
-                    logical_key,
-                    metadata=json_object_value(produced.metadata),
-                )
-                assert sealed.artifact_hash is not None
-                return (
-                    PublishedModelArtifactDescriptor(
-                        artifact_ref=sealed.artifact_ref,
-                        artifact_hash=sealed.artifact_hash,
-                        metadata=sealed.metadata,
-                    ),
-                    None,
-                )
-            except SQLAlchemyError:
-                raise
-            except (
                 ArtifactReferenceError,
                 ArtifactConfinementError,
                 ArtifactIntegrityError,
@@ -1134,6 +1143,19 @@ class ModelTrainingCoordinator:
                 ).register_model_version(
                     RegisterModelVersionCommand.from_published(succeeded_run.id, published_model)
                 )
+                AuditCommandService(session).record_event(
+                    RecordAuditEventCommand(
+                        event_type=AuditEventType.MODEL_VERSION_REGISTERED,
+                        actor_id=actor.actor_id,
+                        target_type="model_version",
+                        target_id=model_version.id,
+                        details={
+                            "workflow_id": str(workflow.id),
+                            "model_version_id": str(model_version.id),
+                            "training_run_id": str(succeeded_run.id),
+                        },
+                    )
+                )
                 return TrainingExecutionOutcome(
                     workflow=_to_snapshot(workflow),
                     training_run=succeeded_run,
@@ -1178,7 +1200,9 @@ class ModelTrainingCoordinator:
                 raise TrainingConflictError(
                     "TrainingRun state changed before recording registration failure"
                 )
-            failed_workflow = _fail_workflow_registration(session, workflow, code)
+            failed_workflow = _fail_workflow_registration(
+                session, workflow, code, actor, training_run_id=succeeded_run.id
+            )
             return TrainingExecutionOutcome(
                 workflow=failed_workflow,
                 training_run=succeeded_run,

@@ -10,6 +10,8 @@ from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.events import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
 from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.dataset import (
@@ -59,6 +61,10 @@ from ai_lifecycle.plugin_management.errors import (
     PluginRegistrationNotFoundError,
 )
 from ai_lifecycle.plugin_management.service import PluginRegistryQueryService
+from ai_lifecycle.workflow._snapshot_identity import (
+    same_dataset_version_snapshot,
+    same_plugin_release_identity,
+)
 from ai_lifecycle.workflow.errors import (
     PreprocessingAlreadyRecordedError,
     PreprocessingContextChangedError,
@@ -69,7 +75,6 @@ from ai_lifecycle.workflow.errors import (
 from ai_lifecycle.workflow.models import Workflow
 from ai_lifecycle.workflow.preprocessing_contracts import (
     PreprocessingExecutionOutcome,
-    _same_json_value,
 )
 from ai_lifecycle.workflow.repository import ValidationResultRepository, WorkflowRepository
 from ai_lifecycle.workflow.schemas import (
@@ -121,7 +126,9 @@ def _fail_workflow(
     session: Session,
     workflow: Workflow,
     code: PreprocessingFailureCode,
+    actor: ActorContext,
     *,
+    operation_id: uuid.UUID | None = None,
     required_capability: PluginCapability | None = None,
 ) -> WorkflowSnapshot:
     require_transition(workflow.state, WorkflowState.FAILED)
@@ -132,10 +139,26 @@ def _fail_workflow(
         message=info.message,
         required_capability=required_capability,
     )
+    reason_payload = reason.model_dump(mode="json")
     workflow.state = WorkflowState.FAILED
     workflow.completed_at = datetime.now(UTC)
-    workflow.failure_reason = reason.model_dump(mode="json")
+    workflow.failure_reason = reason_payload
     session.flush()
+    details: dict[str, object] = {
+        "workflow_state": workflow.state.value,
+        "failure_reason": reason_payload,
+    }
+    if operation_id is not None:
+        details["preprocessing_operation_id"] = str(operation_id)
+    AuditCommandService(session).record_event(
+        RecordAuditEventCommand(
+            event_type=AuditEventType.PREPROCESSING_FAILED,
+            actor_id=actor.actor_id,
+            target_type="workflow",
+            target_id=workflow.id,
+            details=details,
+        )
+    )
     return _to_snapshot(workflow)
 
 
@@ -169,34 +192,6 @@ def _require_eligible_workflow_and_validation(
             "Preprocessing requires a committed valid ValidationResult"
         )
     return workflow, _validation_to_snapshot(validation)
-
-
-def _same_source_snapshot(left: DatasetVersionSnapshot, right: DatasetVersionSnapshot) -> bool:
-    return (
-        left.id == right.id
-        and left.dataset_id == right.dataset_id
-        and left.version == right.version
-        and left.manifest_ref == right.manifest_ref
-        and left.content_identity == right.content_identity
-        and left.created_at == right.created_at
-        and left.created_by == right.created_by
-        and _same_json_value(left.metadata, right.metadata)
-    )
-
-
-def _same_release_identity(
-    registration: PluginRegistrationSnapshot, basis: PluginCapabilityVerificationInput
-) -> bool:
-    return (
-        registration.id == basis.plugin_registration_id
-        and registration.plugin_id == basis.plugin_id
-        and registration.version == basis.version
-        and registration.name == basis.name
-        and registration.domain_type == basis.domain_type
-        and registration.artifact_ref == basis.artifact_ref
-        and registration.artifact_hash == basis.artifact_hash
-        and _same_json_value(registration.registration_metadata, basis.registration_metadata)
-    )
 
 
 def _build_preprocessing_input(
@@ -262,7 +257,7 @@ class SourcePreprocessingCoordinator:
                 config = LifecycleConfig.model_validate(workflow.lifecycle_config)
             except (ValidationError, ValueError, TypeError):
                 failed_workflow = _fail_workflow(
-                    session, workflow, PreprocessingFailureCode.CONTEXT_INVALID
+                    session, workflow, PreprocessingFailureCode.CONTEXT_INVALID, actor
                 )
                 return PreprocessingInvalidConfigurationOutcome(workflow=failed_workflow)
 
@@ -281,7 +276,7 @@ class SourcePreprocessingCoordinator:
             except DatasetVersionNotFoundError:
                 return PreprocessingExecutionOutcome(
                     workflow=_fail_workflow(
-                        session, workflow, PreprocessingFailureCode.INPUT_UNAVAILABLE
+                        session, workflow, PreprocessingFailureCode.INPUT_UNAVAILABLE, actor
                     ),
                     preprocessing_required=True,
                     operation=None,
@@ -298,6 +293,7 @@ class SourcePreprocessingCoordinator:
                         session,
                         workflow,
                         PreprocessingFailureCode.PLUGIN_UNAVAILABLE,
+                        actor,
                         required_capability=PluginCapability.PREPROCESSING,
                     ),
                     preprocessing_required=True,
@@ -311,7 +307,7 @@ class SourcePreprocessingCoordinator:
             ):
                 return PreprocessingExecutionOutcome(
                     workflow=_fail_workflow(
-                        session, workflow, PreprocessingFailureCode.CONTEXT_INVALID
+                        session, workflow, PreprocessingFailureCode.CONTEXT_INVALID, actor
                     ),
                     preprocessing_required=True,
                     operation=None,
@@ -334,6 +330,7 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     created_operation.id,
                     PreprocessingFailureCode.INPUT_UNAVAILABLE,
+                    actor,
                 )
 
             if (
@@ -346,6 +343,7 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     created_operation.id,
                     PreprocessingFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.PREPROCESSING,
                 )
 
@@ -364,6 +362,7 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     created_operation.id,
                     PreprocessingFailureCode.CONTEXT_INVALID,
+                    actor,
                     required_capability=PluginCapability.PREPROCESSING,
                 )
 
@@ -452,6 +451,7 @@ class SourcePreprocessingCoordinator:
         workflow: Workflow,
         operation_id: uuid.UUID,
         code: PreprocessingFailureCode,
+        actor: ActorContext,
         *,
         required_capability: PluginCapability | None = None,
     ) -> PreprocessingExecutionOutcome:
@@ -465,6 +465,8 @@ class SourcePreprocessingCoordinator:
             session,
             workflow,
             code,
+            actor,
+            operation_id=failed_op.id,
             required_capability=required_capability,
         )
         return PreprocessingExecutionOutcome(
@@ -508,6 +510,7 @@ class SourcePreprocessingCoordinator:
                 workflow,
                 created_operation.id,
                 code,
+                actor,
                 required_capability=required_capability,
             )
 
@@ -550,8 +553,9 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     created_operation.id,
                     PreprocessingFailureCode.INPUT_UNAVAILABLE,
+                    actor,
                 )
-            if not _same_source_snapshot(source, pinned_source):
+            if not same_dataset_version_snapshot(source, pinned_source):
                 raise PreprocessingContextChangedError(
                     "Pinned source DatasetVersion changed during preprocessing preparation"
                 )
@@ -561,6 +565,7 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     created_operation.id,
                     PreprocessingFailureCode.INPUT_UNAVAILABLE,
+                    actor,
                 )
 
             registration = PluginRegistryQueryService(session).get_registration(
@@ -572,9 +577,10 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     created_operation.id,
                     PreprocessingFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.PREPROCESSING,
                 )
-            if not _same_release_identity(registration, verification_input):
+            if not same_plugin_release_identity(registration, verification_input):
                 raise PreprocessingContextChangedError(
                     "Pinned plugin registration release changed during preprocessing preparation"
                 )
@@ -588,6 +594,7 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     created_operation.id,
                     PreprocessingFailureCode.PLUGIN_UNAVAILABLE,
+                    actor,
                     required_capability=PluginCapability.PREPROCESSING,
                 )
 
@@ -686,6 +693,7 @@ class SourcePreprocessingCoordinator:
                     workflow,
                     admitted_operation.id,
                     failure_code,
+                    actor,
                     required_capability=failure_capability,
                 )
 
@@ -695,6 +703,19 @@ class SourcePreprocessingCoordinator:
                     preprocessing_operation_id=admitted_operation.id,
                     prepared_data_ref=published,
                     completion=envelope,
+                )
+            )
+            AuditCommandService(session).record_event(
+                RecordAuditEventCommand(
+                    event_type=AuditEventType.PREPROCESSING_COMPLETED,
+                    actor_id=actor.actor_id,
+                    target_type="workflow",
+                    target_id=workflow.id,
+                    details={
+                        "workflow_state": workflow.state.value,
+                        "preprocessing_operation_id": str(completion.operation.id),
+                        "prepared_data_artifact_id": str(completion.prepared_data_artifact.id),
+                    },
                 )
             )
             return PreprocessingExecutionOutcome(

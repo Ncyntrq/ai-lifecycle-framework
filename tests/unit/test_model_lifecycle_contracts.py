@@ -196,6 +196,23 @@ def test_complete_command_accepts_domain_artifact_descriptor_and_freezes_metrics
     envelope = cmd.to_envelope()
     assert CompleteTrainingRunCommand.from_envelope(RUN_ID, envelope) == cmd
 
+    # CORE-16: to_artifact_descriptor() emits deep plain JSON dicts (no MappingProxyType).
+    import json
+    from types import MappingProxyType
+
+    nested_evidence = ProducedModelArtifactEvidence(
+        artifact_ref=STAGING_MODEL_REF,
+        artifact_hash=SHA256_A,
+        metadata={"nested": [{"k": "v"}]},
+    )
+    as_desc = nested_evidence.to_artifact_descriptor()
+    assert type(as_desc.metadata) is dict
+    assert not isinstance(as_desc.metadata["nested"][0], MappingProxyType)
+    assert type(as_desc.metadata["nested"]) is list
+    assert json.loads(json.dumps(as_desc.metadata)) == {"nested": [{"k": "v"}]}
+    as_desc.metadata["nested"][0]["k"] = "changed"
+    assert nested_evidence.metadata["nested"][0]["k"] == "v"
+
 
 @pytest.mark.parametrize("code", list(TrainingFailureCode))
 def test_training_error_info_enforces_fixed_safe_messages(code: TrainingFailureCode) -> None:

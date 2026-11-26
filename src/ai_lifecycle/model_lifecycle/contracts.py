@@ -19,7 +19,7 @@ from pydantic import (
     model_validator,
 )
 
-from ai_lifecycle.common.immutable_json import ImmutableJSONObject
+from ai_lifecycle.common.immutable_json import ImmutableJSONObject, json_object_value
 from ai_lifecycle.domain_contract import ArtifactDescriptor
 
 _SHA256_DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
@@ -184,7 +184,7 @@ class ProducedModelArtifactEvidence(_ModelLifecycleDTO):
         return ArtifactDescriptor(
             artifact_ref=self.artifact_ref,
             artifact_hash=self.artifact_hash,
-            metadata=dict(self.metadata),
+            metadata=json_object_value(self.metadata),
         )
 
 

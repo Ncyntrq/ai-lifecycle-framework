@@ -3,6 +3,7 @@
 from ai_lifecycle.plugin_management.resolver import (
     PluginResolver,
     verify_capability_snapshot,
+    verify_plugin_capabilities_snapshot,
 )
 from ai_lifecycle.plugin_management.schemas import (
     PluginRegistrationSnapshot,
@@ -22,4 +23,5 @@ __all__ = [
     "ResolvedCapability",
     "ResolvePluginCapabilityCommand",
     "verify_capability_snapshot",
+    "verify_plugin_capabilities_snapshot",
 ]

@@ -75,7 +75,11 @@ from ai_lifecycle.workflow.schemas import (
     WorkflowFailureReason,
     WorkflowSnapshot,
 )
-from ai_lifecycle.workflow.service import WorkflowCommandService, WorkflowQueryService
+from ai_lifecycle.workflow.service import (
+    WorkflowCommandService,
+    WorkflowQueryService,
+    WorkflowStartCoordinator,
+)
 from ai_lifecycle.workflow.stage_projection import (
     WorkflowDisplayStage,
     WorkflowStageView,
@@ -162,6 +166,7 @@ __all__ = [
     "WorkflowQueryService",
     "WorkflowSnapshot",
     "WorkflowStageView",
+    "WorkflowStartCoordinator",
     "WorkflowState",
     "submit_review_decision_in_session",
 ]

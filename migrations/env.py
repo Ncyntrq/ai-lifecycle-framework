@@ -1,4 +1,5 @@
 from logging.config import fileConfig
+from typing import Any
 
 from alembic import context
 from sqlalchemy import create_engine, pool
@@ -16,7 +17,7 @@ from ai_lifecycle.workflow import models as workflow_models  # noqa: F401
 config = context.config
 
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
 
@@ -31,13 +32,18 @@ def get_database_url() -> str:
 
 
 def run_migrations_offline() -> None:
-    context.configure(
-        url=get_database_url(),
-        target_metadata=target_metadata,
-        literal_binds=True,
-        dialect_opts={"paramstyle": "named"},
-        compare_type=True,
-    )
+    database_url = get_settings().database_url
+    configure_kwargs: dict[str, Any] = {
+        "target_metadata": target_metadata,
+        "literal_binds": True,
+        "dialect_opts": {"paramstyle": "named"},
+        "compare_type": True,
+    }
+    if database_url is not None:
+        configure_kwargs["url"] = database_url
+    else:
+        configure_kwargs["dialect_name"] = "postgresql"
+    context.configure(**configure_kwargs)
 
     with context.begin_transaction():
         context.run_migrations()

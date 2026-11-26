@@ -5,6 +5,8 @@ from datetime import UTC, datetime
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
+from ai_lifecycle.audit_provenance.events import AuditEventType, RecordAuditEventCommand
+from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.common.authorization import ActorContext, Role, require_role
 from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.dataset import PreprocessingStatus
@@ -114,6 +116,19 @@ class QualityGatePolicyCommandService:
         )
         self._repository.add(policy)
         self._session.flush()
+        AuditCommandService(self._session).record_event(
+            RecordAuditEventCommand(
+                event_type=AuditEventType.QUALITY_GATE_POLICY_REGISTERED,
+                actor_id=actor.actor_id,
+                target_type="quality_gate_policy",
+                target_id=policy.id,
+                details={
+                    "policy_key": policy.policy_key,
+                    "version": policy.version,
+                    "combination_rule": policy.combination_rule.value,
+                },
+            )
+        )
         return _to_snapshot(policy)
 
     def disable_policy(
@@ -124,8 +139,23 @@ class QualityGatePolicyCommandService:
         if policy is None:
             raise QualityGatePolicyNotFoundError(policy_id)
 
+        previous_status = policy.status
         policy.status = QualityGatePolicyStatus.DISABLED
         self._session.flush()
+        AuditCommandService(self._session).record_event(
+            RecordAuditEventCommand(
+                event_type=AuditEventType.QUALITY_GATE_POLICY_DISABLED,
+                actor_id=actor.actor_id,
+                target_type="quality_gate_policy",
+                target_id=policy.id,
+                details={
+                    "policy_key": policy.policy_key,
+                    "version": policy.version,
+                    "previous_status": previous_status.value,
+                    "status": policy.status.value,
+                },
+            )
+        )
         return _to_snapshot(policy)
 
 

@@ -129,3 +129,68 @@ def test_verify_capability_snapshot_rejects_model_construct_bypasses_and_bad_has
     )
     with pytest.raises(Exception, match="artifact hash"):
         verify_capability_snapshot(tampered_basis)
+
+
+def test_verify_plugin_capabilities_snapshot_and_resolve_all_exact_hash_once(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from unittest.mock import MagicMock
+
+    from ai_lifecycle.plugin_management import (
+        PluginResolver,
+        verify_plugin_capabilities_snapshot,
+    )
+
+    snap = _snapshot()
+    caps = (
+        PluginCapability.VALIDATION,
+        PluginCapability.PREPROCESSING,
+        PluginCapability.TRAINING,
+        PluginCapability.EVALUATION,
+    )
+    hash_calls = 0
+    real_hash = LocalPluginArtifactHasher.hash_reference
+
+    def counted_hash(self: LocalPluginArtifactHasher, ref: str) -> str:
+        nonlocal hash_calls
+        hash_calls += 1
+        return real_hash(self, ref)
+
+    monkeypatch.setattr(LocalPluginArtifactHasher, "hash_reference", counted_hash)
+
+    resolved_map = verify_plugin_capabilities_snapshot(snap, caps)
+    assert set(resolved_map.keys()) == set(caps)
+    assert hash_calls == 1
+
+    # PluginResolver.resolve_all_exact also hashes once across all requested capabilities.
+    from ai_lifecycle.plugin_management.models import PluginRegistration
+
+    hash_calls = 0
+    orm_reg = PluginRegistration(
+        id=snap.id,
+        plugin_id=snap.plugin_id,
+        version=snap.version,
+        name=snap.name,
+        domain_type=snap.domain_type,
+        capabilities=sorted(cap.value for cap in snap.capabilities),
+        artifact_ref=snap.artifact_ref,
+        artifact_hash=snap.artifact_hash,
+        registration_metadata=dict(snap.registration_metadata),
+        validation_status=snap.validation_status,
+        status=snap.status,
+        registered_at=snap.registered_at,
+        registered_by=snap.registered_by,
+    )
+    resolver = PluginResolver(MagicMock())
+    resolver._repository = MagicMock(find_exact=MagicMock(return_value=orm_reg))
+    resolved_via_resolver = resolver.resolve_all_exact(snap.plugin_id, snap.version, caps)
+    assert set(resolved_via_resolver.keys()) == set(caps)
+    assert hash_calls == 1
+
+    # Missing required capability rejected cleanly with exact required_capability attribution.
+    limited = snap.model_copy(update={"capabilities": frozenset({PluginCapability.VALIDATION})})
+    with pytest.raises(
+        PluginResolutionError, match="required capability is not declared"
+    ) as exc_info:
+        verify_plugin_capabilities_snapshot(limited, caps)
+    assert exc_info.value.required_capability is PluginCapability.PREPROCESSING

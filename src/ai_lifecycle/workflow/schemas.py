@@ -249,6 +249,12 @@ class _ValidationEvidence(_WorkflowDTO):
     def serialize_metadata(self, value: Mapping[str, Any]) -> dict[str, Any]:
         return {key: _serialize_json(item) for key, item in value.items()}
 
+    @model_validator(mode="after")
+    def require_consistent_validity_and_violations(self) -> Self:
+        if self.valid and self.violations:
+            raise ValueError("Validation evidence cannot be valid=True with blocking violations")
+        return self
+
 
 class ValidationResultSnapshot(_ValidationEvidence):
     id: uuid.UUID

@@ -4,6 +4,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
+from ai_lifecycle.common.immutable_json import same_json_value
 from ai_lifecycle.model_lifecycle.contracts import (
     ModelRegistrationErrorInfo,
     ModelRegistrationFailureCode,
@@ -13,7 +14,6 @@ from ai_lifecycle.model_lifecycle.contracts import (
     published_model_identity,
 )
 from ai_lifecycle.model_lifecycle.snapshots import ModelVersionSnapshot, TrainingRunSnapshot
-from ai_lifecycle.workflow.preprocessing_contracts import _same_json_value
 from ai_lifecycle.workflow.schemas import LifecycleConfig, WorkflowSnapshot
 from ai_lifecycle.workflow.state import WorkflowState
 
@@ -38,7 +38,7 @@ class TrainingExecutionOutcome(BaseModel):
                 or self.training_run.plugin_registration_id != self.workflow.plugin_registration_id
             ):
                 raise ValueError("Outcome must preserve exact Workflow/source/plugin identity")
-            if not _same_json_value(
+            if not same_json_value(
                 self.training_run.training_config, configuration.training_config
             ):
                 raise ValueError("TrainingRun configuration must match pinned Workflow config")

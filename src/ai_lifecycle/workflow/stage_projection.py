@@ -50,7 +50,7 @@ class WorkflowStageView(BaseModel):
 
 def derive_stage_from_workflow_snapshots(
     *,
-    workflow_id: uuid.UUID,
+    workflow_id: uuid.UUID | None = None,
     state: WorkflowState,
     lifecycle_config: object | None = None,
     validation_result: object | None = None,
@@ -67,6 +67,13 @@ def derive_stage_from_workflow_snapshots(
     This function is a pure projection: it reads state only, never mutates anything,
     and never accesses database sessions. All child entity arguments are optional;
     callers supply whatever they have queried via public ``*QueryService``s.
+
+    The optional ``workflow_id`` and ``quality_gate_result`` keyword arguments are
+    retained for backward caller compatibility: while ``state`` remains
+    ``IN_PROGRESS`` with a committed ``EvaluationResult``, the workflow stays in
+    ``WorkflowDisplayStage.QUALITY_GATE`` until ``ReviewTask`` creation transitions
+    ``WorkflowState`` to ``WAITING_FOR_REVIEW`` (or gate failure transitions it to
+    ``GATE_FAILED`` / ``FAILED``).
 
     Stage derivation rules (checked in priority order):
 

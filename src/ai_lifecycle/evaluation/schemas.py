@@ -1,21 +1,17 @@
 import math
 import uuid
-from collections.abc import Mapping
 from datetime import datetime
-from types import MappingProxyType
 from typing import Annotated, Any, Self
 
 from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
-    JsonValue,
     StringConstraints,
-    TypeAdapter,
-    field_serializer,
     field_validator,
 )
 
+from ai_lifecycle.common.immutable_json import ImmutableJSONObject
 from ai_lifecycle.domain_contract import (
     CombinationRule,
     QualityGateCondition,
@@ -42,24 +38,6 @@ from ai_lifecycle.evaluation.contracts import (
 )
 from ai_lifecycle.evaluation.models import QualityGatePolicyStatus
 
-_METADATA_ADAPTER = TypeAdapter(dict[str, JsonValue])
-
-
-def _freeze_metadata(value: Any) -> Any:
-    if isinstance(value, Mapping):
-        return MappingProxyType({key: _freeze_metadata(item) for key, item in value.items()})
-    if isinstance(value, (list, tuple)):
-        return tuple(_freeze_metadata(item) for item in value)
-    return value
-
-
-def _serialize_metadata(value: Any) -> Any:
-    if isinstance(value, Mapping):
-        return {key: _serialize_metadata(item) for key, item in value.items()}
-    if isinstance(value, tuple):
-        return [_serialize_metadata(item) for item in value]
-    return value
-
 
 class _PolicyDefinition(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", validate_default=True)
@@ -71,17 +49,7 @@ class _PolicyDefinition(BaseModel):
     source_plugin_registration_id: uuid.UUID | None = None
     conditions: Annotated[tuple[QualityGateCondition, ...], Field(min_length=1)]
     combination_rule: CombinationRule = CombinationRule.ALL
-    metadata: Mapping[str, Any] = Field(default_factory=dict)
-
-    @field_validator("metadata", mode="after")
-    @classmethod
-    def freeze_metadata(cls, metadata: Mapping[str, Any]) -> Mapping[str, Any]:
-        validated = _METADATA_ADAPTER.validate_python(metadata)
-        return MappingProxyType({key: _freeze_metadata(value) for key, value in validated.items()})
-
-    @field_serializer("metadata")
-    def serialize_metadata(self, metadata: Mapping[str, Any]) -> dict[str, Any]:
-        return {key: _serialize_metadata(value) for key, value in metadata.items()}
+    metadata: ImmutableJSONObject = Field(default_factory=dict)
 
     @field_validator("conditions", mode="after")
     @classmethod

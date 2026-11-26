@@ -129,6 +129,17 @@ class EvaluationResult(Base):
 
 
 class QualityGateResult(Base):
+    """Persisted Core Quality Gate evaluation evidence.
+
+    Deliberate P0 tightening relative to conceptual LDM-27: P0 enforces a
+    strict 1:1 ``UNIQUE(evaluation_result_id)`` constraint
+    (``uq_quality_gate_results_evaluation_result_id``) because each linear P0
+    Workflow evaluates its single ``EvaluationResult`` once against the
+    workflow's pinned ``QualityGatePolicy``. Post-P0 multi-policy or
+    re-evaluation workflows (LDM-27 ``0..N``) will require a dedicated
+    additive migration relaxing this uniqueness constraint.
+    """
+
     __tablename__ = "quality_gate_results"
     __table_args__ = (
         UniqueConstraint(

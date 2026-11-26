@@ -96,7 +96,7 @@ def test_validation_adapts_public_queries_and_domain_contract() -> None:
     modules = imported_modules(CORE_ROOT / "workflow" / "validation.py")
     assert "ai_lifecycle.dataset.service.DatasetQueryService" in modules
     assert "ai_lifecycle.plugin_management.service.PluginRegistryQueryService" in modules
-    assert "ai_lifecycle.plugin_management.resolver.PluginResolver" in modules
+    assert "ai_lifecycle.plugin_management.verify_capability_snapshot" in modules
     assert "ai_lifecycle.domain_contract.ValidationCapability" in modules
     assert "ai_lifecycle.domain_contract.ValidationInput" in modules
     assert "ai_lifecycle.domain_contract.ValidationOutput" in modules

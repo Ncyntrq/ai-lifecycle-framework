@@ -1,5 +1,7 @@
 import uuid
 
+from ai_lifecycle.domain_contract import PluginCapability
+
 
 class PluginManagementError(Exception):
     """Base error for the Plugin Management module."""
@@ -37,6 +39,7 @@ class PluginArtifactIntegrityError(PluginManagementError):
 
 class MissingCapabilityImplementationError(PluginManagementError):
     def __init__(self, capability: str) -> None:
+        self.capability = capability
         super().__init__(f"Declared capability has no compatible implementation: {capability}")
 
 
@@ -60,5 +63,7 @@ class PluginResolutionError(PluginManagementError):
         plugin_id: str,
         version: str,
         reason: str,
+        required_capability: PluginCapability | None = None,
     ) -> None:
+        self.required_capability = required_capability
         super().__init__(f"Cannot resolve plugin {plugin_id}:{version}: {reason}")

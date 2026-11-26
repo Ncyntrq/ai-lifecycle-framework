@@ -92,10 +92,15 @@ class DatasetRepository:
         self._session.add(dataset)
 
     def get_dataset(self, dataset_id: uuid.UUID) -> Dataset | None:
-        return self._session.get(Dataset, dataset_id)
+        return self._session.get(Dataset, dataset_id, populate_existing=True)
 
     def get_dataset_for_update(self, dataset_id: uuid.UUID) -> Dataset | None:
-        statement = select(Dataset).where(Dataset.id == dataset_id).with_for_update()
+        statement = (
+            select(Dataset)
+            .where(Dataset.id == dataset_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
         return self._session.scalar(statement)
 
     def add_dataset_version(self, dataset_version: DatasetVersion) -> None:
@@ -105,7 +110,7 @@ class DatasetRepository:
         self,
         dataset_version_id: uuid.UUID,
     ) -> DatasetVersion | None:
-        return self._session.get(DatasetVersion, dataset_version_id)
+        return self._session.get(DatasetVersion, dataset_version_id, populate_existing=True)
 
     def next_version_number(self, dataset_id: uuid.UUID) -> int:
         statement = select(func.max(DatasetVersion.version)).where(

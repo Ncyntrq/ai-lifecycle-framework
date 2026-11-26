@@ -1,11 +1,10 @@
 """Pure outcomes for future optional source preparation coordination."""
 
-import math
-from collections.abc import Mapping
-from typing import Any, Self
+from typing import Self
 
 from pydantic import BaseModel, ConfigDict, StrictBool, model_validator
 
+from ai_lifecycle.common.immutable_json import same_json_value
 from ai_lifecycle.dataset.preprocessing_contracts import (
     PreparedDataArtifactSnapshot,
     PreprocessingCompletion,
@@ -15,23 +14,7 @@ from ai_lifecycle.dataset.preprocessing_contracts import (
 from ai_lifecycle.workflow.schemas import LifecycleConfig, WorkflowSnapshot
 from ai_lifecycle.workflow.state import WorkflowState
 
-
-def _same_json_value(left: Any, right: Any) -> bool:
-    """Compare validated JSON structurally without Python's bool/number coercion."""
-    if isinstance(left, Mapping) and isinstance(right, Mapping):
-        return left.keys() == right.keys() and all(
-            isinstance(key, str) and _same_json_value(left[key], right[key]) for key in left
-        )
-    if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
-        return len(left) == len(right) and all(
-            _same_json_value(a, b) for a, b in zip(left, right, strict=True)
-        )
-    return (
-        type(left) is type(right)
-        and type(left) in (type(None), bool, int, float, str)
-        and (not isinstance(left, float) or math.isfinite(left))
-        and bool(left == right)
-    )
+_same_json_value = same_json_value
 
 
 class PreprocessingExecutionOutcome(BaseModel):

@@ -152,3 +152,11 @@ def test_metadata_must_be_json_data() -> None:
     payload["metadata"] = {"value": {"mutable-set"}}
     with pytest.raises(ValidationError, match="metadata"):
         RegisterQualityGatePolicyCommand.model_validate(payload)
+
+
+@pytest.mark.parametrize("bad_float", [float("nan"), float("inf"), float("-inf")])
+def test_metadata_rejects_non_finite_floats(bad_float: float) -> None:
+    payload = policy_payload()
+    payload["metadata"] = {"nested": [bad_float]}
+    with pytest.raises(ValidationError, match="finite"):
+        RegisterQualityGatePolicyCommand.model_validate(payload)

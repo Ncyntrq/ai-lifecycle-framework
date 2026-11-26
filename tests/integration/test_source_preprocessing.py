@@ -14,6 +14,7 @@ from sqlalchemy import delete, event, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from ai_lifecycle.audit_provenance.models import AuditEvent
 from ai_lifecycle.common.authorization import ActorContext, Role
 from ai_lifecycle.dataset import PreprocessingFailureCode, PreprocessingStatus
 from ai_lifecycle.dataset.errors import PreprocessingConflictError
@@ -87,6 +88,13 @@ def _cleanup_case(
             cleanup.execute(
                 delete(PreprocessingOperation).where(PreprocessingOperation.id.in_(operation_ids))
             )
+        cleanup.execute(
+            delete(AuditEvent).where(
+                AuditEvent.target_id.in_([workflow_id, dataset_id, policy_id, reg_id])
+                | (AuditEvent.details.op("->>")("workflow_id") == str(workflow_id))
+                | (AuditEvent.details.op("->>")("dataset_id") == str(dataset_id))
+            )
+        )
         cleanup.execute(delete(ValidationResult).where(ValidationResult.workflow_id == workflow_id))
         cleanup.execute(delete(Workflow).where(Workflow.id == workflow_id))
         cleanup.execute(delete(QualityGatePolicy).where(QualityGatePolicy.id == policy_id))

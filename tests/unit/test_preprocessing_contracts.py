@@ -603,13 +603,31 @@ def registration_snapshot() -> PluginRegistrationSnapshot:
 
 
 def test_verification_basis_detaches_snapshot_and_pins_requested_release() -> None:
-    registration = registration_snapshot()
+    raw_metadata: dict[str, Any] = {"nested": [1, {"release": "exact"}]}
+    registration = PluginRegistrationSnapshot(
+        id=PLUGIN_ID,
+        plugin_id="test",
+        version="1.0",
+        name="test",
+        domain_type="domain",
+        capabilities=frozenset({PluginCapability.PREPROCESSING}),
+        artifact_ref="python://release",
+        artifact_hash="opaque executable hash",
+        registration_metadata=raw_metadata,
+        status=PluginStatus.ACTIVE,
+        validation_status=PluginValidationStatus.VALID,
+        registered_at=NOW,
+        registered_by=uuid.uuid4(),
+    )
     command = ResolvePluginCapabilityCommand(
         plugin_id="test", version="1.0", required_capability=PluginCapability.PREPROCESSING
     )
     basis = PluginCapabilityVerificationInput.from_registration(registration, command)
-    registration.registration_metadata["nested"][1]["release"] = "mutated"
+    raw_metadata["nested"][1]["release"] = "mutated"
+    assert registration.registration_metadata["nested"][1]["release"] == "exact"
     assert basis.registration_metadata["nested"][1]["release"] == "exact"
+    with pytest.raises(TypeError):
+        registration.registration_metadata["nested"][1]["release"] = "edit"
     with pytest.raises(TypeError):
         basis.registration_metadata["nested"][1]["release"] = "edit"
     assert PluginCapabilityVerificationInput.model_validate_json(basis.model_dump_json()) == basis

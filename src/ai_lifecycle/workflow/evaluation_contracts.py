@@ -1,11 +1,10 @@
 """Pure stage outcome contracts for Phase VIII Evaluation and Quality Gate coordination."""
 
-import math
-from collections.abc import Mapping
-from typing import Any, Self
+from typing import Self
 
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
+from ai_lifecycle.common.immutable_json import same_json_value
 from ai_lifecycle.evaluation.contracts import (
     EvaluationCompletion,
     EvaluationErrorInfo,
@@ -20,24 +19,6 @@ from ai_lifecycle.evaluation.contracts import (
 )
 from ai_lifecycle.workflow.schemas import LifecycleConfig, WorkflowSnapshot
 from ai_lifecycle.workflow.state import WorkflowState
-
-
-def _same_json_value(left: Any, right: Any) -> bool:
-    """Compare validated JSON structurally without Python's bool/number coercion."""
-    if isinstance(left, Mapping) and isinstance(right, Mapping):
-        return left.keys() == right.keys() and all(
-            isinstance(key, str) and _same_json_value(left[key], right[key]) for key in left
-        )
-    if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
-        return len(left) == len(right) and all(
-            _same_json_value(a, b) for a, b in zip(left, right, strict=True)
-        )
-    return (
-        type(left) is type(right)
-        and type(left) in (type(None), bool, int, float, str)
-        and (not isinstance(left, float) or math.isfinite(left))
-        and bool(left == right)
-    )
 
 
 class EvaluationExecutionOutcome(BaseModel):
@@ -63,7 +44,7 @@ class EvaluationExecutionOutcome(BaseModel):
                 raise ValueError(
                     "Evaluation outcome must preserve exact Workflow/dataset/plugin identity"
                 )
-            if not _same_json_value(
+            if not same_json_value(
                 self.evaluation_run.evaluation_config, configuration.evaluation_config
             ):
                 raise ValueError("EvaluationRun configuration must match pinned Workflow config")

@@ -109,6 +109,7 @@ class InMemoryState:
         self.registrations: dict[uuid.UUID, PluginRegistrationSnapshot] = {}
         self.operations: dict[uuid.UUID, PreprocessingOperationSnapshot] = {}
         self.artifacts: dict[uuid.UUID, PreparedDataArtifactSnapshot] = {}
+        self.audit_events: list[Any] = []
         self.active_sessions = 0
         self.tx_count = 0
         self.lock_events: list[tuple[int, str]] = []
@@ -124,6 +125,7 @@ class FakeSession:
         self.validations: dict[uuid.UUID, ValidationResult] = {}
         self.operations: dict[uuid.UUID, PreprocessingOperationSnapshot] = {}
         self.artifacts: dict[uuid.UUID, PreparedDataArtifactSnapshot] = {}
+        self.audit_events: list[Any] = []
 
     def __enter__(self) -> "FakeSession":
         self.state.active_sessions += 1
@@ -140,6 +142,7 @@ class FakeSession:
         self.validations = {k: _clone_validation(v) for k, v in self.state.validations.items()}
         self.operations = dict(self.state.operations)
         self.artifacts = dict(self.state.artifacts)
+        self.audit_events = list(self.state.audit_events)
         try:
             yield self
             if self.state.on_commit is not None:
@@ -151,6 +154,7 @@ class FakeSession:
         self.state.validations = self.validations
         self.state.operations = self.operations
         self.state.artifacts = self.artifacts
+        self.state.audit_events = self.audit_events
         if self.state.after_commit is not None:
             self.state.after_commit(self.tx_index)
 
@@ -308,11 +312,20 @@ def _install_fakes(monkeypatch: pytest.MonkeyPatch, state: InMemoryState) -> Non
                 raise PluginRegistrationNotFoundError(plugin_registration_id)
             return reg
 
+    class FakeAuditCommand:
+        def __init__(self, session: FakeSession) -> None:
+            self._s = session
+
+        def record_event(self, command: Any) -> Any:
+            self._s.audit_events.append(command)
+            return command
+
     monkeypatch.setattr(preprocessing_module, "WorkflowRepository", FakeWorkflowRepo)
     monkeypatch.setattr(preprocessing_module, "ValidationResultRepository", FakeValidationRepo)
     monkeypatch.setattr(preprocessing_module, "DatasetQueryService", FakeDatasetQuery)
     monkeypatch.setattr(preprocessing_module, "DatasetCommandService", FakeDatasetCommand)
     monkeypatch.setattr(preprocessing_module, "PluginRegistryQueryService", FakePluginQuery)
+    monkeypatch.setattr(preprocessing_module, "AuditCommandService", FakeAuditCommand)
 
 
 def _seed_valid_state(
@@ -841,6 +854,122 @@ def test_execution_failures_post_tx2_disable_and_tx3_rollback_orphan_retention(
         )
 
     assert state6.artifacts == {}
+    assert state6.audit_events == []
     assert next(iter(state6.operations.values())).status is PreprocessingStatus.RUNNING
     published_files = list((store.root / "prepared" / str(wf6)).rglob("artifact.bin"))
     assert len(published_files) == 1
+
+
+def test_preprocessing_atomic_audit_events_and_backward_clock_clamp(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from datetime import timedelta
+    from unittest.mock import Mock
+
+    from ai_lifecycle.audit_provenance.events import AuditEventType
+    from ai_lifecycle.dataset import service as ds_service_module
+    from ai_lifecycle.dataset.models import PreprocessingOperation
+    from ai_lifecycle.dataset.service import DatasetCommandService
+
+    store = LocalArtifactStore(tmp_path / "artifacts")
+    state_ok, actor_ok, wf_ok = _seed_valid_state(preprocessing_config={"mode": "ok"})
+    _install_fakes(monkeypatch, state_ok)
+    out_ok = SourcePreprocessingCoordinator(
+        _sessions(state_ok), store
+    ).execute_preprocessing_if_required(wf_ok, actor_ok)
+    assert isinstance(out_ok, PreprocessingExecutionOutcome)
+    assert [e.event_type for e in state_ok.audit_events] == [AuditEventType.PREPROCESSING_COMPLETED]
+    assert state_ok.audit_events[0].target_type == "workflow"
+    assert state_ok.audit_events[0].target_id == wf_ok
+
+    state_fail, actor_fail, wf_fail = _seed_valid_state(preprocessing_config={"mode": "fail"})
+    _install_fakes(monkeypatch, state_fail)
+    monkeypatch.setattr(
+        LocalPreprocessingDemoPlugin,
+        "preprocess",
+        lambda self, inp: (_ for _ in ()).throw(RuntimeError("boom")),
+    )
+    out_fail = SourcePreprocessingCoordinator(
+        _sessions(state_fail), store
+    ).execute_preprocessing_if_required(wf_fail, actor_fail)
+    assert isinstance(out_fail, PreprocessingExecutionOutcome)
+    assert out_fail.workflow.state is WorkflowState.FAILED
+    assert [e.event_type for e in state_fail.audit_events] == [AuditEventType.PREPROCESSING_FAILED]
+    assert state_fail.audit_events[0].target_type == "workflow"
+    assert state_fail.audit_events[0].target_id == wf_fail
+
+    # CORE-14: DatasetCommandService clamps completed_at >= started_at on backward clock skew.
+    future_start = datetime.now(UTC) + timedelta(hours=1)
+    op = PreprocessingOperation(
+        id=uuid.uuid4(),
+        workflow_id=uuid.uuid4(),
+        source_dataset_version_id=uuid.uuid4(),
+        plugin_registration_id=uuid.uuid4(),
+        preprocessing_config={},
+        status=PreprocessingStatus.RUNNING,
+        started_at=future_start,
+        completed_at=None,
+        error_info=None,
+        metadata_={},
+    )
+    mock_session = Mock(spec=Session)
+    mock_repo = Mock()
+    mock_repo.get_preprocessing_operation.return_value = op
+    mock_repo.find_prepared_data_artifact_by_operation.return_value = None
+    monkeypatch.setattr(ds_service_module, "DatasetRepository", lambda _s: mock_repo)
+    failed_snap = DatasetCommandService(mock_session).fail_preprocessing(
+        FailPreprocessingCommand(
+            preprocessing_operation_id=op.id,
+            error_info=PreprocessingErrorInfo.for_code(PreprocessingFailureCode.EXECUTION_FAILED),
+        )
+    )
+    assert failed_snap.completed_at is not None
+    assert failed_snap.completed_at >= future_start
+
+    # Also verify complete_preprocessing clamps completed_at >= started_at.
+    from ai_lifecycle.dataset.preprocessing_contracts import (
+        PreprocessingCompletionEnvelope,
+        PublishedPreparedDataDescriptor,
+    )
+
+    op2 = PreprocessingOperation(
+        id=uuid.uuid4(),
+        workflow_id=uuid.uuid4(),
+        source_dataset_version_id=uuid.uuid4(),
+        plugin_registration_id=uuid.uuid4(),
+        preprocessing_config={},
+        status=PreprocessingStatus.RUNNING,
+        started_at=future_start,
+        completed_at=None,
+        error_info=None,
+        metadata_={},
+    )
+    mock_repo2 = Mock()
+    mock_repo2.get_preprocessing_operation.return_value = op2
+    mock_repo2.find_prepared_data_artifact_by_operation.return_value = None
+
+    def _assign_artifact_id(art: Any) -> None:
+        if art.id is None:
+            art.id = uuid.uuid4()
+
+    mock_repo2.add_prepared_data_artifact.side_effect = _assign_artifact_id
+    monkeypatch.setattr(ds_service_module, "DatasetRepository", lambda _s: mock_repo2)
+    pub_ref = f"local://prepared/{op2.workflow_id}/{op2.id}/{uuid.uuid4()}/artifact.bin"
+    completion = DatasetCommandService(mock_session).complete_preprocessing(
+        CompletePreprocessingCommand(
+            preprocessing_operation_id=op2.id,
+            prepared_data_ref=PublishedPreparedDataDescriptor(
+                artifact_ref=pub_ref,
+                artifact_hash="sha256:" + "a" * 64,
+                metadata={},
+            ),
+            completion=PreprocessingCompletionEnvelope(
+                schema_version=1,
+                preprocessing_summary="clamped ok",
+                applied_config={},
+                output_metadata={},
+            ),
+        )
+    )
+    assert completion.operation.completed_at is not None
+    assert completion.operation.completed_at >= future_start
