@@ -1,6 +1,6 @@
 # Reproducible Demonstration Guide — AI Lifecycle Management Framework
 
-[![Status](https://img.shields.io/badge/Status-Defense--Ready-success.svg)](#)
+![Status](https://img.shields.io/badge/Status-Defense--Ready-success.svg)
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791.svg)](https://www.postgresql.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
@@ -183,10 +183,10 @@ dataset version for the source and evaluation slots.
 - **`quality_gate_policy`**: Policy ID `primary-cv-default-gate`, conditions (`accuracy >= 0.80`, `macro_f1 >= 0.80`).
 - **`validation_result`**: `valid: true`, empty violations.
 - **`preprocessing_operation`**: Operation parameters, status `SUCCEEDED`.
-- **`prepared_data_artifact`**: Sealed artifact storage reference, SHA-256 digest, byte size.
+- **`prepared_data_artifact`**: Sealed artifact storage reference, SHA-256 digest, `metadata.byte_length`.
 - **`training_run`**: Algorithm parameters, start/end timestamps, status `SUCCEEDED`.
 - **`model_version`**: Sealed model weights artifact URI, SHA-256 digest, metadata.
-- **`evaluation_run`**: Evaluation dataset version reference, timestamp.
+- **`evaluation_run`**: Evaluation dataset version reference, `started_at` and `completed_at` timestamps.
 - **`evaluation_result`**: Evaluated metrics: `{"accuracy": 1.0, "macro_f1": 1.0, "precision": 1.0, "recall": 1.0}`.
 - **`quality_gate_result`**: Decision `PASS`, condition results.
 - **`review_task`**: Review task status `COMPLETED`.
@@ -243,7 +243,7 @@ Expected Output:
 
 #### Under the Hood: Object Detection Pipeline Execution
 1. **Validation:** Checks spatial coordinates (`x_min < x_max`, `y_min < y_max`, bounds within image dimensions), format, and class names.
-2. **Preprocessing:** Resizes images to standardized detector dimension, normalizes bounding-box coordinates to relative ratios `[0.0, 1.0]`. Writes sealed prepared dataset artifact.
+2. **Preprocessing:** Resizes images to standardized detector dimension and scales bounding-box coordinates proportionally to resized pixel coordinates (default `64x64`). Writes sealed prepared dataset artifact.
 3. **Training:** Fits 2D template detector, learns anchor box dimensions and class confidence thresholds. Seals trained detector artifact (`LocalArtifactStore`).
 4. **Evaluation:** Computes bounding-box Intersection-over-Union (IoU) across test samples, applies Non-Maximum Suppression (NMS) to eliminate duplicate detections, and calculates `mean_iou` and `detection_f1`.
 5. **Quality Gate:** The two seeded samples produce `mean_iou = 0.597173` and
@@ -776,7 +776,7 @@ This guard applies to pytest's database-backed suites. Set the exact authorized
 database target and server address using the [testing guide](testing.md).
 
 ### Issue: `Missing required authentication headers: X-Actor-Id, X-Actor-Roles`
-**Cause:** FastAPI endpoints are protected by the `get_current_actor` dependency.
+**Cause:** Mutating `POST` FastAPI endpoints are protected by the `get_current_actor` dependency (`GET` endpoints rely on the external gateway for read authorization).
 **Resolution:** Add `-Headers @{ "X-Actor-Id" = "..."; "X-Actor-Roles" = "ML_ENGINEER,ADMIN,REVIEWER" }` to your HTTP requests.
 
 ### Issue: Cannot connect to the demo database
@@ -800,7 +800,7 @@ Test-NetConnection 127.0.0.1 -Port $demoPort
 | **Secondary 2D Detector** | `cli seed-demo --domain secondary-detection` & `run-workflow` | Multi-domain extensibility, spatial bounding boxes, IoU, NMS, template detector. |
 | **Quality Gate Rejection** | Python SDK rehearsal (`strict-impossible-gate`) | Deterministic threshold check, `GATE_FAILED`, zero `ReviewTask` creation. |
 | **New-Attempt Retries** | Python SDK rehearsal (`retry-after-gate-failure`) | One Workflow = One Attempt, terminal immutability, immutable history preservation. |
-| **Human Review Governance**| `cli submit-review <id> --decision APPROVE/REJECT` | Human in the loop, atomic state transition, optimistic locking. |
+| **Human Review Governance**| `cli submit-review <id> --decision APPROVE/REJECT` | Human in the loop, atomic state transition, pessimistic row-level locking (`SELECT ... FOR UPDATE`) and `UNIQUE(review_task_id)`. |
 | **Corrupt Data Validation**| Python SDK corrupt PGM ingestion | Domain pre-validation guard, `VALIDATION_FAILED`, short-circuit before training. |
 | **Lifecycle provenance** | `cli provenance --workflow-id <id>` | Lineage through the review decision, with recorded SHA-256 digests for artifacts. |
 | **FastAPI REST API** | Loopback HTTP requests | Workflow creation, stage projection, review and provenance over HTTP. |

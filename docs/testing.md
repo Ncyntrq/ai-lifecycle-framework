@@ -1,10 +1,10 @@
 # Testing Strategy & 5-Layer Test Pyramid Guide — AI Lifecycle Management Framework
 
-[![Testing Strategy](https://img.shields.io/badge/Testing-5--Layer%20Pyramid-blue.svg)](#)
+![Testing Strategy](https://img.shields.io/badge/Testing-5--Layer%20Pyramid-blue.svg)
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791.svg)](https://www.postgresql.org/)
 [![pytest](https://img.shields.io/badge/pytest-9.1+-green.svg)](https://docs.pytest.org/)
-[![Coverage Target](https://img.shields.io/badge/Coverage-Defense--Grade-success.svg)](#)
+![Coverage Target](https://img.shields.io/badge/Coverage-Defense--Grade-success.svg)
 
 > **SE121 Graduation Project (Đồ án 1 - Software Engineering)**
 > **Topic:** Domain-Extensible AI Lifecycle Management Framework for Computer Vision & Beyond
@@ -54,12 +54,12 @@ Unit tests provide microsecond-level feedback on pure domain logic, state machin
 | `test_workflow_state.py` | `workflow.state` | Exhaustive verification of the 8-state transition matrix (`CREATED`, `IN_PROGRESS`, `WAITING_FOR_REVIEW`, `VALIDATION_FAILED`, `GATE_FAILED`, `APPROVED`, `REJECTED`, `FAILED`). Proves terminal state immutability and rejects all unauthorized transitions. |
 | `test_workflow_schemas.py` | `workflow.schemas` | Pydantic v2 validation, frozen immutability, `extra="forbid"`, valid and invalid `LifecycleConfig` payloads. |
 | `test_workflow_orchestrator_and_stage.py` | `workflow.stage_projection` | Observable display stage derivation (`PRE_EXECUTION`, `VALIDATING`, `PREPROCESSING`, `TRAINING`, `MODEL_REGISTRATION`, `EVALUATING`, `QUALITY_GATE`, `WAITING_FOR_REVIEW`, `TERMINAL`) purely from entity snapshots. |
-| `test_local_artifact_store.py` | `infrastructure.local_artifact_store` | Two-phase atomic `.seal.<uuid>.bin` publication, `fstat`/`lstat` file descriptor identity checks, `os.fsync`, SHA-256 content verification, tamper detection, read-only post-seal permissions, and concurrent collision handling. |
-| `test_quality_gate_evaluator.py` | `evaluation.evaluator` | Deterministic metric comparisons (`>=`, `>`, `<=`, `<`, `==`), combination rules (`ALL`, `ANY`), floating-point tolerance, and missing metric error handling. |
-| `test_human_review_contracts.py` & `test_human_review_coordinator.py` | `human_review` | Review task creation, atomic review decisions (`APPROVE`, `REJECT`), reviewer identity recording, and optimistic concurrency checks. |
-| `test_primary_cv_plugin.py` | `ai_lifecycle_plugins.primary_cv` | Binary PGM/PNG decoding, resolution checks, pixel normalization `[0.0, 1.0]`, spatial grid feature extraction, linear classifier forward/loss/fit, and accuracy/macro-F1 calculation. |
-| `test_secondary_detection_plugin.py` | `ai_lifecycle_plugins.secondary_detection` | 2D bounding-box parsing, geometry validation, spatial resizing, Intersection-over-Union (IoU) calculation, Non-Maximum Suppression (NMS), template detector fitting, and mean IoU/detection-F1 evaluation. |
-| `test_audit_and_provenance.py` | `audit_provenance` | Canonical event taxonomy (`AuditEventType`), immutable append commands, and 13-node DAG view construction. |
+| `test_local_artifact_store.py` | `infrastructure.local_artifact_store` | Exclusive `.seal.<hex>.bin` publication in `final_path.parent`, `os.lstat`/`os.fstat` file descriptor identity checks, `os.fsync`, full-file readback SHA-256 verification, tamper detection, confinement, fail-closed collision rejection (`ArtifactCollisionError`), and W2-A evaluation staging and three-phase batch sealing. |
+| `test_quality_gate_evaluator.py` | `evaluation.evaluator` | Deterministic metric comparisons (`>=`, `>`, `<=`, `<`, `==`), `CombinationRule.ALL` (rejecting unsupported rules like `ANY` with `QualityGateTechnicalError`), exact float comparisons (zero tolerance), and missing metric error handling. |
+| `test_human_review_contracts.py` & `test_human_review_coordinator.py` | `human_review` | Review task creation, atomic review decisions (`APPROVE`, `REJECT`), reviewer identity recording, pessimistic row-level locking (`SELECT ... FOR UPDATE`), and review-task creation guard hardening. |
+| `test_primary_cv_plugin.py` | `ai_lifecycle_plugins.primary_cv` | Binary PGM/PNG decoding, manifest/label schema checks, pixel normalization `[0.0, 1.0]`, 40-element spatial grid and gradient feature extraction, L2-regularized multinomial softmax linear classifier forward/loss/fit, and accuracy/macro-F1 calculation. |
+| `test_secondary_detection_plugin.py` & `test_seed_secondary_detection.py` | `ai_lifecycle_plugins.secondary_detection` & `secondary_detection_v1_0_1` | 2D bounding-box parsing, geometry validation, proportional pixel-coordinate resizing (default `64x64`), Intersection-over-Union (IoU) calculation, Non-Maximum Suppression (NMS), template detector fitting, mean IoU/detection-F1 evaluation across both immutable `v1.0.0` and fail-closed `v1.0.1`, plus isolated `v1.0.1` seeding. |
+| `test_audit_and_provenance.py` | `audit_provenance` | Canonical event taxonomy (`AuditEventType`, 28 values), immutable append commands, and 15-field provenance view construction (`WorkflowProvenanceView`, `ModelProvenanceView`, `ReviewDecisionProvenanceView`). |
 | `test_cli.py` | `ai_lifecycle.cli` | Argument parsing for all 6 CLI commands (`seed-demo`, `run-workflow`, `list-reviews`, `submit-review`, `provenance`, `verify`), handler dispatching, and JSON error formatting. |
 | `test_api_routes.py` | `ai_lifecycle.api` | FastAPI route definitions, request/response schema serialization, and exception mapping. |
 
@@ -101,28 +101,31 @@ Contract tests verify that domain plugins strictly adhere to the typed Python pr
 - **Protocol Conformance:** Every plugin must implement `DomainPlugin` and `QualityGatePolicyProvider`.
 
 ### Key Test Suites
-- **`tests/contract/test_domain_plugin_contract.py`:** A reusable, parameterized test harness that accepts any plugin instance and programmatically verifies:
+- **`tests/contract/test_domain_plugin_contract.py` (`8` tests):** Loads `fake_demo` and `validation_only_demo` via `LocalPythonPluginLoader` and verifies exact `@runtime_checkable` Domain Contract conformance:
   1. `metadata`: Valid `PluginMetadata` with non-blank `plugin_id`, semantic `version`, non-empty `capabilities`, and valid `domain_type`.
-  2. `validate_dataset(input)`: Emits valid `ValidationOutput` with `is_valid: bool` and tuple of string errors.
-  3. `preprocess_source(input)`: Emits valid `PreprocessingOutput` with artifact descriptors and execution summary.
-  4. `train_model(input)`: Accepts preprocessed data and emits `TrainingOutput` with model artifact descriptor.
-  5. `evaluate_model(input)`: Evaluates model against test dataset and emits `EvaluationOutput` containing metric dictionary.
-  6. `get_policy()`: Returns `QualityGatePolicySpec` with declarative conditions and combination rule.
-- **`tests/contract/test_real_domain_plugins_contract.py`:** Instantiates `PrimaryCVPlugin` and `SecondaryDetectionPlugin` and verifies that both reference plugins pass 100% of the generic protocol contract test cases.
-- **`tests/contract/test_local_preprocessing_demo.py`:** Verifies preprocessing contracts against the reference preprocessing demo plugin.
+  2. `validate(input: ValidationInput)`: Emits valid `ValidationOutput(valid, violations, warnings, summary, output_metadata)` with `valid: bool` and `violations: tuple[str, ...]`.
+  3. `preprocess(input: PreprocessingInput)`: Emits valid `PreprocessingOutput` with `prepared_data_ref: ArtifactDescriptor`, `preprocessing_summary`, `applied_config`, and `output_metadata`.
+  4. `train(input: TrainingInput)`: Accepts dataset or prepared data and emits `TrainingOutput` with `produced_model_artifact: ArtifactDescriptor`, `training_summary`, `training_metrics`, and `output_metadata`.
+  5. `evaluate(input: EvaluationInput)`: Evaluates model against evaluation data and emits `EvaluationOutput` containing `metrics: dict[str, float]`, `summary`, `artifacts`, and `output_metadata`.
+  6. `get_policy()`: Returns `QualityGatePolicySpec` with declarative conditions under `CombinationRule.ALL`.
+- **`tests/contract/test_real_domain_plugins_contract.py` (`14` tests):** Loads `PRIMARY_CV_REF`, `SECONDARY_DETECTION_REF` (`v1.0.0`), and `SECONDARY_DETECTION_V1_0_1_REF` (`v1.0.1`) via `LocalPythonPluginLoader` from `REAL_PLUGIN_REFS` URI strings, verifying full protocol conformance across all three real plugin releases plus fail-closed evaluation technical-error checks.
+- **`tests/contract/test_local_preprocessing_demo.py` (`1` test):** Verifies preprocessing contracts against the reference preprocessing demo plugin.
 
 ### How to Onboard & Verify a New Domain Plugin
 To onboard a new domain (e.g. Audio, Tabular, or NLP) into the framework:
 1. Create a new package under `src/ai_lifecycle_plugins/<your_domain>/`.
-2. Implement the `DomainPlugin` protocol methods using standard library only.
-3. Add your plugin to `tests/contract/test_real_domain_plugins_contract.py`:
+2. Implement the `DomainPlugin` and capability protocol methods (`validate`, `preprocess`, `train`, `evaluate`, `get_policy`) using standard library only.
+3. Add your plugin's `python://` entrypoint URI string to `REAL_PLUGIN_REFS` in `tests/contract/test_real_domain_plugins_contract.py`:
    ```python
-   @pytest.mark.parametrize("plugin_instance", [
-       PrimaryCVPlugin(),
-       SecondaryDetectionPlugin(),
-       YourNewDomainPlugin(), # Automatically verified against all protocols!
-   ])
-   def test_plugin_conforms_to_contract(plugin_instance):
+   REAL_PLUGIN_REFS = [
+       PRIMARY_CV_REF,
+       SECONDARY_DETECTION_REF,
+       SECONDARY_DETECTION_V1_0_1_REF,
+       "python://ai_lifecycle_plugins.<your_domain>:plugin",
+   ]
+
+   @pytest.mark.parametrize("plugin_ref", REAL_PLUGIN_REFS)
+   def test_real_plugin_protocol_conformance(plugin_ref: str) -> None:
        ...
    ```
 4. Run `pytest tests/contract` to verify full protocol compliance!
@@ -131,17 +134,19 @@ To onboard a new domain (e.g. Audio, Tabular, or NLP) into the framework:
 
 ## 4. Layer 3: Architecture AST Boundary Tests (`tests/architecture/`)
 
-Layer 3 uses Python's `ast` (Abstract Syntax Tree) module to statically parse all source files in the repository and verify that architectural boundaries and dependency directions are strictly respected. This catches illegal cross-module imports during development and CI before code is ever merged.
+Layer 3 uses Python's `ast` (Abstract Syntax Tree) module to statically parse source files in the repository (`5` test suites, `23` tests) and verify that canonical dependency boundaries ([docs/architecture.md](architecture.md#14-dependency-rules)) are respected. Per [docs/architecture.md](architecture.md#134-core-protection), static AST checks enforce a **logical module boundary**, not an OS process-level security sandbox.
 
-### Architectural Invariants Enforced
+### Canonical Dependency Rules (`AR-01` through `AR-07`) & Enforcement
 
-| Rule ID | Invariant Enforced | Enforcing Test Suite |
+| Rule ID | Canonical Invariant (`docs/architecture.md:1069-1114`) | Enforcement in Live Codebase |
 | :--- | :--- | :--- |
-| **`AR-01`** | **Core Never Imports Plugins:** `src/ai_lifecycle/` must NEVER import anything from `src/ai_lifecycle_plugins/`. | `test_p0_full_boundaries.py` |
-| **`AR-02`** | **Plugins Never Import Core Infrastructure:** `src/ai_lifecycle_plugins/` must NEVER import `infrastructure`, `workflow`, or `SQLAlchemy`. | `test_p0_full_boundaries.py` |
-| **`AR-03`** | **API & CLI Never Import Internal Models/Repositories:** `src/ai_lifecycle/api/` and `src/ai_lifecycle/cli/` must NEVER import `*.models` or `*.repository`. They communicate exclusively through public `*CommandService` and `*QueryService` interfaces. | `test_p0_full_boundaries.py` |
-| **`AR-04`** | **Cross-Module Boundary Isolation:** Module A must not import Module B's internal models or repositories. Cross-module communication occurs strictly via public service contracts. | `test_p0_full_boundaries.py` |
-| **`AR-05`** | **Protocol Neutrality:** `src/ai_lifecycle/domain_contract/` must contain zero imports of Core infrastructure or third-party libraries. | `test_import_boundaries.py` |
+| **`AR-01`** | **Workflow Owns Orchestration:** Workflow owns lifecycle orchestration and state transitions, not domain-specific computation. | `WorkflowOrchestrator` & 5 coordinators in `src/ai_lifecycle/workflow/`; static AST check `test_dataset_does_not_depend_on_workflow` (`test_import_boundaries.py`). |
+| **`AR-02`** | **Core Depends on Domain Contract:** Core modules depend on `ai_lifecycle.domain_contract`, never concrete plugin implementations. | Static AST checks `test_core_never_imports_plugins`, `test_core_does_not_import_concrete_plugins`, and `test_plugins_import_only_stdlib_and_domain_contract` (`test_p0_full_boundaries.py`, `test_import_boundaries.py`). |
+| **`AR-03`** | **Domain Policy Remains Domain-Specific:** Policies, metrics, thresholds, and domain-varying behavior are not hard-coded into generic Core lifecycle logic. | Static AST check `test_core_has_zero_domain_or_concrete_plugin_branching` (`test_p0_full_boundaries.py`, excluding `cli/seed.py`); declarative `QualityGatePolicy` evaluated generically by `QualityGateEvaluator`. |
+| **`AR-04`** | **Explicit Module Interaction:** Core modules interact through public interfaces and never directly manipulate another module's internal persistence. | Static AST checks across all `5` suites forbidding cross-module `.models`/`.repository` imports and forbidding `.models`/`.repository` imports in `api/` and `cli/`. *Note:* `test_import_boundaries.py` does not currently target `domain_contract/`, and three FastAPI list handlers (`datasets.py:60`, `plugins.py:72`, `quality_gate_policies.py:102`) execute thin raw SQL `SELECT id` queries before hydrating snapshots via public `*QueryService`s. |
+| **`AR-05`** | **Plugin Boundary (Logical Module Boundary):** Domain Plugins interact with Core exclusively through `ai_lifecycle.domain_contract` and never access Core persistence or workflow state. | Static AST checks `test_plugins_import_only_stdlib_and_domain_contract` and `test_plugins_do_not_import_core_internals` (`test_p0_full_boundaries.py`, `test_import_boundaries.py`). |
+| **`AR-06`** | **Historical Lifecycle Integrity:** Lifecycle artifacts and records participating in provenance are versioned or immutable to preserve reproducibility. | Runtime/persistence enforcement: `ON DELETE RESTRICT` FKs, unique version constraints, immutable plugin releases (`1.0.0` preserved beside `1.0.1`), append-only `LocalArtifactStore`, and terminal `WorkflowState` immutability verified in unit, integration, and migration tests. |
+| **`AR-07`** | **Plugin Registry:** Concrete Domain Plugin implementations are registered, validated, and resolved via Plugin Management rather than hard-coded into Core. | Runtime enforcement in `PluginRegistryCommandService`, `PluginResolver`, `LocalPythonPluginLoader`, `LocalPluginArtifactHasher`, and `verify_capability_snapshot` verified in unit, contract, and integration tests. |
 
 ### Key Test Suites
 - **`tests/architecture/test_p0_full_boundaries.py`:** Comprehensive AST audit covering all 7 Core modules, API, CLI, and plugins.
@@ -170,8 +175,8 @@ Integration tests verify that public command and query services interact correct
 | `test_quality_gate_policy_service.py` | Declarative policy registration, condition JSON persistence, and source plugin foreign key integrity. |
 | `test_model_lifecycle_and_training.py` | Training run execution recording, model version registration, immutability constraints, and parent-run foreign keys. |
 | `test_evaluation_and_quality_gate.py` | Evaluation run recording, metric dictionary persistence, quality gate evaluation against stored policies, and result snapshots. |
-| `test_human_review.py` | Review task generation upon gate pass, atomic review decision recording, and optimistic locking concurrency tests. |
-| `test_audit_and_provenance_integration.py` | Append-only `AuditEvent` logging, multi-entity transaction audits, and complete 13-node DAG reconstruction against PostgreSQL. |
+| `test_human_review.py` | Review task generation upon gate pass, atomic review decision recording, and pessimistic `SELECT ... FOR UPDATE` locking and `UNIQUE(review_task_id)` concurrency tests. |
+| `test_audit_and_provenance_integration.py` | Append-only `AuditEvent` logging, multi-entity transaction audits, and 15-field provenance reconstruction against PostgreSQL. |
 | `test_source_preprocessing.py` | Preprocessing operations, prepared data artifact records, and workflow foreign key linking. |
 | `test_workflow_service.py` | Workflow entity creation, start command, domain validation coordinator invocation, and validation result persistence. |
 | `test_wp02_migrations.py` | Alembic migration verification for training, model lifecycle, evaluation, and quality gate tables. |
@@ -244,9 +249,9 @@ Layer 5 verifies complete, multi-step real-world scenarios through the framework
 - **`tests/e2e/test_p0_lifecycle_scenarios.py`:**
   - Multi-domain happy paths (`primary_cv` and `secondary_detection`) from raw datasets to `APPROVED` workflows.
   - Negative business outcomes: quality gate failure (`GATE_FAILED`), retry attempt creation, human rejection (`REJECTED`), and input data corruption (`VALIDATION_FAILED`).
-  - Provenance DAG completeness: Verifies all 13 nodes are present and correctly linked for approved workflows.
+  - Provenance completeness: Verifies all 15 provenance fields are populated and consistently linked for approved workflows.
 - **`tests/e2e/test_api_and_cli_e2e.py`:**
-  - CLI subprocess execution: Runs `python -m ai_lifecycle.cli ...` as separate child processes, verifying stdout JSON structure and exit codes.
+  - In-process CLI execution: invokes `main([...])` in-process across all 6 subcommands, asserting `exit_code == 0` and persisted PostgreSQL state.
   - FastAPI HTTP tests: Exercises FastAPI endpoints using HTTP ASGI test clients, verifying status codes (`200`, `201`, `403`, `404`, `422`), authentication header enforcement, and response DTO schemas.
 
 ### Running E2E Tests
@@ -296,17 +301,19 @@ The repository includes an automated, standardized PowerShell 5.1/7 verification
 ```
 
 ### Checks Executed by `verify.ps1`
-1. **Tool Prerequisites:** Confirms `uv`, `git`, and `.venv` are available.
-2. **Ruff Lint:** `uv run --no-sync ruff check .`
-3. **Ruff Format:** `uv run --no-sync ruff format --check .`
-4. **Mypy Static Typing:** `uv run --no-sync mypy src migrations tests` (strict type checking).
-5. **Alembic Heads:** `uv run --no-sync alembic heads` (verifies single head `d83e5a17c402`).
-6. **Database Target Safety:** Configuration-only target safety check.
-7. **Alembic Current & Migration Agreement:** Confirms database schema revision matches migration heads.
-8. **Full Pytest Suite:** `uv run --no-sync python -m pytest -q --tb=short` across unit, contract, architecture, integration, and E2E suites.
-9. **Alembic Metadata Check:** `uv run --no-sync alembic check` (detects zero unmapped schema drift against SQLAlchemy models).
-10. **Working-Tree Whitespace Gate:** `python -B scripts/check_git_whitespace.py --worktree` (`GOV-WS-001`).
-11. **Index Whitespace Gate:** `python -B scripts/check_git_whitespace.py --cached` (`GOV-WS-001`).
+Prerequisite checks (`Tool uv`, `Tool git`, `Existing uv environment`) fail fast before step 1 if missing; on a passing run, `scripts/verify.ps1` emits the following exact 11 `PASS` rows:
+
+1. **Ruff lint:** `uv run --no-sync ruff check .`
+2. **Ruff format:** `uv run --no-sync ruff format --check .`
+3. **Mypy:** `uv run --no-sync mypy src migrations tests` (strict type checking).
+4. **Alembic heads:** `uv run --no-sync alembic heads` (verifies single head `d83e5a17c402`).
+5. **Database target safety:** Configuration-only target safety check.
+6. **Alembic current:** Reads the authorized test database revision via `uv run --no-sync alembic current`.
+7. **Migration agreement:** Confirms database schema revision matches migration heads (`d83e5a17c402`).
+8. **Pytest full suite:** `uv run --no-sync python -m pytest -q --tb=short` across unit, contract, architecture, integration, and E2E suites.
+9. **Alembic metadata:** `uv run --no-sync alembic check` (detects zero unmapped schema drift against SQLAlchemy models).
+10. **Working-tree whitespace policy:** `python -B scripts/check_git_whitespace.py --worktree` (`GOV-WS-001`).
+11. **Index whitespace policy:** `python -B scripts/check_git_whitespace.py --cached` (`GOV-WS-001`).
 
 ---
 
