@@ -55,7 +55,7 @@ from ai_lifecycle.evaluation.models import (
     QualityGatePolicy,
     QualityGateResult,
 )
-from ai_lifecycle.infrastructure import LocalArtifactStore
+from ai_lifecycle.infrastructure import AssignedEvaluationStaging, LocalArtifactStore
 from ai_lifecycle.infrastructure.database import create_session_factory
 from ai_lifecycle.model_lifecycle.models import ModelVersion, TrainingRun
 from ai_lifecycle.plugin_management import (
@@ -433,6 +433,8 @@ def test_split_dataset_enforces_none_prepared_artifact_all_five_operators_pass_a
         )
 
     real_put = LocalArtifactStore.put
+    real_allocate_eval_staging = LocalArtifactStore.allocate_evaluation_staging
+    real_publish_eval = LocalArtifactStore.publish_evaluation_artifacts
 
     def wrapped_put(
         self: LocalArtifactStore,
@@ -445,8 +447,35 @@ def test_split_dataset_enforces_none_prepared_artifact_all_five_operators_pass_a
             assert_no_db_locks()
         return real_put(self, source, logical_key, metadata=metadata)
 
+    def wrapped_allocate_eval_staging(
+        self: LocalArtifactStore,
+        workflow_id: uuid.UUID,
+        evaluation_run_id: uuid.UUID,
+        *,
+        candidate_id: uuid.UUID | None = None,
+    ) -> AssignedEvaluationStaging:
+        assert_no_db_locks()
+        return real_allocate_eval_staging(
+            self,
+            workflow_id,
+            evaluation_run_id,
+            candidate_id=candidate_id,
+        )
+
+    def wrapped_publish_eval(
+        self: LocalArtifactStore,
+        staging: Any,
+        descriptors: Any,
+    ) -> tuple[ArtifactDescriptor, ...]:
+        assert_no_db_locks()
+        return real_publish_eval(self, staging, descriptors)
+
     monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", wrapped_evaluate)
     monkeypatch.setattr(LocalArtifactStore, "put", wrapped_put)
+    monkeypatch.setattr(
+        LocalArtifactStore, "allocate_evaluation_staging", wrapped_allocate_eval_staging
+    )
+    monkeypatch.setattr(LocalArtifactStore, "publish_evaluation_artifacts", wrapped_publish_eval)
 
     factory = sessionmaker(get_engine(), class_=TrackedSession, expire_on_commit=False)
     coord = ModelEvaluationCoordinator(

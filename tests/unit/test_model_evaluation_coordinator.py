@@ -1,9 +1,14 @@
 import copy
+import hashlib
+import os
+import shutil
+import stat
 import uuid
 from collections.abc import Callable
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
@@ -61,7 +66,13 @@ from ai_lifecycle.evaluation import (
     QualityGateResultNotFoundError,
     QualityGateResultSnapshot,
 )
-from ai_lifecycle.infrastructure import LocalArtifactStore
+from ai_lifecycle.infrastructure import (
+    ArtifactIntegrityError,
+    ArtifactStorageIOError,
+    AssignedEvaluationStaging,
+    LocalArtifactStore,
+)
+from ai_lifecycle.infrastructure import local_artifact_store as store_module
 from ai_lifecycle.model_lifecycle import (
     ModelVersionNotFoundError,
     ModelVersionSnapshot,
@@ -761,7 +772,8 @@ def test_source_not_equal_eval_forces_prepared_none_and_proves_zero_open_session
     observed_sessions: list[tuple[str, int]] = []
     real_get = store.get
     real_verify = store.verify
-    real_put = store.put
+    real_allocate = store.allocate_evaluation_staging
+    real_publish = store.publish_evaluation_artifacts
 
     def spy_get(ref: str) -> Path:
         observed_sessions.append(("store.get", state.active_sessions))
@@ -771,9 +783,13 @@ def test_source_not_equal_eval_forces_prepared_none_and_proves_zero_open_session
         observed_sessions.append(("store.verify", state.active_sessions))
         return real_verify(ref, expected_hash)
 
-    def spy_put(*args: Any, **kwargs: Any) -> ArtifactDescriptor:
-        observed_sessions.append(("store.put", state.active_sessions))
-        return real_put(*args, **kwargs)
+    def spy_allocate(*args: Any, **kwargs: Any) -> AssignedEvaluationStaging:
+        observed_sessions.append(("store.allocate_evaluation_staging", state.active_sessions))
+        return real_allocate(*args, **kwargs)
+
+    def spy_publish(*args: Any, **kwargs: Any) -> tuple[ArtifactDescriptor, ...]:
+        observed_sessions.append(("store.publish_evaluation_artifacts", state.active_sessions))
+        return real_publish(*args, **kwargs)
 
     def spy_verifier(cmd: Any) -> ResolvedCapability:
         observed_sessions.append(("verify_capability_snapshot", state.active_sessions))
@@ -807,7 +823,8 @@ def test_source_not_equal_eval_forces_prepared_none_and_proves_zero_open_session
 
     monkeypatch.setattr(store, "get", spy_get)
     monkeypatch.setattr(store, "verify", spy_verify)
-    monkeypatch.setattr(store, "put", spy_put)
+    monkeypatch.setattr(store, "allocate_evaluation_staging", spy_allocate)
+    monkeypatch.setattr(store, "publish_evaluation_artifacts", spy_publish)
     monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", evaluate_with_staged_report)
 
     coord = ModelEvaluationCoordinator(_sessions(state), store, capability_verifier=spy_verifier)
@@ -836,9 +853,10 @@ def test_source_not_equal_eval_forces_prepared_none_and_proves_zero_open_session
     assert all(active == 0 for _, active in observed_sessions)
     observed_names = [name for name, _ in observed_sessions]
     assert "store.get" in observed_names
+    assert "store.allocate_evaluation_staging" in observed_names
     assert "verify_capability_snapshot" in observed_names
     assert "plugin.evaluate" in observed_names
-    assert "store.put" in observed_names
+    assert "store.publish_evaluation_artifacts" in observed_names
 
     # Lock order in Tx2 and Tx3 must always lock Workflow BEFORE EvaluationRun.
     tx2_locks = [kind for tx, kind in state.lock_events if tx == 2]
@@ -1775,3 +1793,672 @@ def test_w1b_secondary_detection_dual_version_100_and_101_coexistence() -> None:
                 ),
             )
         )
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return f"sha256:{hashlib.sha256(data).hexdigest()}"
+
+
+def _fake_link_stat(*, reparse_tag: int = 0) -> os.stat_result:
+    mode = (stat.S_IFDIR | 0o700) if reparse_tag else (stat.S_IFLNK | 0o777)
+    return cast(
+        os.stat_result,
+        SimpleNamespace(
+            st_mode=mode,
+            st_size=0,
+            st_mtime_ns=0,
+            st_ino=1,
+            st_dev=1,
+            st_reparse_tag=reparse_tag,
+        ),
+    )
+
+
+@pytest.mark.parametrize("failure_mode", ["symlink_lstat", "permission_lstat", "post_mkdir_sync"])
+def test_w2a_staging_confinement_lstat_and_sync_errors_record_preparation_failed(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    failure_mode: str,
+) -> None:
+    store = LocalArtifactStore(tmp_path / f"artifacts-{failure_mode}")
+    state, actor, wf_id = _seed_ready_for_evaluation(store)
+    _install_eval_fakes(monkeypatch, state)
+
+    plugin_invoked = False
+
+    def forbidden_eval(self: LocalPreprocessingDemoPlugin, inp: EvaluationInput) -> Any:
+        nonlocal plugin_invoked
+        plugin_invoked = True
+        raise AssertionError("Plugin must not run when staging allocation fails")
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", forbidden_eval)
+
+    real_lstat = os.lstat
+    created_candidates: list[Path] = []
+    real_mkdir = os.mkdir
+
+    if failure_mode == "symlink_lstat":
+
+        def fake_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+            if Path(path) == store.root / "staging":
+                return _fake_link_stat(
+                    reparse_tag=getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", 0xA0000003)
+                )
+            return real_lstat(path, *args, **kwargs)
+
+        monkeypatch.setattr(os, "lstat", fake_lstat)
+    elif failure_mode == "permission_lstat":
+
+        def perm_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+            if Path(path) == store.root / "staging":
+                raise PermissionError("staging lstat denied")
+            return real_lstat(path, *args, **kwargs)
+
+        monkeypatch.setattr(os, "lstat", perm_lstat)
+    else:
+        staging_base = store.root / "staging"
+
+        def spy_mkdir(path: Any, mode: int = 0o777) -> None:
+            real_mkdir(path, mode)
+            created = Path(path)
+            if (
+                created.is_relative_to(staging_base)
+                and len(created.relative_to(staging_base).parts) == 3
+            ):
+                created_candidates.append(created)
+
+        monkeypatch.setattr(os, "mkdir", spy_mkdir)
+        monkeypatch.setattr(
+            store_module,
+            "_sync_directory_required",
+            lambda _d: (_ for _ in ()).throw(ArtifactStorageIOError("staging dir sync failed")),
+        )
+
+    outcome = ModelEvaluationCoordinator(_sessions(state), store).execute_evaluation(wf_id, actor)
+    assert plugin_invoked is False
+    assert isinstance(outcome, EvaluationExecutionOutcome)
+    assert outcome.workflow.state is WorkflowState.FAILED
+    assert outcome.workflow.failure_reason is not None
+    assert outcome.workflow.failure_reason.code is EvaluationFailureCode.PREPARATION_FAILED
+    assert outcome.evaluation_run is not None
+    assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+    assert outcome.evaluation_run.started_at is None
+    assert outcome.evaluation_run.error_info is not None
+    assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.PREPARATION_FAILED
+    assert outcome.evaluation_result is None
+    if failure_mode == "post_mkdir_sync":
+        assert len(created_candidates) == 1
+        assert not created_candidates[0].exists()
+
+
+@pytest.mark.parametrize("case", ["fake_no_hash", "fake_with_hash", "batch_with_fake"])
+def test_w2a_fake_uri_rejected_alone_and_in_batch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str
+) -> None:
+    store = LocalArtifactStore(tmp_path / f"artifacts-{case}")
+    state, actor, wf_id = _seed_ready_for_evaluation(store)
+    _install_eval_fakes(monkeypatch, state)
+
+    def eval_with_fake(
+        self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+    ) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        artifacts: tuple[ArtifactDescriptor, ...]
+        if case == "fake_no_hash":
+            artifacts = (ArtifactDescriptor(artifact_ref="fake://eval-report", artifact_hash=None),)
+        elif case == "fake_with_hash":
+            artifacts = (
+                ArtifactDescriptor(
+                    artifact_ref="fake://eval-report",
+                    artifact_hash=_sha256_bytes(b"fake"),
+                ),
+            )
+        else:
+            (staging_dir / "valid.json").write_bytes(b'{"ok":true}')
+            artifacts = (
+                ArtifactDescriptor(
+                    artifact_ref=f"{staging_prefix}/valid.json",
+                    artifact_hash=_sha256_bytes(b'{"ok":true}'),
+                ),
+                ArtifactDescriptor(artifact_ref="fake://sneaky-artifact"),
+            )
+        return EvaluationOutput(
+            metrics={"accuracy": 0.95},
+            summary="fake artifact test",
+            artifacts=artifacts,
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_with_fake)
+    outcome = ModelEvaluationCoordinator(_sessions(state), store).execute_evaluation(wf_id, actor)
+
+    assert isinstance(outcome, EvaluationExecutionOutcome)
+    assert outcome.workflow.state is WorkflowState.FAILED
+    assert outcome.evaluation_run is not None
+    assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+    assert outcome.evaluation_run.error_info is not None
+    assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+    assert outcome.evaluation_result is None
+    assert state.eval_results == {}
+    assert not (store.root / "evaluations").exists()
+
+
+def test_w2a_direct_local_evaluations_rejected_across_two_instances_and_sealed_verifies(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "artifacts"
+    store1 = LocalArtifactStore(root)
+    store2 = LocalArtifactStore(root)
+
+    # 1. Direct local://evaluations/... (put by store1 OR raw on disk) rejected on store1 & store2.
+    def _make_direct_eval(
+        current_mode: str, current_wf_id: uuid.UUID
+    ) -> Callable[[LocalPreprocessingDemoPlugin, EvaluationInput], EvaluationOutput]:
+        def eval_direct(
+            self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+        ) -> EvaluationOutput:
+            run_id = inp.evaluation_context["evaluation_run_id"]
+            if current_mode == "store_put":
+                desc = store1.put(
+                    b'{"planted":1}',
+                    f"evaluations/{current_wf_id}/{run_id}/{uuid.uuid4()}/report.json",
+                )
+                ref = desc.artifact_ref
+                digest = desc.artifact_hash
+            else:
+                raw_dir = (
+                    root / "evaluations" / str(current_wf_id) / str(run_id) / str(uuid.uuid4())
+                )
+                raw_dir.mkdir(parents=True, exist_ok=True)
+                (raw_dir / "raw.json").write_bytes(b'{"raw":1}')
+                ref = f"local://evaluations/{current_wf_id}/{run_id}/{raw_dir.name}/raw.json"
+                digest = _sha256_bytes(b'{"raw":1}')
+            return EvaluationOutput(
+                metrics={"accuracy": 0.96},
+                summary="direct local://evaluations attempt",
+                artifacts=(ArtifactDescriptor(artifact_ref=ref, artifact_hash=digest),),
+            )
+
+        return eval_direct
+
+    for target_store, mode in (
+        (store1, "store_put"),
+        (store2, "store_put"),
+        (store1, "raw_disk"),
+        (store2, "raw_disk"),
+    ):
+        state, actor, wf_id = _seed_ready_for_evaluation(store1)
+        _install_eval_fakes(monkeypatch, state)
+        monkeypatch.setattr(
+            LocalPreprocessingDemoPlugin, "evaluate", _make_direct_eval(mode, wf_id)
+        )
+        outcome = ModelEvaluationCoordinator(_sessions(state), target_store).execute_evaluation(
+            wf_id, actor
+        )
+        assert isinstance(outcome, EvaluationExecutionOutcome)
+        assert outcome.workflow.state is WorkflowState.FAILED
+        assert outcome.evaluation_run is not None
+        assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+        assert outcome.evaluation_run.error_info is not None
+        assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+        assert outcome.evaluation_result is None
+        assert state.eval_results == {}
+        monkeypatch.undo()
+
+    # 2. Valid multi-artifact staged batch sealed via store1 verifies cleanly via store2.
+    state_ok, actor_ok, wf_ok = _seed_ready_for_evaluation(store1)
+    _install_eval_fakes(monkeypatch, state_ok)
+    bytes_1 = b'{"first":1}'
+    bytes_2 = b'{"second":2}'
+
+    def eval_multi_staged(
+        self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+    ) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        (staging_dir / "first.json").write_bytes(bytes_1)
+        (staging_dir / "second.json").write_bytes(bytes_2)
+        return EvaluationOutput(
+            metrics={"accuracy": 0.97},
+            summary="multi-artifact staged batch",
+            artifacts=(
+                ArtifactDescriptor(
+                    artifact_ref=f"{staging_prefix}/first.json",
+                    artifact_hash=_sha256_bytes(bytes_1),
+                    metadata={"order": 1},
+                ),
+                ArtifactDescriptor(
+                    artifact_ref=f"{staging_prefix}/second.json",
+                    artifact_hash=None,
+                    metadata={"order": 2},
+                ),
+            ),
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_multi_staged)
+    outcome_ok = ModelEvaluationCoordinator(_sessions(state_ok), store1).execute_evaluation(
+        wf_ok, actor_ok
+    )
+    assert isinstance(outcome_ok, EvaluationExecutionOutcome)
+    assert outcome_ok.evaluation_run is not None
+    assert outcome_ok.evaluation_run.status is EvaluationRunStatus.SUCCEEDED
+    assert outcome_ok.evaluation_result is not None
+    refs = outcome_ok.evaluation_result.artifact_refs
+    assert len(refs) == 2
+    assert refs[0].artifact_ref.endswith("/first.json")
+    assert refs[0].artifact_hash == _sha256_bytes(bytes_1)
+    assert refs[1].artifact_ref.endswith("/second.json")
+    assert refs[1].artifact_hash == _sha256_bytes(bytes_2)
+    for item in refs:
+        assert item.artifact_hash is not None
+        assert store2.exists(item.artifact_ref) is True
+        assert store2.verify(item.artifact_ref, item.artifact_hash) is True
+
+
+def test_w2a_missing_root_before_phase0_fails_readonly_without_recreating_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "artifacts"
+    store = LocalArtifactStore(root)
+    state, actor, wf_id = _seed_ready_for_evaluation(store)
+    _install_eval_fakes(monkeypatch, state)
+
+    def eval_delete_root(
+        self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+    ) -> EvaluationOutput:
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        shutil.rmtree(root)
+        assert not root.exists()
+        return EvaluationOutput(
+            metrics={"accuracy": 0.96},
+            summary="root disappeared before phase 0",
+            artifacts=(ArtifactDescriptor(artifact_ref=f"{staging_prefix}/report.json"),),
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_delete_root)
+    outcome = ModelEvaluationCoordinator(_sessions(state), store).execute_evaluation(wf_id, actor)
+
+    assert isinstance(outcome, EvaluationExecutionOutcome)
+    assert outcome.workflow.state is WorkflowState.FAILED
+    assert outcome.evaluation_run is not None
+    assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+    assert outcome.evaluation_run.error_info is not None
+    assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+    assert outcome.evaluation_result is None
+    assert state.eval_results == {}
+    assert not root.exists()
+
+
+def test_w2a_output_invalid_precedes_artifact_invalid_and_batch_atomicity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 1. Batch (valid_staged_1, non_descriptor) -> OUTPUT_INVALID, zero files under evaluations/.
+    store1 = LocalArtifactStore(tmp_path / "artifacts-output-invalid")
+    s1, a1, w1 = _seed_ready_for_evaluation(store1)
+    _install_eval_fakes(monkeypatch, s1)
+
+    def eval_bad_type(self: LocalPreprocessingDemoPlugin, inp: EvaluationInput) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        (staging_dir / "valid.json").write_bytes(b"valid")
+        return EvaluationOutput.model_construct(
+            metrics={"accuracy": 0.95},
+            summary="non-descriptor in batch",
+            artifacts=cast(
+                Any,
+                (
+                    ArtifactDescriptor(artifact_ref=f"{staging_prefix}/valid.json"),
+                    "not-an-artifact-descriptor",
+                ),
+            ),
+            output_metadata={},
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_bad_type)
+    o1 = ModelEvaluationCoordinator(_sessions(s1), store1).execute_evaluation(w1, a1)
+    assert isinstance(o1, EvaluationExecutionOutcome)
+    assert o1.workflow.state is WorkflowState.FAILED
+    assert o1.evaluation_run is not None and o1.evaluation_run.error_info is not None
+    assert o1.evaluation_run.error_info.code is EvaluationFailureCode.OUTPUT_INVALID
+    assert o1.evaluation_result is None
+    assert not (store1.root / "evaluations").exists()
+    monkeypatch.undo()
+
+    # 2. Batch (valid_staged_1, hash_mismatch_2) -> ARTIFACT_INVALID, zero published or .seal files.
+    store2 = LocalArtifactStore(tmp_path / "artifacts-hash-mismatch")
+    s2, a2, w2 = _seed_ready_for_evaluation(store2)
+    _install_eval_fakes(monkeypatch, s2)
+
+    def eval_hash_mismatch(
+        self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+    ) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        (staging_dir / "ok.json").write_bytes(b"ok-bytes")
+        (staging_dir / "bad.json").write_bytes(b"bad-bytes")
+        return EvaluationOutput(
+            metrics={"accuracy": 0.95},
+            summary="hash mismatch on item 2",
+            artifacts=(
+                ArtifactDescriptor(
+                    artifact_ref=f"{staging_prefix}/ok.json",
+                    artifact_hash=_sha256_bytes(b"ok-bytes"),
+                ),
+                ArtifactDescriptor(
+                    artifact_ref=f"{staging_prefix}/bad.json",
+                    artifact_hash="sha256:" + "f" * 64,
+                ),
+            ),
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_hash_mismatch)
+    o2 = ModelEvaluationCoordinator(_sessions(s2), store2).execute_evaluation(w2, a2)
+    assert isinstance(o2, EvaluationExecutionOutcome)
+    assert o2.workflow.state is WorkflowState.FAILED
+    assert o2.evaluation_run is not None and o2.evaluation_run.error_info is not None
+    assert o2.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+    assert o2.evaluation_result is None
+    eval_dir2 = store2.root / "evaluations" / str(w2) / str(o2.evaluation_run.id)
+    assert list(eval_dir2.rglob("*")) == []
+
+
+def test_w2a_phase1_first_item_sync_failure_o_excl_collision_and_phase2_rollback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 1. First-item Phase 1 post-mkdir sync failure over pre-existing empty run_eval_dir.
+    store1 = LocalArtifactStore(tmp_path / "artifacts-first-sync")
+    s1, a1, w1 = _seed_ready_for_evaluation(store1)
+    _install_eval_fakes(monkeypatch, s1)
+    run_eval_dirs: list[Path] = []
+    pub_dirs_created: list[Path] = []
+    real_mkdir = os.mkdir
+
+    def eval_first_sync(
+        self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+    ) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        (staging_dir / "first.json").write_bytes(b"first")
+        run_eval_dir = (
+            store1.root / "evaluations" / str(w1) / str(inp.evaluation_context["evaluation_run_id"])
+        )
+        run_eval_dir.mkdir(parents=True, exist_ok=False)
+        run_eval_dirs.append(run_eval_dir)
+
+        def spy_mkdir(path: Any, mode: int = 0o777) -> None:
+            real_mkdir(path, mode)
+            if Path(path).parent == run_eval_dir:
+                pub_dirs_created.append(Path(path))
+
+        monkeypatch.setattr(os, "mkdir", spy_mkdir)
+        monkeypatch.setattr(
+            store_module,
+            "_sync_directory_required",
+            lambda _d: (_ for _ in ()).throw(ArtifactStorageIOError("first-item sync error")),
+        )
+        return EvaluationOutput(
+            metrics={"accuracy": 0.95},
+            summary="first-item sync error",
+            artifacts=(ArtifactDescriptor(artifact_ref=f"{staging_prefix}/first.json"),),
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_first_sync)
+    o1 = ModelEvaluationCoordinator(_sessions(s1), store1).execute_evaluation(w1, a1)
+    monkeypatch.undo()
+    assert isinstance(o1, EvaluationExecutionOutcome)
+    assert o1.workflow.state is WorkflowState.FAILED
+    assert o1.evaluation_run is not None and o1.evaluation_run.error_info is not None
+    assert o1.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+    assert o1.evaluation_result is None
+    assert len(pub_dirs_created) == 1
+    assert not pub_dirs_created[0].exists()
+    assert run_eval_dirs[0].is_dir()
+    assert list(run_eval_dirs[0].iterdir()) == []
+
+    # 2. Phase 1 O_EXCL seal collision preserves pre-existing sentinel file & rolls back item 1.
+    store2 = LocalArtifactStore(tmp_path / "artifacts-seal-collision")
+    s2, a2, w2 = _seed_ready_for_evaluation(store2)
+    _install_eval_fakes(monkeypatch, s2)
+    sentinel_bytes = b"SENTINEL-COORDINATOR"
+    sentinel_paths: list[Path] = []
+    real_open = os.open
+
+    def eval_seal_collision(
+        self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+    ) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        (staging_dir / "one.json").write_bytes(b"one")
+        (staging_dir / "two.json").write_bytes(b"two")
+        seal_opens = 0
+
+        def colliding_open(path: Any, flags: int, mode: int = 0o777) -> int:
+            nonlocal seal_opens
+            p = Path(path)
+            if p.name.startswith(".seal.") and (flags & os.O_EXCL):
+                seal_opens += 1
+                if seal_opens == 2:
+                    p.write_bytes(sentinel_bytes)
+                    sentinel_paths.append(p)
+            return real_open(path, flags, mode)
+
+        monkeypatch.setattr(os, "open", colliding_open)
+        return EvaluationOutput(
+            metrics={"accuracy": 0.95},
+            summary="seal collision",
+            artifacts=(
+                ArtifactDescriptor(artifact_ref=f"{staging_prefix}/one.json"),
+                ArtifactDescriptor(artifact_ref=f"{staging_prefix}/two.json"),
+            ),
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_seal_collision)
+    o2 = ModelEvaluationCoordinator(_sessions(s2), store2).execute_evaluation(w2, a2)
+    monkeypatch.undo()
+    assert isinstance(o2, EvaluationExecutionOutcome)
+    assert o2.workflow.state is WorkflowState.FAILED
+    assert o2.evaluation_run is not None and o2.evaluation_run.error_info is not None
+    assert o2.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+    assert o2.evaluation_result is None
+    assert len(sentinel_paths) == 1
+    assert sentinel_paths[0].read_bytes() == sentinel_bytes
+
+    # 3. Phase 2 post-publish rollback preserves pre-existing sibling artifact byte-for-byte.
+    store3 = LocalArtifactStore(tmp_path / "artifacts-phase2-rollback")
+    s3, a3, w3 = _seed_ready_for_evaluation(store3)
+    _install_eval_fakes(monkeypatch, s3)
+    prior_files: list[Path] = []
+
+    def eval_phase2_fail(
+        self: LocalPreprocessingDemoPlugin, inp: EvaluationInput
+    ) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        (staging_dir / "a.json").write_bytes(b"a-bytes")
+        (staging_dir / "b.json").write_bytes(b"b-bytes")
+        prior_dir = (
+            store3.root
+            / "evaluations"
+            / str(w3)
+            / str(inp.evaluation_context["evaluation_run_id"])
+            / str(uuid.uuid4())
+        )
+        prior_dir.mkdir(parents=True, exist_ok=False)
+        prior_file = prior_dir / "prior.json"
+        prior_file.write_bytes(b"KEEP-SIBLING")
+        prior_files.append(prior_file)
+
+        calls = 0
+        real_verify_pub = LocalArtifactStore._verify_published_evaluation_file
+
+        def fail_on_second(final_path: Path, expected_hash: str, expected_size: int) -> None:
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise ArtifactIntegrityError("phase2 readback failure")
+            real_verify_pub(final_path, expected_hash, expected_size)
+
+        monkeypatch.setattr(
+            LocalArtifactStore,
+            "_verify_published_evaluation_file",
+            staticmethod(fail_on_second),
+        )
+        return EvaluationOutput(
+            metrics={"accuracy": 0.95},
+            summary="phase2 rollback",
+            artifacts=(
+                ArtifactDescriptor(artifact_ref=f"{staging_prefix}/a.json"),
+                ArtifactDescriptor(artifact_ref=f"{staging_prefix}/b.json"),
+            ),
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_phase2_fail)
+    o3 = ModelEvaluationCoordinator(_sessions(s3), store3).execute_evaluation(w3, a3)
+    monkeypatch.undo()
+    assert isinstance(o3, EvaluationExecutionOutcome)
+    assert o3.workflow.state is WorkflowState.FAILED
+    assert o3.evaluation_run is not None and o3.evaluation_run.error_info is not None
+    assert o3.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+    assert o3.evaluation_result is None
+    assert len(prior_files) == 1
+    assert prior_files[0].read_bytes() == b"KEEP-SIBLING"
+    assert list(prior_files[0].parent.parent.iterdir()) == [prior_files[0].parent]
+
+
+@pytest.mark.parametrize(
+    "bad_case",
+    [
+        "invalid_leaf_dotdot",
+        "invalid_leaf_con",
+        "invalid_leaf_seal",
+        "invalid_leaf_part",
+        "missing_staged",
+        "dir_staged",
+        "lstat_symlink_phase0",
+        "lstat_permission_phase0",
+        "lstat_permission_phase2",
+        "posix_phase2_sync_error",
+    ],
+)
+def test_w2a_coordinator_rejects_bad_leaves_lstat_links_and_io_errors(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, bad_case: str
+) -> None:
+    store = LocalArtifactStore(tmp_path / f"artifacts-{bad_case}")
+    state, actor, wf_id = _seed_ready_for_evaluation(store)
+    _install_eval_fakes(monkeypatch, state)
+    prior_files: list[Path] = []
+    real_lstat = os.lstat
+
+    def eval_bad_case(self: LocalPreprocessingDemoPlugin, inp: EvaluationInput) -> EvaluationOutput:
+        staging_dir = Path(inp.evaluation_context["staging_dir"])
+        staging_prefix = inp.evaluation_context["staging_prefix"]
+        (staging_dir / "good.json").write_bytes(b"good")
+
+        if bad_case in {"lstat_permission_phase2", "posix_phase2_sync_error"}:
+            prior_dir = (
+                store.root
+                / "evaluations"
+                / str(wf_id)
+                / str(inp.evaluation_context["evaluation_run_id"])
+                / str(uuid.uuid4())
+            )
+            prior_dir.mkdir(parents=True, exist_ok=False)
+            prior_file = prior_dir / "prior.json"
+            prior_file.write_bytes(b"PRIOR-KEEP")
+            prior_files.append(prior_file)
+
+        if bad_case == "invalid_leaf_dotdot":
+            second_ref = f"{staging_prefix}/../escape.json"
+        elif bad_case == "invalid_leaf_con":
+            second_ref = f"{staging_prefix}/CON"
+        elif bad_case == "invalid_leaf_seal":
+            second_ref = f"{staging_prefix}/.seal.abc.bin"
+        elif bad_case == "invalid_leaf_part":
+            second_ref = f"{staging_prefix}/report.part"
+        elif bad_case == "missing_staged":
+            second_ref = f"{staging_prefix}/missing.json"
+        elif bad_case == "dir_staged":
+            (staging_dir / "as_dir").mkdir()
+            second_ref = f"{staging_prefix}/as_dir"
+        elif bad_case == "lstat_symlink_phase0":
+            (staging_dir / "linked.json").write_bytes(b"linked")
+            second_ref = f"{staging_prefix}/linked.json"
+
+            def link_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+                if Path(path) == staging_dir / "linked.json":
+                    return _fake_link_stat()
+                return real_lstat(path, *args, **kwargs)
+
+            monkeypatch.setattr(os, "lstat", link_lstat)
+        elif bad_case == "lstat_permission_phase0":
+            (staging_dir / "secret.json").write_bytes(b"secret")
+            second_ref = f"{staging_prefix}/secret.json"
+
+            def perm_phase0_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+                if Path(path) == staging_dir / "secret.json":
+                    raise PermissionError("phase0 lstat denied")
+                return real_lstat(path, *args, **kwargs)
+
+            monkeypatch.setattr(os, "lstat", perm_phase0_lstat)
+        elif bad_case == "lstat_permission_phase2":
+            (staging_dir / "two.json").write_bytes(b"two")
+            second_ref = f"{staging_prefix}/two.json"
+            triggered = False
+
+            def perm_phase2_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+                nonlocal triggered
+                p = Path(path)
+                if (
+                    not triggered
+                    and p.name == "two.json"
+                    and "evaluations" in p.parts
+                    and any(p.parent.glob(".seal.*.bin"))
+                ):
+                    triggered = True
+                    raise PermissionError("phase2 lstat denied")
+                return real_lstat(path, *args, **kwargs)
+
+            monkeypatch.setattr(os, "lstat", perm_phase2_lstat)
+        else:
+            (staging_dir / "two.json").write_bytes(b"two")
+            second_ref = f"{staging_prefix}/two.json"
+            run_eval_dir = (
+                store.root
+                / "evaluations"
+                / str(wf_id)
+                / str(inp.evaluation_context["evaluation_run_id"])
+            )
+            monkeypatch.setattr(store_module, "_is_windows_platform", lambda: False)
+
+            def fail_phase2_sync(directory: Path) -> None:
+                if directory != run_eval_dir:
+                    raise ArtifactStorageIOError("phase2 sync failed")
+
+            monkeypatch.setattr(store_module, "_sync_directory_required", fail_phase2_sync)
+
+        return EvaluationOutput(
+            metrics={"accuracy": 0.96},
+            summary=f"case {bad_case}",
+            artifacts=(
+                ArtifactDescriptor(artifact_ref=f"{staging_prefix}/good.json"),
+                ArtifactDescriptor(artifact_ref=second_ref),
+            ),
+        )
+
+    monkeypatch.setattr(LocalPreprocessingDemoPlugin, "evaluate", eval_bad_case)
+    outcome = ModelEvaluationCoordinator(_sessions(state), store).execute_evaluation(wf_id, actor)
+    monkeypatch.undo()
+
+    assert isinstance(outcome, EvaluationExecutionOutcome)
+    assert outcome.workflow.state is WorkflowState.FAILED
+    assert outcome.evaluation_run is not None
+    assert outcome.evaluation_run.status is EvaluationRunStatus.FAILED
+    assert outcome.evaluation_run.error_info is not None
+    assert outcome.evaluation_run.error_info.code is EvaluationFailureCode.ARTIFACT_INVALID
+    assert outcome.evaluation_result is None
+    assert state.eval_results == {}
+    if prior_files:
+        assert prior_files[0].read_bytes() == b"PRIOR-KEEP"
+        assert list(prior_files[0].parent.parent.iterdir()) == [prior_files[0].parent]
+    else:
+        assert not (store.root / "evaluations").exists()

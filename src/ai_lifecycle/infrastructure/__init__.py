@@ -10,6 +10,7 @@ from ai_lifecycle.infrastructure.local_artifact_store import (
     ArtifactStorageIOError,
     ArtifactStore,
     ArtifactStoreError,
+    AssignedEvaluationStaging,
     AssignedPreprocessingTarget,
     LocalArtifactStore,
 )
@@ -24,6 +25,7 @@ __all__ = [
     "ArtifactStorageIOError",
     "ArtifactStore",
     "ArtifactStoreError",
+    "AssignedEvaluationStaging",
     "AssignedPreprocessingTarget",
     "LocalArtifactStore",
 ]

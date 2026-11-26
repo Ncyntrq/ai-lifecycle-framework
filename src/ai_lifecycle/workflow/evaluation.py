@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 import uuid
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -57,6 +56,7 @@ from ai_lifecycle.evaluation import (
 from ai_lifecycle.evaluation.contracts import _validate_metrics_map
 from ai_lifecycle.infrastructure import (
     ArtifactStoreError,
+    AssignedEvaluationStaging,
     LocalArtifactStore,
 )
 from ai_lifecycle.model_lifecycle import (
@@ -104,8 +104,6 @@ from ai_lifecycle.workflow.schemas import (
 )
 from ai_lifecycle.workflow.service import _to_snapshot, _validation_to_snapshot
 from ai_lifecycle.workflow.state import WorkflowState, require_transition
-
-_SHA256_PATTERN = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 
 class _EvaluationInvocationGuard:
@@ -228,24 +226,6 @@ def _same_release_identity(
         and registration.artifact_hash == basis.artifact_hash
         and _same_json_value(registration.registration_metadata, basis.registration_metadata)
     )
-
-
-def _allocate_evaluation_staging(
-    store: LocalArtifactStore,
-    workflow_id: uuid.UUID,
-    evaluation_run_id: uuid.UUID,
-) -> tuple[str, Path]:
-    candidate_id = uuid.uuid4()
-    base = store.root if store.root.is_absolute() else Path.cwd() / store.root
-    if ".." in base.parts:
-        raise ArtifactStoreError("Artifact root must not contain '..' segments")
-    staging_dir = base / "staging" / str(workflow_id) / str(evaluation_run_id) / str(candidate_id)
-    try:
-        staging_dir.mkdir(parents=True, exist_ok=False)
-    except OSError as exc:
-        raise ArtifactStoreError("Failed to allocate evaluation staging directory") from exc
-    prefix = f"local://staging/{workflow_id}/{evaluation_run_id}/{candidate_id}"
-    return prefix, staging_dir
 
 
 def _build_evaluation_input(
@@ -605,9 +585,7 @@ class ModelEvaluationCoordinator:
             )
 
         try:
-            staging_prefix, staging_dir = _allocate_evaluation_staging(
-                self._artifact_store, workflow_id, created_run.id
-            )
+            staging = self._artifact_store.allocate_evaluation_staging(workflow_id, created_run.id)
         except ArtifactStoreError:
             return self._record_preparation_failure(
                 pinned_workflow,
@@ -655,8 +633,8 @@ class ModelEvaluationCoordinator:
             config,
             model_local_path=model_local_path,
             eval_local_path=eval_local_path,
-            staging_prefix=staging_prefix,
-            staging_dir=staging_dir,
+            staging_prefix=staging.staging_prefix,
+            staging_dir=staging.staging_dir,
         )
 
         # Tx2: fresh locked admission transaction (Workflow before EvaluationRun).
@@ -677,10 +655,7 @@ class ModelEvaluationCoordinator:
         execution_result = self._execute_and_seal(
             resolved.handle,
             eval_input,
-            workflow_id=pinned_workflow.id,
-            evaluation_run_id=admitted_run.id,
-            staging_prefix=staging_prefix,
-            staging_dir=staging_dir,
+            staging=staging,
         )
 
         # Tx3: fresh atomic completion or failure transaction (Workflow before EvaluationRun).
@@ -874,10 +849,7 @@ class ModelEvaluationCoordinator:
         handle: EvaluationCapability,
         eval_input: EvaluationInput,
         *,
-        workflow_id: uuid.UUID,
-        evaluation_run_id: uuid.UUID,
-        staging_prefix: str,
-        staging_dir: Path,
+        staging: AssignedEvaluationStaging,
     ) -> tuple[
         _CompletedEvaluationPayload | None,
         EvaluationFailureCode | None,
@@ -904,86 +876,20 @@ class ModelEvaluationCoordinator:
         except (ValidationError, ValueError, TypeError):
             return None, EvaluationFailureCode.OUTPUT_INVALID, None
 
-        sealed_descriptors: list[ArtifactDescriptor] = []
-        for item in output.artifacts:
-            if not isinstance(item, ArtifactDescriptor):
-                return None, EvaluationFailureCode.OUTPUT_INVALID, None
-            try:
-                detached_item_meta = json_object_value(item.metadata)
-            except (ValidationError, ValueError, TypeError):
-                return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-            if not isinstance(detached_item_meta, dict) or not isinstance(item.artifact_ref, str):
-                return None, EvaluationFailureCode.ARTIFACT_INVALID, None
+        if not all(isinstance(item, ArtifactDescriptor) for item in output.artifacts):
+            return None, EvaluationFailureCode.OUTPUT_INVALID, None
 
-            ref = item.artifact_ref
-            if not ref.strip():
-                return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-            if item.artifact_hash is not None and (
-                not isinstance(item.artifact_hash, str)
-                or _SHA256_PATTERN.fullmatch(item.artifact_hash) is None
-            ):
-                return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-
-            if ref.startswith(staging_prefix + "/"):
-                leaf = ref.removeprefix(staging_prefix + "/")
-                if (
-                    not leaf
-                    or "/" in leaf
-                    or "\\" in leaf
-                    or leaf in {".", ".."}
-                    or leaf.startswith(".seal.")
-                    or leaf.endswith(".part")
-                ):
-                    return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-                staged_path = staging_dir / leaf
-                logical_key = f"evaluations/{workflow_id}/{evaluation_run_id}/{uuid.uuid4()}/{leaf}"
-                try:
-                    sealed = self._artifact_store.put(
-                        staged_path,
-                        logical_key,
-                        metadata=detached_item_meta,
-                    )
-                except ArtifactStoreError:
-                    return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-                if item.artifact_hash is not None and sealed.artifact_hash != item.artifact_hash:
-                    return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-                sealed_descriptors.append(sealed)
-            elif ref.startswith("local://"):
-                expected_eval_prefix = f"local://evaluations/{workflow_id}/{evaluation_run_id}/"
-                if not ref.startswith(expected_eval_prefix):
-                    return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-                try:
-                    if not self._artifact_store.exists(ref):
-                        return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-                    if item.artifact_hash is not None and not self._artifact_store.verify(
-                        ref, item.artifact_hash
-                    ):
-                        return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-                    self._artifact_store.get(ref)
-                except ArtifactStoreError:
-                    return None, EvaluationFailureCode.ARTIFACT_INVALID, None
-                sealed_descriptors.append(
-                    ArtifactDescriptor(
-                        artifact_ref=ref,
-                        artifact_hash=item.artifact_hash,
-                        metadata=detached_item_meta,
-                    )
-                )
-            elif ref.startswith("fake://") and len(ref) > len("fake://"):
-                sealed_descriptors.append(
-                    ArtifactDescriptor(
-                        artifact_ref=ref,
-                        artifact_hash=item.artifact_hash,
-                        metadata=detached_item_meta,
-                    )
-                )
-            else:
-                return None, EvaluationFailureCode.ARTIFACT_INVALID, None
+        try:
+            sealed_descriptors = self._artifact_store.publish_evaluation_artifacts(
+                staging, output.artifacts
+            )
+        except ArtifactStoreError:
+            return None, EvaluationFailureCode.ARTIFACT_INVALID, None
 
         payload = _CompletedEvaluationPayload(
             metrics={str(k): float(v) for k, v in validated_metrics.items()},
             summary=output.summary,
-            artifact_refs=tuple(sealed_descriptors),
+            artifact_refs=sealed_descriptors,
             output_metadata=detached_output_meta,
         )
         return payload, None, None
