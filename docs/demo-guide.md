@@ -43,7 +43,7 @@ uv run --no-sync python -m ai_lifecycle.cli --help
 uv run --no-sync python -m ai_lifecycle.cli verify
 ```
 
-Expected Output:
+Expected Output (read-only `os.lstat()` `ARTIFACT_ROOT` check, `SELECT 1` + Alembic head parity, and active `primary_cv_v1_0_1` / `secondary_detection_v1_0_2` loading):
 ```json
 {
   "status": "PASS",
@@ -51,7 +51,14 @@ Expected Output:
     "artifact_root": "var\\artifacts",
     "artifact_root_accessible": true,
     "database_connected": true,
+    "alembic_current": [
+      "d83e5a17c402"
+    ],
+    "alembic_expected_heads": [
+      "d83e5a17c402"
+    ],
     "alembic_head": "d83e5a17c402",
+    "schema_current": true,
     "primary_cv_loaded": true,
     "secondary_detection_loaded": true
   }
@@ -65,12 +72,16 @@ Expected Output:
 This walkthrough exercises the Primary CV classification domain plugin ([src/ai_lifecycle_plugins/primary_cv_v1_0_1](../src/ai_lifecycle_plugins/primary_cv_v1_0_1), `v1.0.1`, entrypoint `python://ai_lifecycle_plugins.primary_cv_v1_0_1:plugin`, active `seed-demo`/`verify` default; immutable `v1.0.0` remains preserved in [src/ai_lifecycle_plugins/primary_cv](../src/ai_lifecycle_plugins/primary_cv)) from initial dataset seeding through human approval and provenance graph inspection.
 
 ### Step 3.1: Seed Demo Dataset, Plugin, Policy & Workflow
-Run the `seed-demo` command for `primary-cv`:
+Run `seed-demo` for `primary-cv`. Under `W2E-D4` (Option A), `seed-demo` validates the active plugin (`ACTIVE`/`VALID`/hash/ref) and policy fail-closed BEFORE writing demo files atomically under `ARTIFACT_ROOT`. By default, rerunning `seed-demo` is **idempotent**: it reuses the seeded `Dataset`, `DatasetVersion`, `PluginRegistration`, `QualityGatePolicy`, and an existing matching `CREATED` `Workflow` (returning the same `workflow_id`). Pass `--new-workflow` when you want a fresh `CREATED` `Workflow` attempt while still reusing the seeded dataset, version, plugin, and policy:
 
 ```powershell
+# Default idempotent seed (reuses any matching CREATED Workflow if re-run):
 $seedJson = uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain primary-cv
 $seed = $seedJson | ConvertFrom-Json
 $seed.seeded.primary_cv | Format-List
+
+# Optional: force a fresh CREATED Workflow attempt while reusing dataset/plugin/policy:
+# $seedJson = uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain primary-cv --new-workflow
 ```
 
 Example JSON Output:
@@ -97,7 +108,7 @@ Write-Host "Primary CV Workflow ID: $primaryWfId"
 ```
 
 ### Step 3.2: Run the Workflow Orchestrator
-Execute the coarse-grained `WorkflowOrchestrator`:
+Execute the coarse-grained `WorkflowOrchestrator` (runs with least-privilege `Role.ML_ENGINEER`; exits `0` on `WAITING_FOR_REVIEW` and negative business outcomes `VALIDATION_FAILED`/`GATE_FAILED`/`APPROVED`/`REJECTED`, and exits **`1`** on technical `WorkflowState.FAILED` while still printing structured JSON to stdout):
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli run-workflow $primaryWfId
@@ -130,7 +141,7 @@ calling a plugin.
    to `WAITING_FOR_REVIEW`.
 
 ### Step 3.3: Inspect Pending Review Tasks
-Query pending human governance reviews:
+Query pending human governance reviews (`--limit` accepts `1..1000`, default `100`, and safely serializes nested metadata):
 
 ```powershell
 $reviewsJson = uv run --no-sync python -m ai_lifecycle.cli list-reviews
@@ -147,7 +158,7 @@ Write-Host "Review Task ID: $reviewTaskId"
 ```
 
 ### Step 3.4: Submit Human Review Approval
-Submit a human review decision with an audit comment:
+Submit a human review decision with an audit comment (`--reviewer-id` defaults to dedicated reviewer UUID `22222222-2222-2222-2222-222222222222`, distinct from seeded workflow initiator `11111111-1111-1111-1111-111111111111`):
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli submit-review $reviewTaskId --decision APPROVE --comment "Classifier accuracy and macro F1 validated for production candidate."
@@ -168,7 +179,7 @@ Expected Output:
 The workflow state has atomically transitioned to terminal **`APPROVED`**.
 
 ### Step 3.5: Reconstruct Workflow Provenance
-Query the immutable provenance DAG starting from the workflow root:
+Query the immutable provenance DAG starting from the workflow root (`provenance` emits ASCII-safe JSON via `ensure_ascii=True`, preventing Windows console encoding errors on non-ASCII review comments):
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli provenance --workflow-id $primaryWfId
@@ -206,6 +217,7 @@ uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id $pri
 This walkthrough proves the **Domain-Extensible** capability of the framework by onboarding a completely different computer vision modality—2D bounding-box object detection ([src/ai_lifecycle_plugins/secondary_detection_v1_0_2](../src/ai_lifecycle_plugins/secondary_detection_v1_0_2), `v1.0.2`, entrypoint `python://ai_lifecycle_plugins.secondary_detection_v1_0_2:plugin`, active `seed-demo`/`verify` default)—with zero Core code changes! Note: the immutable `v1.0.0` (`python://ai_lifecycle_plugins.secondary_detection:plugin` in [src/ai_lifecycle_plugins/secondary_detection](../src/ai_lifecycle_plugins/secondary_detection)) and `v1.0.1` (`python://ai_lifecycle_plugins.secondary_detection_v1_0_1:plugin` in [src/ai_lifecycle_plugins/secondary_detection_v1_0_1](../src/ai_lifecycle_plugins/secondary_detection_v1_0_1)) releases remain preserved byte-for-byte for historical pinned workflows.
 
 ### Step 4.1: Seed Secondary Detection Environment
+As with `primary-cv`, rerunning `seed-demo --domain secondary-detection` reuses an existing matching `CREATED` `Workflow` by default (`--new-workflow` creates a fresh `CREATED` attempt while reusing dataset/version/plugin/policy):
 ```powershell
 $seedDetJson = uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain secondary-detection
 $seedDet = $seedDetJson | ConvertFrom-Json
@@ -236,7 +248,7 @@ Expected Output:
 {
   "workflow_id": "b328741e-355a-4e20-80a6-f28ca7b963e7",
   "final_state": "GATE_FAILED",
-  "stage_reached": "EVALUATION",
+  "stage_reached": "QUALITY_GATE",
   "error_info": null
 }
 ```
@@ -400,6 +412,7 @@ with factory() as session, session.begin():
     strict_wf_id = wf_strict.id
 
 # 4. Run strict workflow -> Observe GATE_FAILED
+# (`audit_service` kwarg is kept backward-compatible; all 28/28 AuditEventTypes are emitted atomically inside Core services/coordinators with lock-free start)
 orchestrator = WorkflowOrchestrator(
     session_factory=factory,
     validation_coordinator=DomainValidationCoordinator(factory),
@@ -605,8 +618,35 @@ Expected Output:
 }
 ```
 
+Next, verify database connectivity and Alembic schema parity against the public **`GET /ready`** readiness probe (no actor headers required; executes `SELECT 1` first inside `SET TRANSACTION READ ONLY` before checking `alembic_version`, returning HTTP `200` with `status: "ready"` or HTTP `503` with `status: "not_ready"` when the DB is unavailable or schema has drifted):
+
+```powershell
+$ready = Invoke-RestMethod -Uri "$baseUrl/ready" -TimeoutSec 5 -ErrorAction Stop
+if ($ready.status -ne "ready" -or -not $ready.schema_current) {
+    throw "The API database readiness check failed. See $serverLog"
+}
+$ready | ConvertTo-Json
+```
+
+Expected Output:
+```json
+{
+  "status": "ready",
+  "database": "ok",
+  "alembic_current": [
+    "d83e5a17c402"
+  ],
+  "alembic_heads": [
+    "d83e5a17c402"
+  ],
+  "schema_current": true
+}
+```
+
 ### Step 6.2: Complete HTTP REST API Lifecycle Script
 Run the following PowerShell script to execute registration, dataset versioning, plugin setup, workflow execution, stage derivation, review submission, and provenance retrieval purely via HTTP:
+
+All **28 business routes** (`11` `POST` and all `17` business `GET` endpoints) require `X-Actor-Id` and `X-Actor-Roles` headers (`Depends(get_current_actor)` under `W2E-D1` Option A); only `GET /health` and `GET /ready` are public. Missing or malformed actor headers return HTTP `422 Unprocessable Entity` (`ErrorResponse`). In addition, `POST /review-tasks/{id}/decisions` enforces `Role.REVIEWER` strictly before any DB lookup (closing the 404 existence oracle), and read-only `GET` sessions roll back cleanly without unnecessary commits.
 
 The readiness checks make this walkthrough deterministic on the current
 environment. After HTTP 201, a GET must confirm the new resource before
@@ -751,6 +791,13 @@ Write-Host "  * Accuracy Metric: $($dag.evaluation_result.metrics.accuracy)"
 Write-Host "  * Quality Gate Decision: $($dag.quality_gate_result.decision)"
 Write-Host "  * Review Decision: $($dag.review_decision.decision)"
 
+# 10b. Inspect paginated workflows list and rich review-task evidence detail (new W2-E1 GET routes)
+$workflowPage = Invoke-RestMethod -Uri "$baseUrl/workflows?limit=1000&offset=0&state=APPROVED" -Method Get -Headers $headers
+if (-not ($workflowPage | Where-Object id -eq $workflow.id)) { throw "Expected approved workflow in GET /workflows page." }
+$reviewDetail = Invoke-RestMethod -Uri "$baseUrl/review-tasks/$($targetReview.id)/detail" -Method Get -Headers $headers
+Write-Host "Review Detail Workflow=$($reviewDetail.workflow_id), GateDecision=$($reviewDetail.quality_gate_result.decision), PolicyKey=$($reviewDetail.quality_gate_policy.policy_key)"
+# Note: Admins can also retire policies atomically via POST "$baseUrl/quality-gate-policies/<policy_id>/disable" (requires ADMIN role).
+
 # 11. Query Append-Only Audit Trail via GET /provenance/audit-events
 $auditEvents = Invoke-RestMethod -Uri "$baseUrl/provenance/audit-events?limit=10" -Method Get -Headers $headers
 Write-Host "Retrieved $($auditEvents.Count) recent audit events from append-only log."
@@ -776,8 +823,8 @@ This guard applies to pytest's database-backed suites. Set the exact authorized
 database target and server address using the [testing guide](testing.md).
 
 ### Issue: `Missing required authentication headers: X-Actor-Id, X-Actor-Roles`
-**Cause:** Mutating `POST` FastAPI endpoints are protected by the `get_current_actor` dependency (`GET` endpoints rely on the external gateway for read authorization).
-**Resolution:** Add `-Headers @{ "X-Actor-Id" = "..."; "X-Actor-Roles" = "ML_ENGINEER,ADMIN,REVIEWER" }` to your HTTP requests.
+**Cause:** All `28` business FastAPI endpoints (`11` `POST` routes and all `17` business `GET` routes) enforce `Depends(get_current_actor)` and return HTTP `422 Unprocessable Entity` (`ErrorResponse`) when headers are missing or malformed (only `GET /health` and `GET /ready` are unauthenticated system probes).
+**Resolution:** Add `-Headers @{ "X-Actor-Id" = "..."; "X-Actor-Roles" = "ML_ENGINEER,ADMIN,REVIEWER" }` to your `POST` and business `GET` requests.
 
 ### Issue: Cannot connect to the demo database
 
@@ -803,4 +850,5 @@ Test-NetConnection 127.0.0.1 -Port $demoPort
 | **Human Review Governance**| `cli submit-review <id> --decision APPROVE/REJECT` | Human in the loop, atomic state transition, pessimistic row-level locking (`SELECT ... FOR UPDATE`) and `UNIQUE(review_task_id)`. |
 | **Corrupt Data Validation**| Python SDK corrupt PGM ingestion | Domain pre-validation guard, `VALIDATION_FAILED`, short-circuit before training. |
 | **Lifecycle provenance** | `cli provenance --workflow-id <id>` | Lineage through the review decision, with recorded SHA-256 digests for artifacts. |
-| **FastAPI REST API** | Loopback HTTP requests | Workflow creation, stage projection, review and provenance over HTTP. |
+| **FastAPI REST API** | Loopback HTTP requests (`30` endpoints) | `GET /health` & `GET /ready` (`200`/`503` DB + Alembic parity), `17` authenticated business `GET`s + `11` `POST`s with pre-lookup RBAC and `ErrorResponse` contract. |
+| **Idempotent Demo Seeding** | `cli seed-demo [--new-workflow]` & `cli verify` | Reuses matching `CREATED` workflow by default (new attempt via `--new-workflow`), atomic confined writes, read-only `os.lstat()` `ARTIFACT_ROOT` & schema check. |

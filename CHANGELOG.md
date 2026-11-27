@@ -38,6 +38,27 @@ internal version is not evidence of a published or production-ready release.
 - `8bc5c2c` ([ADR 0011](docs/adr/0011-p0-w2a-core02-evaluation-artifact-sealing-acceptance.md)):
   `W2-A` / `CORE-02` confined evaluation staging and three-phase single-pass
   evaluation artifact sealing (`W2A-D5` accepted with P0 in-process plugin caveat).
+- `2c70795` ([ADR 0012](docs/adr/0012-p0-w2c-technical-report-reconciliation-acceptance.md)):
+  `W2-C` / `DOC-02`–`DOC-20` Track 1 defense technical report and documentation
+  reconciliation.
+- `58a5a74` ([ADR 0013](docs/adr/0013-p0-w2b-plugin-security-hardening-acceptance.md)):
+  `W2-B` / `PLG-02`–`PLG-06` hardened domain plugin releases `primary_cv_v1_0_1`
+  (`v1.0.1`) and `secondary_detection_v1_0_2` (`v1.0.2`), preserving historical
+  `v1.0.0`/`v1.0.1` packages byte-for-byte with shared `26`-case contract enforcement.
+- `f717123` ([ADR 0014](docs/adr/0014-p0-w2d1-core-security-concurrency-audit-acceptance.md)):
+  `W2-D1` (`CORE-03`–`CORE-08`, `CORE-10`–`CORE-16`, `MIG-01`/`03`/`04`) zero-migration
+  Core hardening: zero-execution per-entry `PathFinder` plugin hashing, origin-pinned
+  `LocalPythonPluginLoader`, lock-free `WorkflowStartCoordinator` and detached
+  `DomainValidationCoordinator`, atomic `28/28` `AuditEvent` centralization, DAG
+  cross-edge invariants, and zero-DDL ORM hardening (`W2-D2` deferred; head `d83e5a17c402`).
+- `ce45db7` ([ADR 0015](docs/adr/0015-p0-w2e-api-cli-qa-tooling-acceptance.md)):
+  `W2-E1 + W2-E2` (`API-01`–`API-10`, `CLI-01`–`CLI-06`, `QA-02`, `QA-04`–`QA-06`,
+  `QA-08`, `QA-10`, `QA-11`) FastAPI hardening (`30` routes, public `GET /ready`, `17`
+  authenticated business `GET`s, `404` review-oracle closure, bounded paginated queries,
+  RFC-8259 finite-JSON `422` sanitizer), CLI reliability (`seed-demo --new-workflow`,
+  read-only `verify`, exit `1` on `FAILED`, ASCII-safe `provenance`), AST boundary
+  closures, and repo-root `conftest.py` `-m product` lane (`1,370` passed, `1` skipped,
+  `956` deselected offline; `W2-E3` deferred).
 
 ### Historical working-tree documentation note -- 2026-10-29 (Asia/Bangkok)
 

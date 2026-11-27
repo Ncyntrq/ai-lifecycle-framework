@@ -82,7 +82,7 @@ The repository enforces strict architectural separation between **Core Framework
 ### The 7 Core Lifecycle Modules
 1. **`dataset`** ([src/ai_lifecycle/dataset](src/ai_lifecycle/dataset)): Registers datasets, creates immutable `DatasetVersion` records identified by SHA-256 content hashes, and persists `PreprocessingOperation` and `PreparedDataArtifact` metadata.
 2. **`plugin_management`** ([src/ai_lifecycle/plugin_management](src/ai_lifecycle/plugin_management)): Handles plugin registration, exact release version pinning, runtime dynamic loading, and artifact integrity hashing (`LocalPluginArtifactHasher`).
-3. **`workflow`** ([src/ai_lifecycle/workflow](src/ai_lifecycle/workflow)): 8-state coarse-grained state machine (`WorkflowOrchestrator` and 5 stage coordinators) orchestrating end-to-end execution across validation, preprocessing, training, evaluation, quality gate, and human review using short database transactions (`Tx1`..`Tx4`).
+3. **`workflow`** ([src/ai_lifecycle/workflow](src/ai_lifecycle/workflow)): 8-state coarse-grained state machine (`WorkflowOrchestrator` and 6 coordinators: `WorkflowStartCoordinator` plus 5 stage coordinators) orchestrating end-to-end execution across validation, preprocessing, training, evaluation, quality gate, and human review using short database transactions (`Tx1`..`Tx4`).
 4. **`model_lifecycle`** ([src/ai_lifecycle/model_lifecycle](src/ai_lifecycle/model_lifecycle)): Records `TrainingRun` executions and registers immutable `ModelVersion` records referencing sealed binary artifacts.
 5. **`evaluation`** ([src/ai_lifecycle/evaluation](src/ai_lifecycle/evaluation)): Manages `EvaluationRun` executions, records evaluation metric dictionaries, registers declarative `QualityGatePolicy` specifications, and deterministically computes `QualityGateResult`.
 6. **`human_review`** ([src/ai_lifecycle/human_review](src/ai_lifecycle/human_review)): Generates pending `ReviewTask` records upon quality gate passage and atomically records human reviewer decisions (`APPROVE` or `REJECT`) under pessimistic row-level locking (`SELECT ... FOR UPDATE`) and `UNIQUE(review_task_id)`.
@@ -219,7 +219,7 @@ Run the built-in diagnostic health check to confirm database connectivity, schem
 uv run --no-sync python -m ai_lifecycle.cli verify
 ```
 
-Expected output:
+Expected output (read-only `os.lstat()` `ARTIFACT_ROOT` check, `SELECT 1` + Alembic head parity, and active `primary_cv_v1_0_1` / `secondary_detection_v1_0_2` loading):
 ```json
 {
   "status": "PASS",
@@ -227,7 +227,14 @@ Expected output:
     "artifact_root": "var\\artifacts",
     "artifact_root_accessible": true,
     "database_connected": true,
+    "alembic_current": [
+      "d83e5a17c402"
+    ],
+    "alembic_expected_heads": [
+      "d83e5a17c402"
+    ],
     "alembic_head": "d83e5a17c402",
+    "schema_current": true,
     "primary_cv_loaded": true,
     "secondary_detection_loaded": true
   }
@@ -243,19 +250,19 @@ Continue with the [demo guide](docs/demo-guide.md#2-prerequisites--environment-s
 The framework exposes a unified, stdlib-based command-line interface ([src/ai_lifecycle/cli/main.py](src/ai_lifecycle/cli/main.py)):
 
 ### 1. `seed-demo`
-Generates real binary PGM datasets, registers dataset versions, registers plugins, configures default quality gate policies, and initializes workflow attempts. Supports optional `--actor-id <uuid>` to override the default demo actor UUID.
+Generates real binary PGM datasets atomically via confined writes, validates plugins and policies fail-closed before disk/DB writes, registers datasets/versions/plugins/policies, and initializes workflow attempts. Under `W2E-D4` (Option A), rerunning `seed-demo` is idempotent and reuses an existing matching `CREATED` `Workflow` by default; pass `--new-workflow` to create a fresh `CREATED` attempt while still reusing the seeded dataset, version, plugin, and policy. Supports optional `--actor-id <uuid>`.
 
 ```powershell
 # Seed both Primary CV and Secondary Detection demo environments
 uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain both
 
-# Or seed a specific domain (optionally specifying --actor-id <uuid>):
+# Or seed a specific domain (optionally specifying --actor-id <uuid> or --new-workflow):
 uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain primary-cv
-uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain secondary-detection
+uv run --no-sync python -m ai_lifecycle.cli seed-demo --domain secondary-detection --new-workflow
 ```
 
 ### 2. `run-workflow`
-Executes the coarse-grained `WorkflowOrchestrator` sequentially through validation, preprocessing, model training, evaluation, and quality gate assessment until a terminal state or `WAITING_FOR_REVIEW` is reached. Supports optional `--actor-id <uuid>` (must match the workflow's initiating actor).
+Executes the coarse-grained `WorkflowOrchestrator` sequentially under least-privilege `Role.ML_ENGINEER` (`--actor-id <uuid>` must match the workflow's initiating actor). Exits `0` on `WAITING_FOR_REVIEW` and negative business outcomes (`VALIDATION_FAILED`, `GATE_FAILED`, `APPROVED`, `REJECTED`), and exits **`1`** on technical `WorkflowState.FAILED` while still printing structured JSON to stdout.
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli run-workflow <workflow-uuid> [--actor-id <uuid>]
@@ -272,21 +279,21 @@ Output:
 ```
 
 ### 3. `list-reviews`
-Lists pending human review tasks currently awaiting governance evaluation. Supports optional `--limit <int>` (default `100`).
+Lists pending human review tasks currently awaiting governance evaluation, safely serializing nested metadata. Supports optional `--limit <1..1000>` (default `100`; rejects out-of-range limits).
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli list-reviews [--limit 100]
 ```
 
 ### 4. `submit-review`
-Submits an atomic human review decision (`APPROVE` or `REJECT`) to finalize the workflow attempt. Supports optional `--comment <text>` and `--reviewer-id <uuid>`.
+Submits an atomic human review decision (`APPROVE` or `REJECT`) to finalize the workflow attempt. Defaults `--reviewer-id` to dedicated reviewer UUID `22222222-2222-2222-2222-222222222222` (distinct from workflow initiator `11111111-1111-1111-1111-111111111111`) and supports optional `--comment <text>`.
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli submit-review <review-task-uuid> --decision APPROVE --comment "Validation accuracy verified for staging deployment." [--reviewer-id <uuid>]
 ```
 
 ### 5. `provenance`
-Reconstructs 15-field lifecycle provenance from one of the three supported roots.
+Reconstructs 15-field lifecycle provenance from one of the three supported roots (emitting ASCII-safe JSON immune to Windows console encoding errors).
 
 ```powershell
 # Query complete lifecycle graph by Workflow UUID:
@@ -300,7 +307,7 @@ uv run --no-sync python -m ai_lifecycle.cli provenance --review-decision-id <rev
 ```
 
 ### 6. `verify`
-Runs read-only system readiness diagnostics verifying `ARTIFACT_ROOT` accessibility, PostgreSQL connectivity, Alembic revision parity (`d83e5a17c402`), and domain plugin loading (`primary-cv-classifier` `v1.0.1` and `secondary-bbox-detector` `v1.0.2`).
+Runs strictly read-only system readiness diagnostics verifying `ARTIFACT_ROOT` via direct `os.lstat()`, PostgreSQL `SELECT 1` connectivity, Alembic revision parity (`alembic_current == alembic_expected_heads == ["d83e5a17c402"]`, `schema_current: true`), and active domain plugin loading (`primary-cv-classifier` `v1.0.1` and `secondary-bbox-detector` `v1.0.2`).
 
 ```powershell
 uv run --no-sync python -m ai_lifecycle.cli verify
@@ -310,13 +317,13 @@ uv run --no-sync python -m ai_lifecycle.cli verify
 
 ## 7. HTTP REST API
 
-The FastAPI service exposes a comprehensive RESTful interface ([src/ai_lifecycle/api](src/ai_lifecycle/api)):
+The FastAPI service exposes a `30`-route RESTful interface ([src/ai_lifecycle/api](src/ai_lifecycle/api)):
 
 ### Starting the Server
 ```powershell
 uv run --no-sync python -m uvicorn ai_lifecycle.api.main:app --host 127.0.0.1 --port 8000
 ```
-Interactive OpenAPI documentation is available at `http://127.0.0.1:8000/docs`.
+Interactive OpenAPI documentation (with `DEFAULT_ERROR_RESPONSES` `ErrorResponse` schemas) is available at `http://127.0.0.1:8000/docs`.
 
 ### Authentication & Authorization Headers
 Routes that require an actor read identity and roles from headers supplied by a trusted gateway.
@@ -324,40 +331,44 @@ Routes that require an actor read identity and roles from headers supplied by a 
 - `X-Actor-Id` holds the authenticated actor UUID.
 - `X-Actor-Roles` holds a comma-separated list of case-sensitive roles (`ML_ENGINEER`, `ADMIN`, `REVIEWER`).
 
-The loopback demo sets these headers directly. See the [gateway trust boundary and Core authorization](docs/technical-report.md#24-gateway-authentication-offloading-and-domain-rbac).
+The loopback demo sets these headers directly. Missing or malformed headers return HTTP `422 Unprocessable Entity` (`ErrorResponse`). See the [gateway trust boundary and Core authorization](docs/technical-report.md#24-gateway-authentication-offloading-and-domain-rbac).
 
 ### API Routes Catalog
 
-All `10` mutating `POST` routes enforce `Depends(get_current_actor)` in FastAPI; all `16` read-only `GET` routes (`15` business `GET` routes plus `GET /health`) omit FastAPI actor enforcement and rely on the external trusted gateway for read protection.
+Under `W2E-D1` (Option A), all **`28` business endpoints** (`11` `POST` routes and all `17` business `GET` routes) enforce `Depends(get_current_actor)` in FastAPI; only `GET /health` and `GET /ready` remain unauthenticated probes. `POST /review-tasks/{id}/decisions` enforces `Role.REVIEWER` strictly before any DB lookup (closing the 404 existence oracle), and read-only `GET` sessions roll back without unnecessary commits.
 
 | Method | Endpoint | Description | Actor Headers | Status Code |
 | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Diagnostic system health and active environment | Gateway-only (none in FastAPI) | `200 OK` |
+| `GET` | `/health` | Diagnostic system liveness and active environment | Public probe (none) | `200 OK` |
+| `GET` | `/ready` | Read-only DB `SELECT 1` + Alembic head readiness probe | Public probe (none) | `200 Ready` / `503` |
 | `POST` | `/datasets` | Register a new dataset resource | Required (`X-Actor-Id`, `X-Actor-Roles`) | `201 Created` |
-| `GET` | `/datasets` | List all registered datasets | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/datasets/{id}` | Get dataset details by ID | Gateway-only (none in FastAPI) | `200 OK` |
+| `GET` | `/datasets` | List registered datasets (`?limit=1..1000&offset=0..`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/datasets/{id}` | Get dataset details by ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/dataset-versions` | Create an immutable version for a dataset | Required (`X-Actor-Id`, `X-Actor-Roles`) | `201 Created` |
-| `GET` | `/dataset-versions/{id}` | Get dataset version details by ID | Gateway-only (none in FastAPI) | `200 OK` |
+| `GET` | `/dataset-versions/{id}` | Get dataset version details by ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/plugins` | Register a new domain plugin artifact | Required (`X-Actor-Id`, `X-Actor-Roles`) | `201 Created` |
-| `GET` | `/plugins` | List registered plugins | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/plugins/{id}` | Get plugin registration by ID | Gateway-only (none in FastAPI) | `200 OK` |
+| `GET` | `/plugins` | List registered plugins (`?limit=1..1000&offset=0..`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/plugins/{id}` | Get plugin registration by ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/plugins/{id}/enable` | Enable a disabled plugin | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/plugins/{id}/disable` | Disable an active plugin | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/quality-gate-policies` | Register a declarative quality gate policy | Required (`X-Actor-Id`, `X-Actor-Roles`) | `201 Created` |
-| `GET` | `/quality-gate-policies` | List quality gate policies | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/quality-gate-policies/{id}` | Get quality gate policy by ID | Gateway-only (none in FastAPI) | `200 OK` |
-| `POST` | `/workflows` | Create a new workflow instance | Required (`X-Actor-Id`, `X-Actor-Roles`) | `201 Created` |
-| `GET` | `/workflows/{id}` | Get workflow state and snapshots | Gateway-only (none in FastAPI) | `200 OK` |
+| `GET` | `/quality-gate-policies` | List quality gate policies (`?limit=1..1000&offset=0..`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/quality-gate-policies/{id}` | Get quality gate policy by ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `POST` | `/quality-gate-policies/{id}/disable` | Disable a quality gate policy (`ADMIN` only) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `POST` | `/workflows` | Create a new workflow instance (`LifecycleConfigRequest`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `201 Created` |
+| `GET` | `/workflows` | List workflows (`?limit=1..1000&offset=0..&state=`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/workflows/{id}` | Get workflow state and snapshots | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/workflows/{id}/start` | Transition workflow from `CREATED` to `IN_PROGRESS` | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/workflows/{id}/run` | Execute orchestrator until review or terminal | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
-| `GET` | `/workflows/{id}/stage` | Derive observable display stage projection | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/review-tasks` | List pending review tasks (`?limit=1..1000`) | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/review-tasks/{id}` | Get review task details by ID | Gateway-only (none in FastAPI) | `200 OK` |
+| `GET` | `/workflows/{id}/stage` | Derive observable display stage projection | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/review-tasks` | List pending review tasks (`?limit=1..1000`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/review-tasks/{id}` | Get review task details by ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/review-tasks/{id}/detail` | Get assembled `ReviewTaskEvidenceView` projection | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 | `POST` | `/review-tasks/{id}/decisions` | Submit human review decision (`APPROVE`/`REJECT`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
-| `GET` | `/provenance/workflows/{id}` | Reconstruct 15-field provenance by workflow ID | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/provenance/models/{id}` | Reconstruct producing provenance by model version ID | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/provenance/review-decisions/{id}` | Reconstruct provenance by review decision ID | Gateway-only (none in FastAPI) | `200 OK` |
-| `GET` | `/provenance/audit-events` | List append-only audit trail (`?limit=1..1000&target_type=&event_type=&actor_id=`) | Gateway-only (none in FastAPI) | `200 OK` |
+| `GET` | `/provenance/workflows/{id}` | Reconstruct 15-field provenance by workflow ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/provenance/models/{id}` | Reconstruct producing provenance by model version ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/provenance/review-decisions/{id}` | Reconstruct provenance by review decision ID | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
+| `GET` | `/provenance/audit-events` | List append-only audit trail (`?limit=1..1000&target_type=&event_type=&actor_id=`) | Required (`X-Actor-Id`, `X-Actor-Roles`) | `200 OK` |
 
 ---
 
@@ -400,18 +411,20 @@ The codebase enforces a rigorous **5-Layer Test Pyramid** ([docs/testing.md](doc
 ```
 
 ### Running Test Suites
+At committed baseline `ce45db7`, the repo-root [conftest.py](conftest.py) registers `product`, `governance`, `slow`, and `deferred` pytest markers for warning-free offline execution under `-W error`. Latest verified offline `r02` execution: **`1,370` product tests passed, `1` skipped, `956` deselected** (`1,308` product unit + `35` contract + `27` architecture; sole skip: unprivileged Windows symlink creation), while live PostgreSQL suites remain deferred awaiting explicit DB target permission.
+
 ```powershell
-# 1a. Fast P0 unit smoke check (zero DB)
-uv run --no-sync python -m pytest tests/unit/test_api_app.py tests/unit/test_api_routes.py tests/unit/test_cli.py tests/unit/test_workflow_state.py -q --tb=short
+# 1a. Recommended fast P0 offline product suite (unit + contract + architecture, -W error, zero DB)
+uv run --no-sync python -B -m pytest -p no:cacheprovider -W error -m product -q
 
-# 1b. Full unit suite (zero DB)
-uv run --no-sync python -m pytest tests/unit -q --tb=short
+# 1b. P0 product unit tests only
+uv run --no-sync python -B -m pytest -p no:cacheprovider -W error -m product tests/unit -q
 
-# 2. Contract Tests (Domain plugin protocol validation)
-uv run --no-sync python -m pytest tests/contract -q --tb=short
+# 2. Contract Tests (Domain plugin protocol validation, 35 tests across all 5 real + 3 demo plugins)
+uv run --no-sync python -B -m pytest -p no:cacheprovider -W error tests/contract -q --tb=short
 
-# 3. Architecture Boundary Tests (AST import hierarchy)
-uv run --no-sync python -m pytest tests/architecture -q --tb=short
+# 3. Architecture Boundary Tests (AST import hierarchy, 27 tests across 5 suites)
+uv run --no-sync python -B -m pytest -p no:cacheprovider -W error tests/architecture -q --tb=short
 ```
 
 For integration and E2E, first configure the explicitly authorized dedicated
@@ -422,12 +435,13 @@ uv run --no-sync python -m pytest tests/integration -q --tb=short
 uv run --no-sync python -m pytest tests/e2e -q --tb=short
 ```
 
-### Standard PowerShell Verification Runner
-To run static analysis, typing, migrations, full pytest suite, and whitespace checks through the official runner:
+### Standard PowerShell Verification Runner & Windows Host Notes
+To run static analysis, typing, migrations, full pytest suite, and whitespace checks through the official runner (`W2-E3` runner/packaging updates remain separately deferred):
 
 ```powershell
 & .\scripts\verify.ps1 -DevelopmentTestDatabaseTarget 'localhost:55432/ai_lifecycle_m2_test'
 ```
+On Windows hosts with Smart App Control / PowerShell Execution Policy enabled, run checks directly via PSF-signed Python (`uv run --no-sync python -B -m mypy --no-incremental src migrations tests` and `uv run --no-sync python -B -m mypy --no-incremental conftest.py`).
 
 ---
 
@@ -438,7 +452,7 @@ ai-lifecycle-framework/
 ├── .agent/                             # Agent planning rules and verification standards
 ├── .agents/skills/                     # Project skills (checkpoint-implementation, verification, etc.)
 ├── docs/
-│   ├── adr/                            # Architectural Decision Records (ADR 0001 - 0011)
+│   ├── adr/                            # Architectural Decision Records (ADR 0001 - 0015)
 │   ├── decisions/                      # Foundational architecture decisions (ADR-001 Modular Monolith)
 │   ├── plans/                          # Execution plans and roadmap
 │   ├── work-packages/                  # Work packages (governance/, product-4.2b/, product-p0/, publication/)
@@ -452,7 +466,7 @@ ai-lifecycle-framework/
 │   └── workflow-state-model.md         # 8-state Workflow state machine and transitions
 ├── migrations/                         # Alembic database migrations (9 revisions: base -> d83e5a17c402)
 │   ├── versions/                       # Migration scripts
-│   └── env.py                          # Migration environment with reflection safety
+│   └── env.py                          # Migration environment with reflection & offline --sql safety
 ├── qualification/                      # Deferred Windows GCS qualification test (ADR 0007)
 ├── scripts/
 │   ├── check_agent_state.py            # Governance and phase-binding integrity checker
@@ -460,18 +474,18 @@ ai-lifecycle-framework/
 │   └── verify.ps1                      # Windows PowerShell 5.1 verification pipeline runner
 ├── src/
 │   ├── ai_lifecycle/                   # Core Framework Engine (7 Core modules + boundary layers + API + CLI)
-│   │   ├── api/                        # FastAPI presentation layer, routers, and dependencies
-│   │   ├── audit_provenance/           # Append-only audit logging & 15-field provenance queries
-│   │   ├── cli/                        # Pure stdlib argparse CLI commands
+│   │   ├── api/                        # FastAPI presentation layer, 30 routes, error handlers, schemas
+│   │   ├── audit_provenance/           # Atomic 28/28 audit logging & 15-field provenance queries
+│   │   ├── cli/                        # Pure stdlib argparse CLI commands (6 commands)
 │   │   ├── common/                     # Authorization context, roles, and immutable JSON
 │   │   ├── dataset/                    # Dataset, DatasetVersion & preprocessing metadata
 │   │   ├── domain_contract/            # Typed protocols, DTOs, and policy specifications
 │   │   ├── evaluation/                 # Evaluation runs, metrics, and quality gate evaluator
 │   │   ├── human_review/               # Review tasks, decisions, and pessimistic row-level locking
-│   │   ├── infrastructure/             # Configuration, DB sessions, and LocalArtifactStore
+│   │   ├── infrastructure/             # Configuration, DB readiness/sessions, and LocalArtifactStore
 │   │   ├── model_lifecycle/            # Training runs and immutable ModelVersion records
-│   │   ├── plugin_management/          # Dynamic plugin loader, registry, and SHA-256 hasher
-│   │   └── workflow/                   # 8-state orchestrator, coordinators, and stage projection
+│   │   ├── plugin_management/          # Zero-exec SHA-256 hasher, origin-pinned loader, single-pass resolver
+│   │   └── workflow/                   # 8-state orchestrator, 6 coordinators, and stage projection
 │   └── ai_lifecycle_plugins/           # Zero-dependency reference domain plugins
 │       ├── primary_cv/                 # Image classification plugin v1.0.0 (immutable historical release)
 │       ├── primary_cv_v1_0_1/          # Image classification plugin v1.0.1 (active seed-demo/verify default)
@@ -479,11 +493,13 @@ ai-lifecycle-framework/
 │       ├── secondary_detection_v1_0_1/ # 2D object detection plugin v1.0.1 (immutable historical release)
 │       └── secondary_detection_v1_0_2/ # 2D object detection plugin v1.0.2 (active seed-demo/verify default)
 ├── tests/
-│   ├── architecture/                   # Layer 3: AST import boundary tests
-│   ├── contract/                       # Layer 2: Plugin protocol contract conformance tests
-│   ├── e2e/                            # Layer 5: End-to-end CLI & FastAPI scenarios
-│   ├── integration/                    # Layer 4: PostgreSQL integration & migration tests
+│   ├── _asgi_client.py                 # Shared offline ASGI HTTP client helper for unit & E2E suites
+│   ├── architecture/                   # Layer 3: AST import boundary tests (5 suites, 27 tests)
+│   ├── contract/                       # Layer 2: Plugin protocol contract conformance tests (3 suites, 35 tests)
+│   ├── e2e/                            # Layer 5: End-to-end CLI & FastAPI scenarios (2 suites, 18 tests)
+│   ├── integration/                    # Layer 4: PostgreSQL integration & migration tests (16 suites, 234 tests)
 │   └── unit/                           # Layer 1: Unit tests for state, schemas, and components
+├── conftest.py                         # Repo-root pytest marker hook (product/governance/slow/deferred)
 ├── .env.example                        # Template environment configuration
 ├── alembic.ini                         # Alembic migration configuration
 ├── docker-compose.yml                  # Local PostgreSQL 17 service definition
