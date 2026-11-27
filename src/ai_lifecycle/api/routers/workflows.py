@@ -1,7 +1,7 @@
 """FastAPI router for Workflow lifecycle management.
 
 Preserves the architecture rule:
-API routers NEVER import .models or .repository.
+API routers NEVER import .models, .repository, or sqlalchemy.
 """
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ from __future__ import annotations
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 
 from ai_lifecycle.api.dependencies import (
     get_current_actor,
@@ -25,7 +25,6 @@ from ai_lifecycle.workflow.orchestrator import (
 )
 from ai_lifecycle.workflow.schemas import (
     CreateWorkflowCommand,
-    LifecycleConfig,
     WorkflowSnapshot,
 )
 from ai_lifecycle.workflow.service import (
@@ -33,6 +32,7 @@ from ai_lifecycle.workflow.service import (
     WorkflowQueryService,
 )
 from ai_lifecycle.workflow.stage_projection import WorkflowStageView
+from ai_lifecycle.workflow.state import WorkflowState
 
 router = APIRouter(prefix="/workflows", tags=["workflows"])
 
@@ -48,20 +48,7 @@ def create_workflow(
     command_service: Annotated[WorkflowCommandService, Depends(get_workflow_command_service)],
 ) -> WorkflowSnapshot:
     """Create a new Workflow instance."""
-    cfg_raw = request.lifecycle_config or {}
-    val_cfg = cfg_raw.get("validation_config", {})
-    train_cfg = cfg_raw.get("training_config", {})
-    eval_cfg = cfg_raw.get("evaluation_config", {})
-    prep_cfg = cfg_raw.get("preprocessing_config")
-    if prep_cfg is None and cfg_raw.get("preprocessing_enabled", True):
-        prep_cfg = {}
-
-    lifecycle_cfg = LifecycleConfig(
-        validation_config=val_cfg,
-        training_config=train_cfg,
-        evaluation_config=eval_cfg,
-        preprocessing_config=prep_cfg,
-    )
+    lifecycle_cfg = request.lifecycle_config.to_domain_config()
 
     command = CreateWorkflowCommand(
         source_dataset_version_id=request.source_dataset_version_id,
@@ -75,12 +62,29 @@ def create_workflow(
 
 
 @router.get(
+    "",
+    status_code=status.HTTP_200_OK,
+    response_model=list[WorkflowSnapshot],
+)
+def list_workflows(
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
+    query_service: Annotated[WorkflowQueryService, Depends(get_workflow_query_service)],
+    limit: Annotated[int, Query(ge=1, le=1000)] = 100,
+    offset: Annotated[int, Query(ge=0, le=2_147_483_647)] = 0,
+    state: Annotated[WorkflowState | None, Query()] = None,
+) -> list[WorkflowSnapshot]:
+    """List workflows with deterministic bounded pagination and optional state filter."""
+    return list(query_service.list_workflows(limit=limit, offset=offset, state=state))
+
+
+@router.get(
     "/{workflow_id}",
     status_code=status.HTTP_200_OK,
     response_model=WorkflowSnapshot,
 )
 def get_workflow(
     workflow_id: uuid.UUID,
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
     query_service: Annotated[WorkflowQueryService, Depends(get_workflow_query_service)],
 ) -> WorkflowSnapshot:
     """Get a Workflow snapshot by ID."""
@@ -126,6 +130,7 @@ def run_workflow(
 )
 def get_workflow_stage(
     workflow_id: uuid.UUID,
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
     query_service: Annotated[WorkflowQueryService, Depends(get_workflow_query_service)],
 ) -> WorkflowStageView:
     """Derive current lifecycle display stage projection."""

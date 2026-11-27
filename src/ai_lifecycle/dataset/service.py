@@ -372,6 +372,26 @@ class DatasetQueryService:
 
         return _to_dataset_snapshot(dataset)
 
+    def list_datasets(
+        self,
+        *,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> tuple[DatasetSnapshot, ...]:
+        if type(limit) is not int or not (1 <= limit <= 1000):
+            raise ValueError("limit must be an integer between 1 and 1000")
+        if type(offset) is not int or not (0 <= offset <= 2_147_483_647):
+            raise ValueError("offset must be an integer between 0 and 2147483647")
+        rows = self._repository.list_datasets(limit=limit, offset=offset)
+        return tuple(_to_dataset_snapshot(row) for row in rows)
+
+    def find_dataset_by_name(self, name: str) -> DatasetSnapshot | None:
+        normalized = name.strip()
+        if not normalized:
+            raise ValueError("dataset name must be non-blank")
+        dataset = self._repository.find_dataset_by_name(normalized)
+        return None if dataset is None else _to_dataset_snapshot(dataset)
+
     def get_dataset_version(
         self,
         dataset_version_id: uuid.UUID,
@@ -382,6 +402,25 @@ class DatasetQueryService:
             return None
 
         return _to_dataset_version_snapshot(dataset_version)
+
+    def find_dataset_version_by_content(
+        self,
+        dataset_id: uuid.UUID,
+        manifest_ref: str,
+        content_identity: str,
+    ) -> DatasetVersionSnapshot | None:
+        normalized_manifest = manifest_ref.strip()
+        normalized_identity = content_identity.strip()
+        if not normalized_manifest:
+            raise ValueError("manifest_ref must be non-blank")
+        if not normalized_identity:
+            raise ValueError("content_identity must be non-blank")
+        dataset_version = self._repository.find_dataset_version_by_content(
+            dataset_id,
+            normalized_manifest,
+            normalized_identity,
+        )
+        return None if dataset_version is None else _to_dataset_version_snapshot(dataset_version)
 
     def require_dataset_version(
         self,

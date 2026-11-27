@@ -787,6 +787,40 @@ class WorkflowQueryService:
             raise WorkflowNotFoundError(workflow_id)
         return workflow
 
+    def list_workflows(
+        self,
+        *,
+        limit: int = 100,
+        offset: int = 0,
+        state: WorkflowState | None = None,
+    ) -> tuple[WorkflowSnapshot, ...]:
+        if type(limit) is not int or not (1 <= limit <= 1000):
+            raise ValueError("limit must be an integer between 1 and 1000")
+        if type(offset) is not int or not (0 <= offset <= 2_147_483_647):
+            raise ValueError("offset must be an integer between 0 and 2147483647")
+        if state is not None and not isinstance(state, WorkflowState):
+            raise ValueError("state must be a WorkflowState instance")
+        rows = self._repository.list_workflows(limit=limit, offset=offset, state=state)
+        return tuple(_to_snapshot(row) for row in rows)
+
+    def find_created_matching(
+        self,
+        *,
+        source_dataset_version_id: uuid.UUID,
+        evaluation_dataset_version_id: uuid.UUID,
+        plugin_registration_id: uuid.UUID,
+        quality_gate_policy_id: uuid.UUID,
+        initiated_by: uuid.UUID,
+    ) -> WorkflowSnapshot | None:
+        workflow = self._repository.find_created_matching(
+            source_dataset_version_id=source_dataset_version_id,
+            evaluation_dataset_version_id=evaluation_dataset_version_id,
+            plugin_registration_id=plugin_registration_id,
+            quality_gate_policy_id=quality_gate_policy_id,
+            initiated_by=initiated_by,
+        )
+        return None if workflow is None else _to_snapshot(workflow)
+
     def get_validation_result(self, result_id: uuid.UUID) -> ValidationResultSnapshot | None:
         result = self._validation_repository.get(result_id)
         return None if result is None else _validation_to_snapshot(result)

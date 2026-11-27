@@ -183,6 +183,19 @@ class QualityGatePolicyQueryService:
         policy = self._repository.find_exact(policy_key, version)
         return None if policy is None else _to_snapshot(policy)
 
+    def list_policies(
+        self,
+        *,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> tuple[QualityGatePolicySnapshot, ...]:
+        if type(limit) is not int or not (1 <= limit <= 1000):
+            raise ValueError("limit must be an integer between 1 and 1000")
+        if type(offset) is not int or not (0 <= offset <= 2_147_483_647):
+            raise ValueError("offset must be an integer between 0 and 2147483647")
+        rows = self._repository.list_policies(limit=limit, offset=offset)
+        return tuple(_to_snapshot(row) for row in rows)
+
 
 class EvaluationCommandService:
     """Flush-only evaluation and Quality Gate commands; callers own commit/rollback.

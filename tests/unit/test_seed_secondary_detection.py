@@ -86,6 +86,31 @@ def _install_seed_fakes(monkeypatch: pytest.MonkeyPatch, db: InMemorySeedDB) -> 
             db.dataset_versions[snap.id] = snap
             return snap
 
+    class FakeDatasetQueryService:
+        def __init__(self, _session: Session) -> None:
+            pass
+
+        def find_dataset_by_name(self, name: str) -> DatasetSnapshot | None:
+            for ds in db.datasets.values():
+                if ds.name == name:
+                    return ds
+            return None
+
+        def find_dataset_version_by_content(
+            self,
+            dataset_id: uuid.UUID,
+            manifest_ref: str,
+            content_identity: str,
+        ) -> DatasetVersionSnapshot | None:
+            for ver in db.dataset_versions.values():
+                if (
+                    ver.dataset_id == dataset_id
+                    and ver.manifest_ref == manifest_ref
+                    and ver.content_identity == content_identity
+                ):
+                    return ver
+            return None
+
     class FakePluginRegistryQueryService:
         def __init__(self, _session: Session) -> None:
             pass
@@ -198,7 +223,33 @@ def _install_seed_fakes(monkeypatch: pytest.MonkeyPatch, db: InMemorySeedDB) -> 
             db.workflows[snap.id] = snap
             return snap
 
+    class FakeWorkflowQueryService:
+        def __init__(self, _session: Session) -> None:
+            pass
+
+        def find_created_matching(
+            self,
+            *,
+            source_dataset_version_id: uuid.UUID,
+            evaluation_dataset_version_id: uuid.UUID,
+            plugin_registration_id: uuid.UUID,
+            quality_gate_policy_id: uuid.UUID,
+            initiated_by: uuid.UUID,
+        ) -> WorkflowSnapshot | None:
+            for wf in db.workflows.values():
+                if (
+                    wf.state is WorkflowState.CREATED
+                    and wf.source_dataset_version_id == source_dataset_version_id
+                    and wf.evaluation_dataset_version_id == evaluation_dataset_version_id
+                    and wf.plugin_registration_id == plugin_registration_id
+                    and wf.quality_gate_policy_id == quality_gate_policy_id
+                    and wf.initiated_by == initiated_by
+                ):
+                    return wf
+            return None
+
     monkeypatch.setattr(seed_mod, "DatasetCommandService", FakeDatasetCommandService)
+    monkeypatch.setattr(seed_mod, "DatasetQueryService", FakeDatasetQueryService)
     monkeypatch.setattr(seed_mod, "PluginRegistryQueryService", FakePluginRegistryQueryService)
     monkeypatch.setattr(seed_mod, "PluginRegistryCommandService", FakePluginRegistryCommandService)
     monkeypatch.setattr(
@@ -208,6 +259,7 @@ def _install_seed_fakes(monkeypatch: pytest.MonkeyPatch, db: InMemorySeedDB) -> 
         seed_mod, "QualityGatePolicyCommandService", FakeQualityGatePolicyCommandService
     )
     monkeypatch.setattr(seed_mod, "WorkflowCommandService", FakeWorkflowCommandService)
+    monkeypatch.setattr(seed_mod, "WorkflowQueryService", FakeWorkflowQueryService)
 
 
 def _seed_legacy_100_rows(
@@ -451,12 +503,32 @@ def test_seed_secondary_detection_idempotent_rerun(
     first = seed_mod.seed_secondary_detection(cast(Session, DummySession()), store)
     second = seed_mod.seed_secondary_detection(cast(Session, DummySession()), store)
 
+    assert second["dataset_id"] == first["dataset_id"]
+    assert second["dataset_version_id"] == first["dataset_version_id"]
     assert second["plugin_registration_id"] == first["plugin_registration_id"]
     assert second["quality_gate_policy_id"] == first["quality_gate_policy_id"]
-    assert second["workflow_id"] != first["workflow_id"]
+    assert second["workflow_id"] == first["workflow_id"]
+    assert len(db.datasets) == 1
+    assert len(db.dataset_versions) == 1
     assert len(db.registrations) == 1
     assert len(db.policies) == 1
+    assert len(db.workflows) == 1
+
+    # Opt-in create_new_workflow=True creates a fresh CREATED workflow while reusing catalog rows.
+    third = seed_mod.seed_secondary_detection(
+        cast(Session, DummySession()), store, create_new_workflow=True
+    )
+    assert third["dataset_id"] == first["dataset_id"]
+    assert third["dataset_version_id"] == first["dataset_version_id"]
+    assert third["workflow_id"] != first["workflow_id"]
     assert len(db.workflows) == 2
+
+    # When all matching workflows are non-CREATED, default rerun creates a new CREATED workflow.
+    for wf_id, wf_snap in list(db.workflows.items()):
+        db.workflows[wf_id] = wf_snap.model_copy(update={"state": WorkflowState.APPROVED})
+    fourth = seed_mod.seed_secondary_detection(cast(Session, DummySession()), store)
+    assert fourth["workflow_id"] not in (first["workflow_id"], third["workflow_id"])
+    assert len(db.workflows) == 3
 
 
 def test_seed_secondary_detection_fails_closed_when_102_policy_disabled(

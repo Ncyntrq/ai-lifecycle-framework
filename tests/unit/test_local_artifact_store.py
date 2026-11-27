@@ -1187,3 +1187,128 @@ def test_publish_evaluation_artifacts_hardening_and_edge_cases(
     for desc in published:
         assert desc.artifact_hash is not None
         assert store.verify(desc.artifact_ref, desc.artifact_hash) is True
+
+
+def test_w2e_verify_root_accessible_read_only_and_direct_lstat(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """W2-E1/W2-E2 CLI-02 + QA-08: strictly read-only root verification via direct os.lstat()."""
+    _forbid_path_link_helpers(monkeypatch)
+
+    # 1. Missing root -> ArtifactNotFoundError, and NEVER creates the directory!
+    missing_root = tmp_path / "does_not_exist"
+    missing_store = LocalArtifactStore(missing_root)
+    with pytest.raises(ArtifactNotFoundError):
+        missing_store.verify_root_accessible()
+    assert not missing_root.exists()
+
+    # 2. Regular file at root -> ArtifactConfinementError
+    file_root = tmp_path / "regular_file"
+    file_root.write_bytes(b"not a dir")
+    with pytest.raises(ArtifactConfinementError):
+        LocalArtifactStore(file_root).verify_root_accessible()
+
+    # 3. Valid directory -> returns resolved path
+    valid_root = tmp_path / "valid_artifacts"
+    valid_root.mkdir()
+    valid_store = LocalArtifactStore(valid_root)
+    assert valid_store.verify_root_accessible() == valid_root.resolve(strict=True)
+
+    # 4. Simulated symlink/junction at root via os.lstat -> ArtifactConfinementError
+    real_lstat = os.lstat
+
+    def symlink_lstat(path: Any, *args: Any, **kwargs: Any) -> os.stat_result:
+        if Path(path) == valid_root:
+            return os.stat_result((stat.S_IFLNK | 0o777, 0, 0, 1, 0, 0, 0, 0, 0, 0))
+        return real_lstat(path, *args, **kwargs)
+
+    monkeypatch.setattr(os, "lstat", symlink_lstat)
+    with pytest.raises(ArtifactConfinementError, match="symlinks or junctions"):
+        valid_store.verify_root_accessible()
+    monkeypatch.setattr(os, "lstat", real_lstat)
+
+    # 5. Unreadable directory (os.scandir OSError) -> ArtifactStorageIOError
+    monkeypatch.setattr(os, "scandir", lambda _p: (_ for _ in ()).throw(PermissionError("denied")))
+    with pytest.raises(ArtifactStorageIOError, match="not readable"):
+        valid_store.verify_root_accessible()
+    monkeypatch.undo()
+    _forbid_path_link_helpers(monkeypatch)
+
+    # 6. POSIX non-writable check via _is_windows_platform=False + os.access=False
+    import ai_lifecycle.infrastructure.local_artifact_store as las_mod
+
+    monkeypatch.setattr(las_mod, "_is_windows_platform", lambda: False)
+    monkeypatch.setattr(os, "access", lambda _p, _m: False)
+    with pytest.raises(ArtifactStorageIOError, match="not writable"):
+        valid_store.verify_root_accessible()
+
+
+def test_w2e_multithreaded_put_and_publish_prepared_collision(tmp_path: Path) -> None:
+    """W2-E2 QA-08: 8-thread concurrent collision yields exactly 1 winner and 7 collisions."""
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    store = LocalArtifactStore(tmp_path / "mt_artifacts")
+    workers = 8
+
+    # 1. Concurrent store.put() on identical logical_key
+    barrier_put = Barrier(workers)
+    logical_key = f"models/{uuid.uuid4()}/model.bin"
+
+    def put_worker(idx: int) -> tuple[str, Any]:
+        payload = f"worker-{idx}-payload".encode()
+        barrier_put.wait()
+        try:
+            desc = store.put(payload, logical_key)
+            return ("ok", (desc, payload))
+        except ArtifactCollisionError:
+            return ("collision", None)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        put_results = list(pool.map(put_worker, range(workers)))
+
+    winners = [val for kind, val in put_results if kind == "ok"]
+    collisions = [kind for kind, _ in put_results if kind == "collision"]
+    assert len(winners) == 1
+    assert len(collisions) == workers - 1
+    winner_desc, winner_bytes = winners[0]
+    assert winner_desc.artifact_hash is not None
+    assert store.get(winner_desc.artifact_ref).read_bytes() == winner_bytes
+    assert store.verify(winner_desc.artifact_ref, winner_desc.artifact_hash) is True
+
+    # 2. Concurrent store.publish_prepared_artifact() with same publication_id
+    wf_id = uuid.uuid4()
+    op_id = uuid.uuid4()
+    shared_pub_id = uuid.uuid4()
+    targets = []
+    for idx in range(workers):
+        target = store.allocate_preprocessing_staging(wf_id, op_id)
+        data = f"prepared-{idx}".encode()
+        target.local_path.write_bytes(data)
+        targets.append((target, data))
+
+    barrier_pub = Barrier(workers)
+
+    def pub_worker(item: tuple[Any, bytes]) -> tuple[str, Any]:
+        target, data = item
+        barrier_pub.wait()
+        try:
+            pub = store.publish_prepared_artifact(
+                target,
+                ArtifactDescriptor(artifact_ref=target.artifact_ref),
+                publication_id=shared_pub_id,
+            )
+            return ("ok", (pub, data))
+        except ArtifactCollisionError:
+            return ("collision", None)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        pub_results = list(pool.map(pub_worker, targets))
+
+    pub_winners = [val for kind, val in pub_results if kind == "ok"]
+    pub_collisions = [kind for kind, _ in pub_results if kind == "collision"]
+    assert len(pub_winners) == 1
+    assert len(pub_collisions) == workers - 1
+    pub_desc, pub_bytes = pub_winners[0]
+    assert store.get(pub_desc.artifact_ref).read_bytes() == pub_bytes
+    assert store.verify(pub_desc.artifact_ref, pub_desc.artifact_hash) is True

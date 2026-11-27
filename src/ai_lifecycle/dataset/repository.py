@@ -94,6 +94,26 @@ class DatasetRepository:
     def get_dataset(self, dataset_id: uuid.UUID) -> Dataset | None:
         return self._session.get(Dataset, dataset_id, populate_existing=True)
 
+    def list_datasets(self, limit: int = 100, offset: int = 0) -> list[Dataset]:
+        statement = (
+            select(Dataset)
+            .order_by(Dataset.created_at.asc(), Dataset.id.asc())
+            .limit(limit)
+            .offset(offset)
+            .execution_options(populate_existing=True)
+        )
+        return list(self._session.scalars(statement).all())
+
+    def find_dataset_by_name(self, name: str) -> Dataset | None:
+        statement = (
+            select(Dataset)
+            .where(Dataset.name == name)
+            .order_by(Dataset.created_at.asc(), Dataset.id.asc())
+            .limit(1)
+            .execution_options(populate_existing=True)
+        )
+        return self._session.scalar(statement)
+
     def get_dataset_for_update(self, dataset_id: uuid.UUID) -> Dataset | None:
         statement = (
             select(Dataset)
@@ -111,6 +131,25 @@ class DatasetRepository:
         dataset_version_id: uuid.UUID,
     ) -> DatasetVersion | None:
         return self._session.get(DatasetVersion, dataset_version_id, populate_existing=True)
+
+    def find_dataset_version_by_content(
+        self,
+        dataset_id: uuid.UUID,
+        manifest_ref: str,
+        content_identity: str,
+    ) -> DatasetVersion | None:
+        statement = (
+            select(DatasetVersion)
+            .where(
+                DatasetVersion.dataset_id == dataset_id,
+                DatasetVersion.manifest_ref == manifest_ref,
+                DatasetVersion.content_identity == content_identity,
+            )
+            .order_by(DatasetVersion.version.asc(), DatasetVersion.id.asc())
+            .limit(1)
+            .execution_options(populate_existing=True)
+        )
+        return self._session.scalar(statement)
 
     def next_version_number(self, dataset_id: uuid.UUID) -> int:
         statement = select(func.max(DatasetVersion.version)).where(

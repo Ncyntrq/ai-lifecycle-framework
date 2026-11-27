@@ -7,12 +7,12 @@ API routers and dependencies NEVER import .models or .repository.
 from __future__ import annotations
 
 import uuid
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from functools import lru_cache
 from http import HTTPStatus
 from typing import Annotated
 
-from fastapi import Depends, Header, HTTPException
+from fastapi import Depends, Header, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from ai_lifecycle.audit_provenance.provenance import ProvenanceQueryService
@@ -28,7 +28,11 @@ from ai_lifecycle.human_review.service import (
     HumanReviewQueryService,
 )
 from ai_lifecycle.infrastructure.config import get_settings
-from ai_lifecycle.infrastructure.database import get_session_factory
+from ai_lifecycle.infrastructure.database import (
+    DatabaseReadinessResult,
+    check_database_readiness,
+    get_session_factory,
+)
 from ai_lifecycle.infrastructure.local_artifact_store import LocalArtifactStore
 from ai_lifecycle.plugin_management.service import (
     PluginRegistryCommandService,
@@ -87,18 +91,26 @@ def get_current_actor(
     return ActorContext(actor_id=actor_uuid, roles=frozenset(roles))
 
 
-def get_db_session() -> Iterator[Session]:
-    """Yield a database session and commit/rollback around the request."""
+def get_db_session(request: Request) -> Iterator[Session]:
+    """Yield one DB session per request; commit only on mutating HTTP methods."""
     session_factory = get_session_factory()
     session = session_factory()
     try:
         yield session
-        session.commit()
+        if request.method in ("GET", "HEAD", "OPTIONS"):
+            session.rollback()
+        else:
+            session.commit()
     except Exception:
         session.rollback()
         raise
     finally:
         session.close()
+
+
+def get_readiness_checker() -> Callable[[], DatabaseReadinessResult]:
+    """Provide the injectable database/Alembic readiness check callable."""
+    return check_database_readiness
 
 
 @lru_cache
@@ -173,9 +185,8 @@ def get_quality_gate_policy_query_service(
 
 def get_workflow_command_service(
     session: Annotated[Session, Depends(get_db_session)],
-    orchestrator: Annotated[WorkflowOrchestrator, Depends(get_orchestrator)],
 ) -> WorkflowCommandService:
-    return WorkflowCommandService(session, orchestrator=orchestrator)
+    return WorkflowCommandService(session)
 
 
 def get_workflow_query_service(

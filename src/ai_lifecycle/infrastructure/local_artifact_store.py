@@ -761,6 +761,18 @@ class LocalArtifactStore:
             os.close(fd)
         return actual_hash == canonical_expected
 
+    def verify_root_accessible(self) -> Path:
+        """Verify ARTIFACT_ROOT exists, is a confined ordinary directory, and is readable."""
+        resolved_root = self._verify_existing_root()
+        try:
+            with os.scandir(resolved_root) as entries:
+                next(entries, None)
+        except OSError as exc:
+            raise ArtifactStorageIOError("Artifact root directory is not readable") from exc
+        if not _is_windows_platform() and not os.access(resolved_root, os.W_OK):
+            raise ArtifactStorageIOError("Artifact root directory is not writable")
+        return resolved_root
+
     def allocate_preprocessing_staging(
         self,
         workflow_id: UUID,

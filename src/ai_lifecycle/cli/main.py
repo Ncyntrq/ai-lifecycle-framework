@@ -1,15 +1,15 @@
 """Pure stdlib argparse CLI entrypoint for the AI Lifecycle Framework.
 
 Commands:
-  seed-demo [--domain primary-cv|secondary-detection|both]
+  seed-demo [--domain primary-cv|secondary-detection|both] [--new-workflow]
   run-workflow <workflow-id> [--actor-id <uuid>]
-  list-reviews
+  list-reviews [--limit <1..1000>]
   submit-review <review-task-id> --decision APPROVE|REJECT [--comment <text>] [--reviewer-id <uuid>]
   provenance (--workflow-id <id> | --model-version-id <id> | --review-decision-id <id>)
   verify
 
 Preserves the architecture rule:
-CLI NEVER imports .models or .repository.
+CLI NEVER imports .models, .repository, or sqlalchemy.
 """
 
 from __future__ import annotations
@@ -29,10 +29,11 @@ from ai_lifecycle.audit_provenance.schemas import (
 from ai_lifecycle.audit_provenance.service import AuditCommandService
 from ai_lifecycle.cli.seed import DEFAULT_SEEDED_ACTOR, seed_demo
 from ai_lifecycle.common.authorization import ActorContext, Role
+from ai_lifecycle.common.immutable_json import json_object_value
 from ai_lifecycle.human_review.contracts import ReviewDecisionType
 from ai_lifecycle.human_review.service import HumanReviewQueryService
 from ai_lifecycle.infrastructure.config import get_settings
-from ai_lifecycle.infrastructure.database import get_session_factory
+from ai_lifecycle.infrastructure.database import check_database_readiness, get_session_factory
 from ai_lifecycle.infrastructure.local_artifact_store import LocalArtifactStore
 from ai_lifecycle.workflow.evaluation import ModelEvaluationCoordinator
 from ai_lifecycle.workflow.orchestrator import WorkflowOrchestrator
@@ -40,8 +41,21 @@ from ai_lifecycle.workflow.preprocessing import SourcePreprocessingCoordinator
 from ai_lifecycle.workflow.review import HumanReviewCoordinator
 from ai_lifecycle.workflow.review_contracts import SubmitWorkflowReviewCommand
 from ai_lifecycle.workflow.service import WorkflowCommandService
+from ai_lifecycle.workflow.state import WorkflowState
 from ai_lifecycle.workflow.training import ModelTrainingCoordinator
 from ai_lifecycle.workflow.validation import DomainValidationCoordinator
+
+DEFAULT_REVIEWER_ACTOR_ID = uuid.UUID("22222222-2222-2222-2222-222222222222")
+
+
+def _bounded_limit(raw: str) -> int:
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("limit must be an integer between 1 and 1000") from exc
+    if not (1 <= value <= 1000):
+        raise argparse.ArgumentTypeError("limit must be an integer between 1 and 1000")
+    return value
 
 
 def _get_orchestrator(store: LocalArtifactStore) -> WorkflowOrchestrator:
@@ -69,9 +83,15 @@ def handle_seed_demo(args: argparse.Namespace) -> int:
                 actor_id=uuid.UUID(args.actor_id),
                 roles=frozenset({Role.ML_ENGINEER, Role.ADMIN, Role.REVIEWER}),
             )
-        result = seed_demo(args.domain, session, store, actor)
+        result = seed_demo(
+            args.domain,
+            session,
+            store,
+            actor,
+            create_new_workflow=bool(getattr(args, "new_workflow", False)),
+        )
 
-    print(json.dumps({"status": "SUCCESS", "seeded": result}, indent=2))
+    print(json.dumps({"status": "SUCCESS", "seeded": result}, indent=2, ensure_ascii=True))
     return 0
 
 
@@ -84,7 +104,7 @@ def handle_run_workflow(args: argparse.Namespace) -> int:
     actor_id = uuid.UUID(args.actor_id) if args.actor_id else DEFAULT_SEEDED_ACTOR.actor_id
     actor = ActorContext(
         actor_id=actor_id,
-        roles=frozenset({Role.ML_ENGINEER, Role.ADMIN}),
+        roles=frozenset({Role.ML_ENGINEER}),
     )
 
     outcome = orchestrator.run_until_review_or_terminal(workflow_id, actor)
@@ -94,8 +114,8 @@ def handle_run_workflow(args: argparse.Namespace) -> int:
         "stage_reached": outcome.stage_reached,
         "error_info": outcome.error_info,
     }
-    print(json.dumps(payload, indent=2))
-    return 0
+    print(json.dumps(payload, indent=2, ensure_ascii=True))
+    return 1 if outcome.final_state is WorkflowState.FAILED else 0
 
 
 def handle_list_reviews(args: argparse.Namespace) -> int:
@@ -110,18 +130,24 @@ def handle_list_reviews(args: argparse.Namespace) -> int:
             "quality_gate_result_id": str(t.quality_gate_result_id),
             "status": t.status.value,
             "created_at": t.created_at.isoformat() if t.created_at else None,
-            "metadata": dict(t.metadata),
+            "metadata": json_object_value(t.metadata),
         }
         for t in tasks
     ]
-    print(json.dumps({"pending_reviews_count": len(output), "reviews": output}, indent=2))
+    print(
+        json.dumps(
+            {"pending_reviews_count": len(output), "reviews": output},
+            indent=2,
+            ensure_ascii=True,
+        )
+    )
     return 0
 
 
 def handle_submit_review(args: argparse.Namespace) -> int:
     factory = get_session_factory()
     review_task_id = uuid.UUID(args.review_task_id)
-    reviewer_id = uuid.UUID(args.reviewer_id) if args.reviewer_id else DEFAULT_SEEDED_ACTOR.actor_id
+    reviewer_id = uuid.UUID(args.reviewer_id) if args.reviewer_id else DEFAULT_REVIEWER_ACTOR_ID
     actor = ActorContext(
         actor_id=reviewer_id,
         roles=frozenset({Role.REVIEWER}),
@@ -148,7 +174,7 @@ def handle_submit_review(args: argparse.Namespace) -> int:
         "decision": outcome.review_decision.decision.value,
         "decided_at": outcome.review_decision.decided_at.isoformat(),
     }
-    print(json.dumps(payload, indent=2))
+    print(json.dumps(payload, indent=2, ensure_ascii=True))
     return 0
 
 
@@ -166,14 +192,11 @@ def handle_provenance(args: argparse.Namespace) -> int:
                 uuid.UUID(args.review_decision_id)
             )
         else:
-            print(
-                "Error: one of --workflow-id, --model-version-id, or "
-                "--review-decision-id is required",
-                file=sys.stderr,
+            raise ValueError(
+                "one of --workflow-id, --model-version-id, or --review-decision-id is required"
             )
-            return 1
 
-    print(view.model_dump_json(indent=2))
+    print(json.dumps(view.model_dump(mode="json"), indent=2, ensure_ascii=True))
     return 0
 
 
@@ -183,20 +206,24 @@ def handle_verify(args: argparse.Namespace) -> int:
 
     checks: dict[str, Any] = {
         "artifact_root": str(store.root),
-        "artifact_root_accessible": store.root.exists() or True,
     }
-
     try:
-        factory = get_session_factory()
-        with factory() as session:
-            from sqlalchemy import text
-
-            rev = session.execute(text("SELECT version_num FROM alembic_version")).scalar()
-            checks["database_connected"] = True
-            checks["alembic_head"] = str(rev) if rev is not None else None
+        store.verify_root_accessible()
+        checks["artifact_root_accessible"] = True
     except Exception as exc:
-        checks["database_connected"] = False
-        checks["database_error"] = str(exc)
+        checks["artifact_root_accessible"] = False
+        checks["artifact_root_error"] = str(exc)
+
+    readiness = check_database_readiness()
+    checks["database_connected"] = readiness.database_connected
+    checks["alembic_current"] = list(readiness.alembic_current)
+    checks["alembic_expected_heads"] = list(readiness.alembic_expected_heads)
+    checks["alembic_head"] = (
+        readiness.alembic_current[0] if len(readiness.alembic_current) == 1 else None
+    )
+    checks["schema_current"] = readiness.schema_current
+    if readiness.error is not None:
+        checks["database_error"] = readiness.error
 
     from ai_lifecycle.cli.seed import PRIMARY_CV_REF, SECONDARY_DETECTION_REF
     from ai_lifecycle.plugin_management.loader import LocalPythonPluginLoader
@@ -219,12 +246,14 @@ def handle_verify(args: argparse.Namespace) -> int:
         checks["secondary_detection_error"] = str(exc)
 
     all_passed = (
-        bool(checks.get("database_connected"))
+        bool(checks.get("artifact_root_accessible"))
+        and bool(checks.get("database_connected"))
+        and bool(checks.get("schema_current"))
         and bool(checks.get("primary_cv_loaded"))
         and bool(checks.get("secondary_detection_loaded"))
     )
     status_str = "PASS" if all_passed else "FAIL"
-    print(json.dumps({"status": status_str, "diagnostics": checks}, indent=2))
+    print(json.dumps({"status": status_str, "diagnostics": checks}, indent=2, ensure_ascii=True))
     return 0 if all_passed else 1
 
 
@@ -244,6 +273,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Domain to seed (default: both)",
     )
     seed_p.add_argument("--actor-id", help="Optional initiating actor UUID")
+    seed_p.add_argument(
+        "--new-workflow",
+        action="store_true",
+        default=False,
+        help="Create a new CREATED workflow instead of reusing an existing matching workflow",
+    )
     seed_p.set_defaults(handler=handle_seed_demo)
 
     # run-workflow
@@ -254,7 +289,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     # list-reviews
     list_p = subparsers.add_parser("list-reviews", help="List pending review tasks")
-    list_p.add_argument("--limit", type=int, default=100, help="Maximum number of reviews to list")
+    list_p.add_argument(
+        "--limit",
+        type=_bounded_limit,
+        default=100,
+        help="Maximum number of reviews to list (1..1000)",
+    )
     list_p.set_defaults(handler=handle_list_reviews)
 
     # submit-review
@@ -293,7 +333,7 @@ def main(argv: list[str] | None = None) -> int:
             "error_type": exc.__class__.__name__,
             "message": str(exc),
         }
-        print(json.dumps(err_payload, indent=2), file=sys.stderr)
+        print(json.dumps(err_payload, indent=2, ensure_ascii=True), file=sys.stderr)
         return 1
 
 

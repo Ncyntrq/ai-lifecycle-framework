@@ -54,6 +54,7 @@ def create_dataset_version(
 )
 def get_dataset_version(
     dataset_version_id: uuid.UUID,
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
     query_service: Annotated[DatasetQueryService, Depends(get_dataset_query_service)],
 ) -> DatasetVersionSnapshot:
     """Get a DatasetVersion by ID."""

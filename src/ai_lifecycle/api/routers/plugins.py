@@ -1,7 +1,7 @@
 """FastAPI router for Plugin registration resources.
 
 Preserves the architecture rule:
-API routers NEVER import .models or .repository.
+API routers NEVER import .models, .repository, or sqlalchemy.
 """
 
 from __future__ import annotations
@@ -9,19 +9,15 @@ from __future__ import annotations
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
-from sqlalchemy import text
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, Query, status
 
 from ai_lifecycle.api.dependencies import (
     get_current_actor,
-    get_db_session,
     get_plugin_command_service,
     get_plugin_query_service,
 )
 from ai_lifecycle.api.schemas import RegisterPluginRequest
 from ai_lifecycle.common.authorization import ActorContext
-from ai_lifecycle.domain_contract import PluginCapability
 from ai_lifecycle.plugin_management.schemas import (
     PluginRegistrationSnapshot,
     RegisterPluginCommand,
@@ -50,7 +46,7 @@ def register_plugin(
         version=request.version,
         name=request.name,
         domain_type=request.domain_type,
-        capabilities=frozenset(PluginCapability(c) for c in request.capabilities),
+        capabilities=frozenset(request.capabilities),
         artifact_ref=request.artifact_ref,
         artifact_hash=request.artifact_hash,
         registration_metadata=request.registration_metadata,
@@ -64,19 +60,13 @@ def register_plugin(
     response_model=list[PluginRegistrationSnapshot],
 )
 def list_plugins(
-    session: Annotated[Session, Depends(get_db_session)],
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
     query_service: Annotated[PluginRegistryQueryService, Depends(get_plugin_query_service)],
+    limit: Annotated[int, Query(ge=1, le=1000)] = 100,
+    offset: Annotated[int, Query(ge=0, le=2_147_483_647)] = 0,
 ) -> list[PluginRegistrationSnapshot]:
-    """List all registered plugins."""
-    rows = session.execute(
-        text("SELECT id FROM plugin_registrations ORDER BY registered_at ASC")
-    ).fetchall()
-    snapshots: list[PluginRegistrationSnapshot] = []
-    for (plugin_id,) in rows:
-        reg = query_service.get_registration(uuid.UUID(str(plugin_id)))
-        if reg is not None:
-            snapshots.append(reg)
-    return snapshots
+    """List registered plugins with deterministic bounded pagination."""
+    return list(query_service.list_registrations(limit=limit, offset=offset))
 
 
 @router.get(
@@ -86,6 +76,7 @@ def list_plugins(
 )
 def get_plugin(
     plugin_registration_id: uuid.UUID,
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
     query_service: Annotated[PluginRegistryQueryService, Depends(get_plugin_query_service)],
 ) -> PluginRegistrationSnapshot:
     """Get a plugin registration by ID."""

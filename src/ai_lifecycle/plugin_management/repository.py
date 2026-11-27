@@ -60,3 +60,17 @@ class PluginRegistrationRepository:
         version: str,
     ) -> bool:
         return self.find_exact(plugin_id, version) is not None
+
+    def list_registrations(
+        self,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> list[PluginRegistration]:
+        statement = (
+            select(PluginRegistration)
+            .order_by(PluginRegistration.registered_at.asc(), PluginRegistration.id.asc())
+            .limit(limit)
+            .offset(offset)
+            .execution_options(populate_existing=True)
+        )
+        return list(self._session.scalars(statement).all())

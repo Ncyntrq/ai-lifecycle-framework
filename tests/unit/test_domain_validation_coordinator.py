@@ -556,3 +556,97 @@ def test_workflow_start_coordinator_lock_free_1x_hash_concurrency_and_atomic_aud
     assert state4.workflows[wf_id4].state is WorkflowState.CREATED
     assert state4.audit_events == []
     assert reg2_id != reg3_id
+
+
+def test_validation_coordinator_rbac_ownership_state_and_execution_errors(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """W2-E2 QA-08 additive tests: RBAC, ownership, missing/state guards, technical plugin error."""
+    from ai_lifecycle.common.authorization import AuthorizationError
+    from ai_lifecycle.workflow.errors import (
+        ValidationAlreadyRecordedError,
+        ValidationNotAllowedError,
+        WorkflowNotFoundError,
+        WorkflowOwnershipError,
+    )
+
+    state, actor, wf_id = _seed_state()
+    _install_fakes(monkeypatch, state)
+    coord = DomainValidationCoordinator(_sessions(state))
+
+    # 1. Wrong role -> AuthorizationError
+    reviewer = ActorContext(actor_id=actor.actor_id, roles=frozenset({Role.REVIEWER}))
+    with pytest.raises(AuthorizationError):
+        coord.execute_validation(wf_id, reviewer)
+
+    # 2. Non-owner ML_ENGINEER -> WorkflowOwnershipError
+    other = ActorContext(actor_id=uuid.uuid4(), roles=frozenset({Role.ML_ENGINEER}))
+    with pytest.raises(WorkflowOwnershipError):
+        coord.execute_validation(wf_id, other)
+
+    # 3. Unknown workflow -> WorkflowNotFoundError
+    with pytest.raises(WorkflowNotFoundError):
+        coord.execute_validation(uuid.uuid4(), actor)
+
+    # 4. Wrong workflow state (CREATED) -> ValidationNotAllowedError
+    state_created, actor_c, wf_c = _seed_state(wf_state=WorkflowState.CREATED)
+    _install_fakes(monkeypatch, state_created)
+    with pytest.raises(ValidationNotAllowedError):
+        DomainValidationCoordinator(_sessions(state_created)).execute_validation(wf_c, actor_c)
+
+    # 5. Already recorded validation -> ValidationAlreadyRecordedError
+    state_dup, actor_d, wf_d = _seed_state()
+    _install_fakes(monkeypatch, state_dup)
+    state_dup.validations[wf_d] = ValidationResult(
+        id=uuid.uuid4(),
+        workflow_id=wf_d,
+        valid=True,
+        violations=[],
+        warnings=[],
+        summary="done",
+        created_at=datetime.now(UTC),
+        metadata_={},
+    )
+    with pytest.raises(ValidationAlreadyRecordedError):
+        DomainValidationCoordinator(_sessions(state_dup)).execute_validation(wf_d, actor_d)
+
+    # 6. Technical plugin exception -> FAILED + EXECUTION_FAILED + atomic audit
+    state_err, actor_e, wf_e = _seed_state()
+    _install_fakes(monkeypatch, state_err)
+    monkeypatch.setattr(
+        FakeDemoPlugin,
+        "validate",
+        lambda self, inp: (_ for _ in ()).throw(RuntimeError("plugin exploded")),
+    )
+    out_err = DomainValidationCoordinator(_sessions(state_err)).execute_validation(wf_e, actor_e)
+    assert out_err.workflow.state is WorkflowState.FAILED
+    assert out_err.validation_result is None
+    assert out_err.workflow.failure_reason is not None
+    assert out_err.workflow.failure_reason.code is ValidationFailureCode.EXECUTION_FAILED
+    assert [e.event_type for e in state_err.audit_events] == [
+        AuditEventType.DOMAIN_VALIDATION_EXECUTION_FAILED
+    ]
+
+
+def test_validation_invocation_guard_overlap_and_capacity() -> None:
+    """W2-E2 QA-08 additive tests: _InvocationGuard rejects overlap and respects capacity."""
+    from ai_lifecycle.workflow.errors import (
+        ValidationCapacityError,
+        ValidationInProgressError,
+    )
+
+    guard = validation_module._InvocationGuard(capacity=2)
+    wf1, wf2, wf3 = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+
+    with guard.claim(wf1):
+        with pytest.raises(ValidationInProgressError):
+            with guard.claim(wf1):
+                pass
+        with guard.claim(wf2):
+            with pytest.raises(ValidationCapacityError):
+                with guard.claim(wf3):
+                    pass
+
+    # Claims released cleanly after exit.
+    with guard.claim(wf1):
+        pass

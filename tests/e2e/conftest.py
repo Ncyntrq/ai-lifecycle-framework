@@ -17,16 +17,21 @@ if INTEGRATION_DIR not in sys.path:
 from database_target_guard import (  # noqa: E402
     MIGRATION_DATABASE,
     UnsafeTestDatabaseTarget,
+    configured_test_target,
     get_test_engine,
-    validate_test_target,
 )
+
+from ai_lifecycle.infrastructure.config import get_settings  # noqa: E402
+from ai_lifecycle.infrastructure.database import clear_database_caches  # noqa: E402
 
 
 @pytest.fixture(scope="session", autouse=True)
 def dedicated_test_target() -> None:
     """Ensure tests run strictly against authorized dedicated test database."""
+    get_settings.cache_clear()
+    clear_database_caches()
     try:
-        validate_test_target(
+        configured_test_target(
             migration=os.environ.get("AI_LIFECYCLE_M2_MIGRATION_OPT_IN") == MIGRATION_DATABASE
         )
     except UnsafeTestDatabaseTarget as error:

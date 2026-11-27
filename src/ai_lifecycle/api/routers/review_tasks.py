@@ -1,7 +1,7 @@
 """FastAPI router for Human Review tasks and decisions.
 
 Preserves the architecture rule:
-API routers NEVER import .models or .repository.
+API routers NEVER import .models, .repository, or sqlalchemy.
 """
 
 from __future__ import annotations
@@ -17,9 +17,11 @@ from ai_lifecycle.api.dependencies import (
     get_workflow_command_service,
 )
 from ai_lifecycle.api.schemas import SubmitReviewDecisionRequest
-from ai_lifecycle.common.authorization import ActorContext
-from ai_lifecycle.human_review.contracts import ReviewDecisionType
-from ai_lifecycle.human_review.schemas import ReviewTaskSnapshot
+from ai_lifecycle.common.authorization import ActorContext, Role, require_role
+from ai_lifecycle.human_review.schemas import (
+    ReviewTaskEvidenceView,
+    ReviewTaskSnapshot,
+)
 from ai_lifecycle.human_review.service import HumanReviewQueryService
 from ai_lifecycle.workflow.review_contracts import (
     HumanReviewDecisionOutcome,
@@ -36,6 +38,7 @@ router = APIRouter(prefix="/review-tasks", tags=["review-tasks"])
     response_model=list[ReviewTaskSnapshot],
 )
 def list_pending_review_tasks(
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
     query_service: Annotated[HumanReviewQueryService, Depends(get_human_review_query_service)],
     limit: Annotated[int, Query(ge=1, le=1000)] = 100,
 ) -> list[ReviewTaskSnapshot]:
@@ -50,10 +53,25 @@ def list_pending_review_tasks(
 )
 def get_review_task(
     review_task_id: uuid.UUID,
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
     query_service: Annotated[HumanReviewQueryService, Depends(get_human_review_query_service)],
 ) -> ReviewTaskSnapshot:
     """Get a ReviewTask by ID."""
     return query_service.require_review_task(review_task_id)
+
+
+@router.get(
+    "/{review_task_id}/detail",
+    status_code=status.HTTP_200_OK,
+    response_model=ReviewTaskEvidenceView,
+)
+def get_review_task_detail(
+    review_task_id: uuid.UUID,
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
+    query_service: Annotated[HumanReviewQueryService, Depends(get_human_review_query_service)],
+) -> ReviewTaskEvidenceView:
+    """Get assembled review evidence projection for a ReviewTask."""
+    return query_service.get_review_task_detail(review_task_id)
 
 
 @router.post(
@@ -70,9 +88,12 @@ def submit_review_decision(
 ) -> HumanReviewDecisionOutcome:
     """Submit a human review decision (APPROVE or REJECT).
 
+    Enforces Role.REVIEWER before any DB lookup to eliminate 404 existence oracles.
     Returns HTTP 200 with HumanReviewDecisionOutcome DTO even for REJECT outcomes
     (negative business decision, never 500!).
     """
+    require_role(actor, Role.REVIEWER)
+
     wf_id = request.workflow_id
     if wf_id is None:
         detail = query_service.get_review_task_detail(review_task_id)
@@ -81,7 +102,7 @@ def submit_review_decision(
     command = SubmitWorkflowReviewCommand(
         workflow_id=wf_id,
         review_task_id=review_task_id,
-        decision=ReviewDecisionType(request.decision),
+        decision=request.decision,
         comment=request.comment,
         metadata=request.metadata,
     )

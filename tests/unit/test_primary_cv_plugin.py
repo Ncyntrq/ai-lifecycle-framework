@@ -189,7 +189,6 @@ class TestReadPng:
             read_png(bad)
 
     def test_bad_crc(self) -> None:
-        data = bytearray(_make_pgm(4, 4))  # not a PNG
         data = bytearray(_make_png_grayscale(4, 4))
         # Corrupt last byte of IHDR CRC
         data[20] ^= 0xFF

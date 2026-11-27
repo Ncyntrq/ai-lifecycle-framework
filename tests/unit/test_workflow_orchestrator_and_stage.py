@@ -1201,3 +1201,257 @@ def test_core15_derive_current_stage_skips_unused_gate_query_and_propagates_db_e
     ds_mock.find_preprocessing_operation_by_workflow.side_effect = SQLAlchemyError("db down")
     with pytest.raises(SQLAlchemyError, match="db down"):
         query_service.derive_current_stage(wf_id)
+
+
+def test_w2e_orchestrator_real_step_start_not_found_and_bounded_query_validation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """W2-E2 QA-08 additive tests: real _step_start not-found and bounded list_* guards."""
+    from ai_lifecycle.dataset.service import DatasetQueryService
+    from ai_lifecycle.evaluation.service import QualityGatePolicyQueryService
+    from ai_lifecycle.plugin_management.service import PluginRegistryQueryService
+    from ai_lifecycle.workflow import service as wf_service_module
+
+    session = _FakeSession(_InMemoryAuditStore())
+    monkeypatch.setattr(
+        wf_service_module,
+        "WorkflowQueryService",
+        lambda _s: MagicMock(get_workflow=MagicMock(return_value=None)),
+    )
+    orch = WorkflowOrchestrator(
+        session_factory=lambda: cast(Session, session),
+        validation_coordinator=MagicMock(spec=DomainValidationCoordinator),
+        preprocessing_coordinator=MagicMock(spec=SourcePreprocessingCoordinator),
+        training_coordinator=MagicMock(spec=ModelTrainingCoordinator),
+        evaluation_coordinator=MagicMock(spec=ModelEvaluationCoordinator),
+        human_review_coordinator=MagicMock(spec=HumanReviewCoordinator),
+    )
+    with pytest.raises(WorkflowNotFoundError):
+        orch._step_start(uuid.uuid4(), _dummy_actor())
+
+    # Real unpatched _step_start -> WorkflowStartCoordinator -> WORKFLOW_STARTED & START_FAILED!
+    from ai_lifecycle.audit_provenance.events import AuditEventType
+    from ai_lifecycle.dataset.errors import DatasetVersionNotFoundError
+    from ai_lifecycle.dataset.schemas import DatasetVersionSnapshot
+    from ai_lifecycle.domain_contract import (
+        CombinationRule,
+        ComparisonOperator,
+        QualityGateCondition,
+    )
+    from ai_lifecycle.evaluation import QualityGatePolicySnapshot, QualityGatePolicyStatus
+    from ai_lifecycle.plugin_management.artifact_integrity import LocalPluginArtifactHasher
+    from ai_lifecycle.plugin_management.models import PluginStatus, PluginValidationStatus
+    from ai_lifecycle.plugin_management.schemas import PluginRegistrationSnapshot
+    from ai_lifecycle_plugins.fake_demo import FakeDemoPlugin
+
+    def _run_real_step_start(
+        *, missing_source: bool
+    ) -> tuple[WorkflowOrchestrationOutcome, list[Any]]:
+        now = datetime.now(UTC)
+        actor = _dummy_actor()
+        wf_id = uuid.uuid4()
+        src_id = uuid.uuid4()
+        eval_id = uuid.uuid4()
+        reg_id = uuid.uuid4()
+        pol_id = uuid.uuid4()
+        art_ref = "python://ai_lifecycle_plugins.fake_demo:plugin"
+        meta = FakeDemoPlugin().metadata
+        art_hash = LocalPluginArtifactHasher().hash_reference(art_ref)
+
+        wf_row = Workflow(
+            id=wf_id,
+            source_dataset_version_id=src_id,
+            evaluation_dataset_version_id=eval_id,
+            plugin_registration_id=reg_id,
+            quality_gate_policy_id=pol_id,
+            lifecycle_config={
+                "validation_config": {},
+                "training_config": {},
+                "evaluation_config": {},
+                "preprocessing_config": None,
+            },
+            initiated_by=actor.actor_id,
+            state=WorkflowState.CREATED,
+            created_at=now,
+            started_at=None,
+            completed_at=None,
+            failure_reason=None,
+            metadata_={},
+        )
+        dvs: dict[uuid.UUID, DatasetVersionSnapshot] = {
+            eval_id: DatasetVersionSnapshot(
+                id=eval_id,
+                dataset_id=uuid.uuid4(),
+                version=1,
+                manifest_ref="fake://eval",
+                content_identity="eval-id",
+                created_at=now,
+                created_by=actor.actor_id,
+                metadata={},
+            )
+        }
+        if not missing_source:
+            dvs[src_id] = DatasetVersionSnapshot(
+                id=src_id,
+                dataset_id=uuid.uuid4(),
+                version=1,
+                manifest_ref="fake://src",
+                content_identity="src-id",
+                created_at=now,
+                created_by=actor.actor_id,
+                metadata={},
+            )
+        reg = PluginRegistrationSnapshot(
+            id=reg_id,
+            plugin_id=meta.plugin_id,
+            version=meta.version,
+            name=meta.name,
+            domain_type=meta.domain_type,
+            capabilities=meta.capabilities,
+            artifact_ref=art_ref,
+            artifact_hash=art_hash,
+            registration_metadata={},
+            validation_status=PluginValidationStatus.VALID,
+            status=PluginStatus.ACTIVE,
+            registered_at=now,
+            registered_by=actor.actor_id,
+        )
+        pol = QualityGatePolicySnapshot(
+            id=pol_id,
+            policy_key="start-test-pol",
+            version="1.0",
+            source_plugin_registration_id=reg_id,
+            conditions=(
+                QualityGateCondition(
+                    metric="accuracy",
+                    operator=ComparisonOperator.GREATER_THAN_OR_EQUAL,
+                    threshold=0.8,
+                ),
+            ),
+            combination_rule=CombinationRule.ALL,
+            status=QualityGatePolicyStatus.ACTIVE,
+            created_at=now,
+            created_by=actor.actor_id,
+            metadata={},
+        )
+        audit_log: list[Any] = []
+
+        class _StartWorkflowRepo:
+            def __init__(self, _s: Any) -> None:
+                pass
+
+            def get(self, wid: uuid.UUID) -> Workflow | None:
+                return wf_row if wid == wf_id else None
+
+            def get_for_update(self, wid: uuid.UUID) -> Workflow | None:
+                return wf_row if wid == wf_id else None
+
+        class _StartDatasetQuery:
+            def __init__(self, _s: Any) -> None:
+                pass
+
+            def require_dataset_version(self, dvid: uuid.UUID) -> DatasetVersionSnapshot:
+                if dvid not in dvs:
+                    raise DatasetVersionNotFoundError(dvid)
+                return dvs[dvid]
+
+        class _StartPluginQuery:
+            def __init__(self, _s: Any) -> None:
+                pass
+
+            def require_registration(self, rid: uuid.UUID) -> PluginRegistrationSnapshot:
+                assert rid == reg_id
+                return reg
+
+        class _StartPolicyQuery:
+            def __init__(self, _s: Any) -> None:
+                pass
+
+            def require_active_policy(self, pid: uuid.UUID) -> QualityGatePolicySnapshot:
+                assert pid == pol_id
+                return pol
+
+        class _StartAuditCommand:
+            def __init__(self, _s: Any) -> None:
+                pass
+
+            def record_event(self, command: Any) -> Any:
+                audit_log.append(command)
+                return command
+
+        with monkeypatch.context() as mp:
+            mp.setattr(wf_service_module, "WorkflowRepository", _StartWorkflowRepo)
+            mp.setattr(wf_service_module, "DatasetQueryService", _StartDatasetQuery)
+            mp.setattr(wf_service_module, "PluginRegistryQueryService", _StartPluginQuery)
+            mp.setattr(wf_service_module, "QualityGatePolicyQueryService", _StartPolicyQuery)
+            mp.setattr(wf_service_module, "AuditCommandService", _StartAuditCommand)
+
+            val_coord = MagicMock(spec=DomainValidationCoordinator)
+            val_coord.execute_validation.return_value = ValidationExecutionOutcome(
+                workflow=_dummy_workflow_snapshot(
+                    workflow_id=wf_id, state=WorkflowState.VALIDATION_FAILED
+                ),
+                validation_result=_dummy_validation_result(workflow_id=wf_id, valid=False),
+            )
+            real_orch = WorkflowOrchestrator(
+                session_factory=lambda: cast(Session, _FakeSession(_InMemoryAuditStore())),
+                validation_coordinator=val_coord,
+                preprocessing_coordinator=MagicMock(spec=SourcePreprocessingCoordinator),
+                training_coordinator=MagicMock(spec=ModelTrainingCoordinator),
+                evaluation_coordinator=MagicMock(spec=ModelEvaluationCoordinator),
+                human_review_coordinator=MagicMock(spec=HumanReviewCoordinator),
+            )
+            outcome = real_orch.run_until_review_or_terminal(wf_id, actor)
+            if missing_source:
+                val_coord.execute_validation.assert_not_called()
+            else:
+                val_coord.execute_validation.assert_called_once_with(wf_id, actor)
+            return outcome, audit_log
+
+    # Reset WorkflowQueryService patch from earlier in this test so real WorkflowQueryService runs.
+    monkeypatch.undo()
+    ok_outcome, ok_audits = _run_real_step_start(missing_source=False)
+    assert ok_outcome.final_state is WorkflowState.VALIDATION_FAILED
+    assert ok_outcome.stage_reached == "VALIDATION"
+    assert [e.event_type for e in ok_audits] == [AuditEventType.WORKFLOW_STARTED]
+
+    fail_outcome, fail_audits = _run_real_step_start(missing_source=True)
+    assert fail_outcome.final_state is WorkflowState.FAILED
+    assert fail_outcome.stage_reached == "START"
+    assert [e.event_type for e in fail_audits] == [AuditEventType.WORKFLOW_START_FAILED]
+
+    # Bounded single-query list_* services reject invalid limit/offset/bool values cleanly.
+    mock_sess = MagicMock()
+    ds_qs = DatasetQueryService(mock_sess)
+    pm_qs = PluginRegistryQueryService(mock_sess)
+    qg_qs = QualityGatePolicyQueryService(mock_sess)
+    wf_qs = WorkflowQueryService(mock_sess)
+
+    for bad_limit in (0, -1, 1001, True, False):
+        with pytest.raises(ValueError, match="limit"):
+            ds_qs.list_datasets(limit=bad_limit)
+        with pytest.raises(ValueError, match="limit"):
+            pm_qs.list_registrations(limit=bad_limit)
+        with pytest.raises(ValueError, match="limit"):
+            qg_qs.list_policies(limit=bad_limit)
+        with pytest.raises(ValueError, match="limit"):
+            wf_qs.list_workflows(limit=bad_limit)
+
+    for bad_offset in (-1, 2_147_483_648, True, False):
+        with pytest.raises(ValueError, match="offset"):
+            ds_qs.list_datasets(offset=bad_offset)
+        with pytest.raises(ValueError, match="offset"):
+            pm_qs.list_registrations(offset=bad_offset)
+        with pytest.raises(ValueError, match="offset"):
+            qg_qs.list_policies(offset=bad_offset)
+        with pytest.raises(ValueError, match="offset"):
+            wf_qs.list_workflows(offset=bad_offset)
+
+    with pytest.raises(ValueError, match="state"):
+        wf_qs.list_workflows(state=cast(Any, "NOT_A_STATE"))
+    with pytest.raises(ValueError, match="dataset name"):
+        ds_qs.find_dataset_by_name("   ")
+    with pytest.raises(ValueError, match="manifest_ref"):
+        ds_qs.find_dataset_version_by_content(uuid.uuid4(), "  ", "cid")
+    with pytest.raises(ValueError, match="content_identity"):
+        ds_qs.find_dataset_version_by_content(uuid.uuid4(), "local://m", "  ")

@@ -2,13 +2,15 @@
 
 Maps Core and Domain exceptions to exact HTTP status codes:
 - 403: AuthorizationError, WorkflowOwnershipError
-- 404: Any *NotFoundError
+- 404: Any *NotFoundError (including ModelLifecycle & PluginVersionNotFoundError)
 - 409: InvalidWorkflowTransitionError, *ConflictError, Duplicate*Error,
        *NotAllowedError, *AlreadyRecordedError, *AlreadyCreatedError,
        *AlreadyCompletedError, *DisabledError, *NotEligibleError,
        PluginResolutionError, ReviewerMismatchError, etc.
-- 422: RequestValidationError, Pydantic ValidationError
-- 500: Internal server error / unhandled exceptions
+- 422: RequestValidationError, Pydantic ValidationError, plugin registration/artifact
+       client-input errors
+- 4xx: StarletteHTTPException formatted via ErrorResponse
+- 500: Internal server error / unhandled exceptions (sanitized)
 
 Negative business outcomes (VALIDATION_FAILED, GATE_FAILED, REJECTED)
 return HTTP 200/201 with structured JSON bodies and never reach these handlers.
@@ -16,8 +18,9 @@ return HTTP 200/201 with structured JSON bodies and never reach these handlers.
 
 from __future__ import annotations
 
-import json
 import logging
+import math
+from collections.abc import Mapping
 from http import HTTPStatus
 from typing import Any
 
@@ -25,6 +28,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from ai_lifecycle.audit_provenance.errors import (
     AuditEventNotFoundError,
@@ -64,12 +68,27 @@ from ai_lifecycle.human_review.errors import (
     ReviewTaskNotEligibleError,
     ReviewTaskNotFoundError,
 )
+from ai_lifecycle.model_lifecycle.errors import (
+    DuplicateModelVersionError,
+    ModelLifecycleError,
+    ModelRegistrationNotEligibleError,
+    ModelVersionNotFoundError,
+    TrainingConflictError,
+    TrainingInputProvenanceError,
+    TrainingRunNotFoundError,
+)
 from ai_lifecycle.plugin_management.errors import (
     DuplicatePluginVersionError,
+    InvalidPluginArtifactReferenceError,
+    InvalidPluginRegistrationError,
     InvalidPluginStatusTransitionError,
+    MissingCapabilityImplementationError,
+    PluginArtifactIntegrityError,
+    PluginArtifactLoadError,
     PluginManagementError,
     PluginRegistrationNotFoundError,
     PluginResolutionError,
+    PluginVersionNotFoundError,
 )
 from ai_lifecycle.workflow.errors import (
     EvaluationAlreadyRecordedError,
@@ -146,21 +165,54 @@ async def handle_conflict_error(request: Request, exc: Exception) -> JSONRespons
     )
 
 
+def _sanitize_validation_value(value: Any) -> Any:
+    """Recursively normalize validation error payloads into finite RFC-8259 JSON values."""
+    if value is None or isinstance(value, (bool, int, str)):
+        return value
+    if isinstance(value, float):
+        return value if math.isfinite(value) else str(value)
+    if isinstance(value, Mapping):
+        return {str(key): _sanitize_validation_value(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return [_sanitize_validation_value(item) for item in value]
+    return str(value)
+
+
 async def handle_validation_error(request: Request, exc: Exception) -> JSONResponse:
-    if isinstance(exc, ValidationError):
-        try:
-            errors = json.loads(exc.json())
-        except Exception:
-            errors = json.loads(json.dumps(exc.errors(), default=str))
-    elif hasattr(exc, "errors"):
-        errors = json.loads(json.dumps(exc.errors(), default=str))
+    if isinstance(exc, (RequestValidationError, ValidationError)):
+        errors: Any = _sanitize_validation_value(exc.errors())
     else:
-        errors = str(exc)
+        errors_fn = getattr(exc, "errors", None)
+        if callable(errors_fn):
+            errors = _sanitize_validation_value(errors_fn())
+        else:
+            errors = str(exc)
     return _make_error_response(
         HTTPStatus.UNPROCESSABLE_ENTITY,
         errors,
         exc.__class__.__name__,
     )
+
+
+async def handle_domain_validation_error(request: Request, exc: Exception) -> JSONResponse:
+    return _make_error_response(
+        HTTPStatus.UNPROCESSABLE_ENTITY,
+        str(exc),
+        exc.__class__.__name__,
+    )
+
+
+async def handle_http_exception(request: Request, exc: Exception) -> JSONResponse:
+    if isinstance(exc, StarletteHTTPException):
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={
+                "detail": exc.detail,
+                "error_code": f"HTTP_{exc.status_code}",
+            },
+            headers=exc.headers,
+        )
+    return await handle_internal_error(request, exc)
 
 
 async def handle_internal_error(request: Request, exc: Exception) -> JSONResponse:
@@ -183,6 +235,9 @@ NOT_FOUND_EXCEPTIONS = (
     PreparedDataArtifactNotFoundError,
     PreprocessingOperationNotFoundError,
     PluginRegistrationNotFoundError,
+    PluginVersionNotFoundError,
+    TrainingRunNotFoundError,
+    ModelVersionNotFoundError,
     QualityGatePolicyNotFoundError,
     QualityGateResultNotFoundError,
     EvaluationRunNotFoundError,
@@ -201,6 +256,10 @@ CONFLICT_EXCEPTIONS = (
     DuplicatePluginVersionError,
     InvalidPluginStatusTransitionError,
     PluginResolutionError,
+    TrainingConflictError,
+    TrainingInputProvenanceError,
+    ModelRegistrationNotEligibleError,
+    DuplicateModelVersionError,
     DuplicateQualityGatePolicyError,
     DuplicateQualityGateResultError,
     EvaluationConflictError,
@@ -239,6 +298,14 @@ CONFLICT_EXCEPTIONS = (
     ProvenanceIntegrityError,
 )
 
+DOMAIN_VALIDATION_EXCEPTIONS = (
+    InvalidPluginRegistrationError,
+    InvalidPluginArtifactReferenceError,
+    MissingCapabilityImplementationError,
+    PluginArtifactLoadError,
+    PluginArtifactIntegrityError,
+)
+
 
 def register_error_handlers(app: FastAPI) -> None:
     """Register all centralized exception handlers on the FastAPI app."""
@@ -257,11 +324,17 @@ def register_error_handlers(app: FastAPI) -> None:
     # 422 Unprocessable Entity
     app.add_exception_handler(RequestValidationError, handle_validation_error)
     app.add_exception_handler(ValidationError, handle_validation_error)
+    for domain_validation_cls in DOMAIN_VALIDATION_EXCEPTIONS:
+        app.add_exception_handler(domain_validation_cls, handle_domain_validation_error)
+
+    # HTTPException (including auth header 422 and framework 404/405)
+    app.add_exception_handler(StarletteHTTPException, handle_http_exception)
 
     # Generic domain catch-alls (fallback based on exception class name)
     @app.exception_handler(WorkflowError)
     @app.exception_handler(DatasetError)
     @app.exception_handler(PluginManagementError)
+    @app.exception_handler(ModelLifecycleError)
     @app.exception_handler(EvaluationError)
     @app.exception_handler(HumanReviewError)
     @app.exception_handler(AuditProvenanceError)

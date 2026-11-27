@@ -38,6 +38,20 @@ class QualityGatePolicyRepository:
         )
         return self._session.scalar(statement)
 
+    def list_policies(
+        self,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> list[QualityGatePolicy]:
+        statement = (
+            select(QualityGatePolicy)
+            .order_by(QualityGatePolicy.created_at.asc(), QualityGatePolicy.id.asc())
+            .limit(limit)
+            .offset(offset)
+            .execution_options(populate_existing=True)
+        )
+        return list(self._session.scalars(statement).all())
+
 
 class EvaluationRunRepository:
     def __init__(self, session: Session) -> None:

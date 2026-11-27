@@ -17,6 +17,7 @@ from sqlalchemy.engine import URL, make_url
 
 ROOT = Path(__file__).resolve().parents[2]
 INTEGRATION = ROOT / "tests" / "integration"
+E2E = ROOT / "tests" / "e2e"
 
 
 def load_module(name: str, path: Path) -> ModuleType:
@@ -144,25 +145,43 @@ def test_disposable_target_still_requires_both_existing_proofs(missing: str) -> 
 
 
 @pytest.mark.parametrize(
-    ("filename", "entry"),
+    ("directory", "filename", "entry"),
     [
-        ("conftest.py", "db_session"),
-        ("test_domain_validation.py", "validation_case"),
-        ("test_workflow_service.py", "get_engine"),
-        ("test_plugin_registry_service.py", "session"),
-        ("test_plugin_resolver.py", "session"),
-        ("test_quality_gate_policy_service.py", "get_engine"),
-        ("test_preprocessing_service.py", "m2_engine"),
+        (INTEGRATION, "conftest.py", "db_session"),
+        (INTEGRATION, "test_domain_validation.py", "validation_case"),
+        (INTEGRATION, "test_workflow_service.py", "get_engine"),
+        (INTEGRATION, "test_plugin_registry_service.py", "session"),
+        (INTEGRATION, "test_plugin_resolver.py", "session"),
+        (INTEGRATION, "test_quality_gate_policy_service.py", "get_engine"),
+        (INTEGRATION, "test_preprocessing_service.py", "m2_engine"),
         (
+            INTEGRATION,
             "test_preprocessing_migrations.py",
             "test_disposable_migration_parity_preservation_roundtrip",
         ),
         (
+            INTEGRATION,
             "test_wp02_migrations.py",
             "test_wp02_disposable_migration_parity_preservation_roundtrip",
         ),
-        ("test_model_lifecycle_and_training.py", "get_engine"),
-        ("test_evaluation_and_quality_gate.py", "get_engine"),
+        (INTEGRATION, "test_model_lifecycle_and_training.py", "get_engine"),
+        (INTEGRATION, "test_evaluation_and_quality_gate.py", "get_engine"),
+        (INTEGRATION, "test_source_preprocessing.py", "enabled_case"),
+        (INTEGRATION, "test_human_review.py", "get_engine"),
+        (INTEGRATION, "test_audit_and_provenance_integration.py", "get_engine"),
+        (
+            INTEGRATION,
+            "test_wp03_migrations.py",
+            "test_wp03_disposable_migration_parity_preservation_roundtrip",
+        ),
+        (
+            INTEGRATION,
+            "test_wp05_clean_migration_qualification.py",
+            "test_wp05_clean_migration_and_historical_preservation_qualification",
+        ),
+        (E2E, "conftest.py", "db_session"),
+        (E2E, "test_api_and_cli_e2e.py", "clean_database_before_and_after"),
+        (E2E, "test_p0_lifecycle_scenarios.py", "clean_database_before_and_after"),
     ],
     ids=[
         "shared",
@@ -176,13 +195,23 @@ def test_disposable_target_still_requires_both_existing_proofs(missing: str) -> 
         "wp02-migration",
         "wp02-training",
         "wp02-evaluation",
+        "source-preprocessing",
+        "human-review",
+        "audit-provenance",
+        "wp03-migration",
+        "wp05-clean-migration",
+        "e2e-conftest",
+        "e2e-api-cli",
+        "e2e-lifecycle",
     ],
 )
 def test_independent_gateway_cannot_bypass_missing_target(
-    monkeypatch: pytest.MonkeyPatch, filename: str, entry: str
+    monkeypatch: pytest.MonkeyPatch, directory: Path, filename: str, entry: str
 ) -> None:
     monkeypatch.delenv(guard.TARGET_VARIABLE)
-    module = load_module("_offline_" + Path(filename).stem, INTEGRATION / filename)
+    module = load_module(
+        "_offline_" + directory.name + "_" + Path(filename).stem, directory / filename
+    )
     function = getattr(module, entry)
     function = getattr(function, "__wrapped__", function)
     with pytest.raises(guard.UnsafeTestDatabaseTarget):
@@ -316,21 +345,22 @@ def test_rejection_does_not_expose_authentication_material(monkeypatch: pytest.M
 
 
 def test_all_integration_engine_imports_use_guarded_gateways() -> None:
-    violations = []
-    for path in INTEGRATION.glob("*.py"):
-        if path.name == "database_target_guard.py":
-            continue
-        root = ast.parse(path.read_text(encoding="utf-8"))
-        for node in ast.walk(root):
-            if isinstance(node, ast.ImportFrom):
-                if node.module in {"sqlalchemy", "sqlalchemy.engine"} and any(
-                    name.name == "create_engine" for name in node.names
-                ):
-                    violations.append(path.name)
-                if node.module == "ai_lifecycle.infrastructure.database" and any(
-                    name.name == "get_engine" for name in node.names
-                ):
-                    violations.append(path.name)
+    violations: list[str] = []
+    for folder in (INTEGRATION, E2E):
+        for path in sorted(folder.glob("*.py")):
+            if path.name == "database_target_guard.py":
+                continue
+            root = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(root):
+                if isinstance(node, ast.ImportFrom):
+                    if node.module in {"sqlalchemy", "sqlalchemy.engine"} and any(
+                        name.name == "create_engine" for name in node.names
+                    ):
+                        violations.append(f"{folder.name}/{path.name}:create_engine")
+                    if node.module == "ai_lifecycle.infrastructure.database" and any(
+                        name.name in {"get_engine", "get_session_factory"} for name in node.names
+                    ):
+                        violations.append(f"{folder.name}/{path.name}:database")
     assert not violations
 
 
@@ -338,33 +368,63 @@ def test_direct_pytest_admission_rejects_before_fixture_or_body(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.delenv(guard.TARGET_VARIABLE)
-    selected = [
-        ("test_dataset_service.py", "test_register_dataset_and_query_exact_dataset"),
-        ("test_domain_validation.py", "test_result_unique_fk_and_deletion_restriction"),
-        ("test_workflow_service.py", "test_caller_controls_start_outcome_commit_and_rollback"),
-        ("test_plugin_registry_service.py", None),
-        ("test_plugin_resolver.py", None),
-        ("test_quality_gate_policy_service.py", None),
-        ("test_preprocessing_service.py", "test_creation_pins_flush_only_and_caller_rollback"),
+    selected: list[tuple[Path, str, str | None]] = [
+        (INTEGRATION, "test_dataset_service.py", "test_register_dataset_and_query_exact_dataset"),
         (
+            INTEGRATION,
+            "test_domain_validation.py",
+            "test_result_unique_fk_and_deletion_restriction",
+        ),
+        (
+            INTEGRATION,
+            "test_workflow_service.py",
+            "test_caller_controls_start_outcome_commit_and_rollback",
+        ),
+        (INTEGRATION, "test_plugin_registry_service.py", None),
+        (INTEGRATION, "test_plugin_resolver.py", None),
+        (INTEGRATION, "test_quality_gate_policy_service.py", None),
+        (
+            INTEGRATION,
+            "test_preprocessing_service.py",
+            "test_creation_pins_flush_only_and_caller_rollback",
+        ),
+        (INTEGRATION, "test_preprocessing_migrations.py", None),
+        (INTEGRATION, "test_wp02_migrations.py", None),
+        (
+            INTEGRATION,
             "test_model_lifecycle_and_training.py",
             "test_failed_training_creates_zero_model_versions_and_fails_workflow",
         ),
         (
+            INTEGRATION,
             "test_evaluation_and_quality_gate.py",
             "test_valid_quality_gate_fail_commits_result_and_transitions_to_gate_failed",
         ),
+        (INTEGRATION, "test_source_preprocessing.py", None),
+        (INTEGRATION, "test_human_review.py", None),
+        (INTEGRATION, "test_audit_and_provenance_integration.py", None),
+        (INTEGRATION, "test_wp03_migrations.py", None),
+        (INTEGRATION, "test_wp05_clean_migration_qualification.py", None),
+        (E2E, "test_api_and_cli_e2e.py", None),
+        (E2E, "test_p0_lifecycle_scenarios.py", None),
     ]
+    # Assert 100% coverage of all integration + E2E test_*.py files!
+    discovered = {
+        (folder, path.name) for folder in (INTEGRATION, E2E) for path in folder.glob("test_*.py")
+    }
+    covered = {(folder, filename) for folder, filename, _ in selected}
+    assert covered == discovered
+
     nodes = []
-    for filename, name in selected:
+    for folder, filename, name in selected:
         if name is None:
-            root = ast.parse((INTEGRATION / filename).read_text(encoding="utf-8"))
+            root = ast.parse((folder / filename).read_text(encoding="utf-8"))
             name = next(
                 n.name
                 for n in root.body
                 if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")
             )
-        nodes.append(str(INTEGRATION / filename) + "::" + name)
+        nodes.append(str(folder / filename) + "::" + name)
     output = io.StringIO()
     with redirect_stdout(output), redirect_stderr(output):
         result = pytest.main(

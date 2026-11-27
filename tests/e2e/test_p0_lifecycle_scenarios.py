@@ -500,7 +500,8 @@ def test_scenario_03_domain_validation_invalid(tmp_path: Path) -> None:
         assert op is None
 
         session_runs = session.execute(
-            text(f"SELECT COUNT(*) FROM training_runs WHERE workflow_id = '{wf_id}'")
+            text("SELECT COUNT(*) FROM training_runs WHERE workflow_id = :wf_id"),
+            {"wf_id": wf_id},
         ).scalar()
         assert session_runs == 0
 
@@ -766,9 +767,9 @@ def test_scenario_12_dataset_split_source_equals_eval(tmp_path: Path) -> None:
 
     with ctx["factory"]() as session:
         query = text(
-            f"SELECT prepared_data_artifact_id FROM evaluation_runs WHERE workflow_id = '{wf_id}'"
+            "SELECT prepared_data_artifact_id FROM evaluation_runs WHERE workflow_id = :wf_id"
         )
-        eval_run_row = session.execute(query).fetchone()
+        eval_run_row = session.execute(query, {"wf_id": wf_id}).fetchone()
         assert eval_run_row is not None
         assert eval_run_row[0] is not None, (
             "EvaluationRun must reference PreparedDataArtifact when source == eval"
@@ -789,9 +790,9 @@ def test_scenario_13_dataset_split_source_not_equals_eval(tmp_path: Path) -> Non
 
     with ctx["factory"]() as session:
         query = text(
-            f"SELECT prepared_data_artifact_id FROM evaluation_runs WHERE workflow_id = '{wf_id}'"
+            "SELECT prepared_data_artifact_id FROM evaluation_runs WHERE workflow_id = :wf_id"
         )
-        eval_run_row = session.execute(query).fetchone()
+        eval_run_row = session.execute(query, {"wf_id": wf_id}).fetchone()
         assert eval_run_row is not None
         assert eval_run_row[0] is None, (
             "EvaluationRun.prepared_data_artifact_id must be None when source != eval"
