@@ -40,6 +40,7 @@ from ai_lifecycle.api.dependencies import (
     get_quality_gate_policy_command_service,
     get_quality_gate_policy_query_service,
     get_readiness_checker,
+    get_recommended_policy_resolver,
     get_workflow_command_service,
     get_workflow_query_service,
 )
@@ -56,9 +57,19 @@ from ai_lifecycle.audit_provenance.schemas import (
     WorkflowProvenanceView,
 )
 from ai_lifecycle.common.authorization import AuthorizationError, Role
-from ai_lifecycle.dataset.errors import DatasetError, DatasetVersionNotFoundError
+from ai_lifecycle.dataset.errors import (
+    DatasetError,
+    DatasetNotFoundError,
+    DatasetVersionNotFoundError,
+)
 from ai_lifecycle.dataset.schemas import DatasetSnapshot, DatasetVersionSnapshot
-from ai_lifecycle.domain_contract import CombinationRule, ComparisonOperator, PluginCapability
+from ai_lifecycle.domain_contract import (
+    CombinationRule,
+    ComparisonOperator,
+    PluginCapability,
+    QualityGateCondition,
+    QualityGatePolicySpec,
+)
 from ai_lifecycle.evaluation.contracts import (
     EvaluatedCondition,
     EvaluationResultSnapshot,
@@ -102,6 +113,7 @@ from ai_lifecycle.plugin_management.errors import (
     PluginArtifactLoadError,
     PluginManagementError,
     PluginRegistrationNotFoundError,
+    PluginResolutionError,
     PluginVersionNotFoundError,
 )
 from ai_lifecycle.plugin_management.models import PluginStatus, PluginValidationStatus
@@ -465,9 +477,11 @@ def test_missing_actor_headers_returns_422_error_response(client: AsgiTestClient
     [
         "/datasets",
         f"/datasets/{uuid.uuid4()}",
+        f"/datasets/{uuid.uuid4()}/versions",
         f"/dataset-versions/{uuid.uuid4()}",
         "/plugins",
         f"/plugins/{uuid.uuid4()}",
+        f"/plugins/{uuid.uuid4()}/recommended-policy",
         "/quality-gate-policies",
         f"/quality-gate-policies/{uuid.uuid4()}",
         "/workflows",
@@ -482,7 +496,7 @@ def test_missing_actor_headers_returns_422_error_response(client: AsgiTestClient
         "/provenance/audit-events",
     ],
 )
-def test_all_17_business_get_routes_require_actor_headers(
+def test_all_19_business_get_routes_require_actor_headers(
     client: AsgiTestClient, path: str
 ) -> None:
     response = client.get(path)
@@ -561,6 +575,30 @@ def test_datasets_routes_crud_list_pagination_and_whitespace(
     r_404 = client.get(f"/datasets/{uuid.uuid4()}", headers=ACTOR_HEADERS)
     assert r_404.status_code == 404
     assert r_404.json()["error_code"] == "DatasetNotFoundError"
+
+    # GET /datasets/{id}/versions -> 200, 422 pagination bounds, & 404
+    ver_snap = _make_dataset_version_snap(ds_id=snap.id)
+    mock_qry.list_dataset_versions.side_effect = lambda ds_id, limit=100, offset=0: (
+        (ver_snap,) if ds_id == snap.id else (_ for _ in ()).throw(DatasetNotFoundError(ds_id))
+    )
+    r_vers = client.get(
+        f"/datasets/{snap.id}/versions",
+        headers=ACTOR_HEADERS,
+        params={"limit": 5, "offset": 1},
+    )
+    assert r_vers.status_code == 200
+    assert len(r_vers.json()) == 1
+    assert r_vers.json()[0]["id"] == str(ver_snap.id)
+    mock_qry.list_dataset_versions.assert_called_once_with(snap.id, limit=5, offset=1)
+    assert (
+        client.get(
+            f"/datasets/{snap.id}/versions", headers=ACTOR_HEADERS, params={"limit": 0}
+        ).status_code
+        == 422
+    )
+    r_vers_404 = client.get(f"/datasets/{uuid.uuid4()}/versions", headers=ACTOR_HEADERS)
+    assert r_vers_404.status_code == 404
+    assert r_vers_404.json()["error_code"] == "DatasetNotFoundError"
 
 
 def test_dataset_versions_routes(app: FastAPI, client: AsgiTestClient) -> None:
@@ -670,6 +708,46 @@ def test_plugins_routes_all_endpoints_and_422_guards(app: FastAPI, client: AsgiT
     r_404 = client.get(f"/plugins/{uuid.uuid4()}", headers=ACTOR_HEADERS)
     assert r_404.status_code == 404
     assert r_404.json()["error_code"] == "PluginRegistrationNotFoundError"
+
+    # GET /plugins/{id}/recommended-policy -> 200, 404, 409
+    policy_spec = QualityGatePolicySpec(
+        policy_id="test-default-gate",
+        version="1.0.0",
+        conditions=(
+            QualityGateCondition(
+                metric="accuracy",
+                operator=ComparisonOperator.GREATER_THAN_OR_EQUAL,
+                threshold=0.80,
+            ),
+        ),
+        combination_rule=CombinationRule.ALL,
+    )
+    app.dependency_overrides[get_recommended_policy_resolver] = lambda: lambda _reg: policy_spec
+    r_rec = client.get(f"/plugins/{snap.id}/recommended-policy", headers=ACTOR_HEADERS)
+    assert r_rec.status_code == 200
+    rec_body = r_rec.json()
+    assert rec_body["plugin_registration_id"] == str(snap.id)
+    assert rec_body["policy_key"] == "test-default-gate"
+    assert rec_body["conditions"][0]["metric"] == "accuracy"
+    assert rec_body["conditions"][0]["threshold"] == 0.80
+
+    assert (
+        client.get(f"/plugins/{uuid.uuid4()}/recommended-policy", headers=ACTOR_HEADERS).status_code
+        == 404
+    )
+
+    def _raise_resolution(_reg: PluginRegistrationSnapshot) -> QualityGatePolicySpec:
+        raise PluginResolutionError(
+            snap.plugin_id,
+            snap.version,
+            "missing policy capability",
+            required_capability=PluginCapability.QUALITY_GATE_POLICY,
+        )
+
+    app.dependency_overrides[get_recommended_policy_resolver] = lambda: _raise_resolution
+    r_rec_409 = client.get(f"/plugins/{snap.id}/recommended-policy", headers=ACTOR_HEADERS)
+    assert r_rec_409.status_code == 409
+    assert r_rec_409.json()["error_code"] == "PluginResolutionError"
 
     # POST /plugins/{id}/enable & /disable (200, 403, 404, 409)
     assert client.post(f"/plugins/{snap.id}/enable", headers=ACTOR_HEADERS).status_code == 200

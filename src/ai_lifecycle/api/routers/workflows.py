@@ -15,10 +15,12 @@ from ai_lifecycle.api.dependencies import (
     get_current_actor,
     get_orchestrator,
     get_workflow_command_service,
+    get_workflow_job_service,
     get_workflow_query_service,
 )
-from ai_lifecycle.api.schemas import CreateWorkflowRequest
+from ai_lifecycle.api.schemas import CreateWorkflowRequest, WorkflowJobResponse
 from ai_lifecycle.common.authorization import ActorContext
+from ai_lifecycle.workflow.jobs import WorkflowJobService, WorkflowJobSnapshot
 from ai_lifecycle.workflow.orchestrator import (
     WorkflowOrchestrationOutcome,
     WorkflowOrchestrator,
@@ -135,3 +137,45 @@ def get_workflow_stage(
 ) -> WorkflowStageView:
     """Derive current lifecycle display stage projection."""
     return query_service.derive_current_stage(workflow_id)
+
+
+def _to_job_response(job: WorkflowJobSnapshot) -> WorkflowJobResponse:
+    return WorkflowJobResponse(
+        id=job.id,
+        workflow_id=job.workflow_id,
+        actor_id=job.actor_id,
+        actor_roles=list(job.actor_roles),
+        status=job.status,
+        created_at=job.created_at,
+        started_at=job.started_at,
+        completed_at=job.completed_at,
+        error_message=job.error_message,
+    )
+
+
+@router.post(
+    "/{workflow_id}/run-async",
+    status_code=status.HTTP_202_ACCEPTED,
+    response_model=WorkflowJobResponse,
+)
+def run_workflow_async(
+    workflow_id: uuid.UUID,
+    actor: Annotated[ActorContext, Depends(get_current_actor)],
+    job_service: Annotated[WorkflowJobService, Depends(get_workflow_job_service)],
+) -> WorkflowJobResponse:
+    """Enqueue workflow execution for asynchronous background worker processing."""
+    return _to_job_response(job_service.enqueue_job(workflow_id, actor))
+
+
+@router.get(
+    "/{workflow_id}/job",
+    status_code=status.HTTP_200_OK,
+    response_model=WorkflowJobResponse,
+)
+def get_workflow_job(
+    workflow_id: uuid.UUID,
+    _actor: Annotated[ActorContext, Depends(get_current_actor)],
+    job_service: Annotated[WorkflowJobService, Depends(get_workflow_job_service)],
+) -> WorkflowJobResponse:
+    """Return the latest background execution job for a workflow."""
+    return _to_job_response(job_service.get_latest_job_for_workflow(workflow_id))

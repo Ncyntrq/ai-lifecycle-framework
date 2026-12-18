@@ -446,7 +446,7 @@ def test_cli_verify_fails_closed_and_never_creates_missing_root(
 
 
 def test_check_database_readiness_runs_select_1_before_alembic_version() -> None:
-    assert get_expected_alembic_heads() == ("d83e5a17c402",)
+    assert get_expected_alembic_heads() == ("e94a7b2c1d05",)
 
     # Case 1: Connected + schema matches head -> ready, rolled back & closed.
     executed: list[str] = []
@@ -459,7 +459,7 @@ def test_check_database_readiness_runs_select_1_before_alembic_version() -> None
             executed.append(sql)
             if "alembic_version" in sql:
                 return SimpleNamespace(
-                    scalars=lambda: SimpleNamespace(all=lambda: ["d83e5a17c402"])
+                    scalars=lambda: SimpleNamespace(all=lambda: ["e94a7b2c1d05"])
                 )
             return SimpleNamespace(scalar=lambda: 1)
 
@@ -480,7 +480,7 @@ def test_check_database_readiness_runs_select_1_before_alembic_version() -> None
     assert rolled_back and closed
     assert res_ok.database_connected is True
     assert res_ok.schema_current is True
-    assert res_ok.alembic_current == ("d83e5a17c402",)
+    assert res_ok.alembic_current == ("e94a7b2c1d05",)
     assert res_ok.error is None
 
     # Case 2: SELECT 1 succeeds, alembic_version missing -> connected=True, schema_current=False.

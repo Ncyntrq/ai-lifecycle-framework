@@ -5,20 +5,32 @@ from ai_lifecycle.api.main import create_app
 
 EXPECTED_OPERATIONS: frozenset[tuple[str, str]] = frozenset(
     {
+        # Auth & Users (6)
+        ("POST", "/auth/login"),
+        ("POST", "/auth/logout"),
+        ("GET", "/auth/me"),
+        ("GET", "/users"),
+        ("POST", "/users"),
+        ("PATCH", "/users/{user_id}"),
         # System (2)
         ("GET", "/health"),
         ("GET", "/ready"),
-        # Datasets (3)
+        # Datasets (5)
         ("POST", "/datasets"),
         ("GET", "/datasets"),
         ("GET", "/datasets/{dataset_id}"),
+        ("GET", "/datasets/{dataset_id}/versions"),
+        ("POST", "/datasets/{dataset_id}/versions/upload"),
         # Dataset Versions (2)
         ("POST", "/dataset-versions"),
         ("GET", "/dataset-versions/{dataset_version_id}"),
-        # Plugins (5)
+        # Plugins (8)
         ("POST", "/plugins"),
         ("GET", "/plugins"),
+        ("GET", "/plugins/available"),
+        ("POST", "/plugins/inspect"),
         ("GET", "/plugins/{plugin_registration_id}"),
+        ("GET", "/plugins/{plugin_registration_id}/recommended-policy"),
         ("POST", "/plugins/{plugin_registration_id}/enable"),
         ("POST", "/plugins/{plugin_registration_id}/disable"),
         # Quality Gate Policies (4)
@@ -26,12 +38,14 @@ EXPECTED_OPERATIONS: frozenset[tuple[str, str]] = frozenset(
         ("GET", "/quality-gate-policies"),
         ("GET", "/quality-gate-policies/{policy_id}"),
         ("POST", "/quality-gate-policies/{policy_id}/disable"),
-        # Workflows (6)
+        # Workflows (8)
         ("POST", "/workflows"),
         ("GET", "/workflows"),
         ("GET", "/workflows/{workflow_id}"),
         ("POST", "/workflows/{workflow_id}/start"),
         ("POST", "/workflows/{workflow_id}/run"),
+        ("POST", "/workflows/{workflow_id}/run-async"),
+        ("GET", "/workflows/{workflow_id}/job"),
         ("GET", "/workflows/{workflow_id}/stage"),
         # Review Tasks (4)
         ("GET", "/review-tasks"),
@@ -47,7 +61,7 @@ EXPECTED_OPERATIONS: frozenset[tuple[str, str]] = frozenset(
 )
 
 
-def test_create_app_registers_all_30_operations_and_openapi_schemas() -> None:
+def test_create_app_registers_all_43_operations_and_openapi_schemas() -> None:
     app = create_app()
 
     assert isinstance(app, FastAPI)
@@ -63,13 +77,14 @@ def test_create_app_registers_all_30_operations_and_openapi_schemas() -> None:
         if method.lower() in {"get", "post", "put", "patch", "delete"}
     }
 
-    assert len(EXPECTED_OPERATIONS) == 30
+    assert len(EXPECTED_OPERATIONS) == 43
     assert registered == EXPECTED_OPERATIONS
 
     components_schemas = schema["components"]["schemas"]
     assert "ErrorResponse" in components_schemas
     assert "ReadinessResponse" in components_schemas
     assert "LifecycleConfigRequest" in components_schemas
+    assert "RecommendedQualityGatePolicyResponse" in components_schemas
     assert "/ready" in schema["paths"]
     assert "/workflows" in schema["paths"]
     assert "/review-tasks/{review_task_id}/detail" in schema["paths"]

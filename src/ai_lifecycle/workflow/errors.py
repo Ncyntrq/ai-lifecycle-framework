@@ -114,3 +114,12 @@ class ReviewDecisionNotAllowedError(WorkflowError):
 
 class ReviewTaskWorkflowMismatchError(WorkflowError):
     """The supplied ReviewTask does not belong to this Workflow."""
+
+
+class WorkflowJobNotFoundError(WorkflowError):
+    def __init__(self, target: uuid.UUID) -> None:
+        super().__init__(f"WorkflowJob not found for target: {target}")
+
+
+class WorkflowJobConflictError(WorkflowError):
+    """Workflow cannot enqueue an asynchronous execution job in its current state."""

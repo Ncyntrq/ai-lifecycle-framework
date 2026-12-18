@@ -5,6 +5,7 @@ from alembic import context
 from sqlalchemy import create_engine, pool
 
 from ai_lifecycle.audit_provenance import models as audit_models  # noqa: F401
+from ai_lifecycle.auth import models as auth_models  # noqa: F401
 from ai_lifecycle.dataset import models as dataset_models  # noqa: F401
 from ai_lifecycle.evaluation import models as evaluation_models  # noqa: F401
 from ai_lifecycle.human_review import models as human_review_models  # noqa: F401

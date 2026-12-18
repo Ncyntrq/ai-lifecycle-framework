@@ -132,6 +132,22 @@ class DatasetRepository:
     ) -> DatasetVersion | None:
         return self._session.get(DatasetVersion, dataset_version_id, populate_existing=True)
 
+    def list_dataset_versions(
+        self,
+        dataset_id: uuid.UUID,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> list[DatasetVersion]:
+        statement = (
+            select(DatasetVersion)
+            .where(DatasetVersion.dataset_id == dataset_id)
+            .order_by(DatasetVersion.version.asc(), DatasetVersion.id.asc())
+            .limit(limit)
+            .offset(offset)
+            .execution_options(populate_existing=True)
+        )
+        return list(self._session.scalars(statement).all())
+
     def find_dataset_version_by_content(
         self,
         dataset_id: uuid.UUID,

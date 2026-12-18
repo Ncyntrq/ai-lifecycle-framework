@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse
 from ai_lifecycle.api.dependencies import get_readiness_checker
 from ai_lifecycle.api.error_handlers import register_error_handlers
 from ai_lifecycle.api.routers import (
+    auth,
     dataset_versions,
     datasets,
     plugins,
@@ -30,6 +31,7 @@ from ai_lifecycle.infrastructure.config import get_settings
 from ai_lifecycle.infrastructure.database import DatabaseReadinessResult
 
 DEFAULT_ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {
+    status.HTTP_401_UNAUTHORIZED: {"model": ErrorResponse},
     status.HTTP_403_FORBIDDEN: {"model": ErrorResponse},
     status.HTTP_404_NOT_FOUND: {"model": ErrorResponse},
     status.HTTP_409_CONFLICT: {"model": ErrorResponse},
@@ -45,12 +47,15 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version="1.0.0",
         description="P0 AI Lifecycle Framework API",
+        swagger_ui_parameters={"defaultModelsExpandDepth": -1},
     )
 
     # Register centralized exception handlers
     register_error_handlers(app)
 
     # Include thin API routers with unified ErrorResponse OpenAPI contract
+    app.include_router(auth.auth_router, responses=DEFAULT_ERROR_RESPONSES)
+    app.include_router(auth.users_router, responses=DEFAULT_ERROR_RESPONSES)
     app.include_router(datasets.router, responses=DEFAULT_ERROR_RESPONSES)
     app.include_router(dataset_versions.router, responses=DEFAULT_ERROR_RESPONSES)
     app.include_router(plugins.router, responses=DEFAULT_ERROR_RESPONSES)

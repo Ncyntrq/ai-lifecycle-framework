@@ -36,6 +36,8 @@ from ai_lifecycle.workflow.errors import (
     ValidationNotAllowedError,
     ValidationResultNotFoundError,
     WorkflowError,
+    WorkflowJobConflictError,
+    WorkflowJobNotFoundError,
     WorkflowNotFoundError,
     WorkflowOwnershipError,
 )
@@ -45,6 +47,11 @@ from ai_lifecycle.workflow.evaluation_contracts import (
     EvaluationInvalidConfigurationOutcome,
     EvaluationStageOutcome,
     QualityGateExecutionOutcome,
+)
+from ai_lifecycle.workflow.jobs import (
+    WorkflowJobService,
+    WorkflowJobSnapshot,
+    WorkflowJobStatus,
 )
 from ai_lifecycle.workflow.orchestrator import (
     WorkflowOrchestrationOutcome,
@@ -159,6 +166,11 @@ __all__ = [
     "WorkflowDisplayStage",
     "WorkflowError",
     "WorkflowFailureReason",
+    "WorkflowJobConflictError",
+    "WorkflowJobNotFoundError",
+    "WorkflowJobService",
+    "WorkflowJobSnapshot",
+    "WorkflowJobStatus",
     "WorkflowNotFoundError",
     "WorkflowOrchestrationOutcome",
     "WorkflowOrchestrator",

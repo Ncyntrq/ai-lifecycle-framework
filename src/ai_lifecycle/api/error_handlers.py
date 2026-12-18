@@ -36,10 +36,22 @@ from ai_lifecycle.audit_provenance.errors import (
     ProvenanceIntegrityError,
     ProvenanceTargetNotFoundError,
 )
+from ai_lifecycle.auth import (
+    AuthenticationRequiredError,
+    AuthError,
+    DuplicateUserError,
+    InvalidAuthConfigError,
+    InvalidCredentialsError,
+    SelfModificationForbiddenError,
+    UserInactiveError,
+    UserNotFoundError,
+)
 from ai_lifecycle.common.authorization import AuthorizationError
 from ai_lifecycle.dataset.errors import (
     DatasetError,
     DatasetNotFoundError,
+    DatasetUploadError,
+    DatasetUploadTooLargeError,
     DatasetVersionNotFoundError,
     PreparedDataArtifactNotFoundError,
     PreprocessingConflictError,
@@ -149,6 +161,14 @@ async def handle_authorization_error(request: Request, exc: Exception) -> JSONRe
     )
 
 
+async def handle_authentication_error(request: Request, exc: Exception) -> JSONResponse:
+    return _make_error_response(
+        status.HTTP_401_UNAUTHORIZED,
+        str(exc),
+        exc.__class__.__name__,
+    )
+
+
 async def handle_not_found_error(request: Request, exc: Exception) -> JSONResponse:
     return _make_error_response(
         status.HTTP_404_NOT_FOUND,
@@ -202,6 +222,14 @@ async def handle_domain_validation_error(request: Request, exc: Exception) -> JS
     )
 
 
+async def handle_payload_too_large_error(request: Request, exc: Exception) -> JSONResponse:
+    return _make_error_response(
+        HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+        str(exc),
+        exc.__class__.__name__,
+    )
+
+
 async def handle_http_exception(request: Request, exc: Exception) -> JSONResponse:
     if isinstance(exc, StarletteHTTPException):
         return JSONResponse(
@@ -245,6 +273,7 @@ NOT_FOUND_EXCEPTIONS = (
     ReviewTaskNotFoundError,
     ReviewDecisionNotFoundError,
     WorkflowNotFoundError,
+    UserNotFoundError,
     ValidationResultNotFoundError,
     ProvenanceTargetNotFoundError,
     AuditEventNotFoundError,
@@ -296,6 +325,7 @@ CONFLICT_EXCEPTIONS = (
     ReviewDecisionNotAllowedError,
     ReviewTaskWorkflowMismatchError,
     ProvenanceIntegrityError,
+    DuplicateUserError,
 )
 
 DOMAIN_VALIDATION_EXCEPTIONS = (
@@ -304,14 +334,27 @@ DOMAIN_VALIDATION_EXCEPTIONS = (
     MissingCapabilityImplementationError,
     PluginArtifactLoadError,
     PluginArtifactIntegrityError,
+    DatasetUploadError,
 )
 
 
 def register_error_handlers(app: FastAPI) -> None:
     """Register all centralized exception handlers on the FastAPI app."""
+    # 401 Unauthorized
+    app.add_exception_handler(AuthenticationRequiredError, handle_authentication_error)
+    app.add_exception_handler(InvalidCredentialsError, handle_authentication_error)
+
     # 403 Forbidden
     app.add_exception_handler(AuthorizationError, handle_authorization_error)
     app.add_exception_handler(WorkflowOwnershipError, handle_authorization_error)
+    app.add_exception_handler(UserInactiveError, handle_authorization_error)
+    app.add_exception_handler(SelfModificationForbiddenError, handle_authorization_error)
+
+    # 500 Configuration error
+    app.add_exception_handler(InvalidAuthConfigError, handle_internal_error)
+
+    # 413 Payload Too Large (must be registered before DatasetUploadError -> 422)
+    app.add_exception_handler(DatasetUploadTooLargeError, handle_payload_too_large_error)
 
     # 404 Not Found
     for not_found_cls in NOT_FOUND_EXCEPTIONS:
@@ -338,6 +381,7 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(EvaluationError)
     @app.exception_handler(HumanReviewError)
     @app.exception_handler(AuditProvenanceError)
+    @app.exception_handler(AuthError)
     async def handle_domain_error(request: Request, exc: Exception) -> JSONResponse:
         name = exc.__class__.__name__
         if "NotFound" in name:

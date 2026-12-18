@@ -27,3 +27,11 @@ class PreparedDataArtifactNotFoundError(DatasetError):
 
 class PreprocessingConflictError(DatasetError):
     """A trusted preparation command conflicts with existing lifecycle evidence."""
+
+
+class DatasetUploadError(DatasetError):
+    """Invalid, unsafe, or malformed dataset archive upload."""
+
+
+class DatasetUploadTooLargeError(DatasetUploadError):
+    """Uploaded dataset archive exceeds configured byte limits."""

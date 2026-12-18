@@ -4,11 +4,16 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from ai_lifecycle.common.immutable_json import json_object_value
-from ai_lifecycle.domain_contract import PluginCapability
+from ai_lifecycle.domain_contract import (
+    PluginCapability,
+    QualityGatePolicyProvider,
+    QualityGatePolicySpec,
+)
 from ai_lifecycle.plugin_management.capability_handles import (
     build_capability_handle,
 )
 from ai_lifecycle.plugin_management.errors import (
+    PluginManagementError,
     PluginResolutionError,
     PluginVersionNotFoundError,
 )
@@ -258,3 +263,43 @@ def verify_plugin_capabilities_snapshot(
             handle=handle,
         )
     return resolved
+
+
+def resolve_recommended_policy(
+    registration: PluginRegistrationSnapshot,
+    *,
+    validator: PluginRegistrationValidator | None = None,
+) -> QualityGatePolicySpec:
+    """Resolve and verify a registered plugin's QualityGatePolicyProvider recommendation."""
+    resolved = verify_plugin_capabilities_snapshot(
+        registration,
+        (PluginCapability.QUALITY_GATE_POLICY,),
+        validator=validator,
+    )
+    handle = resolved[PluginCapability.QUALITY_GATE_POLICY].handle
+    if not isinstance(handle, QualityGatePolicyProvider):
+        raise PluginResolutionError(
+            registration.plugin_id,
+            registration.version,
+            "resolved handle does not implement QualityGatePolicyProvider",
+            required_capability=PluginCapability.QUALITY_GATE_POLICY,
+        )
+    try:
+        policy = handle.get_policy()
+    except PluginManagementError:
+        raise
+    except Exception as exc:
+        raise PluginResolutionError(
+            registration.plugin_id,
+            registration.version,
+            f"failed to retrieve recommended quality gate policy: {exc}",
+            required_capability=PluginCapability.QUALITY_GATE_POLICY,
+        ) from exc
+    if not isinstance(policy, QualityGatePolicySpec):
+        raise PluginResolutionError(
+            registration.plugin_id,
+            registration.version,
+            "plugin get_policy() did not return a QualityGatePolicySpec",
+            required_capability=PluginCapability.QUALITY_GATE_POLICY,
+        )
+    return policy

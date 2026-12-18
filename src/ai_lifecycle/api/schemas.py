@@ -7,6 +7,7 @@ representations from internal Core command objects.
 from __future__ import annotations
 
 import uuid
+from datetime import datetime
 from typing import Annotated, Any, Literal, Self
 
 from pydantic import (
@@ -20,12 +21,14 @@ from pydantic import (
     model_validator,
 )
 
+from ai_lifecycle.common.authorization import Role
 from ai_lifecycle.domain_contract import (
     CombinationRule,
     ComparisonOperator,
     PluginCapability,
 )
 from ai_lifecycle.human_review.contracts import ReviewDecisionType
+from ai_lifecycle.workflow.jobs import WorkflowJobStatus
 from ai_lifecycle.workflow.schemas import LifecycleConfig
 
 NonBlankStr = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -79,6 +82,26 @@ class RegisterPluginRequest(BaseModel):
     registration_metadata: dict[str, Any] = Field(default_factory=dict)
 
 
+class InspectPluginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    artifact_ref: NonBlankStr
+
+
+class AvailablePluginResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    plugin_id: str
+    version: str
+    name: str
+    domain_type: str
+    capabilities: list[PluginCapability]
+    artifact_ref: str
+    artifact_hash: str
+    is_demo: bool
+    already_registered: bool
+
+
 class QualityGateConditionSchema(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -115,6 +138,18 @@ class RegisterQualityGatePolicyRequest(BaseModel):
     conditions: list[QualityGateConditionSchema] = Field(min_length=1)
     combination_rule: CombinationRule = CombinationRule.ALL
     metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class RecommendedQualityGatePolicyResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    plugin_registration_id: uuid.UUID
+    plugin_id: str
+    plugin_version: str
+    policy_key: str
+    version: str
+    conditions: list[QualityGateConditionSchema]
+    combination_rule: CombinationRule
 
 
 class LifecycleConfigRequest(BaseModel):
@@ -190,3 +225,65 @@ class ErrorResponse(BaseModel):
 
     detail: Any
     error_code: str
+
+
+class LoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    username: NonBlankStr100
+    password: str = Field(min_length=1, max_length=256)
+
+
+class UserResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: uuid.UUID
+    username: str
+    email: str
+    display_name: str
+    roles: list[Role]
+    is_active: bool
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+
+class LoginResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    user: UserResponse
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+
+
+class CreateUserRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    username: NonBlankStr100
+    email: NonBlankStr255
+    display_name: NonBlankStr255
+    password: str = Field(min_length=8, max_length=256)
+    roles: list[Role] = Field(min_length=1)
+    is_active: bool = True
+
+
+class UpdateUserRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    display_name: NonBlankStr255 | None = None
+    roles: list[Role] | None = Field(default=None, min_length=1)
+    is_active: bool | None = None
+    password: str | None = Field(default=None, min_length=8, max_length=256)
+
+
+class WorkflowJobResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: uuid.UUID
+    workflow_id: uuid.UUID
+    actor_id: uuid.UUID
+    actor_roles: list[Role]
+    status: WorkflowJobStatus
+    created_at: datetime
+    started_at: datetime | None = None
+    completed_at: datetime | None = None
+    error_message: str | None = None

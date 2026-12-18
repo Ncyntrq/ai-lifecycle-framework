@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Lifecycle Framework</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Login View -->
+  <main id="login-view" class="login-screen hidden">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">AL</div>
+          <div>
+            <h1>AI Lifecycle Framework</h1>
+            <p class="muted">Sign in with your assigned role account</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="login-theme-btn"
+          class="btn-icon-only"
+          aria-label="Toggle color theme"
+          title="Switch Light / Dark mode"
+        ></button>
+      </div>
+
+      <form id="login-form" class="stack">
+        <label class="field">
+          <span>Username</span>
+          <input id="login-username" name="username" type="text" autocomplete="username" required placeholder="e.g. admin" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password" />
+        </label>
+        <div id="login-error" class="alert alert-error hidden"></div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <div class="login-footer">
+        <span id="readiness-pill" class="pill pill-muted">Checking API readiness…</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Authenticated Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">AL</div>
+          <div class="brand-text">
+            <strong>AI Lifecycle</strong>
+            <span class="muted small">Control Console</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="toggle-theme-btn"
+          class="btn-icon-only"
+          aria-label="Toggle color theme"
+          title="Switch Light / Dark mode"
+        ></button>
+      </div>
+
+      <div class="user-card" id="user-card">
+        <div class="user-name" id="current-user-name">—</div>
+        <div class="muted small" id="current-user-username">—</div>
+        <div class="role-list" id="current-user-roles"></div>
+      </div>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <div class="nav-group" data-role-group="ADMIN">
+          <div class="nav-label">Administration</div>
+          <button type="button" class="nav-item" data-tab="plugins" data-roles="ADMIN">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66 4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66 4.24-4.24"/></svg>
+              <span>Plugins</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-tab="policies" data-roles="ADMIN">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Quality Policies</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-tab="users" data-roles="ADMIN">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Users &amp; Roles</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="nav-group" data-role-group="ML_ENGINEER">
+          <div class="nav-label">ML Engineering</div>
+          <button type="button" class="nav-item" data-tab="datasets" data-roles="ML_ENGINEER">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+              <span>Datasets &amp; Upload</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-tab="workflows" data-roles="ML_ENGINEER">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9M12 13v2"/></svg>
+              <span>Workflows &amp; Run</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="nav-group" data-role-group="REVIEWER">
+          <div class="nav-label">Governance</div>
+          <button type="button" class="nav-item" data-tab="reviews" data-roles="REVIEWER">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>Human Reviews</span>
+            </span>
+            <span id="pending-reviews-badge" class="pill pill-warn hidden">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">Observability</div>
+          <button type="button" class="nav-item" data-tab="provenance" data-roles="*">
+            <span class="nav-item-main">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15M15.5 7.5 13 15"/></svg>
+              <span>Provenance &amp; Audit</span>
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="api-status-indicator" class="status-line">
+          <span class="dot"></span>
+          <span id="api-status-text">Connected</span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Overview</h2>
+          <p id="page-subtitle" class="muted small"></p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="refresh-active-btn" class="btn btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="workspace-kpis" class="kpi-strip hidden"></div>
+
+        <!-- ADMIN: Plugins Tab -->
+        <section id="tab-plugins" class="tab-panel hidden">
+          <article class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="plugins-search" type="search" placeholder="Filter plugins by ID, name, or domain..." />
+                <span id="plugins-count" class="pill pill-muted">0</span>
+              </div>
+              <button type="button" id="open-register-plugin-btn" class="btn btn-primary">+ Register Plugin</button>
+            </div>
+            <div id="registered-plugins-list" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- ADMIN: Quality Gate Policies Tab -->
+        <section id="tab-policies" class="tab-panel hidden">
+          <article class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="policies-search" type="search" placeholder="Filter policies by key or metric..." />
+                <span id="policies-count" class="pill pill-muted">0</span>
+              </div>
+              <button type="button" id="open-create-policy-btn" class="btn btn-primary">+ Create Policy</button>
+            </div>
+            <div id="policies-list" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- ADMIN: Users Tab -->
+        <section id="tab-users" class="tab-panel hidden">
+          <article class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="users-search" type="search" placeholder="Filter users by username, name, or email..." />
+                <span id="users-count" class="pill pill-muted">0</span>
+              </div>
+              <button type="button" id="open-create-user-btn" class="btn btn-primary">+ Create User</button>
+            </div>
+            <div id="users-list" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- ML_ENGINEER: Datasets Tab -->
+        <section id="tab-datasets" class="tab-panel hidden">
+          <article class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="datasets-search" type="search" placeholder="Filter datasets..." />
+                <span id="datasets-count" class="pill pill-muted">0</span>
+              </div>
+              <div class="inline-row">
+                <button type="button" id="open-upload-zip-btn" class="btn btn-secondary">Upload .zip Version</button>
+                <button type="button" id="open-create-dataset-btn" class="btn btn-primary">+ Create Dataset</button>
+              </div>
+            </div>
+            <div id="datasets-list" class="stack"></div>
+          </article>
+        </section>
+
+        <!-- ML_ENGINEER: Workflows Tab -->
+        <section id="tab-workflows" class="tab-panel hidden">
+          <div class="stack">
+            <article class="card">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <select id="workflow-state-filter" aria-label="Filter workflow state">
+                    <option value="">All States</option>
+                    <option value="CREATED">CREATED</option>
+                    <option value="IN_PROGRESS">IN_PROGRESS</option>
+                    <option value="WAITING_FOR_REVIEW">WAITING_FOR_REVIEW</option>
+                    <option value="APPROVED">APPROVED</option>
+                    <option value="REJECTED">REJECTED</option>
+                    <option value="GATE_FAILED">GATE_FAILED</option>
+                    <option value="VALIDATION_FAILED">VALIDATION_FAILED</option>
+                    <option value="FAILED">FAILED</option>
+                  </select>
+                </div>
+                <button type="button" id="open-create-workflow-btn" class="btn btn-primary">+ New Workflow</button>
+              </div>
+              <div id="workflows-list" class="table-wrap"></div>
+            </article>
+
+            <article id="workflow-inspector-card" class="card hidden">
+              <div class="card-header">
+                <div>
+                  <h3>Workflow Execution Detail</h3>
+                  <p id="inspector-workflow-id" class="mono muted small"></p>
+                </div>
+                <div class="inline-row">
+                  <span id="inspector-job-status" class="pill pill-muted">No job</span>
+                  <button type="button" id="run-async-btn" class="btn btn-primary">Run Async</button>
+                </div>
+              </div>
+              <div id="stage-stepper" class="stepper"></div>
+              <div id="inspector-job-error" class="alert alert-error hidden"></div>
+              <div id="inspector-gate-summary" class="detail-grid"></div>
+              <div id="inspector-metric-bars" class="metric-bars hidden"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- REVIEWER: Human Reviews Tab -->
+        <section id="tab-reviews" class="tab-panel hidden">
+          <div class="reviews-layout">
+            <article class="card">
+              <div class="card-header">
+                <h3>Pending Queue</h3>
+                <span id="reviews-count" class="pill pill-muted">0</span>
+              </div>
+              <div id="review-tasks-list" class="list-stack"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Evidence &amp; Decision</h3>
+                <span id="selected-review-badge" class="pill pill-muted">None selected</span>
+              </div>
+              <div id="review-detail-empty" class="empty-state">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <strong>No review task selected</strong>
+                <span class="muted small">Choose a task from the queue to inspect metrics, gate thresholds, and lineage.</span>
+              </div>
+              <div id="review-detail-panel" class="stack hidden">
+                <div id="review-metric-bars" class="metric-bars"></div>
+                <div id="review-evidence-summary" class="detail-grid"></div>
+                <label class="field">
+                  <span>Review Comment (optional)</span>
+                  <textarea id="review-comment" rows="3" placeholder="Record rationale for APPROVE or REJECT..."></textarea>
+                </label>
+                <div class="inline-row">
+                  <button type="button" id="approve-review-btn" class="btn btn-success">Submit APPROVE</button>
+                  <button type="button" id="reject-review-btn" class="btn btn-danger">Submit REJECT</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SHARED: Provenance & Audit Tab -->
+        <section id="tab-provenance" class="tab-panel hidden">
+          <div class="stack">
+            <article class="card">
+              <div class="card-header">
+                <h3>Lifecycle Provenance DAG</h3>
+                <div class="segmented" id="provenance-root-tabs" role="tablist" aria-label="Provenance root type">
+                  <button type="button" class="seg-btn active" data-root="workflow">Workflow</button>
+                  <button type="button" class="seg-btn" data-root="model">Model Version</button>
+                  <button type="button" class="seg-btn" data-root="review_decision">Review Decision</button>
+                </div>
+              </div>
+              <div class="provenance-toolbar">
+                <label class="field">
+                  <span id="provenance-select-label">Select Workflow</span>
+                  <select id="provenance-workflow-select"></select>
+                </label>
+                <form id="provenance-lookup-form" class="field">
+                  <span id="provenance-uuid-label">Workflow UUID</span>
+                  <div class="inline-row">
+                    <input id="provenance-workflow-id" type="text" placeholder="Paste workflow UUID..." required />
+                    <button type="submit" class="btn btn-primary nowrap">Inspect DAG</button>
+                  </div>
+                </form>
+              </div>
+              <div id="provenance-dag-cards" class="dag-sections"></div>
+              <details class="raw-details">
+                <summary>Raw Provenance JSON</summary>
+                <pre id="provenance-raw-json" class="code-box mono small"></pre>
+              </details>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>Append-Only Audit Events</h3>
+                <span id="audit-events-count" class="pill pill-muted">0</span>
+              </div>
+              <div class="audit-filter-bar">
+                <input id="audit-target-type" type="text" placeholder="target_type (e.g. workflow, dataset)..." />
+                <select id="audit-event-type" aria-label="Filter event type">
+                  <option value="">All event_types</option>
+                  <option value="DATASET_REGISTERED">DATASET_REGISTERED</option>
+                  <option value="DATASET_VERSION_CREATED">DATASET_VERSION_CREATED</option>
+                  <option value="PLUGIN_REGISTERED">PLUGIN_REGISTERED</option>
+                  <option value="PLUGIN_ENABLED">PLUGIN_ENABLED</option>
+                  <option value="PLUGIN_DISABLED">PLUGIN_DISABLED</option>
+                  <option value="QUALITY_GATE_POLICY_REGISTERED">QUALITY_GATE_POLICY_REGISTERED</option>
+                  <option value="QUALITY_GATE_POLICY_DISABLED">QUALITY_GATE_POLICY_DISABLED</option>
+                  <option value="WORKFLOW_CREATED">WORKFLOW_CREATED</option>
+                  <option value="WORKFLOW_STARTED">WORKFLOW_STARTED</option>
+                  <option value="WORKFLOW_START_FAILED">WORKFLOW_START_FAILED</option>
+                  <option value="DOMAIN_VALIDATION_COMPLETED">DOMAIN_VALIDATION_COMPLETED</option>
+                  <option value="DOMAIN_VALIDATION_REJECTED">DOMAIN_VALIDATION_REJECTED</option>
+                  <option value="PREPROCESSING_COMPLETED">PREPROCESSING_COMPLETED</option>
+                  <option value="PREPROCESSING_FAILED">PREPROCESSING_FAILED</option>
+                  <option value="TRAINING_STARTED">TRAINING_STARTED</option>
+                  <option value="TRAINING_COMPLETED">TRAINING_COMPLETED</option>
+                  <option value="TRAINING_FAILED">TRAINING_FAILED</option>
+                  <option value="MODEL_VERSION_REGISTERED">MODEL_VERSION_REGISTERED</option>
+                  <option value="EVALUATION_STARTED">EVALUATION_STARTED</option>
+                  <option value="EVALUATION_COMPLETED">EVALUATION_COMPLETED</option>
+                  <option value="QUALITY_GATE_EVALUATED">QUALITY_GATE_EVALUATED</option>
+                  <option value="REVIEW_TASK_CREATED">REVIEW_TASK_CREATED</option>
+                  <option value="REVIEW_DECISION_RECORDED">REVIEW_DECISION_RECORDED</option>
+                </select>
+                <input id="audit-actor-id" type="text" placeholder="actor_id UUID..." />
+                <button type="button" id="load-audit-btn" class="btn btn-secondary nowrap">Filter Events</button>
+              </div>
+              <div id="audit-events-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Register Plugin -->
+  <div id="register-plugin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="register-plugin-title">
+    <div class="modal-card modal-lg">
+      <div class="card-header">
+        <h3 id="register-plugin-title">Register Plugin</h3>
+        <button type="button" class="btn-icon-only modal-close-btn" data-close-modal="register-plugin-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="stack">
+        <form id="register-available-plugin-form" class="stack">
+          <label class="field">
+            <span>Available Installed Plugins</span>
+            <select id="available-plugin-select" required></select>
+          </label>
+          <div id="available-plugin-preview" class="code-box mono small muted">Select a plugin to view metadata.</div>
+          <button type="submit" class="btn btn-primary">Register Selected Plugin</button>
+        </form>
+        <hr class="divider" />
+        <form id="inspect-plugin-form" class="stack">
+          <label class="field">
+            <span>Inspect Custom Plugin Module (Python dotted path)</span>
+            <div class="inline-row">
+              <input id="inspect-plugin-ref" type="text" placeholder="package.module:PluginClass" />
+              <button type="submit" class="btn btn-secondary nowrap">Inspect &amp; Register</button>
+            </div>
+          </label>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Create Policy -->
+  <div id="create-policy-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="create-policy-title">
+    <div class="modal-card modal-lg">
+      <div class="card-header">
+        <h3 id="create-policy-title">Create Quality Gate Policy</h3>
+        <button type="button" class="btn-icon-only modal-close-btn" data-close-modal="create-policy-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="stack">
+        <div class="inline-row">
+          <select id="suggest-policy-plugin-select" aria-label="Plugin for policy suggestion"></select>
+          <button type="button" id="suggest-policy-btn" class="btn btn-secondary nowrap">Suggest Defaults</button>
+        </div>
+        <form id="create-policy-form" class="stack">
+          <div class="grid-2">
+            <label class="field">
+              <span>Policy Key</span>
+              <input id="policy-key" type="text" required placeholder="cv-prod-gate" />
+            </label>
+            <label class="field">
+              <span>Version</span>
+              <input id="policy-version" type="text" required placeholder="1.0.0" value="1.0.0" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Source Plugin (optional)</span>
+              <select id="policy-source-plugin"></select>
+            </label>
+            <label class="field">
+              <span>Combination Rule</span>
+              <select id="policy-combination-rule">
+                <option value="ALL">ALL (every condition must pass)</option>
+                <option value="ANY">ANY (at least one passes)</option>
+              </select>
+            </label>
+          </div>
+          <div class="field">
+            <div class="inline-between">
+              <span>Conditions</span>
+              <button type="button" id="add-condition-btn" class="btn btn-secondary btn-sm">+ Add Condition</button>
+            </div>
+            <div id="policy-conditions-container" class="stack"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Policy</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Create User -->
+  <div id="create-user-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="create-user-title">
+    <div class="modal-card modal-lg">
+      <div class="card-header">
+        <h3 id="create-user-title">Create User Account</h3>
+        <button type="button" class="btn-icon-only modal-close-btn" data-close-modal="create-user-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="create-user-form" class="stack">
+        <div class="grid-2">
+          <label class="field">
+            <span>Username</span>
+            <input id="new-user-username" type="text" required placeholder="engineer01" />
+          </label>
+          <label class="field">
+            <span>Display Name</span>
+            <input id="new-user-display" type="text" required placeholder="ML Engineer 01" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Email</span>
+            <input id="new-user-email" type="email" required placeholder="engineer01@example.com" />
+          </label>
+          <label class="field">
+            <span>Initial Password (min 8 chars)</span>
+            <input id="new-user-password" type="password" minlength="8" required />
+          </label>
+        </div>
+        <div class="field">
+          <span>Assigned Roles</span>
+          <div class="checkbox-row" id="new-user-roles">
+            <label class="checkbox-inline"><input type="checkbox" value="ML_ENGINEER" checked /> ML_ENGINEER</label>
+            <label class="checkbox-inline"><input type="checkbox" value="REVIEWER" /> REVIEWER</label>
+            <label class="checkbox-inline"><input type="checkbox" value="ADMIN" /> ADMIN</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create User</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit User -->
+  <div id="edit-user-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-user-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="edit-user-title">Update User</h3>
+        <button type="button" id="close-edit-user-btn" class="btn-icon-only" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="edit-user-form" class="stack">
+        <input type="hidden" id="edit-user-id" />
+        <label class="field">
+          <span>Display Name</span>
+          <input id="edit-user-display" type="text" required />
+        </label>
+        <div class="field">
+          <span>Roles</span>
+          <div class="checkbox-row" id="edit-user-roles">
+            <label class="checkbox-inline"><input type="checkbox" value="ML_ENGINEER" /> ML_ENGINEER</label>
+            <label class="checkbox-inline"><input type="checkbox" value="REVIEWER" /> REVIEWER</label>
+            <label class="checkbox-inline"><input type="checkbox" value="ADMIN" /> ADMIN</label>
+          </div>
+        </div>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="edit-user-active" />
+          <span>Account Active</span>
+        </label>
+        <label class="field">
+          <span>Reset Password (leave blank to keep unchanged)</span>
+          <input id="edit-user-password" type="password" minlength="8" />
+        </label>
+        <div class="inline-row">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" id="cancel-edit-user-btn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Create Dataset -->
+  <div id="create-dataset-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="create-dataset-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="create-dataset-title">Create Dataset</h3>
+        <button type="button" class="btn-icon-only modal-close-btn" data-close-modal="create-dataset-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="create-dataset-form" class="stack">
+        <label class="field">
+          <span>Dataset Name</span>
+          <input id="dataset-name" type="text" minlength="3" required placeholder="solar-panel-defects" />
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <input id="dataset-description" type="text" placeholder="Annotated imagery dataset" />
+        </label>
+        <button type="submit" class="btn btn-primary">Create Dataset</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Upload Dataset ZIP -->
+  <div id="upload-zip-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="upload-zip-title">
+    <div class="modal-card modal-lg">
+      <div class="card-header">
+        <h3 id="upload-zip-title">Upload Dataset Version (.zip)</h3>
+        <button type="button" class="btn-icon-only modal-close-btn" data-close-modal="upload-zip-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="upload-dataset-zip-form" class="stack">
+        <label class="field">
+          <span>Target Dataset</span>
+          <select id="upload-dataset-select" required></select>
+        </label>
+        <div class="grid-2">
+          <label class="field">
+            <span>Split Label (optional)</span>
+            <input id="upload-split" type="text" placeholder="train or eval" />
+          </label>
+          <label class="field">
+            <span>Release Note (optional)</span>
+            <input id="upload-note" type="text" placeholder="v1 clean split" />
+          </label>
+        </div>
+        <div id="zip-dropzone" class="dropzone" tabindex="0">
+          <input id="upload-zip-file" type="file" accept=".zip,application/zip" class="sr-only" />
+          <p id="zip-dropzone-label">Drop a <code>.zip</code> archive here or <strong>click to browse</strong></p>
+          <p class="muted small">Archive must contain <code>manifest.json</code> and image files. SHA-256 is computed automatically.</p>
+        </div>
+        <button type="submit" id="upload-zip-btn" class="btn btn-primary">Upload &amp; Seal Version</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Create Workflow -->
+  <div id="create-workflow-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="create-workflow-title">
+    <div class="modal-card modal-lg">
+      <div class="card-header">
+        <h3 id="create-workflow-title">Create Workflow Run</h3>
+        <button type="button" class="btn-icon-only modal-close-btn" data-close-modal="create-workflow-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="create-workflow-form" class="stack">
+        <div class="grid-2">
+          <label class="field">
+            <span>Source Dataset Version</span>
+            <select id="wf-source-version" required></select>
+          </label>
+          <label class="field">
+            <span>Evaluation Dataset Version</span>
+            <select id="wf-eval-version" required></select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Active Plugin</span>
+            <select id="wf-plugin" required></select>
+          </label>
+          <label class="field">
+            <span>Active Quality Gate Policy</span>
+            <select id="wf-policy" required></select>
+          </label>
+        </div>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="wf-preprocessing-enabled" />
+          <span>Enable Preprocessing step</span>
+        </label>
+        <div class="grid-2">
+          <label class="field">
+            <span>Training Config (JSON)</span>
+            <textarea id="wf-training-config" rows="2" class="mono">{}</textarea>
+          </label>
+          <label class="field">
+            <span>Evaluation Config (JSON)</span>
+            <textarea id="wf-evaluation-config" rows="2" class="mono">{}</textarea>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Workflow</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -403,6 +403,23 @@ class DatasetQueryService:
 
         return _to_dataset_version_snapshot(dataset_version)
 
+    def list_dataset_versions(
+        self,
+        dataset_id: uuid.UUID,
+        *,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> tuple[DatasetVersionSnapshot, ...]:
+        """List immutable versions belonging to a registered dataset."""
+        if type(limit) is not int or not (1 <= limit <= 1000):
+            raise ValueError("limit must be an integer between 1 and 1000")
+        if type(offset) is not int or not (0 <= offset <= 2_147_483_647):
+            raise ValueError("offset must be an integer between 0 and 2147483647")
+        if self._repository.get_dataset(dataset_id) is None:
+            raise DatasetNotFoundError(dataset_id)
+        rows = self._repository.list_dataset_versions(dataset_id, limit=limit, offset=offset)
+        return tuple(_to_dataset_version_snapshot(row) for row in rows)
+
     def find_dataset_version_by_content(
         self,
         dataset_id: uuid.UUID,

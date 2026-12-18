@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import uuid
 from typing import Any
@@ -27,6 +28,7 @@ from ai_lifecycle.audit_provenance.schemas import (
     WorkflowProvenanceView,
 )
 from ai_lifecycle.audit_provenance.service import AuditCommandService
+from ai_lifecycle.auth import AuthCommandService, DuplicateUserError
 from ai_lifecycle.cli.seed import DEFAULT_SEEDED_ACTOR, seed_demo
 from ai_lifecycle.common.authorization import ActorContext, Role
 from ai_lifecycle.common.immutable_json import json_object_value
@@ -257,6 +259,48 @@ def handle_verify(args: argparse.Namespace) -> int:
     return 0 if all_passed else 1
 
 
+def handle_bootstrap_admin(args: argparse.Namespace) -> int:
+    password = args.password or os.environ.get("ADMIN_PASSWORD", "")
+    if not password:
+        raise ValueError("Password must be provided via --password or ADMIN_PASSWORD")
+
+    factory = get_session_factory()
+    try:
+        with factory() as session, session.begin():
+            user = AuthCommandService(session).bootstrap_admin(
+                username=args.username,
+                email=args.email,
+                display_name=args.display_name,
+                password=password,
+            )
+    except DuplicateUserError:
+        if not args.if_missing:
+            raise
+        print(
+            json.dumps(
+                {"status": "EXISTS", "username": args.username},
+                indent=2,
+                ensure_ascii=True,
+            )
+        )
+        return 0
+
+    print(
+        json.dumps(
+            {
+                "status": "CREATED",
+                "user_id": str(user.id),
+                "username": user.username,
+                "email": user.email,
+                "roles": sorted(r.value for r in user.roles),
+            },
+            indent=2,
+            ensure_ascii=True,
+        )
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m ai_lifecycle.cli",
@@ -318,6 +362,24 @@ def build_parser() -> argparse.ArgumentParser:
     # verify
     verify_p = subparsers.add_parser("verify", help="Run diagnostic health checks")
     verify_p.set_defaults(handler=handle_verify)
+
+    # bootstrap-admin
+    admin_p = subparsers.add_parser("bootstrap-admin", help="Create initial ADMIN user account")
+    admin_p.add_argument("--username", default="admin", help="Admin username (default: admin)")
+    admin_p.add_argument(
+        "--email", default="admin@local.test", help="Admin email (default: admin@local.test)"
+    )
+    admin_p.add_argument(
+        "--display-name", default="System Admin", help="Display name (default: System Admin)"
+    )
+    admin_p.add_argument("--password", help="Admin password (or set ADMIN_PASSWORD env var)")
+    admin_p.add_argument(
+        "--if-missing",
+        action="store_true",
+        default=False,
+        help="Exit 0 with status=EXISTS if the username/email already exists",
+    )
+    admin_p.set_defaults(handler=handle_bootstrap_admin)
 
     return parser
 

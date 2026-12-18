@@ -17,8 +17,18 @@ from sqlalchemy.orm import Session
 
 from ai_lifecycle.audit_provenance.provenance import ProvenanceQueryService
 from ai_lifecycle.audit_provenance.service import AuditCommandService, AuditQueryService
+from ai_lifecycle.auth import (
+    AuthCommandService,
+    AuthenticationRequiredError,
+    AuthQueryService,
+    UserInactiveError,
+    UserSnapshot,
+    decode_access_token,
+    validate_jwt_secret,
+)
 from ai_lifecycle.common.authorization import ActorContext, Role
 from ai_lifecycle.dataset.service import DatasetCommandService, DatasetQueryService
+from ai_lifecycle.domain_contract import QualityGatePolicySpec
 from ai_lifecycle.evaluation.service import (
     QualityGatePolicyCommandService,
     QualityGatePolicyQueryService,
@@ -34,11 +44,15 @@ from ai_lifecycle.infrastructure.database import (
     get_session_factory,
 )
 from ai_lifecycle.infrastructure.local_artifact_store import LocalArtifactStore
+from ai_lifecycle.plugin_management.discovery import PluginDiscoveryService
+from ai_lifecycle.plugin_management.resolver import resolve_recommended_policy
+from ai_lifecycle.plugin_management.schemas import PluginRegistrationSnapshot
 from ai_lifecycle.plugin_management.service import (
     PluginRegistryCommandService,
     PluginRegistryQueryService,
 )
 from ai_lifecycle.workflow.evaluation import ModelEvaluationCoordinator
+from ai_lifecycle.workflow.jobs import WorkflowJobService
 from ai_lifecycle.workflow.orchestrator import WorkflowOrchestrator
 from ai_lifecycle.workflow.preprocessing import SourcePreprocessingCoordinator
 from ai_lifecycle.workflow.review import HumanReviewCoordinator
@@ -50,11 +64,54 @@ from ai_lifecycle.workflow.training import ModelTrainingCoordinator
 from ai_lifecycle.workflow.validation import DomainValidationCoordinator
 
 
+def get_jwt_user_lookup() -> Callable[[uuid.UUID], UserSnapshot | None]:
+    """Provide lazy single-user lookup for JWT authentication mode."""
+
+    def _lookup(user_id: uuid.UUID) -> UserSnapshot | None:
+        with get_session_factory()() as session:
+            try:
+                return AuthQueryService(session).get_user(user_id)
+            finally:
+                session.rollback()
+
+    return _lookup
+
+
+def _extract_jwt_token(request: Request, cookie_name: str) -> str | None:
+    cookie_token = request.cookies.get(cookie_name)
+    if cookie_token and cookie_token.strip():
+        return cookie_token.strip()
+    auth_header = request.headers.get("Authorization")
+    if auth_header:
+        scheme, _, value = auth_header.strip().partition(" ")
+        if scheme.lower() == "bearer" and value.strip():
+            return value.strip()
+    return None
+
+
 def get_current_actor(
+    request: Request,
+    user_lookup: Annotated[
+        Callable[[uuid.UUID], UserSnapshot | None], Depends(get_jwt_user_lookup)
+    ],
     x_actor_id: Annotated[str | None, Header(alias="X-Actor-Id")] = None,
     x_actor_roles: Annotated[str | None, Header(alias="X-Actor-Roles")] = None,
 ) -> ActorContext:
-    """Parse authenticated actor context from request headers."""
+    """Resolve authenticated actor via gateway headers (P0) or signed JWT cookie/bearer."""
+    settings = get_settings()
+    if settings.auth_mode == "jwt":
+        secret = validate_jwt_secret(settings.auth_jwt_secret)
+        token = _extract_jwt_token(request, settings.auth_cookie_name)
+        if not token:
+            raise AuthenticationRequiredError("Authentication required")
+        payload = decode_access_token(token, secret=secret)
+        user = user_lookup(payload.user_id)
+        if user is None:
+            raise AuthenticationRequiredError("Authenticated user no longer exists")
+        if not user.is_active:
+            raise UserInactiveError(f"User account {user.username!r} is inactive")
+        return ActorContext(actor_id=user.id, roles=user.roles)
+
     if not x_actor_id or not x_actor_roles:
         raise HTTPException(
             status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
@@ -171,6 +228,18 @@ def get_plugin_query_service(
     return PluginRegistryQueryService(session)
 
 
+def get_recommended_policy_resolver() -> Callable[
+    [PluginRegistrationSnapshot], QualityGatePolicySpec
+]:
+    """Provide the plugin recommended quality-gate policy resolver."""
+    return resolve_recommended_policy
+
+
+def get_plugin_discovery_service() -> PluginDiscoveryService:
+    """Provide the local plugin discovery & inspection service."""
+    return PluginDiscoveryService()
+
+
 def get_quality_gate_policy_command_service(
     session: Annotated[Session, Depends(get_db_session)],
 ) -> QualityGatePolicyCommandService:
@@ -223,3 +292,21 @@ def get_audit_query_service(
     session: Annotated[Session, Depends(get_db_session)],
 ) -> AuditQueryService:
     return AuditQueryService(session)
+
+
+def get_auth_command_service(
+    session: Annotated[Session, Depends(get_db_session)],
+) -> AuthCommandService:
+    return AuthCommandService(session)
+
+
+def get_auth_query_service(
+    session: Annotated[Session, Depends(get_db_session)],
+) -> AuthQueryService:
+    return AuthQueryService(session)
+
+
+def get_workflow_job_service(
+    session: Annotated[Session, Depends(get_db_session)],
+) -> WorkflowJobService:
+    return WorkflowJobService(session)
