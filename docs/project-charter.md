@@ -236,9 +236,9 @@ Workflow
 Không bắt buộc mọi entity phải duplicate tất cả upstream IDs nếu
 provenance có thể được derive nhất quán qua producer relationship.
 
-## 9. Out of Scope for SE121
+## 9. Out of Scope for the Initial Release (P0)
 
-Các nội dung sau không thuộc phạm vi triển khai của Đồ án 1:
+Các nội dung sau không thuộc phạm vi triển khai của phiên bản P0 ban đầu:
 
 - Nghiên cứu Active Learning
 - Nghiên cứu Domain Adaptation

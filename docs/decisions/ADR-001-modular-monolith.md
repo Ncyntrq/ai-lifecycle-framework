@@ -19,7 +19,7 @@ The framework contains multiple logical capabilities, including:
 - Domain plugin management
 
 These capabilities require clear architectural boundaries.
-However, the initial SE121 project does not require independent
+However, the initial P0 release does not require independent
 deployment, independent scaling, or distributed communication
 between these modules.
 
@@ -107,7 +107,7 @@ coordination and observability.
 
 Not selected for the initial implementation because asynchronous
 messaging and distributed event processing are not required to
-demonstrate the core objectives of SE121.
+demonstrate the core P0 objectives.
 
 ### Unstructured Monolith
 

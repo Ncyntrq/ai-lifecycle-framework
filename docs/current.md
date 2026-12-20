@@ -185,7 +185,7 @@ and whole-package P3 terminal handoff across disjoint worker slices `WP05-A..C` 
 - **Comprehensive User, Testing & Defense Documentation (`WP05-B`, `WP05-C`):**
   Delivered updated [README.md](../README.md), [docs/demo-guide.md](demo-guide.md),
   [docs/testing.md](testing.md), and defense-ready academic & engineering [docs/technical-report.md](technical-report.md)
-  for SE121 Đồ án 1 defense.
+  for the P0 release.
 - **Canonical Handoff Navigation & Roadmap Updates (`WP05-C`):**
   Updated [docs/work-packages/README.md](work-packages/README.md) (`WP-01..WP-05` rows at `READY_FOR_REVIEW`),
   [docs/plans/project-roadmap.md](plans/project-roadmap.md) (`HD-02` Wave 1–5 summary), and

@@ -7,7 +7,7 @@
 [![Alembic](https://img.shields.io/badge/Alembic-1.14+-orange.svg)](https://alembic.sqlalchemy.org/)
 [![Pydantic v2](https://img.shields.io/badge/Pydantic-v2-e92063.svg)](https://docs.pydantic.dev/)
 
-> **Graduation Project SE121 (Đồ án 1 - Software Engineering)**
+> **Modular AI Lifecycle Management Framework (P0 Core & Web Application)**
 > **Topic:** Domain-Extensible AI Lifecycle Management Framework for Computer Vision & Beyond
 > **Status:** Unreleased development snapshot — Core & P0 Features Complete, Defense Ready
 > **Notice:** Private repository. Individual copyright ownership. `SECURITY HOLD ACTIVE` — No public distribution or external publication is authorized.
@@ -16,7 +16,7 @@
 
 ## 1. Project Overview
 
-The **Domain-Extensible AI Lifecycle Management Framework** is a modular, audit-focused AI lifecycle management platform built for SE121 defense to bring rigor, immutability, auditability, and domain extensibility to artificial intelligence systems.
+The **Domain-Extensible AI Lifecycle Management Framework** is a modular, audit-focused AI lifecycle management platform designed to bring rigor, immutability, auditability, and domain extensibility to artificial intelligence systems.
 
 ### The Core Problem in Machine Learning Lifecycle Management
 Traditional machine learning workflows suffer from pervasive fragmentation:

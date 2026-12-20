@@ -1550,7 +1550,7 @@ a domain.
 ## 24. Architectural Constraints
 
 The initial architecture shall avoid adding complexity that is
-not required to demonstrate the SE121 objectives.
+not required to demonstrate the core P0 objectives.
 
 The following are not required by the initial architecture:
 

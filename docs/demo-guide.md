@@ -5,7 +5,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791.svg)](https://www.postgresql.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 
-> **SE121 Graduation Project (Đồ án 1 - Software Engineering)**
+> **AI Lifecycle Management Framework - Demonstration Guide**
 > **Topic:** Domain-Extensible AI Lifecycle Management Framework for Computer Vision & Beyond
 > **Purpose:** Step-by-step, copy-pasteable PowerShell demonstration script for evaluators, examiners, and software engineers to verify 100% of framework capabilities across CLI and REST API interfaces.
 

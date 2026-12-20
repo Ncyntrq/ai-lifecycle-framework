@@ -59,7 +59,7 @@ Execute against `localhost:55432/ai_lifecycle_m2_test` with an isolated rehearsa
 
 ### 4.4 Defense-Ready Technical Report & Terminal Handoff (`WP05-C`)
 
-1. **`docs/technical-report.md`:** Complete academic/engineering technical report for SE121 Đồ án 1 defense structured around:
+1. **`docs/technical-report.md`:** Complete engineering technical report for the P0 release structured around:
    - **Section 1 — Executive Summary & Problem Statement:** Motivation, lifecycle fragmentation challenges in CV projects, and `one Workflow = one end-to-end lifecycle attempt` scope rule.
    - **Section 2 — Architectural Design (`ADR 0001`, `ADR 0003`, `ADR 0004`):** Modular Monolith rationale, 7 Core modules & strict table ownership matrix, dependency direction (`AR-01`..`AR-07`), and AST-enforced boundary invariants.
    - **Section 3 — Capability-Oriented Domain Contract & Plugin Runtime:** Protocol contracts (`Validation`, `Preprocessing`, `Training`, `Evaluation`, `QualityGatePolicyProvider`), `LocalPythonPluginLoader`, SHA-256 package hashing, exact release pinning, and Session-free `verify_capability_snapshot`.
@@ -82,7 +82,7 @@ Execute against `localhost:55432/ai_lifecycle_m2_test` with an isolated rehearsa
 | --- | --- | --- |
 | **`WP05-A` (Clean Migration Qualification, Demo Rehearsal & Final Verification Suite)** | `tests/integration/test_wp05_clean_migration_qualification.py`, `docs/verification-evidence/WP-05/` | Empty `base -> head` + 16-table preservation proof, CLI/API demo transcripts, full `verify.ps1`/pytest/whitespace/preservation receipts |
 | **`WP05-B` (User, Demo & Testing Guides)** | `README.md`, `docs/demo-guide.md`, `docs/testing.md` | Complete setup, CLI/API demo walkthroughs, and 5-layer testing documentation |
-| **`WP05-C` (Technical Report & Terminal Handoff Navigation)** | `docs/technical-report.md`, `docs/work-packages/README.md`, `docs/plans/project-roadmap.md`, `docs/current.md`, `docs/agent/current_stage.md` | Defense-ready SE121 technical report and P3 Terminal `READY_FOR_REVIEW` handoff |
+| **`WP05-C` (Technical Report & Terminal Handoff Navigation)** | `docs/technical-report.md`, `docs/work-packages/README.md`, `docs/plans/project-roadmap.md`, `docs/current.md`, `docs/agent/current_stage.md` | Release-ready P0 technical report and P3 Terminal `READY_FOR_REVIEW` handoff |
 
 Note: `WP05-B` and `WP05-C` author documentation concurrently while `WP05-A` executes migration and demo rehearsals; `WP05-A` runs final whole-repo whitespace, `check_agent_state.py --json`, `verify.ps1`, and SHA-256 preservation checks **after** `WP05-B` and `WP05-C` finish writing all Markdown files so the final receipts bind the exact terminal bytes!
 

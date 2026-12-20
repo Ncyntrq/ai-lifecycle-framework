@@ -173,7 +173,7 @@ The complete, publication-grade, 100% source-verified replacement draft (`draft_
 ### 6.2 `README.md` (Surgical Edits — Preserve All `ADR 0008` / Wave 1 / `W1-B` Setup & Demo Blocks)
 
 Exact bounded hunks against baseline `469c93999d70d6c114189cfd6a383b1fc56a7eb1c078819a69365f97059f0d95`:
-1. `L19` (`DOC-20`): Replace `enterprise-grade, defense-ready MLOps platform` with `modular, audit-focused AI lifecycle management platform built for SE121 defense`.
+1. `L19` (`DOC-20`): Replace `enterprise-grade, defense-ready MLOps platform` with `modular, audit-focused AI lifecycle management platform`.
 2. `L63` (`DOC-08`): Replace `ValidationProtocol * PreprocessingProtocol * TrainingProtocol * Evaluation` with `DomainPlugin * Validation * Preprocessing * Training * Evaluation * Policy`.
 3. `L82-95` (`DOC-10`, `DOC-13`): Move **`workflow`** into `### The 7 Core Lifecycle Modules` (`dataset`, `plugin_management`, `workflow`, `model_lifecycle`, `evaluation`, `human_review`, `audit_provenance`), move **`domain_contract`** into `Supporting & Boundary Layers` alongside `common`, `infrastructure`, `api`, `cli`, and change `L88` `under optimistic locking` to `under pessimistic row-level locking (SELECT ... FOR UPDATE) and UNIQUE(review_task_id)`.
 4. `L122` (`DOC-14`): Change `ARTIFACT_ROOT` default from `` `./artifacts` `` to `` `var/artifacts` ``.

@@ -662,7 +662,7 @@ if required by a specific domain or governance policy.
 ## 7. Requirement Scope Notes
 
 The following are intentionally not requirements of the
-initial SE121 implementation:
+initial P0 implementation:
 
 - Active Learning
 - Domain Adaptation

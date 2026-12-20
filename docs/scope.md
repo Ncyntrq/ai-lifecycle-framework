@@ -1,4 +1,4 @@
-# SE121 Scope and Prioritized Backlog
+# Project Scope and Prioritized Backlog
 
 ## 1. Scope Rule
 

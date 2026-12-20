@@ -6,7 +6,7 @@
 [![pytest](https://img.shields.io/badge/pytest-9.1+-green.svg)](https://docs.pytest.org/)
 ![Coverage Target](https://img.shields.io/badge/Coverage-Defense--Grade-success.svg)
 
-> **SE121 Graduation Project (Đồ án 1 - Software Engineering)**
+> **AI Lifecycle Management Framework - Testing & Verification Guide**
 > **Topic:** Domain-Extensible AI Lifecycle Management Framework for Computer Vision & Beyond
 > **Purpose:** Authoritative reference guide to the framework's 5-layer test pyramid, AST boundary enforcement, database target safety guards, and verification runner.
 
